@@ -145,7 +145,7 @@ pub fn spec_for(id: &str) -> Option<Spec> {
             kind: SpecKind::Domino,
             jokers: false,
         }),
-        _ => None,
+        _ => crate::layout_cards::extra_spec(id),
     }
 }
 
@@ -421,6 +421,8 @@ fn role_of(label: &str) -> Role {
         || l.starts_with("cartile tale")
         || l.starts_with("piesele tale")
         || l.ends_with("(tu)")
+        || l.contains("mâna ta")
+        || l.contains("mana ta")
     {
         Role::Hand
     } else {
@@ -508,7 +510,7 @@ pub fn rows(spec: Spec, render: &str) -> Vec<Row> {
                 }
             }
             if let Some((label, n)) = hidden_count(seg) {
-                if matches!(spec.kind, SpecKind::Cards(_)) {
+                if matches!(spec.kind, SpecKind::Cards(_) | SpecKind::Domino) {
                     out.push(Row {
                         label,
                         role: Role::Hidden,

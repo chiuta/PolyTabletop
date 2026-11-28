@@ -4,6 +4,7 @@
 //! [`Scene`]: primitive de desen în coordonate logice + zone clicabile care duc la mutări.
 //! Crate-ul este Rust pur (fără egui / web) și compilează pentru `wasm32`.
 pub mod board;
+pub mod cardart;
 pub mod cards;
 pub mod compose;
 pub mod doc;
@@ -13,6 +14,9 @@ pub mod layout;
 pub mod layout_board;
 pub mod layout_games;
 pub mod layout_special;
+pub mod layout_cards;
+pub mod layout_dice;
+pub mod layout_word;
 pub mod markers;
 pub mod pieces;
 pub mod scene;
@@ -91,6 +95,7 @@ pub fn build(inp: &Input) -> Scene {
     let row_labels: HashSet<String> = card_rows.iter().map(|r| r.label.trim().to_string()).collect();
     let has_title = !inp.title.is_empty();
     // tablă dedicată (geometrie proprie)?
+    let mut sheet_handled: Vec<String> = vec![];
     let special = tk.kind.filter(|k| kinds::handles(*k)).and_then(|k| board::parse(k, inp.render).map(|b| b.with_mover(inp.mover_one)));
     // table recunoscute după id (Sudoku, Bătălia navală, rânduri de gropi)
     let mut by_id: Option<String> = None;
@@ -119,25 +124,39 @@ pub fn build(inp: &Input) -> Scene {
         for blk in doc::parse_body(&foot) {
             emit(&mut cv, &blk, &tk, &row_labels);
         }
+    } else if layout_word::handles(inp.id) {
+        if has_title {
+            cv.title(inp.title);
+        }
+        let (rest_txt, handled) = layout_word::draw(&mut cv, inp.id, inp.render, inp.legal);
+        sheet_handled = handled;
+        for blk in doc::parse_body(&rest_txt) {
+            emit(&mut cv, &blk, &tk, &row_labels);
+        }
     } else {
-        let blocks = doc::parse(inp.render, has_title);
+        let sheet = if fam == "dice" { layout_dice::extract_sheet(inp.render) } else { None };
+        let body: String = sheet.as_ref().map(|s| s.rest.clone()).unwrap_or_else(|| inp.render.to_string());
+        let blocks = doc::parse(&body, has_title);
         let mut cards_done = tk.spec.is_none();
         if has_title {
             cv.title(inp.title);
+            if let Some(sh) = &sheet {
+                sheet_handled = layout_dice::sheet(&mut cv, sh, inp.legal);
+            }
             if tk.spec.is_some() {
-                cv.card_rows(&card_rows);
+                draw_rows(&mut cv, &card_rows, inp, fam);
                 cards_done = true;
             }
         }
         for b in &blocks {
             emit(&mut cv, b, &tk, &row_labels);
             if !cards_done && matches!(b, doc::Block::Title(_)) {
-                cv.card_rows(&card_rows);
+                draw_rows(&mut cv, &card_rows, inp, fam);
                 cards_done = true;
             }
         }
         if !cards_done {
-            cv.card_rows(&card_rows);
+            draw_rows(&mut cv, &card_rows, inp, fam);
         }
     }
     // mutări neacoperite de zone de jeton
@@ -147,10 +166,11 @@ pub fn build(inp: &Input) -> Scene {
         .iter()
         .filter(|m| {
             let (t, _) = tk.tokens(m);
-            t.is_empty() || !t.iter().all(|x| claimed.contains(x))
+            (t.is_empty() || !t.iter().all(|x| claimed.contains(x))) && !sheet_handled.contains(m)
         })
         .cloned()
         .collect();
+    let rest = if fam == "dice" { layout_dice::move_groups(&mut cv, rest) } else { rest };
     cv.chips(&rest, CHIP_CAP);
     let y = cv.y;
     let mut sc = cv.sc;
@@ -162,12 +182,24 @@ pub fn build(inp: &Input) -> Scene {
     sc
 }
 
+/// Rândurile de cărți: masă de cărți dedicată pentru familia „cards”, altfel rândurile generice.
+fn draw_rows(cv: &mut Cv, rows: &[cards::Row], inp: &Input, fam: &str) {
+    if fam == "cards" && !rows.is_empty() {
+        layout_cards::card_table(cv, rows, inp.render, inp.id);
+    } else {
+        cv.card_rows(rows);
+    }
+}
+
 fn emit(cv: &mut Cv, b: &doc::Block, tk: &tk::Tk, row_labels: &HashSet<String>) {
     match b {
         doc::Block::Title(t) => cv.title(t),
         doc::Block::Grid(g) => cv.grid(g),
         doc::Block::Strip { label, chars } => cv.strip(label, chars),
         doc::Block::Tiles { label, toks } => {
+            if cv.cx.fam == "dice" && layout_dice::dice_tiles(cv, label, toks) {
+                return;
+            }
             if tk.spec.is_some() && (row_labels.contains(label.trim()) || label.is_empty()) {
                 return;
             }
@@ -179,15 +211,28 @@ fn emit(cv: &mut Cv, b: &doc::Block, tk: &tk::Tk, row_labels: &HashSet<String>) 
             }
             cv.dominoes(label, pairs)
         }
-        doc::Block::Dice { label, values } => cv.dice(label, values),
+        doc::Block::Dice { label, values } => {
+            if cv.cx.fam == "dice" {
+                layout_dice::tray(cv, label, values)
+            } else {
+                cv.dice(label, values)
+            }
+        }
         doc::Block::Stats { label, items } => cv.stats(label, items),
         doc::Block::Items { label, items } => cv.items(label, items),
         doc::Block::Art(lines) => cv.art(lines),
         doc::Block::Turn { who, text } => cv.turn(*who, text),
         doc::Block::Hint(t) => cv.hint(t),
         doc::Block::Note { label, text } => {
-            if tk.spec.is_some() && row_labels.contains(label.trim()) {
+            if tk.spec.is_some() && (row_labels.contains(label.trim()) || layout_cards::redundant_note(label, text)) {
                 return;
+            }
+            if cv.cx.fam == "dice" {
+                let full = if label.is_empty() { text.clone() } else { format!("{label}: {text}") };
+                if let Some((head, vals)) = layout_dice::inline_dice(&full) {
+                    layout_dice::tray(cv, &head, &vals);
+                    return;
+                }
             }
             cv.note(label, text)
         }
