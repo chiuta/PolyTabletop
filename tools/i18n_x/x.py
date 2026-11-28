@@ -18,7 +18,7 @@ import sys,os,re,glob,collections,json
 W=os.environ.get('W','/tmp/i18n_x')
 REPO=os.path.abspath(os.path.join(os.path.dirname(__file__),'../..'))
 D=REPO+'/polytabletop-games/data/i18n/'
-MOVES={'mk':'Потези:','pl':'Posunięcia:','rmy':'Gelipe:','sr':'Потези:'}
+MOVES={'mk':'Потези:','pl':'Posunięcia:','rmy':'Gelipe:','sr':'Потези:','rue':'Ходы:'}
 def load_src():
     en={};order=[]
     for f in sorted(glob.glob(D+'titles_[0-9A-Z]*.tsv')):
@@ -73,16 +73,23 @@ def build(lang):
         for l in open(f,encoding='utf8'):
             p=[x.strip() for x in l.strip().split(' ||| ')]
             if len(p)==3: full[p[0]]=(p[1],p[2])
-    rows=[]
+    rows=[];old={}
+    fn=D+f'titles_X_{lang}.tsv'
+    if os.path.exists(fn):  # keep existing rows (titles, earlier rules); only games completed now are replaced
+        for l in open(fn,encoding='utf8'):
+            p=l.rstrip('\n').split('\t')
+            if len(p)==4 and p[1]==lang: old[p[0]]=(p[2],p[3])
     for i,t,s in g:
         if i in full: rows.append((i,)+full[i]);continue
-        tt=uu.get(f'{i}.T');parts=[]
+        tt=old.get(i,('',''))[0] or uu.get(f'{i}.T');parts=[]
         for k,x in enumerate(s):
             v=uu.get(f'{i}.{k}')
             if v is None and x in D_: v=dd.get(f'D{D_[x]}')
             if v is None and auto(x): v=MOVES[lang]+' '+x[len('Moves: '):]
             parts.append(v)
-        if tt is None or any(p is None for p in parts): continue
+        if tt is None or any(p is None for p in parts):
+            if i in old: rows.append((i,)+old[i])
+            continue
         rows.append((i,tt,' '.join(parts)))
     with open(D+f'titles_X_{lang}.tsv','w',encoding='utf8') as o:
         o.write(f'# X_{lang}: titles and rules ({lang}), id<TAB>lang<TAB>title<TAB>rules\n')
@@ -94,12 +101,13 @@ def validate(lang):
         l=l.rstrip('\n')
         if not l or l[0]=='#':continue
         p=l.split('\t')
-        if len(p)!=4 or p[1]!=lang or not p[2].strip() or not p[3].strip() or '\\' in l: print('BAD',l[:80]);bad+=1;continue
+        if len(p)!=4 or p[1]!=lang or not p[2].strip() or (not p[3].strip() and lang!='rue') or '\\' in l: print('BAD',l[:80]);bad+=1;continue
         rows[p[0]]=p
     miss=[i for i in order if i not in rows]
     for i,p in rows.items():
         if i not in en: print('EXTRA',i);sus+=1;continue
         e=en[i][1]
+        if lang=='rue' and not p[3]: continue
         if p[3]==e or len(p[3])>1700 or len(p[3])<0.4*len(e)-10: print('LEN',i,len(p[3]),len(e));sus+=1
         if lang in('mk','sr') and not re.search('[А-Яа-я]',p[3]): print('NOCYR',i);sus+=1
         for t in set(re.findall(r'\b[a-h][1-8][a-h][1-8]\b',e)):
