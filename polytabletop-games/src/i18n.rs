@@ -130,8 +130,22 @@ mod tests {
     #[test]
     fn chess_sample_all_languages() {
         let want = [
-            "Chess", "Șah", "Échecs", "Scacchi", "Ajedrez", "Xadrez", "Schach", "Sakk",
-            "Šach", "Шахмат", "Satranç", "Шахи", "Shahu", "Շախմատ", "Шах", "Šah",
+            "Chess",
+            "Șah",
+            "Échecs",
+            "Scacchi",
+            "Ajedrez",
+            "Xadrez",
+            "Schach",
+            "Sakk",
+            "Šach",
+            "Шахмат",
+            "Satranç",
+            "Шахи",
+            "Shahu",
+            "Շախմատ",
+            "Шах",
+            "Šah",
         ];
         for (l, w) in Lang::ALL.into_iter().zip(want) {
             assert_eq!(title("chess", l), Some(w));
@@ -141,7 +155,12 @@ mod tests {
 
     #[test]
     fn chess_title_cs_el_yi_ru() {
-        for (c, w) in [("cs", "Šachy"), ("el", "Σκάκι"), ("yi", "שאָך"), ("ru", "Шахматы")] {
+        for (c, w) in [
+            ("cs", "Šachy"),
+            ("el", "Σκάκι"),
+            ("yi", "שאָך"),
+            ("ru", "Шахматы"),
+        ] {
             let l = Lang::from_code(c).unwrap();
             assert_eq!(title("chess", l), Some(w));
             assert!(rules("chess", l).unwrap().contains("e2e4"));
