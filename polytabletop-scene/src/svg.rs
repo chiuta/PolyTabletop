@@ -14,7 +14,7 @@ use std::fmt::Write;
 pub struct SvgOpts {
     /// lățimea atributului `width` (px); înălțimea păstrează raportul scenei
     pub width: f32,
-    /// nivel de simplificare 0..=3
+    /// nivel de simplificare 0..=6
     pub level: u8,
 }
 
@@ -183,7 +183,7 @@ impl W {
     }
     fn stroke_opt(&self, s: &Option<Stroke>) -> String {
         match s {
-            Some(s) if self.lv < 3 || s.w >= 1.0 => self.sc(s.color, s.w),
+            Some(s) if self.lv < 6 && (self.lv < 3 || s.w >= 1.0) => self.sc(s.color, s.w),
             _ => String::new(),
         }
     }
@@ -207,7 +207,7 @@ impl W {
         );
     }
     fn text(&mut self, x: f32, y: f32, s: &str, size: f32, col: Color, al: char, cls: &str) {
-        if s.is_empty() {
+        if s.is_empty() || (self.lv >= 5 && size < 8.0) {
             return;
         }
         let a = match al {
@@ -331,7 +331,7 @@ fn dp(pts: &[(f32, f32)], eps: f32, keep: &mut [bool], a: usize, b: usize) {
 
 /// Poligon închis, simplificat (Douglas–Peucker) și scris cu coordonate relative.
 fn poly_d(w: &W, pts: &[(f32, f32)]) -> String {
-    let eps = [0.12f32, 0.35, 0.6, 1.0][w.lv as usize];
+    let eps = [0.12f32, 0.35, 0.6, 1.0, 1.4, 2.0, 2.0][w.lv as usize];
     let mut p: Vec<(f32, f32)> = pts.to_vec();
     if p.len() > 8 {
         let n = p.len();
@@ -839,7 +839,7 @@ impl W {
 
 /// Exportă scena ca SVG (șir UTF-8 complet, cu `xmlns`).
 pub fn to_svg(s: &Scene, o: &SvgOpts) -> String {
-    let lv = o.level.min(3);
+    let lv = o.level.min(6);
     let mut w = W {
         lv,
         defs: String::new(),
@@ -877,7 +877,7 @@ pub fn to_svg(s: &Scene, o: &SvgOpts) -> String {
                     };
                     let g = &mut groups[gi];
                     let cont = matches!(g.5, Some((ex, ey)) if (ex - x1).abs() < 0.05 && (ey - y1).abs() < 0.05);
-                    let thr = [0.6f32, 1.5, 2.5, 4.0][w.lv as usize];
+                    let thr = [0.6f32, 1.5, 2.5, 4.0, 5.0, 6.0, 6.0][w.lv as usize];
                     if cont {
                         if (x2 - g.6 .0).abs() + (y2 - g.6 .1).abs() >= thr {
                             let _ = write!(g.4, "L{} {}", w.n(*x2), w.n(*y2));
@@ -904,6 +904,40 @@ pub fn to_svg(s: &Scene, o: &SvgOpts) -> String {
                 i = j;
                 continue;
             }
+            Prim::Rect { r, fill: Paint::Solid(_), shadow, w: w0, h: h0, .. }
+                if *r < 0.05
+                    && *shadow == 0.0
+                    && matches!(items.get(i + 1), Some(Prim::Rect { r: r2, fill: Paint::Solid(_), shadow: sh2, w: w2, h: h2, .. })
+                        if *r2 < 0.05 && *sh2 == 0.0 && w2 == w0 && h2 == h0) =>
+            {
+                // serie de celule egale (damă, grile): grupate după stil, un path pe stil
+                let mut groups: Vec<(Color, Option<Stroke>, String)> = Vec::new();
+                let mut j = i;
+                while let Some(Prim::Rect { x, y, w: rw, h, r: r2, fill: Paint::Solid(f2), stroke: s2, shadow: sh2 }) = items.get(j) {
+                    if !(*r2 < 0.05 && *sh2 == 0.0 && rw == w0 && h == h0) {
+                        break;
+                    }
+                    j += 1;
+                    if *x + *rw < 0.0 || *y + *h < 0.0 || *x > s.w || *y > s.h {
+                        continue;
+                    }
+                    let gi = match groups.iter().position(|g| g.0 == *f2 && g.1 == *s2) {
+                        Some(k) => k,
+                        None => {
+                            groups.push((*f2, *s2, String::new()));
+                            groups.len() - 1
+                        }
+                    };
+                    let _ = write!(groups[gi].2, "M{} {}h{}v{}h-{}z", w.n(*x), w.n(*y), w.n(*rw), w.n(*h), w.n(*rw));
+                }
+                for (fc0, st0, d) in groups {
+                    let f = w.fc(fc0);
+                    let sk = w.stroke_opt(&st0);
+                    let _ = write!(w.body, "<path d=\"{d}\"{f}{sk}/>");
+                }
+                i = j;
+                continue;
+            }
             Prim::Rect {
                 x,
                 y,
@@ -914,6 +948,10 @@ pub fn to_svg(s: &Scene, o: &SvgOpts) -> String {
                 stroke,
                 shadow,
             } => {
+                if *x + *ww < 0.0 || *y + *h < 0.0 || *x > s.w || *y > s.h {
+                    i += 1;
+                    continue;
+                }
                 let f = w.paint(*fill);
                 let sk = w.stroke_opt(stroke);
                 let sh = w.shadow_attr(*shadow);
@@ -939,6 +977,10 @@ pub fn to_svg(s: &Scene, o: &SvgOpts) -> String {
                 stroke,
                 shadow,
             } => {
+                if lv >= 5 && (matches!(fill, Paint::None) || *r < 1.5) {
+                    i += 1;
+                    continue;
+                }
                 let f = w.paint(*fill);
                 let sk = w.stroke_opt(stroke);
                 let sh = w.shadow_attr(*shadow);
@@ -956,7 +998,17 @@ pub fn to_svg(s: &Scene, o: &SvgOpts) -> String {
                 stroke,
                 shadow,
             } => {
-                if pts.len() >= 2 {
+                let small = lv >= 5 && {
+                    let (mut x0, mut y0, mut x1, mut y1) = (f32::MAX, f32::MAX, f32::MIN, f32::MIN);
+                    for (px, py) in pts {
+                        x0 = x0.min(*px);
+                        x1 = x1.max(*px);
+                        y0 = y0.min(*py);
+                        y1 = y1.max(*py);
+                    }
+                    (x1 - x0).max(y1 - y0) < 9.0
+                };
+                if pts.len() >= 2 && !small {
                     let f = w.paint(*fill);
                     let sk = w.stroke_opt(stroke);
                     let sh = w.shadow_attr(*shadow);
@@ -1172,6 +1224,12 @@ pub fn to_svg(s: &Scene, o: &SvgOpts) -> String {
         out,
         "<style>.t{{font-family:{SANS};text-anchor:middle;dominant-baseline:central}}.s{{font-family:{SERIF}}}.b{{font-weight:700}}.m{{font-family:{MONO}}}.l{{text-anchor:start}}.r{{text-anchor:end}}.k{{stroke-linecap:round}}</style>"
     );
+    let (body, css) = if lv >= 4 { classify(&w.body) } else { (w.body.clone(), String::new()) };
+    if !css.is_empty() {
+        out.truncate(out.len() - "</style>".len());
+        out.push_str(&css);
+        out.push_str("</style>");
+    }
     out.push_str("<defs>");
     if w.has_shadow {
         out.push_str("<filter id=\"sh\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"150%\"><feDropShadow dx=\"0\" dy=\"1.5\" stdDeviation=\"2.5\" flood-opacity=\".3\"/></filter>");
@@ -1179,7 +1237,117 @@ pub fn to_svg(s: &Scene, o: &SvgOpts) -> String {
     out.push_str(&w.defs);
     out.push_str("</defs>");
     let _ = write!(out, "<rect width=\"{}\" height=\"{}\"{bg}/>", w.n(s.w), w.n(s.h));
-    out.push_str(&w.body);
+    out.push_str(&body);
     out.push_str("</svg>");
     out
+}
+
+/// Parsează ` k="v" k="v"` în perechi; `None` dacă apare altceva.
+fn parse_attrs(t: &str) -> Option<Vec<(&str, &str)>> {
+    let mut v = Vec::new();
+    let mut r = t.trim_start();
+    while !r.is_empty() {
+        let eq = r.find("=\"")?;
+        let key = &r[..eq];
+        if !matches!(
+            key,
+            "fill" | "fill-opacity" | "stroke" | "stroke-opacity" | "stroke-width" | "stroke-dasharray"
+        ) {
+            return None;
+        }
+        let rest = &r[eq + 2..];
+        let end = rest.find('"')?;
+        v.push((key, &rest[..end]));
+        r = rest[end + 1..].trim_start();
+    }
+    Some(v)
+}
+
+/// Mută stilurile (fill/stroke) repetate de cel puțin 3 ori în clase CSS.
+fn classify(body: &str) -> (String, String) {
+    // pasul 1: numără
+    let mut count: HashMap<String, usize> = HashMap::new();
+    let split = |tag: &str| -> Option<(usize, usize)> {
+        // (început tail, sfârșit tail) în `tag` (fără < >)
+        let name_end = tag.find(' ')?;
+        if !matches!(&tag[..name_end], "rect" | "circle" | "path" | "text") {
+            return None;
+        }
+        let a = [tag.find(" fill=\""), tag.find(" stroke=\"")]
+            .into_iter()
+            .flatten()
+            .min()?;
+        let b = if tag.ends_with('/') { tag.len() - 1 } else { tag.len() };
+        if tag[a..b].len() < 24 {
+            return None;
+        }
+        Some((a, b))
+    };
+    let mut i = 0;
+    let bytes = body.as_bytes();
+    let mut tags: Vec<(usize, usize)> = Vec::new();
+    while i < bytes.len() {
+        if bytes[i] == b'<' {
+            let j = body[i..].find('>').map(|k| i + k).unwrap_or(bytes.len() - 1);
+            tags.push((i + 1, j));
+            i = j + 1;
+        } else {
+            i += 1;
+        }
+    }
+    for &(a, b) in &tags {
+        let tag = &body[a..b];
+        if tag.starts_with('/') {
+            continue;
+        }
+        if let Some((x, y)) = split(tag) {
+            if parse_attrs(&tag[x..y]).is_some() {
+                *count.entry(tag[x..y].to_string()).or_default() += 1;
+            }
+        }
+    }
+    let mut ids: HashMap<String, usize> = HashMap::new();
+    let mut css = String::new();
+    let mut keys: Vec<&String> = count.iter().filter(|(_, c)| **c >= 3).map(|(k, _)| k).collect();
+    keys.sort();
+    for k in keys {
+        let id = ids.len();
+        ids.insert(k.clone(), id);
+        let _ = write!(css, ".c{id}{{");
+        for (kk, vv) in parse_attrs(k).unwrap() {
+            let _ = write!(css, "{kk}:{vv};");
+        }
+        css.push('}');
+    }
+    // pasul 2: rescrie
+    let mut out = String::with_capacity(body.len());
+    let mut last = 0;
+    for &(a, b) in &tags {
+        out.push_str(&body[last..a]);
+        last = b;
+        let tag = &body[a..b];
+        let mut done = false;
+        if !tag.starts_with('/') {
+            if let Some((x, y)) = split(tag) {
+                if let Some(id) = ids.get(&tag[x..y]) {
+                    let head = &tag[..x];
+                    if let Some(p) = head.find(" class=\"") {
+                        let q = head[p + 9..].find('"').unwrap() + p + 9;
+                        let _ = write!(out, "{} c{id}\"{}", &head[..q], &head[q + 1..]);
+                    } else {
+                        let _ = write!(out, "{head} class=\"c{id}\"");
+                    }
+                    if tag.ends_with('/') {
+                        out.push('/');
+                    }
+                    done = true;
+                }
+            }
+        }
+        if !done {
+            out.push_str(tag);
+        }
+    }
+    out.push_str(&body[last..]);
+    (out, css)
 }

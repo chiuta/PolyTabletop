@@ -41,7 +41,7 @@ fn snap(
     inp.width = 560.0;
     let sc = build(&inp);
     let mut best = (String::new(), 0u8);
-    for level in 0..=3u8 {
+    for level in 0..=6u8 {
         let s = to_svg(&sc, &SvgOpts { width: 560.0, level });
         let ok = s.len() <= MAX_BYTES;
         best = (s, level);
@@ -72,7 +72,7 @@ fn main() {
     if ids.is_empty() {
         ids = all.iter().map(|p| p.id.to_string()).collect();
     }
-    let (mut total, mut n, mut maxb, mut over, mut lv_hist) = (0usize, 0usize, 0usize, 0usize, [0usize; 4]);
+    let (mut total, mut n, mut maxb, mut over, mut lv_hist) = (0usize, 0usize, 0usize, 0usize, [0usize; 7]);
     for id in &ids {
         let Some(p) = all.iter().find(|p| p.id == id) else {
             eprintln!("? {id}");
