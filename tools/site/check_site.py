@@ -76,7 +76,22 @@ _n_play = len(_re.findall(r'id: "[^"]+",\s*title:', open(f'{root}/polytabletop-g
 if n_pages != _n_play or n_pages < 240: err.append(f'pagini {n_pages} != jocuri jucabile {_n_play}')
 sizes = [os.path.getsize(f) for f in glob.glob(f'{docs}/jocuri/*.html') if not f.endswith('index.html')]
 print('dimensiune index', os.path.getsize(f'{docs}/index.html'), 'pagini max', max(sizes))
-if max(sizes) > 64000: err.append('pagină > 64 KB')
+# limita a fost 64000; ridicată la 80000 pentru secțiunea „Explained simply” (pași + <img> per pas)
+if max(sizes) > 80000: err.append('pagină > 80 KB')
 print('lipsă media (încă negenerată):', len(media_missing))
+# imagini tutorial (docs/jocuri/img/<id>/sN.svg): trebuie să existe (lipsă = eroare), SVG valid, <= 128 KB (ținta 45 KB)
+sm = open(f'{docs}/sitemap.xml', encoding='utf8').read()
+simg = re.findall(r'<image:loc>https://polytabletop\.chiuta\.ro/([^<]+)</image:loc>', sm)
+for rel in simg:
+    if not os.path.isfile(f'{docs}/{rel}'): err.append(f'sitemap: imaginea {rel} lipsește')
+big = 0
+for f in glob.glob(f'{docs}/jocuri/img/*/s[0-3].svg'):
+    n = os.path.getsize(f)
+    if n > 45 * 1024: big += 1
+    if n > 128 * 1024: err.append(f'{os.path.relpath(f, docs)}: {n} B > 128 KB')
+    if not open(f, encoding='utf8').read(200).lstrip().startswith('<svg'): err.append(f'{f}: nu e SVG')
+n_tu = sum(1 for f in glob.glob(f'{docs}/jocuri/*.html') if not f.endswith('index.html') and 'id="tu"' in open(f, encoding='utf8').read())
+print('imagini în sitemap', len(simg), '| SVG-uri peste 45 KB', big, '| pagini cu „Explained simply”', n_tu)
+if n_tu and len(simg) < 2 * n_tu: err.append('sitemap: prea puține imagini față de paginile cu tutorial')
 print('ERORI:' if err else 'OK: nicio eroare', *err[:40], sep='\n')
 sys.exit(1 if err else 0)

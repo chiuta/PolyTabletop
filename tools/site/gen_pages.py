@@ -8,11 +8,26 @@ docs = f'{root}/docs'
 if '--docs' in sys.argv:
     docs = os.path.abspath(sys.argv[sys.argv.index('--docs') + 1])
 sys.path.insert(0, f'{root}/tools/site')
-import ui_i18n
+import ui_i18n, tutorial_data
 UI, LANGS = ui_i18n.UI, ui_i18n.LANGS
 SITE = 'https://polytabletop.chiuta.ro'
 GH = 'https://github.com/chiuta/PolyTabletop/blob/main/docs/reguli/'
 esc = H.escape
+
+# ---------- tutoriale „Explicat simplu” (ELI5/ELI10); tolerant: jocurile fără date nu primesc secțiunea
+TUT, TUT_TR = tutorial_data.load(root)
+_dims = {}
+def svg_dims(gid, snap):
+    """(width, height) din antetul docs/jocuri/img/<id>/s<snap>.svg sau None dacă lipsește."""
+    k = (gid, snap)
+    if k not in _dims:
+        try:
+            h = open(f'{docs}/jocuri/img/{gid}/s{snap}.svg', encoding='utf8').read(400)
+            m = re.search(r'width="([\d.]+)" height="([\d.]+)"', h)
+            _dims[k] = (int(float(m.group(1))), int(float(m.group(2)))) if m else (560, 420)
+        except OSError:
+            _dims[k] = None
+    return _dims[k]
 
 # ---------- date
 src = open(f'{root}/polytabletop-games/src/lib.rs', encoding='utf8').read()
@@ -117,6 +132,18 @@ video{width:100%;max-width:960px;height:auto;display:block;border-radius:10px;ba
 .lst .n{font-weight:650}.lst .k{font-size:.82rem;color:var(--mut)}.lst code{font-size:.82rem;word-break:break-all}
 .chk{display:flex;gap:.5rem;align-items:center;margin:.4rem 0;min-height:44px}.chk input{width:1.2rem;height:1.2rem}
 """
+STYLE += '''
+.tu-tabs{display:flex;flex-wrap:wrap;gap:.4rem;margin:.6rem 0}
+.tu-tabs button{min-height:44px;padding:.4rem 1rem;border:1px solid var(--line);background:var(--surf);color:inherit;border-radius:10px;font:inherit;cursor:pointer}
+.tu-tabs button[aria-selected=true]{border-color:var(--acc);box-shadow:inset 0 -3px 0 var(--acc);font-weight:650}
+.tu-l{list-style:none;margin:.6rem 0;padding:0;display:grid;gap:1rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,19rem),1fr))}
+.tu-l li{background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:.7rem;display:flex;flex-direction:column;gap:.5rem;break-inside:avoid}
+.tu-l li::before{content:attr(data-n);align-self:flex-start;min-width:1.9rem;height:1.9rem;line-height:1.9rem;text-align:center;border-radius:50%;background:var(--acc);color:#fff;font-weight:700}
+.tu-l img{width:100%;height:auto;max-height:24rem;object-fit:contain;border-radius:8px;border:1px solid var(--line);background:#fff}
+.tu-l p{margin:0}
+.tu.js .tu-ph{display:none}
+@media print{.tu-tabs{display:none}.tu [role=tabpanel][hidden]{display:block}.tu.js .tu-ph{display:block}.tu-l{display:block}.tu-l li{margin:0 0 .8rem}}
+'''
 STYLE += '''
 html.lb-open{overflow:hidden}
 .lb-t{cursor:zoom-in;display:block}
@@ -251,12 +278,56 @@ def media_html(gid, t_title):
     if not gb and not cb: return ''
     return '<section id="media" aria-labelledby="media-h">\n<h2 id="media-h" data-i="pg_media_h">Screenshots and clip</h2>\n' + gb + ('\n' if gb and cb else '') + cb + '\n</section>'
 
+def tutorial_html(gid):
+    """(html, json_per_joc|None, snaps) pentru secțiunea „Explained simply”; ('', None, []) dacă nu există date."""
+    T = TUT.get(gid)
+    if not T: return '', None, []
+    levels = [lv for lv in tutorial_data.LEVELS if T.get(lv)]
+    if not levels: return '', None, []
+    tabs, panels, jd, snaps = [], [], {}, []
+    for i, lv in enumerate(levels):
+        tabs.append(f'<button type="button" role="tab" id="tu-t{i}" aria-controls="tu-p{i}" aria-selected="{"true" if i == 0 else "false"}" data-i="tu_{lv}">{esc(UI["en"]["tu_" + lv])}</button>')
+        lis = []
+        for n, snap, tx in T[lv]:
+            dm = svg_dims(gid, snap)
+            wh = f' width="{dm[0]}" height="{dm[1]}"' if dm else ' width="560" height="420"'
+            if snap not in snaps: snaps.append(snap)
+            lis.append(f'<li data-lv="{lv}" data-n="{n}"><img src="img/{gid}/s{snap}.svg"{wh} loading="lazy" decoding="async" alt="{esc(UI["en"]["tu_alt"].format(n=n))}" data-ialt="tu_alt" data-a=\'{{"n":{n}}}\'><p>{esc(tx["en"])}</p></li>')
+            tr = {lg: tutorial_data.text(gid, lv, n, tx, TUT_TR, lg) for lg in LANGS[1:]}
+            tr = {lg: v for lg, v in tr.items() if v and v != tx['en']}
+            if tr: jd.setdefault(lv, {})[str(n)] = tr
+        panels.append(f'<div role="tabpanel" id="tu-p{i}" aria-labelledby="tu-t{i}"><h3 class="tu-ph" data-i="tu_{lv}">{esc(UI["en"]["tu_" + lv])}</h3><ol class="tu-l">{"".join(lis)}</ol></div>')
+    html = ('<section id="tu" class="tu" aria-labelledby="tu-h">\n<h2 id="tu-h" data-i="tu_h">Explained simply</h2>\n'
+            f'<div class="tu-tabs" role="tablist" data-ia="tu_tabs">{"".join(tabs)}</div>\n' + '\n'.join(panels) + '\n</section>')
+    return html, jd, snaps
+
+TUT_JS = r'''
+(function(){
+const tu=document.getElementById("tu");if(!tu)return;
+tu.classList.add("js");
+const tabs=[...tu.querySelectorAll("[role=tab]")],panels=[...tu.querySelectorAll("[role=tabpanel]")];
+function sel(i,f){tabs.forEach((b,j)=>{b.setAttribute("aria-selected",String(i===j));b.tabIndex=i===j?0:-1;panels[j].hidden=i!==j});if(f)tabs[i].focus()}
+tabs.forEach((b,i)=>{b.addEventListener("click",()=>sel(i));b.addEventListener("keydown",e=>{let n=i;const k=e.key;if(k==="ArrowRight")n=(i+1)%tabs.length;else if(k==="ArrowLeft")n=(i+tabs.length-1)%tabs.length;else if(k==="Home")n=0;else if(k==="End")n=tabs.length-1;else return;e.preventDefault();sel(n,true)})});
+sel(0);
+let cache=null,cur="en";
+function fill(d,l){tu.querySelectorAll("li[data-lv]").forEach(li=>{const p=li.querySelector("p");if(p._en==null)p._en=p.textContent;const x=d&&d[li.dataset.lv]&&d[li.dataset.lv][li.dataset.n];const v=x&&x[l];p.textContent=v||p._en;if(l!=="en"&&v)p.lang=l;else p.removeAttribute("lang")})}
+const prev=window.pageApply;
+window.pageApply=function(l,t,u){
+if(prev)prev(l,t,u);
+cur=l;
+if(l==="en"){fill(null,l);return}
+if(cache){fill(cache,l);return}
+fetch("tut/"+D.id+".json").then(r=>r.ok?r.json():{}).then(d=>{cache=d||{};if(cur===l)fill(cache,l)}).catch(()=>{});
+};
+})();
+'''
+
 by_cat = {}
 for gid, _, cat in games:
     by_cat.setdefault(CK[cat], []).append(gid)
 all_gt = {gid: compact(G[gid]['titles']) for gid in G}
 os.makedirs(f'{docs}/jocuri', exist_ok=True)
-sizes, nmedia = [], 0
+sizes, nmedia, ntut, TU_SNAPS = [], 0, 0, {}
 for gid, _, cat in games:
     g = G[gid]; ck = g['cat']; T_en = g['titles']['en']
     cmd = f'polytabletop play {gid}'
@@ -285,6 +356,13 @@ for gid, _, cat in games:
               f'<a rel="prev" href="{pv}.html" data-lk><small data-i="pg_prev"></small><span data-gt="{pv}">{esc(G[pv]["titles"]["en"])}</span></a>'
               f'<a rel="next" href="{nx}.html" data-lk><small data-i="pg_next"></small><span data-gt="{nx}">{esc(G[nx]["titles"]["en"])}</span></a></nav>')
     media = media_html(gid, T_en)
+    tu_html, tu_json, tu_snaps = tutorial_html(gid)
+    TU_SNAPS[gid] = tu_snaps
+    if tu_html:
+        ntut += 1
+        os.makedirs(f'{docs}/jocuri/tut', exist_ok=True)
+        if tu_json: open(f'{docs}/jocuri/tut/{gid}.json', 'w', encoding='utf8').write(J(tu_json))
+        elif os.path.exists(f'{docs}/jocuri/tut/{gid}.json'): os.remove(f'{docs}/jocuri/tut/{gid}.json')
     if media: nmedia += 1
     main = f'''<nav class="bc" aria-label="Breadcrumb" data-ia="pg_bc"><ol>
 <li><a href="../index.html" data-lk data-i="pg_home">Home</a></li>
@@ -304,6 +382,7 @@ for gid, _, cat in games:
 <p><a href="{GH}{gid}.md" rel="noopener" data-i="pg_rules_full">Full rules page (in Romanian, on GitHub)</a></p>
 <p class="mut" data-i="pg_rules_note"></p>
 </section>
+{tu_html}
 <section id="play" aria-labelledby="play-h">
 <h2 id="play-h" data-i="pg_play_h">Play it</h2>
 <p data-i="pg_play_p"></p>
@@ -338,10 +417,10 @@ for gid, _, cat in games:
           'author': {'@type': 'Person', 'name': 'Alexio'}, 'isPartOf': {'@type': 'WebSite', 'name': 'PolyTabletop', 'url': SITE + '/'}}
     d = {'id': gid, 'cat': ck, 'GT': {k: all_gt[k] for k in {gid} | ({pv, nx} if len(sib) > 1 else set())}, 'RU': {k: v for k, v in g['rules'].items() if v and (k == 'en' or v != g['rules']['en'])}}
     has_lb = 'class="lb-t"' in main
-    pjs = PAGE_JS + (LB_JS if has_lb else '')
+    pjs = PAGE_JS + (LB_JS if has_lb else '') + (TUT_JS if tu_html else '')
     lbk = ('pg_gui_h', 'pg_cli_h', 'lb_dialog', 'lb_close', 'lb_prev', 'lb_next', 'lb_full', 'lb_orig', 'lb_s1', 'lb_s2', 'lb_s3') if has_lb else ()
     html = render(main, pjs, UI['en']['pg_title'].format(title=T_en), ld['description'], f'jocuri/{gid}.html', d,
-                  extra_keys=('pg_title', 'pg_desc', 'cat_' + ck) + lbk, ld=f'<script type="application/ld+json" id="ld">{J(ld)}</script>')
+                  extra_keys=('pg_title', 'pg_desc', 'cat_' + ck) + lbk + (('tu_h', 'tu_eli5', 'tu_eli10', 'tu_tabs', 'tu_alt') if tu_html else ()), ld=f'<script type="application/ld+json" id="ld">{J(ld)}</script>')
     open(f'{docs}/jocuri/{gid}.html', 'w', encoding='utf8').write(html)
     sizes.append(len(html.encode('utf8')))
 
@@ -373,12 +452,14 @@ open(f'{docs}/jocuri/index.html', 'w', encoding='utf8').write(html)
 
 # ---------- sitemap
 lm = '2026-11-26'
-def url(path):
+def url(path, imgs=()):
     loc = f'{SITE}/{path}'
     alt = '\n'.join(f'    <xhtml:link rel="alternate" hreflang="{l}" href="{loc}?lang={l}"/>' for l in LANGS) + f'\n    <xhtml:link rel="alternate" hreflang="x-default" href="{loc}"/>'
-    return f'  <url>\n    <loc>{loc}</loc>\n    <lastmod>{lm}</lastmod>\n{alt}\n  </url>'
+    im = ''.join(f'\n    <image:image><image:loc>{SITE}/{i}</image:loc></image:image>' for i in imgs)
+    return f'  <url>\n    <loc>{loc}</loc>\n    <lastmod>{lm}</lastmod>\n{alt}{im}\n  </url>'
 paths = ['', 'jocuri/index.html'] + [f'jocuri/{gid}.html' for gid, _, _ in games]
-open(f'{docs}/sitemap.xml', 'w', encoding='utf8').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + '\n'.join(url(p) for p in paths) + '\n</urlset>\n')
+IMGS = {f'jocuri/{gid}.html': [f'jocuri/img/{gid}/s{n}.svg' for n in TU_SNAPS.get(gid, [])] for gid, _, _ in games}
+open(f'{docs}/sitemap.xml', 'w', encoding='utf8').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' + '\n'.join(url(p, IMGS.get(p, ())) for p in paths) + '\n</urlset>\n')
 open(f'{docs}/robots.txt', 'w', encoding='utf8').write('User-agent: *\nAllow: /\n\n# Paginile jocurilor: /jocuri/<id>.html; capturile și clipurile sunt în /media/<id>/ (nu sunt puse în cache de service worker).\nSitemap: https://polytabletop.chiuta.ro/sitemap.xml\n')
 sw = open(f'{docs}/sw.js', encoding='utf8').read() if os.path.exists(f'{docs}/sw.js') else ''
 if sw:
@@ -388,4 +469,4 @@ if sw:
         sw = sw.replace('const key = new URL(r.url).pathname;', 'const key = new URL(r.url).pathname;\n  // capturile și clipurile (docs/media) nu se pun în cache: browserul le cere direct\n  if (key.includes("/media/")) return;', 1)
         sw = sw.replace('(await caches.match("index.html")) ||', '(r.mode === "navigate" && key.includes("/jocuri/") ? await caches.match("jocuri/index.html") : null) || (await caches.match("index.html")) ||', 1)
     open(f'{docs}/sw.js', 'w', encoding='utf8').write(sw)
-print('pagini', len(sizes), 'max', max(sizes), 'medie', sum(sizes) // len(sizes), 'cu media', nmedia, 'lista', len(html.encode('utf8')))
+print('pagini', len(sizes), 'max', max(sizes), 'medie', sum(sizes) // len(sizes), 'cu media', nmedia, 'cu tutorial', ntut, 'lista', len(html.encode('utf8')))
