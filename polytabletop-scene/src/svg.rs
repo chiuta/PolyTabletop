@@ -301,12 +301,75 @@ fn rr_d(w: &W, x: f32, y: f32, ww: f32, hh: f32, r: f32) -> String {
     )
 }
 
-fn poly_d(w: &W, pts: &[(f32, f32)]) -> String {
-    let mut d = String::new();
-    for (i, (x, y)) in pts.iter().enumerate() {
-        let _ = write!(d, "{}{} {}", if i == 0 { "M" } else { "L" }, w.n(*x), w.n(*y));
+fn dp(pts: &[(f32, f32)], eps: f32, keep: &mut [bool], a: usize, b: usize) {
+    if b <= a + 1 {
+        return;
     }
-    d.push('Z');
+    let (ax, ay) = pts[a];
+    let (bx, by) = pts[b];
+    let (dx, dy) = (bx - ax, by - ay);
+    let len = (dx * dx + dy * dy).sqrt().max(1e-6);
+    let (mut mi, mut md) = (a, -1.0f32);
+    for i in a + 1..b {
+        let d = ((pts[i].0 - ax) * dy - (pts[i].1 - ay) * dx).abs() / len;
+        let d = if len < 1e-3 {
+            ((pts[i].0 - ax).powi(2) + (pts[i].1 - ay).powi(2)).sqrt()
+        } else {
+            d
+        };
+        if d > md {
+            md = d;
+            mi = i;
+        }
+    }
+    if md > eps {
+        keep[mi] = true;
+        dp(pts, eps, keep, a, mi);
+        dp(pts, eps, keep, mi, b);
+    }
+}
+
+/// Poligon închis, simplificat (Douglas–Peucker) și scris cu coordonate relative.
+fn poly_d(w: &W, pts: &[(f32, f32)]) -> String {
+    let eps = [0.12f32, 0.35, 0.6, 1.0][w.lv as usize];
+    let mut p: Vec<(f32, f32)> = pts.to_vec();
+    if p.len() > 8 {
+        let n = p.len();
+        let mut keep = vec![false; n];
+        keep[0] = true;
+        keep[n - 1] = true;
+        // împarte în două jumătăți pentru a trata corect poligonul închis
+        let m = n / 2;
+        keep[m] = true;
+        dp(&p, eps, &mut keep, 0, m);
+        dp(&p, eps, &mut keep, m, n - 1);
+        p = p.iter().zip(keep).filter(|(_, k)| *k).map(|(q, _)| *q).collect();
+    }
+    let pr = if w.lv >= 3 { 1.0 } else { 10.0 };
+    let q = |v: f32| (v * pr).round() as i64;
+    let mut d = String::new();
+    let (mut cx, mut cy) = (0i64, 0i64);
+    for (i, (x, y)) in p.iter().enumerate() {
+        let (ix, iy) = (q(*x), q(*y));
+        if i == 0 {
+            let _ = write!(d, "M{} {}l", w.n(*x), w.n(*y));
+        } else {
+            let (dx, dy) = (ix - cx, iy - cy);
+            if dx == 0 && dy == 0 {
+                continue;
+            }
+            for v in [dx, dy] {
+                let t = w.n(v as f32 / pr);
+                if !d.ends_with('l') && !t.starts_with('-') {
+                    d.push(' ');
+                }
+                d.push_str(&t);
+            }
+        }
+        cx = ix;
+        cy = iy;
+    }
+    d.push('z');
     d
 }
 
@@ -801,27 +864,32 @@ pub fn to_svg(s: &Scene, o: &SvgOpts) -> String {
                 while matches!(items.get(j), Some(Prim::Line { .. })) {
                     j += 1;
                 }
-                let mut groups: Vec<(String, f32, bool, Color, String, Option<(f32, f32)>)> = Vec::new();
+                let mut groups: Vec<(String, f32, bool, Color, String, Option<(f32, f32)>, (f32, f32))> = Vec::new();
                 for it in &items[i..j] {
                     let Prim::Line { x1, y1, x2, y2, w: lw, color, dash } = it else { continue };
                     let key = format!("{}{}{}", w.n(*lw), hexc(*color), color.3);
                     let gi = match groups.iter().position(|g| g.0 == key && g.2 == *dash) {
                         Some(k) => k,
                         None => {
-                            groups.push((key, *lw, *dash, *color, String::new(), None));
+                            groups.push((key, *lw, *dash, *color, String::new(), None, (f32::MAX, 0.0)));
                             groups.len() - 1
                         }
                     };
                     let g = &mut groups[gi];
                     let cont = matches!(g.5, Some((ex, ey)) if (ex - x1).abs() < 0.05 && (ey - y1).abs() < 0.05);
+                    let thr = [0.6f32, 1.5, 2.5, 4.0][w.lv as usize];
                     if cont {
-                        let _ = write!(g.4, "L{} {}", w.n(*x2), w.n(*y2));
+                        if (x2 - g.6 .0).abs() + (y2 - g.6 .1).abs() >= thr {
+                            let _ = write!(g.4, "L{} {}", w.n(*x2), w.n(*y2));
+                            g.6 = (*x2, *y2);
+                        }
                     } else {
                         let _ = write!(g.4, "M{} {}L{} {}", w.n(*x1), w.n(*y1), w.n(*x2), w.n(*y2));
+                        g.6 = (*x2, *y2);
                     }
                     g.5 = Some((*x2, *y2));
                 }
-                for (_, lw, dash, color, d, _) in groups {
+                for (_, lw, dash, color, d, _, _) in groups {
                     let da = if dash {
                         format!(" stroke-dasharray=\"{0} {0}\"", w.n(lw * 2.0))
                     } else {
