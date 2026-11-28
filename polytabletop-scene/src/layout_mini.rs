@@ -315,7 +315,7 @@ impl<'a> Cv<'a> {
         }
         gfx::ring(&mut self.sc, th, x, y, w, 32.0, 9.0, st);
         if !tok.is_empty() {
-            self.add_hit(Shape::Rect(x, y, w, 32.0), tok, &u.name);
+            self.add_hit_live(Shape::Rect(x, y, w, 32.0), tok, &u.name);
         }
     }
 }
@@ -619,7 +619,7 @@ pub fn draw(cv: &mut Cv, render: &str, title: &str, mover_one: bool) -> bool {
             }
         }
         if !tok.is_empty() {
-            cv.add_hit(Shape::Circle(x, y, cs * 0.5), &tok, &nm);
+            cv.add_hit_live(Shape::Circle(x, y, cs * 0.5), &tok, &nm);
         }
     }
     for (x, y, rad) in range_marks {
@@ -640,7 +640,7 @@ pub fn draw(cv: &mut Cv, render: &str, title: &str, mover_one: bool) -> bool {
             } else if st == State::Last {
                 cv.sc.rect(x - cs / 2.0, y - cs / 2.0, cs, cs, 3.0, Paint::Solid(th.last.a(90)));
             }
-            cv.add_hit(Shape::Rect(x - cs / 2.0, y - cs / 2.0, cs, cs), &nm, &nm);
+            cv.add_hit_live(Shape::Rect(x - cs / 2.0, y - cs / 2.0, cs, cs), &nm, &nm);
         }
     }
     cv.y = oy + bh + 12.0;

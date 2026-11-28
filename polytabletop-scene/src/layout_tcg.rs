@@ -574,6 +574,16 @@ fn kind_label(h: &HandCard) -> &str {
 }
 
 impl<'a> Cv<'a> {
+    /// Zonă clicabilă doar dacă jetonul poate începe / continua selecția curentă (fără zone „moarte”).
+    pub(crate) fn add_hit_live(&mut self, shape: Shape, tok: &str, label: &str) {
+        if self.cx.next.contains(tok) || !self.cx.pick.is_empty() {
+            self.add_hit(shape, tok, label);
+        } else if self.cx.union.contains(tok) {
+            // ținte valabile doar după o selecție: mutările nu mai apar și ca butoane
+            self.claimed.insert(tok.to_string());
+        }
+    }
+
     /// Cartea unei unități pe câmpul de luptă.
     fn tcg_unit(&mut self, x: f32, y: f32, w: f32, h: f32, u: &Unit, side: Color, tok: &str, st: State) {
         let p = self.cx.pal.clone();
@@ -618,7 +628,7 @@ impl<'a> Cv<'a> {
         }
         ring(&mut self.sc, th, x, y, w, h, r, st);
         if !tok.is_empty() {
-            self.add_hit(Shape::Rect(x, y, w, h), tok, &u.name);
+            self.add_hit_live(Shape::Rect(x, y, w, h), tok, &u.name);
         }
     }
 
@@ -672,7 +682,7 @@ impl<'a> Cv<'a> {
         }
         ring(&mut self.sc, th, x, y, w, h, r, st);
         if !tok.is_empty() {
-            self.add_hit(Shape::Rect(x, y, w, h), tok, &c.name);
+            self.add_hit_live(Shape::Rect(x, y, w, h), tok, &c.name);
         }
     }
 
@@ -795,7 +805,7 @@ impl<'a> Cv<'a> {
                 self.sc.text(zx + 28.0, cy + 13.5, &format!("{} · {}", &tk[1..], v), 12.0, p.ink, Align::Left, true);
                 ring(&mut self.sc, th, zx, cy, zw, 26.0, 8.0, st);
                 if zone_toks {
-                    self.add_hit(Shape::Rect(zx, cy, zw, 26.0), tk, tk);
+                    self.add_hit_live(Shape::Rect(zx, cy, zw, 26.0), tk, tk);
                 }
                 zx += zw + 8.0;
             }
@@ -803,7 +813,7 @@ impl<'a> Cv<'a> {
         if face_tok {
             let st = self.state_of("face");
             ring(&mut self.sc, th, x0, y0, w, h, 14.0, st);
-            self.add_hit(Shape::Rect(x0, y0, w, h), "face", "adversar");
+            self.add_hit_live(Shape::Rect(x0, y0, w, h), "face", "adversar");
         }
         self.y = y0 + h + 6.0;
     }

@@ -26,6 +26,11 @@ impl Tk {
                 return r;
             }
         }
+        if self.ext == crate::tk_c::EXT_STRAT {
+            if let Some(r) = crate::tk_c::strat(t) {
+                return r;
+            }
+        }
         if self.ext == crate::tk_c::EXT_MINI {
             if let Some(r) = crate::tk_c::mini(t) {
                 return r;

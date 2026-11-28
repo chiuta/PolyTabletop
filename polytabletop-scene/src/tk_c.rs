@@ -91,3 +91,19 @@ pub fn mini(m: &str) -> Option<(Vec<String>, String)> {
     }
     if toks.is_empty() { None } else { Some((toks, suf)) }
 }
+
+pub const EXT_STRAT: u8 = 3;
+
+/// Strategie: `mut 5>0:1` → jetoanele `5`, `0` (sufix `mut1`); altfel generic.
+pub fn strat(m: &str) -> Option<(Vec<String>, String)> {
+    let words: Vec<&str> = m.split_whitespace().collect();
+    if words.len() != 2 || !words[1].contains('>') || words[1].contains(',') {
+        return None;
+    }
+    let (a, rest) = words[1].split_once('>')?;
+    let (b, n) = rest.split_once(':').unwrap_or((rest, ""));
+    if a.is_empty() || b.is_empty() || !a.chars().all(|c| c.is_ascii_digit()) || !b.chars().all(|c| c.is_ascii_digit()) {
+        return None;
+    }
+    Some((vec![a.to_string(), b.to_string()], format!("{}{}", words[0], n)))
+}

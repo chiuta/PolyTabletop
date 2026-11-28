@@ -19,6 +19,7 @@ pub mod tk_c;
 pub mod gfx;
 pub mod layout_tcg;
 pub mod layout_mini;
+pub mod layout_strat;
 
 pub use scene::*;
 
@@ -59,6 +60,7 @@ fn tk_for(id: &str, render: &str, fam: &str) -> tk::Tk {
         ext: match fam {
             "tcg" => tk_c::EXT_TCG,
             "mini" => tk_c::EXT_MINI,
+            "strategy" => tk_c::EXT_STRAT,
             _ => tk_c::EXT_NONE,
         },
     }
@@ -109,7 +111,13 @@ pub fn build(inp: &Input) -> Scene {
     } else if dedicated(&mut cv, fam, inp) {
         // scenă dedicată familiei (tcg / miniaturi / strategie)
     } else {
-        let blocks = doc::parse(inp.render, has_title);
+        // strategie: titlu + stare + graf + panouri de jucător dedicate, restul textului generic
+        let strat_rest: Option<String> = if fam == "strategy" { Some(layout_strat::pre(&mut cv, inp.render, inp.title, inp.mover_one)) } else { None };
+        let (render_s, parse_title, has_title) = match &strat_rest {
+            Some(r) => (r.as_str(), true, false),
+            None => (inp.render, has_title, has_title),
+        };
+        let blocks = if strat_rest.is_some() { doc::parse_body(render_s) } else { doc::parse(render_s, parse_title) };
         let mut cards_done = tk.spec.is_none();
         if has_title {
             cv.title(inp.title);
