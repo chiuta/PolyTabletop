@@ -4,12 +4,14 @@
 //! [`Scene`]: primitive de desen în coordonate logice + zone clicabile care duc la mutări.
 //! Crate-ul este Rust pur (fără egui / web) și compilează pentru `wasm32`.
 pub mod board;
+pub mod cardart;
 pub mod cards;
 pub mod compose;
 pub mod doc;
 pub mod json;
 pub mod kinds;
 pub mod layout;
+pub mod layout_cards;
 pub mod markers;
 pub mod scene;
 pub mod skin;
@@ -103,19 +105,19 @@ pub fn build(inp: &Input) -> Scene {
         if has_title {
             cv.title(inp.title);
             if tk.spec.is_some() {
-                cv.card_rows(&card_rows);
+                draw_rows(&mut cv, &card_rows, inp, fam);
                 cards_done = true;
             }
         }
         for b in &blocks {
             emit(&mut cv, b, &tk, &row_labels);
             if !cards_done && matches!(b, doc::Block::Title(_)) {
-                cv.card_rows(&card_rows);
+                draw_rows(&mut cv, &card_rows, inp, fam);
                 cards_done = true;
             }
         }
         if !cards_done {
-            cv.card_rows(&card_rows);
+            draw_rows(&mut cv, &card_rows, inp, fam);
         }
     }
     // mutări neacoperite de zone de jeton
@@ -138,6 +140,15 @@ pub fn build(inp: &Input) -> Scene {
     sc.legal = inp.legal.to_vec();
     sc.tk = tk;
     sc
+}
+
+/// Rândurile de cărți: masă de cărți dedicată pentru familia „cards”, altfel rândurile generice.
+fn draw_rows(cv: &mut Cv, rows: &[cards::Row], inp: &Input, fam: &str) {
+    if fam == "cards" && !rows.is_empty() {
+        layout_cards::card_table(cv, rows, inp.render, inp.id);
+    } else {
+        cv.card_rows(rows);
+    }
 }
 
 fn emit(cv: &mut Cv, b: &doc::Block, tk: &tk::Tk, row_labels: &HashSet<String>) {
@@ -164,7 +175,7 @@ fn emit(cv: &mut Cv, b: &doc::Block, tk: &tk::Tk, row_labels: &HashSet<String>) 
         doc::Block::Turn { who, text } => cv.turn(*who, text),
         doc::Block::Hint(t) => cv.hint(t),
         doc::Block::Note { label, text } => {
-            if tk.spec.is_some() && row_labels.contains(label.trim()) {
+            if tk.spec.is_some() && (row_labels.contains(label.trim()) || layout_cards::redundant_note(label, text)) {
                 return;
             }
             cv.note(label, text)
