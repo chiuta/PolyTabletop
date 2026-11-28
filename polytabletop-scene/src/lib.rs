@@ -18,6 +18,7 @@ pub mod tk;
 pub mod tk_c;
 pub mod gfx;
 pub mod layout_tcg;
+pub mod layout_mini;
 
 pub use scene::*;
 
@@ -55,7 +56,11 @@ fn tk_for(id: &str, render: &str, fam: &str) -> tk::Tk {
         kind: board::kind_of(id),
         spec: cards::spec_for(id),
         no_cards: id == "bridge" && !render.contains("Contract:"),
-        ext: if fam == "tcg" { tk_c::EXT_TCG } else { tk_c::EXT_NONE },
+        ext: match fam {
+            "tcg" => tk_c::EXT_TCG,
+            "mini" => tk_c::EXT_MINI,
+            _ => tk_c::EXT_NONE,
+        },
     }
 }
 
@@ -150,6 +155,7 @@ pub fn build(inp: &Input) -> Scene {
 fn dedicated(cv: &mut Cv, fam: &str, inp: &Input) -> bool {
     match fam {
         "tcg" => layout_tcg::draw(cv, inp.render, inp.title, inp.mover_one),
+        "mini" => layout_mini::draw(cv, inp.render, inp.title, inp.mover_one),
         _ => false,
     }
 }

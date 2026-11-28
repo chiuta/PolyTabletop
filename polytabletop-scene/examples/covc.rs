@@ -1,7 +1,7 @@
 //! `covc <familie> <mutări>...` — listează jocurile unei familii a căror scenă cade pe varianta generică.
 use polytabletop_core::Player;
 use polytabletop_games as pg;
-use polytabletop_scene::{layout_tcg, table};
+use polytabletop_scene::{layout_mini, layout_tcg, table};
 fn main() {
     let a: Vec<String> = std::env::args().collect();
     let fam = a[1].as_str();
@@ -30,6 +30,7 @@ fn main() {
             let r = g.render();
             let ok = match fam {
                 "tcg" => { let m = layout_tcg::parse(&r); m.sides[0].present && m.sides[1].present }
+                "mini" => layout_mini::has_map(&r),
                 _ => true,
             };
             if !ok { bad.push(format!("{}@{}", p.id, s)); }

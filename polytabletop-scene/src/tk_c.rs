@@ -50,3 +50,44 @@ pub fn tcg(m: &str) -> Option<(Vec<String>, String)> {
         Some((toks, suf))
     }
 }
+
+pub const EXT_MINI: u8 = 2;
+
+fn single_upper(w: &str) -> bool {
+    let mut c = w.chars();
+    matches!((c.next(), c.next()), (Some(a), None) if a.is_ascii_uppercase())
+}
+
+/// Figurine cu literă: `A>c1`, `A>c1 xX`, `A pas`, `C xI` → jetoane `A`, `c1`, `X`.
+pub fn mini(m: &str) -> Option<(Vec<String>, String)> {
+    let words: Vec<&str> = m.split_whitespace().collect();
+    let first = words.first()?;
+    if matches!(*first, "mv" | "atq") && words.len() == 2 {
+        if let Some((a, b)) = words[1].split_once('>') {
+            return Some((vec![a.to_lowercase(), b.to_lowercase()], first.to_string()));
+        }
+    }
+    let lead = first.split('>').next().unwrap_or("");
+    if !single_upper(lead) {
+        return None;
+    }
+    let mut toks = vec![];
+    let mut suf = String::new();
+    for w in &words {
+        if let Some((l, r)) = w.split_once('>') {
+            if single_upper(l) {
+                toks.push(l.to_string());
+            }
+            if !r.is_empty() {
+                toks.push(r.to_lowercase());
+            }
+        } else if single_upper(w) {
+            toks.push(w.to_string());
+        } else if w.len() == 2 && w.starts_with('x') && single_upper(&w[1..]) {
+            toks.push(w[1..].to_string());
+        } else {
+            suf.push_str(w);
+        }
+    }
+    if toks.is_empty() { None } else { Some((toks, suf)) }
+}

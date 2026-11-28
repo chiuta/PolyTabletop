@@ -26,6 +26,11 @@ impl Tk {
                 return r;
             }
         }
+        if self.ext == crate::tk_c::EXT_MINI {
+            if let Some(r) = crate::tk_c::mini(t) {
+                return r;
+            }
+        }
         if let (Some(spec), false) = (self.spec, self.no_cards) {
             if let Some(parts) = cards::parse_move(t, spec) {
                 let toks: Vec<String> = parts
