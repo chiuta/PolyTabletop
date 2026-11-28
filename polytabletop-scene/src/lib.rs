@@ -36,6 +36,7 @@ pub mod markers;
 pub mod pieces;
 pub mod scene;
 pub mod skin;
+pub mod svg;
 pub mod table;
 pub mod tk;
 pub mod tk_c;
