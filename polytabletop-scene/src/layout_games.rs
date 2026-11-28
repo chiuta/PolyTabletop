@@ -26,7 +26,7 @@ fn digit_row(l: &str) -> Option<Vec<char>> {
     if lab.len() != 1 || !lab.chars().all(|c| c.is_ascii_digit()) {
         return None;
     }
-    let cells: Vec<char> = rest.split(|c| c == '|').flat_map(|seg| seg.split_whitespace()).filter_map(|t| t.chars().next()).collect();
+    let cells: Vec<char> = rest.split('|').flat_map(|seg| seg.split_whitespace()).filter_map(|t| t.chars().next()).collect();
     (cells.len() == 9).then_some(cells)
 }
 

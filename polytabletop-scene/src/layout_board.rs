@@ -45,7 +45,7 @@ impl Rng {
     pub fn new(seed: u32) -> Rng {
         Rng(seed.wrapping_mul(2654435761).wrapping_add(0x9e3779b9) | 1)
     }
-    pub fn next(&mut self) -> f32 {
+    pub fn nextf(&mut self) -> f32 {
         self.0 ^= self.0 << 13;
         self.0 ^= self.0 >> 17;
         self.0 ^= self.0 << 5;
@@ -117,16 +117,16 @@ pub fn texture(cv: &mut Cv, x: f32, y: f32, w: f32, h: f32, surf: Color) {
             let n = if cv.cx.skin == "slate" { 3 } else { 5 };
             for k in 0..n {
                 let mut px = x + 2.0;
-                let mut py = y + rng.next() * h;
+                let mut py = y + rng.nextf() * h;
                 let mut pts = vec![(px, py)];
                 while px < x + w - 4.0 {
-                    px = (px + w * (0.12 + rng.next() * 0.14)).min(x + w - 2.0);
-                    py = (py + (rng.next() - 0.5) * h * 0.34).clamp(y + 2.0, y + h - 2.0);
+                    px = (px + w * (0.12 + rng.nextf() * 0.14)).min(x + w - 2.0);
+                    py = (py + (rng.nextf() - 0.5) * h * 0.34).clamp(y + 2.0, y + h - 2.0);
                     pts.push((px, py));
                 }
                 let col = if k % 2 == 0 { Color(255, 255, 255, if dark { 22 } else { 70 }) } else { Color(40, 60, 70, if dark { 40 } else { 26 }) };
                 for wnd in pts.windows(2) {
-                    cv.sc.line(wnd[0].0, wnd[0].1, wnd[1].0, wnd[1].1, 1.0 + rng.next() * 1.4, col);
+                    cv.sc.line(wnd[0].0, wnd[0].1, wnd[1].0, wnd[1].1, 1.0 + rng.nextf() * 1.4, col);
                 }
             }
         }
@@ -134,12 +134,12 @@ pub fn texture(cv: &mut Cv, x: f32, y: f32, w: f32, h: f32, surf: Color) {
             // fibre de lemn
             let n = ((h / 5.0) as usize).clamp(6, 70);
             for i in 0..n {
-                let ly = y + (i as f32 + rng.next()) * h / n as f32;
-                let x0 = x + rng.next() * w * 0.3;
-                let x1 = (x0 + w * (0.35 + rng.next() * 0.65)).min(x + w);
-                let a = (8.0 + rng.next() * 16.0) as u8;
-                let col = if rng.next() > 0.45 { Color(0, 0, 0, a) } else { Color(255, 255, 255, a / 2 + if dark { 0 } else { 6 }) };
-                cv.sc.line(x0, ly, x1, ly + (rng.next() - 0.5) * 3.0, 0.8 + rng.next() * 0.8, col);
+                let ly = y + (i as f32 + rng.nextf()) * h / n as f32;
+                let x0 = x + rng.nextf() * w * 0.3;
+                let x1 = (x0 + w * (0.35 + rng.nextf() * 0.65)).min(x + w);
+                let a = (8.0 + rng.nextf() * 16.0) as u8;
+                let col = if rng.nextf() > 0.45 { Color(0, 0, 0, a) } else { Color(255, 255, 255, a / 2 + if dark { 0 } else { 6 }) };
+                cv.sc.line(x0, ly, x1, ly + (rng.nextf() - 0.5) * 3.0, 0.8 + rng.nextf() * 0.8, col);
             }
         }
     }
@@ -737,7 +737,7 @@ fn shogi_tray(cv: &mut Cv, b: &Board, g: &Geo, y: f32, gote: bool) {
     for c in hand {
         let sx = g.fx + 12.0 + (c.col as f32 - 1.0 + 0.5) * slot;
         let sy = y + tray_h * 0.56;
-        let letter = c.name.trim_start_matches(|ch| ch == 'S' || ch == 'G').trim_start_matches(':').chars().next().unwrap_or('P');
+        let letter = c.name.trim_start_matches(['S', 'G']).trim_start_matches(':').chars().next().unwrap_or('P');
         let rank = shogi_rank(letter);
         let ts = (g.cs * 0.78).min(slot * 0.95);
         if c.num > 0 {
@@ -1012,7 +1012,7 @@ fn diag_board(cv: &mut Cv, b: &Board) {
     }
     for r in 0..g.rows - 1 {
         for c in 0..g.cols {
-            if (g.rows - 1 - r + c) % 2 == 0 {
+            if (g.rows - 1 - r + c).is_multiple_of(2) {
                 let (ax, ay) = g.c(c, r);
                 if c + 1 < g.cols {
                     let (bx, by) = g.c(c + 1, r + 1);
@@ -1033,7 +1033,7 @@ fn diag_board(cv: &mut Cv, b: &Board) {
         match (tigers, c.ch) {
             (true, 'T') => {
                 tiger(cv, x, y, rad);
-                pt_marks(cv, x, y, rad, if st == State::Normal { st } else { st }, true);
+                pt_marks(cv, x, y, rad, st, true);
             }
             (true, 'G') => {
                 goat(cv, x, y, rad);

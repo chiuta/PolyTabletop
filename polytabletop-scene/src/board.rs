@@ -659,7 +659,7 @@ fn race_from_text(render: &str) -> Option<(usize, usize)> {
     let l = render.lines().find(|l| l.contains("pista de "))?;
     let ring = num_after(l, "pista de ")? as usize;
     let home = num_after(l, "acasă")? as usize;
-    (ring % 4 == 0 && ring >= 16 && (1..=8).contains(&home)).then_some((ring, home))
+    (ring.is_multiple_of(4) && ring >= 16 && (1..=8).contains(&home)).then_some((ring, home))
 }
 
 /// Nume piese: `1:12` / `2:12` (prefixul dispare pentru cel la mutare); `1:0` = în bază.

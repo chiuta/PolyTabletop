@@ -178,8 +178,8 @@ pub fn tint_look(c: Color) -> Look {
 /// Siluetă cu aspect dat; `dark_p` = piesă închisă (luciu mai discret).
 #[allow(clippy::too_many_arguments)]
 pub fn piece_with(sc: &mut Scene, kind: Kind, look: Look, dark_p: bool, cx: f32, cy: f32, s: f32, flip: bool) {
-    match kind {
-        Kind::Knight => {
+    if kind == Kind::Knight {
+        {
             let path = chaikin(&knight_path(), 3);
             let mut pts = path.clone();
             pts.extend([(0.33, 0.34), (0.33, 0.44), (-0.33, 0.44), (-0.33, 0.34)]);
@@ -194,7 +194,6 @@ pub fn piece_with(sc: &mut Scene, kind: Kind, look: Look, dark_p: bool, cx: f32,
             sc.circle(cx + (if flip { 0.37 } else { -0.37 }) * s, cy - 0.06 * s, (s * 0.018).max(0.8), Paint::Solid(look.edge));
             return;
         }
-        _ => {}
     }
     let (profile, scale, y_off) = match kind {
         Kind::Pawn => (pawn_profile(), 1.0, 0.0),
@@ -275,6 +274,7 @@ pub fn makruk_kind(c: char) -> Kind {
 // ───────── dame ─────────
 
 /// Piesă de dame: disc cu caneluri concentrice; rege = coroană mică deasupra.
+#[allow(clippy::too_many_arguments)]
 pub fn draught(sc: &mut Scene, cx: f32, cy: f32, r: f32, light: bool, king: bool, st: State, mk: &[Color; 5]) {
     let (top, bot, edge) = if light {
         (Color::hex(0xfff6dc), Color::hex(0xcdb98f), Color::hex(0x5a4824))
