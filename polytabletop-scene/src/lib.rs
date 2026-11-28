@@ -15,6 +15,9 @@ pub mod scene;
 pub mod skin;
 pub mod table;
 pub mod tk;
+pub mod tk_c;
+pub mod gfx;
+pub mod layout_tcg;
 
 pub use scene::*;
 
@@ -47,11 +50,12 @@ impl<'a> Input<'a> {
     }
 }
 
-fn tk_for(id: &str, render: &str) -> tk::Tk {
+fn tk_for(id: &str, render: &str, fam: &str) -> tk::Tk {
     tk::Tk {
         kind: board::kind_of(id),
         spec: cards::spec_for(id),
         no_cards: id == "bridge" && !render.contains("Contract:"),
+        ext: if fam == "tcg" { tk_c::EXT_TCG } else { tk_c::EXT_NONE },
     }
 }
 
@@ -62,7 +66,7 @@ pub fn build(inp: &Input) -> Scene {
     let th = if inp.dark { Theme::dark() } else { Theme::light() };
     let (fam, skin) = table::lookup(inp.id, inp.category);
     let pal = skin::pal(skin, &th);
-    let tk = tk_for(inp.id, inp.render);
+    let tk = tk_for(inp.id, inp.render, fam);
     let width = inp.width.clamp(300.0, 1100.0);
     // jetoane
     let mut union: HashSet<String> = HashSet::new();
@@ -97,6 +101,8 @@ pub fn build(inp: &Input) -> Scene {
         for blk in doc::parse_body(&foot) {
             emit(&mut cv, &blk, &tk, &row_labels);
         }
+    } else if dedicated(&mut cv, fam, inp) {
+        // scenă dedicată familiei (tcg / miniaturi / strategie)
     } else {
         let blocks = doc::parse(inp.render, has_title);
         let mut cards_done = tk.spec.is_none();
@@ -138,6 +144,14 @@ pub fn build(inp: &Input) -> Scene {
     sc.legal = inp.legal.to_vec();
     sc.tk = tk;
     sc
+}
+
+/// Scene dedicate pe familii (fiecare în fișierul ei `layout_*.rs`).
+fn dedicated(cv: &mut Cv, fam: &str, inp: &Input) -> bool {
+    match fam {
+        "tcg" => layout_tcg::draw(cv, inp.render, inp.title, inp.mover_one),
+        _ => false,
+    }
 }
 
 fn emit(cv: &mut Cv, b: &doc::Block, tk: &tk::Tk, row_labels: &HashSet<String>) {

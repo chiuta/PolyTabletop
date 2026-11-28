@@ -89,7 +89,7 @@ impl<'a> Cv<'a> {
         Cv { sc, cx, w, y: M, claimed: HashSet::new() }
     }
 
-    fn state_of(&self, tok: &str) -> State {
+    pub(crate) fn state_of(&self, tok: &str) -> State {
         if self.cx.pick.iter().any(|p| p == tok) {
             State::Selected
         } else if self.cx.last.contains(tok) {
@@ -101,7 +101,7 @@ impl<'a> Cv<'a> {
         }
     }
 
-    fn add_hit(&mut self, shape: Shape, tok: &str, label: &str) {
+    pub(crate) fn add_hit(&mut self, shape: Shape, tok: &str, label: &str) {
         if !tok.is_empty() && self.cx.union.contains(tok) {
             self.claimed.insert(tok.to_string());
             self.sc.hit(shape, tok, None, label);
