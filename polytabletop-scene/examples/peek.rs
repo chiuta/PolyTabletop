@@ -11,12 +11,22 @@ fn main() {
         g.set_viewer(Some(Player::One));
         for _ in 0..n {
             let mv = g.legal_moves();
-            if mv.is_empty() || g.outcome().is_some() { break; }
-            seed = seed.wrapping_mul(6364136223846793005).wrapping_add(1442695040888963407);
+            if mv.is_empty() || g.outcome().is_some() {
+                break;
+            }
+            seed = seed
+                .wrapping_mul(6364136223846793005)
+                .wrapping_add(1442695040888963407);
             let m = mv[(seed >> 33) as usize % mv.len()].clone();
             let _ = g.play(&m);
         }
         let mv = g.legal_moves();
-        println!("=== {id} | {}\n{}\n--- moves({}): {}", p.title, g.render(), mv.len(), mv.iter().take(40).cloned().collect::<Vec<_>>().join(" ; "));
+        println!(
+            "=== {id} | {}\n{}\n--- moves({}): {}",
+            p.title,
+            g.render(),
+            mv.len(),
+            mv.iter().take(40).cloned().collect::<Vec<_>>().join(" ; ")
+        );
     }
 }

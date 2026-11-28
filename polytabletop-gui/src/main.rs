@@ -14,13 +14,13 @@ mod capture;
 mod cards;
 mod cards_ui;
 mod compose;
-mod scene_fx;
-mod scene_ui;
 mod draw;
 mod gui_i18n;
 mod journal;
 mod markers;
 mod menu;
+mod scene_fx;
+mod scene_ui;
 mod selftest;
 mod session;
 mod settings;
@@ -549,11 +549,11 @@ impl App {
                     if let Some(sc) = &scene {
                         clicked = scene_ui::show(ui, sc);
                     }
-                    ui.label(egui::RichText::new(&render).monospace().size(if drawn || scene.is_some() {
-                        13.0
-                    } else {
-                        16.0
-                    }));
+                    ui.label(
+                        egui::RichText::new(&render)
+                            .monospace()
+                            .size(if drawn || scene.is_some() { 13.0 } else { 16.0 }),
+                    );
                 });
             if let (Some(sc), Some(i)) = (&scene, clicked) {
                 if my_turn {
@@ -637,7 +637,12 @@ impl App {
                         self.hint();
                     }
                 });
-                if parsed.is_none() && !cards_handle && !scene_handle && legal.len() > 6 && legal.len() <= 60 {
+                if parsed.is_none()
+                    && !cards_handle
+                    && !scene_handle
+                    && legal.len() > 6
+                    && legal.len() <= 60
+                {
                     ui.separator();
                     ui.label(tr("legal_moves"));
                     ui.horizontal_wrapped(|ui| {

@@ -79,6 +79,35 @@ mod tests {
             let Some(kind) = kind_of(p.id) else { continue };
             graphic += 1;
             let mut g = (p.make)();
+            // alias-uri adăugate de motorul de scene: le desenează scena, nu tabla grafică veche
+            if [
+                "crazyhouse",
+                "sah960",
+                "shatranj",
+                "chaturanga",
+                "sittuyin",
+                "shashki",
+                "damas",
+                "dame10",
+                "salta",
+                "dama",
+                "coloane",
+                "pente",
+                "renju",
+                "tictactoe",
+                "oware",
+                "kalah",
+                "mangala",
+                "fia",
+                "petitschevaux",
+                "alquerque",
+                "coganh",
+            ]
+            .contains(&p.id)
+            {
+                graphic -= 1;
+                continue;
+            }
             let mut rng = Rng::new(7);
             let mut n = 0;
             while g.outcome().is_none() && n < 120 {

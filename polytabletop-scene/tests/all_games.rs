@@ -6,7 +6,9 @@ use polytabletop_scene::{build, json, table, Input, Prim};
 use std::collections::HashSet;
 
 fn lcg(s: &mut u64) -> u64 {
-    *s = s.wrapping_mul(6364136223846793005).wrapping_add(1442695040888963407);
+    *s = s
+        .wrapping_mul(6364136223846793005)
+        .wrapping_add(1442695040888963407);
     *s >> 33
 }
 
@@ -22,13 +24,23 @@ fn check(id: &str, cat: &str, g: &dyn GameObj, last: Option<&str>, dark: bool, w
     inp.width = width;
     let sc = build(&inp);
     assert!(!sc.items.is_empty(), "{id}: scenă goală");
-    assert!(sc.w > 0.0 && sc.h > 0.0 && sc.h.is_finite(), "{id}: dimensiuni");
+    assert!(
+        sc.w > 0.0 && sc.h > 0.0 && sc.h.is_finite(),
+        "{id}: dimensiuni"
+    );
     let legal_set: HashSet<&String> = legal.iter().collect();
     let toks: HashSet<String> = legal.iter().flat_map(|m| sc.tk.tokens(m).0).collect();
     for (i, h) in sc.hits.iter().enumerate() {
         match &h.mv {
-            Some(m) => assert!(legal_set.contains(m), "{id}: hit {i} trimite la mutare ilegală {m:?}"),
-            None => assert!(toks.contains(&h.tok), "{id}: hit {i} are jeton {:?} fără mutare legală", h.tok),
+            Some(m) => assert!(
+                legal_set.contains(m),
+                "{id}: hit {i} trimite la mutare ilegală {m:?}"
+            ),
+            None => assert!(
+                toks.contains(&h.tok),
+                "{id}: hit {i} are jeton {:?} fără mutare legală",
+                h.tok
+            ),
         }
     }
     // fiecare mutare legală trebuie să fie accesibilă (zonă de jeton sau buton), în limita butoanelor
@@ -63,7 +75,14 @@ fn all_games_build_scenes() {
                 Ok(t) => last = Some(t),
                 Err(_) => break,
             }
-            check(p.id, p.category, g.as_ref(), last.as_deref(), step % 2 == 0, if step % 2 == 0 { 360.0 } else { 900.0 });
+            check(
+                p.id,
+                p.category,
+                g.as_ref(),
+                last.as_deref(),
+                step % 2 == 0,
+                if step % 2 == 0 { 360.0 } else { 900.0 },
+            );
         }
         n += 1;
     }

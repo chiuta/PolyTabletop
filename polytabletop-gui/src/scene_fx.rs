@@ -37,9 +37,11 @@ pub fn graphics_on() -> bool {
 }
 /// `PTT_REDUCE_MOTION=1` sau `REDUCE_MOTION=1` (nu există o interogare portabilă a SO în egui).
 pub fn reduced_motion() -> bool {
-    ["PTT_REDUCE_MOTION", "REDUCE_MOTION"]
-        .iter()
-        .any(|k| std::env::var(k).map(|v| v == "1" || v == "true").unwrap_or(false))
+    ["PTT_REDUCE_MOTION", "REDUCE_MOTION"].iter().any(|k| {
+        std::env::var(k)
+            .map(|v| v == "1" || v == "true")
+            .unwrap_or(false)
+    })
 }
 pub fn set_anim(on: bool) {
     ANIM.store(if on { 1 } else { 2 }, Ordering::Relaxed);
@@ -53,11 +55,17 @@ pub fn set_graphics(on: bool) {
 /// Casetele de bifat „Animații” și „Grafic” (pentru bara de setări).
 pub fn toggles(ui: &mut egui::Ui) {
     let mut a = flag(&ANIM, "anim", true);
-    if ui.checkbox(&mut a, crate::gui_i18n::tr("anim_on")).changed() {
+    if ui
+        .checkbox(&mut a, crate::gui_i18n::tr("anim_on"))
+        .changed()
+    {
         set_anim(a);
     }
     let mut g = graphics_on();
-    if ui.checkbox(&mut g, crate::gui_i18n::tr("graphics_on")).changed() {
+    if ui
+        .checkbox(&mut g, crate::gui_i18n::tr("graphics_on"))
+        .changed()
+    {
         set_graphics(g);
     }
 }
@@ -75,7 +83,12 @@ pub fn keys(s: &Scene) -> Vec<Option<String>> {
     s.items
         .iter()
         .map(|p| match p {
-            Prim::Token { shape, color, glyph, .. } => Some(nth(format!("t:{}:{:?}:{glyph}", shape.code(), color))),
+            Prim::Token {
+                shape,
+                color,
+                glyph,
+                ..
+            } => Some(nth(format!("t:{}:{:?}:{glyph}", shape.code(), color))),
             Prim::Card { face, .. } => Some(nth(format!("c:{face:?}"))),
             Prim::Die { tint, .. } => Some(nth(format!("d:{tint:?}"))),
             Prim::Domino { a, b, .. } => Some(nth(format!("m:{}-{}", a.min(b), a.max(b)))),
@@ -86,14 +99,20 @@ pub fn keys(s: &Scene) -> Vec<Option<String>> {
 
 fn pos_of(p: &Prim) -> Option<(f32, f32)> {
     match p {
-        Prim::Token { x, y, .. } | Prim::Card { x, y, .. } | Prim::Die { x, y, .. } | Prim::Domino { x, y, .. } => Some((*x, *y)),
+        Prim::Token { x, y, .. }
+        | Prim::Card { x, y, .. }
+        | Prim::Die { x, y, .. }
+        | Prim::Domino { x, y, .. } => Some((*x, *y)),
         _ => None,
     }
 }
 
 fn shift(p: &mut Prim, dx: f32, dy: f32) {
     match p {
-        Prim::Token { x, y, .. } | Prim::Card { x, y, .. } | Prim::Die { x, y, .. } | Prim::Domino { x, y, .. } => {
+        Prim::Token { x, y, .. }
+        | Prim::Card { x, y, .. }
+        | Prim::Die { x, y, .. }
+        | Prim::Domino { x, y, .. } => {
             *x += dx;
             *y += dy;
         }
@@ -158,7 +177,11 @@ pub fn frame(ctx: &egui::Context, id: egui::Id, s: &Scene) -> Frame {
         m.t0 = now;
     }
     let since = now - m.t0;
-    let progress = if on && m.has_prev { (since / DUR).clamp(0.0, 1.0) } else { 1.0 };
+    let progress = if on && m.has_prev {
+        (since / DUR).clamp(0.0, 1.0)
+    } else {
+        1.0
+    };
     let mut sc = s.clone();
     let mut alphas = vec![1.0f32; sc.items.len()];
     if on && m.has_prev && since < PULSE.max(DUR) {
@@ -191,13 +214,22 @@ pub fn frame(ctx: &egui::Context, id: egui::Id, s: &Scene) -> Frame {
     if on && (progress < 1.0 || since < PULSE) {
         ctx.request_repaint();
     }
-    Frame { scene: sc, alphas, progress, since }
+    Frame {
+        scene: sc,
+        alphas,
+        progress,
+        since,
+    }
 }
 
 fn bbox(p: &Prim) -> Option<Rect> {
     Some(match p {
-        Prim::Token { x, y, r, .. } => Rect::from_center_size(Pos2::new(*x, *y), Vec2::splat(*r * 2.0)),
-        Prim::Card { x, y, w, h, .. } | Prim::Domino { x, y, w, h, .. } => Rect::from_min_size(Pos2::new(*x, *y), Vec2::new(*w, *h)),
+        Prim::Token { x, y, r, .. } => {
+            Rect::from_center_size(Pos2::new(*x, *y), Vec2::splat(*r * 2.0))
+        }
+        Prim::Card { x, y, w, h, .. } | Prim::Domino { x, y, w, h, .. } => {
+            Rect::from_min_size(Pos2::new(*x, *y), Vec2::new(*w, *h))
+        }
         Prim::Die { x, y, size, .. } => Rect::from_min_size(Pos2::new(*x, *y), Vec2::splat(*size)),
         _ => return None,
     })
@@ -205,7 +237,10 @@ fn bbox(p: &Prim) -> Option<Rect> {
 
 fn state_of(p: &Prim) -> State {
     match p {
-        Prim::Token { state, .. } | Prim::Card { state, .. } | Prim::Die { state, .. } | Prim::Domino { state, .. } => *state,
+        Prim::Token { state, .. }
+        | Prim::Card { state, .. }
+        | Prim::Die { state, .. }
+        | Prim::Domino { state, .. } => *state,
         _ => State::Normal,
     }
 }
@@ -222,7 +257,12 @@ pub fn overlay(p: &egui::Painter, origin: Pos2, f: &Frame, pressed: Option<usize
                 let a = ((1.0 - t) * 150.0) as u8;
                 let r = b.translate(origin.to_vec2()).expand(2.0 + t * 9.0);
                 let col = f.scene.marks[2];
-                p.rect_stroke(r, 8.0 + t * 6.0, Stroke::new(2.4, Color32::from_rgba_unmultiplied(col.0, col.1, col.2, a)), StrokeKind::Middle);
+                p.rect_stroke(
+                    r,
+                    8.0 + t * 6.0,
+                    Stroke::new(2.4, Color32::from_rgba_unmultiplied(col.0, col.1, col.2, a)),
+                    StrokeKind::Middle,
+                );
             }
         }
     }
@@ -230,7 +270,11 @@ pub fn overlay(p: &egui::Painter, origin: Pos2, f: &Frame, pressed: Option<usize
         let o = origin.to_vec2();
         match h.shape {
             Shape::Rect(x, y, w, hh) => {
-                p.rect_filled(Rect::from_min_size(Pos2::new(x, y), Vec2::new(w, hh)).translate(o), 8.0, Color32::from_black_alpha(46));
+                p.rect_filled(
+                    Rect::from_min_size(Pos2::new(x, y), Vec2::new(w, hh)).translate(o),
+                    8.0,
+                    Color32::from_black_alpha(46),
+                );
             }
             Shape::Circle(x, y, r) => {
                 p.circle_filled(Pos2::new(x, y) + o, r, Color32::from_black_alpha(46));
@@ -245,7 +289,15 @@ mod tests {
     use polytabletop_scene::{Color, Paint, Theme, TokenShape};
 
     fn tok(x: f32) -> Prim {
-        Prim::Token { x, y: 5.0, r: 8.0, shape: TokenShape::Disc, color: Color::hex(0xff0000), glyph: String::new(), state: State::Normal }
+        Prim::Token {
+            x,
+            y: 5.0,
+            r: 8.0,
+            shape: TokenShape::Disc,
+            color: Color::hex(0xff0000),
+            glyph: String::new(),
+            state: State::Normal,
+        }
     }
 
     #[test]

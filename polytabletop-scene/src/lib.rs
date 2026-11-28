@@ -8,6 +8,7 @@ pub mod cardart;
 pub mod cards;
 pub mod compose;
 pub mod doc;
+pub mod gfx;
 pub mod json;
 pub mod kinds;
 pub mod layout;
@@ -16,7 +17,10 @@ pub mod layout_cards;
 pub mod layout_d;
 pub mod layout_dice;
 pub mod layout_games;
+pub mod layout_mini;
 pub mod layout_special;
+pub mod layout_strat;
+pub mod layout_tcg;
 pub mod layout_word;
 pub mod markers;
 pub mod pieces;
@@ -25,14 +29,10 @@ pub mod skin;
 pub mod table;
 pub mod tk;
 pub mod tk_c;
-pub mod gfx;
-pub mod layout_tcg;
-pub mod layout_mini;
-pub mod layout_strat;
 
 pub use scene::*;
 
-use layout::{Cv, Ctx, GridStyle};
+use layout::{Ctx, Cv, GridStyle};
 use std::collections::{BTreeSet, HashSet};
 
 /// Intrarea constructorului de scene.
@@ -57,7 +57,18 @@ pub struct Input<'a> {
 
 impl<'a> Input<'a> {
     pub fn new(id: &'a str, render: &'a str, legal: &'a [String]) -> Input<'a> {
-        Input { id, category: "", title: "", render, legal, last_move: None, pick: &[], mover_one: true, dark: false, width: 760.0 }
+        Input {
+            id,
+            category: "",
+            title: "",
+            render,
+            legal,
+            last_move: None,
+            pick: &[],
+            mover_one: true,
+            dark: false,
+            width: 760.0,
+        }
     }
 }
 
@@ -79,7 +90,11 @@ const CHIP_CAP: usize = 48;
 
 /// Construiește scena pentru o stare de joc.
 pub fn build(inp: &Input) -> Scene {
-    let th = if inp.dark { Theme::dark() } else { Theme::light() };
+    let th = if inp.dark {
+        Theme::dark()
+    } else {
+        Theme::light()
+    };
     let (fam, skin) = table::lookup(inp.id, inp.category);
     let pal = skin::pal(skin, &th);
     let tk = tk_for(inp.id, inp.render, fam);
@@ -92,24 +107,44 @@ pub fn build(inp: &Input) -> Scene {
         }
     }
     let next: BTreeSet<String> = compose::next_squares_f(&|m| tk.tokens(m), inp.legal, inp.pick);
-    let last: HashSet<String> = inp.last_move.map(|m| tk.tokens(m).0.into_iter().collect()).unwrap_or_default();
+    let last: HashSet<String> = inp
+        .last_move
+        .map(|m| tk.tokens(m).0.into_iter().collect())
+        .unwrap_or_default();
     let style = match skin {
         "kaya" => GridStyle::Lines,
         "felt" | "candy" | "paper" | "parchment" | "neon" | "generic" => GridStyle::Plain,
         _ => GridStyle::Checker,
     };
-    let cx = Ctx { tk, union, next, pick: inp.pick.to_vec(), last, th: &th, pal, fam, skin, style };
+    let cx = Ctx {
+        tk,
+        union,
+        next,
+        pick: inp.pick.to_vec(),
+        last,
+        th: &th,
+        pal,
+        fam,
+        skin,
+        style,
+    };
     let mut cv = Cv::new(width, &cx);
     let card_rows: Vec<cards::Row> = match tk.spec {
         Some(spec) => cards::rows(spec, inp.render),
         None => vec![],
     };
-    let row_labels: HashSet<String> = card_rows.iter().map(|r| r.label.trim().to_string()).collect();
+    let row_labels: HashSet<String> = card_rows
+        .iter()
+        .map(|r| r.label.trim().to_string())
+        .collect();
     let has_title = !inp.title.is_empty();
     // tablă dedicată (geometrie proprie)?
     let mut sheet_handled: Vec<String> = vec![];
     let mut decor_d = false;
-    let special = tk.kind.filter(|k| kinds::handles(*k)).and_then(|k| board::parse(k, inp.render).map(|b| b.with_mover(inp.mover_one)));
+    let special = tk
+        .kind
+        .filter(|k| kinds::handles(*k))
+        .and_then(|k| board::parse(k, inp.render).map(|b| b.with_mover(inp.mover_one)));
     // table recunoscute după id (Sudoku, Bătălia navală, rânduri de gropi)
     let mut by_id: Option<String> = None;
     if special.is_none() && layout_games::handles(inp.id) {
@@ -150,13 +185,30 @@ pub fn build(inp: &Input) -> Scene {
         // scenă dedicată familiei (tcg / miniaturi)
     } else {
         // strategie: titlu + stare + graf + panouri de jucător dedicate, restul textului generic
-        let strat_rest: Option<String> = if fam == "strategy" { Some(layout_strat::pre(&mut cv, inp.render, inp.title, inp.mover_one)) } else { None };
-        let sheet = if fam == "dice" { layout_dice::extract_sheet(inp.render) } else { None };
+        let strat_rest: Option<String> = if fam == "strategy" {
+            Some(layout_strat::pre(
+                &mut cv,
+                inp.render,
+                inp.title,
+                inp.mover_one,
+            ))
+        } else {
+            None
+        };
+        let sheet = if fam == "dice" {
+            layout_dice::extract_sheet(inp.render)
+        } else {
+            None
+        };
         let fam_d = layout_d::handles(fam) && tk.spec.is_none();
         if fam_d && has_title {
             layout_d::title(&mut cv, fam, inp.title);
         }
-        let render_d: String = if fam_d { layout_d::pre(&mut cv, fam, inp.render) } else { String::new() };
+        let render_d: String = if fam_d {
+            layout_d::pre(&mut cv, fam, inp.render)
+        } else {
+            String::new()
+        };
         decor_d = fam_d;
         let body: String = match (&strat_rest, &sheet) {
             (Some(r), _) => r.clone(),
@@ -164,8 +216,16 @@ pub fn build(inp: &Input) -> Scene {
             _ if fam_d => render_d.clone(),
             _ => inp.render.to_string(),
         };
-        let (parse_title, has_title) = if strat_rest.is_some() { (true, false) } else { (has_title, has_title) };
-        let blocks = if strat_rest.is_some() { doc::parse_body(&body) } else { doc::parse(&body, parse_title) };
+        let (parse_title, has_title) = if strat_rest.is_some() {
+            (true, false)
+        } else {
+            (has_title, has_title)
+        };
+        let blocks = if strat_rest.is_some() {
+            doc::parse_body(&body)
+        } else {
+            doc::parse(&body, parse_title)
+        };
         let mut cards_done = tk.spec.is_none();
         if has_title {
             if !fam_d {
@@ -201,7 +261,11 @@ pub fn build(inp: &Input) -> Scene {
         })
         .cloned()
         .collect();
-    let rest = if fam == "dice" { layout_dice::move_groups(&mut cv, rest) } else { rest };
+    let rest = if fam == "dice" {
+        layout_dice::move_groups(&mut cv, rest)
+    } else {
+        rest
+    };
     cv.chips(&rest, CHIP_CAP);
     let y = cv.y;
     let mut sc = cv.sc;
@@ -268,11 +332,17 @@ fn emit(cv: &mut Cv, b: &doc::Block, tk: &tk::Tk, row_labels: &HashSet<String>) 
         doc::Block::Turn { who, text } => cv.turn(*who, text),
         doc::Block::Hint(t) => cv.hint(t),
         doc::Block::Note { label, text } => {
-            if tk.spec.is_some() && (row_labels.contains(label.trim()) || layout_cards::redundant_note(label, text)) {
+            if tk.spec.is_some()
+                && (row_labels.contains(label.trim()) || layout_cards::redundant_note(label, text))
+            {
                 return;
             }
             if cv.cx.fam == "dice" {
-                let full = if label.is_empty() { text.clone() } else { format!("{label}: {text}") };
+                let full = if label.is_empty() {
+                    text.clone()
+                } else {
+                    format!("{label}: {text}")
+                };
                 if let Some((head, vals)) = layout_dice::inline_dice(&full) {
                     layout_dice::tray(cv, &head, &vals);
                     return;

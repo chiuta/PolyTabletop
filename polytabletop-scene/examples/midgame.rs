@@ -11,11 +11,19 @@ fn main() {
         g.set_viewer(Some(Player::One));
         for _ in 0..n {
             let mv = g.legal_moves();
-            if mv.is_empty() || g.outcome().is_some() { break; }
-            seed = seed.wrapping_mul(6364136223846793005).wrapping_add(1442695040888963407);
+            if mv.is_empty() || g.outcome().is_some() {
+                break;
+            }
+            seed = seed
+                .wrapping_mul(6364136223846793005)
+                .wrapping_add(1442695040888963407);
             let m = mv[(seed >> 33) as usize % mv.len()].clone();
             let _ = g.play(&m);
         }
-        println!("=== {id}\n{}\n--- moves: {}", g.render(), g.legal_moves().join(" ; "));
+        println!(
+            "=== {id}\n{}\n--- moves: {}",
+            g.render(),
+            g.legal_moves().join(" ; ")
+        );
     }
 }

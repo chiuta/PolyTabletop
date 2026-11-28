@@ -203,7 +203,11 @@ impl Match {
         let Some(s) = &self.scene else {
             return "{\"a\":\"reset\"}".into();
         };
-        let tok = s.hits.get(idx as usize).map(|h| h.tok.clone()).unwrap_or_default();
+        let tok = s
+            .hits
+            .get(idx as usize)
+            .map(|h| h.tok.clone())
+            .unwrap_or_default();
         match s.click(&self.pick, idx as usize) {
             Click::Play(m) => {
                 self.pick.clear();

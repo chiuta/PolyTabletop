@@ -52,7 +52,25 @@ pub struct Model {
 }
 
 const KINDS: &[&str] = &[
-    "unitate", "vrajă", "vraja", "creatură", "creatura", "resursă", "resursa", "carte-sursă", "acțiune", "actiune", "personaj", "monstru", "energie", "echipament", "armă", "capcană", "capcana", "eveniment", "loc",
+    "unitate",
+    "vrajă",
+    "vraja",
+    "creatură",
+    "creatura",
+    "resursă",
+    "resursa",
+    "carte-sursă",
+    "acțiune",
+    "actiune",
+    "personaj",
+    "monstru",
+    "energie",
+    "echipament",
+    "armă",
+    "capcană",
+    "capcana",
+    "eveniment",
+    "loc",
 ];
 
 fn digits_at(c: &[char], i: usize) -> (usize, Option<i32>) {
@@ -113,8 +131,16 @@ fn num_after(s: &str, key: &str) -> Option<i32> {
 
 fn side_of(s: &str) -> Option<bool> {
     let l = s.to_lowercase();
-    let p1 = l.find("j1").or_else(|| l.find("jucătorul 1")).or_else(|| l.find("jucătorului 1")).or_else(|| l.find("jucător 1"));
-    let p2 = l.find("j2").or_else(|| l.find("jucătorul 2")).or_else(|| l.find("jucătorului 2")).or_else(|| l.find("jucător 2"));
+    let p1 = l
+        .find("j1")
+        .or_else(|| l.find("jucătorul 1"))
+        .or_else(|| l.find("jucătorului 1"))
+        .or_else(|| l.find("jucător 1"));
+    let p2 = l
+        .find("j2")
+        .or_else(|| l.find("jucătorul 2"))
+        .or_else(|| l.find("jucătorului 2"))
+        .or_else(|| l.find("jucător 2"));
     match (p1, p2) {
         (Some(a), Some(b)) => Some(a < b),
         (Some(_), None) => Some(true),
@@ -131,7 +157,12 @@ fn split_stats(s: &str) -> Vec<(String, String)> {
             continue;
         }
         let words: Vec<&str> = p.split(' ').collect();
-        let idx = words.iter().position(|w| w.chars().next().map(|c| c.is_ascii_digit() || c == '[' || c == '-').unwrap_or(false));
+        let idx = words.iter().position(|w| {
+            w.chars()
+                .next()
+                .map(|c| c.is_ascii_digit() || c == '[' || c == '-')
+                .unwrap_or(false)
+        });
         match idx {
             Some(i) if i > 0 => out.push((words[..i].join(" "), words[i..].join(" "))),
             Some(_) => out.push((String::new(), p.to_string())),
@@ -142,7 +173,10 @@ fn split_stats(s: &str) -> Vec<(String, String)> {
 }
 
 fn parse_unit(label: &str, rest: &str) -> Option<Unit> {
-    let mut u = Unit { label: label.to_string(), ..Default::default() };
+    let mut u = Unit {
+        label: label.to_string(),
+        ..Default::default()
+    };
     let low = rest.to_string();
     let mut tail_start;
     if let Some(pi) = low.find(" pow ") {
@@ -152,7 +186,12 @@ fn parse_unit(label: &str, rest: &str) -> Option<Unit> {
         if let Some((a, b, _, e)) = first_pair(&low[pi..]) {
             u.hp = Some(a);
             u.hpmax = Some(b);
-            tail_start = pi + low[pi..].char_indices().nth(e).map(|x| x.0).unwrap_or(low.len() - pi);
+            tail_start = pi
+                + low[pi..]
+                    .char_indices()
+                    .nth(e)
+                    .map(|x| x.0)
+                    .unwrap_or(low.len() - pi);
         } else if let Some(h) = num_after(&low[pi..], "viață") {
             u.hp = Some(h);
             u.hpmax = Some(h);
@@ -283,21 +322,33 @@ fn unit_label(t: &str) -> Option<(String, &str)> {
 }
 
 fn parse_hand_card(id: &str, text: &str) -> HandCard {
-    let mut h = HandCard { id: id.to_string(), ..Default::default() };
+    let mut h = HandCard {
+        id: id.to_string(),
+        ..Default::default()
+    };
     let t = text.trim();
     let low = t.to_lowercase();
     // tip
     for k in KINDS {
         if let Some(p) = low.find(k) {
             // cuvânt întreg
-            let ok_l = p == 0 || !low[..p].chars().last().map(|c| c.is_alphabetic()).unwrap_or(false);
+            let ok_l = p == 0
+                || !low[..p]
+                    .chars()
+                    .last()
+                    .map(|c| c.is_alphabetic())
+                    .unwrap_or(false);
             if ok_l {
                 h.kind = (*k).to_string();
                 break;
             }
         }
     }
-    h.source = matches!(h.kind.as_str(), "carte-sursă" | "resursă" | "resursa" | "energie") || low.contains("carte-sursă") || low.starts_with("sudoare (sursă");
+    h.source = matches!(
+        h.kind.as_str(),
+        "carte-sursă" | "resursă" | "resursa" | "energie"
+    ) || low.contains("carte-sursă")
+        || low.starts_with("sudoare (sursă");
     if low.contains("(sursă)") {
         h.source = true;
     }
@@ -343,7 +394,16 @@ fn parse_hand_card(id: &str, text: &str) -> HandCard {
         h.atk = Some(a);
         h.hp = num_after(&low, "ap ");
     } else if let Some((a, b, _, _)) = first_pair(&low) {
-        if !low.contains("efect") || low.find("efect").map(|e| low.find(&format!("{a}/{b}")).map(|x| x < e).unwrap_or(false)).unwrap_or(false) {
+        if !low.contains("efect")
+            || low
+                .find("efect")
+                .map(|e| {
+                    low.find(&format!("{a}/{b}"))
+                        .map(|x| x < e)
+                        .unwrap_or(false)
+                })
+                .unwrap_or(false)
+        {
             h.atk = Some(a);
             h.hp = Some(b);
         }
@@ -356,12 +416,21 @@ fn parse_hand_card(id: &str, text: &str) -> HandCard {
             if let Some(ci) = inner.find(':') {
                 desc = inner[ci + 1..].trim().to_string();
             } else {
-                let segs: Vec<&str> = inner.split(|c| c == ',' || c == ';').map(|s| s.trim()).collect();
+                let segs: Vec<&str> = inner
+                    .split(|c| c == ',' || c == ';')
+                    .map(|s| s.trim())
+                    .collect();
                 let keep: Vec<&str> = segs
                     .into_iter()
                     .filter(|s| {
                         let l = s.to_lowercase();
-                        !(KINDS.iter().any(|k| l.starts_with(k)) || l.starts_with("cost") || first_pair(&l).is_some() && l.chars().filter(|c| c.is_alphabetic()).count() == 0 || l.starts_with("forță") || l.starts_with("voință") || l.starts_with("atk"))
+                        !(KINDS.iter().any(|k| l.starts_with(k))
+                            || l.starts_with("cost")
+                            || first_pair(&l).is_some()
+                                && l.chars().filter(|c| c.is_alphabetic()).count() == 0
+                            || l.starts_with("forță")
+                            || l.starts_with("voință")
+                            || l.starts_with("atk"))
                     })
                     .collect();
                 desc = keep.join(", ");
@@ -393,7 +462,10 @@ fn parse_hand_card(id: &str, text: &str) -> HandCard {
 }
 
 pub fn parse(render: &str) -> Model {
-    let mut m = Model { hand_j1: true, ..Default::default() };
+    let mut m = Model {
+        hand_j1: true,
+        ..Default::default()
+    };
     let lines: Vec<&str> = render.lines().collect();
     let mut cur: Option<usize> = None;
     let mut in_hand = false;
@@ -448,7 +520,10 @@ pub fn parse(render: &str) -> Model {
                 }
                 continue;
             }
-            if low.starts_with("la mutare") || low.starts_with("mutări") || low.starts_with("mutari") {
+            if low.starts_with("la mutare")
+                || low.starts_with("mutări")
+                || low.starts_with("mutari")
+            {
                 continue;
             }
             if low.starts_with("ultima") {
@@ -458,7 +533,11 @@ pub fn parse(render: &str) -> Model {
             let head_end = line.find(':').unwrap_or(line.len());
             let head = &line[..head_end];
             let lh = head.to_lowercase();
-            let is_player = lh.starts_with("j1") || lh.starts_with("j2") || lh.starts_with("jucătorul") || lh.starts_with("adversar") || lh.starts_with("tu (");
+            let is_player = lh.starts_with("j1")
+                || lh.starts_with("j2")
+                || lh.starts_with("jucătorul")
+                || lh.starts_with("adversar")
+                || lh.starts_with("tu (");
             if is_player && (line.contains('|') || line.contains('·')) {
                 let who = if lh.starts_with("adversar") {
                     Some(false)
@@ -585,46 +664,155 @@ impl<'a> Cv<'a> {
     }
 
     /// Cartea unei unități pe câmpul de luptă.
-    fn tcg_unit(&mut self, x: f32, y: f32, w: f32, h: f32, u: &Unit, side: Color, tok: &str, st: State) {
+    fn tcg_unit(
+        &mut self,
+        x: f32,
+        y: f32,
+        w: f32,
+        h: f32,
+        u: &Unit,
+        side: Color,
+        tok: &str,
+        st: State,
+    ) {
         let p = self.cx.pal.clone();
         let th = self.cx.th;
         let dark = th.dark;
         let r = 8.0;
-        self.sc.push(Prim::Rect { x, y, w, h, r, fill: Paint::VGrad(p.panel.lighten(if dark { 0.06 } else { 0.4 }), p.panel.mix(side, 0.22)), stroke: Some(Stroke { color: side.a(220), w: 1.6 }), shadow: 5.0 });
+        self.sc.push(Prim::Rect {
+            x,
+            y,
+            w,
+            h,
+            r,
+            fill: Paint::VGrad(
+                p.panel.lighten(if dark { 0.06 } else { 0.4 }),
+                p.panel.mix(side, 0.22),
+            ),
+            stroke: Some(Stroke {
+                color: side.a(220),
+                w: 1.6,
+            }),
+            shadow: 5.0,
+        });
         let pad = 4.0;
         let ah = h * 0.42;
-        motif(&mut self.sc, x + pad, y + pad, w - 2.0 * pad, ah, gfx::hash(&u.name), side.mix(th.tint(gfx::hash(&u.name) % 8), 0.5), dark);
+        motif(
+            &mut self.sc,
+            x + pad,
+            y + pad,
+            w - 2.0 * pad,
+            ah,
+            gfx::hash(&u.name),
+            side.mix(th.tint(gfx::hash(&u.name) % 8), 0.5),
+            dark,
+        );
         let ny = y + pad + ah + 9.0;
         let size = if w < 72.0 { 9.5 } else { 10.5 };
         let lines = wrap(&u.name, size, w - 8.0);
         for (i, l) in lines.iter().take(2).enumerate() {
-            self.sc.text(x + w / 2.0, ny + i as f32 * (size + 2.0), &fit(l, size, w - 6.0), size, p.ink, Align::Center, true);
+            self.sc.text(
+                x + w / 2.0,
+                ny + i as f32 * (size + 2.0),
+                &fit(l, size, w - 6.0),
+                size,
+                p.ink,
+                Align::Center,
+                true,
+            );
         }
         // cuvinte-cheie: etichetă pe marginea de jos a ilustrației
         if !u.kws.is_empty() {
             let ky = y + pad + ah - 1.0;
-            let kk = fit(&u.kws.iter().take(2).cloned().collect::<Vec<_>>().join("·"), 8.5, w - 14.0);
+            let kk = fit(
+                &u.kws.iter().take(2).cloned().collect::<Vec<_>>().join("·"),
+                8.5,
+                w - 14.0,
+            );
             let kw = tw(&kk, 8.5) + 8.0;
-            self.sc.rect_s(x + w / 2.0 - kw / 2.0, ky - 6.0, kw, 12.0, 6.0, Paint::Solid(p.panel.mix(th.gold, 0.35)), Stroke { color: th.gold.a(200), w: 0.8 }, 1.0);
-            self.sc.text(x + w / 2.0, ky, &kk, 8.5, p.ink, Align::Center, false);
+            self.sc.rect_s(
+                x + w / 2.0 - kw / 2.0,
+                ky - 6.0,
+                kw,
+                12.0,
+                6.0,
+                Paint::Solid(p.panel.mix(th.gold, 0.35)),
+                Stroke {
+                    color: th.gold.a(200),
+                    w: 0.8,
+                },
+                1.0,
+            );
+            self.sc
+                .text(x + w / 2.0, ky, &kk, 8.5, p.ink, Align::Center, false);
         }
         if let Some(a) = u.atk {
-            badge(&mut self.sc, x + 12.0, y + h - 12.0, 11.0, th.tint(0), &a.to_string(), None);
+            badge(
+                &mut self.sc,
+                x + 12.0,
+                y + h - 12.0,
+                11.0,
+                th.tint(0),
+                &a.to_string(),
+                None,
+            );
         }
         if let Some(hp) = u.hp {
             let cur = hp - u.dmg;
             let col = if u.dmg > 0 { th.tint(2) } else { th.tint(1) };
-            badge(&mut self.sc, x + w - 12.0, y + h - 12.0, 11.0, col, &cur.max(0).to_string(), None);
+            badge(
+                &mut self.sc,
+                x + w - 12.0,
+                y + h - 12.0,
+                11.0,
+                col,
+                &cur.max(0).to_string(),
+                None,
+            );
             if u.dmg > 0 {
-                self.sc.text(x + w - 12.0, y + h - 27.0, &format!("-{}", u.dmg), 9.0, th.tint(0), Align::Center, true);
+                self.sc.text(
+                    x + w - 12.0,
+                    y + h - 27.0,
+                    &format!("-{}", u.dmg),
+                    9.0,
+                    th.tint(0),
+                    Align::Center,
+                    true,
+                );
             }
         }
         if u.tired {
-            self.sc.push(Prim::Rect { x, y, w, h, r, fill: Paint::Solid(p.panel.a(if dark { 90 } else { 105 })), stroke: None, shadow: 0.0 });
-            self.sc.text(x + w - 11.0, y + 11.0, "z", 12.0, p.dim, Align::Center, true);
+            self.sc.push(Prim::Rect {
+                x,
+                y,
+                w,
+                h,
+                r,
+                fill: Paint::Solid(p.panel.a(if dark { 90 } else { 105 })),
+                stroke: None,
+                shadow: 0.0,
+            });
+            self.sc.text(
+                x + w - 11.0,
+                y + 11.0,
+                "z",
+                12.0,
+                p.dim,
+                Align::Center,
+                true,
+            );
         } else if u.fresh {
-            self.sc.rect(x + 3.0, y + 3.0, 15.0, 11.0, 5.0, Paint::Solid(th.good));
-            self.sc.text(x + 10.5, y + 8.8, "nou", 7.0, Color(255, 255, 255, 255), Align::Center, true);
+            self.sc
+                .rect(x + 3.0, y + 3.0, 15.0, 11.0, 5.0, Paint::Solid(th.good));
+            self.sc.text(
+                x + 10.5,
+                y + 8.8,
+                "nou",
+                7.0,
+                Color(255, 255, 255, 255),
+                Align::Center,
+                true,
+            );
         }
         ring(&mut self.sc, th, x, y, w, h, r, st);
         if !tok.is_empty() {
@@ -632,53 +820,187 @@ impl<'a> Cv<'a> {
         }
     }
 
-    fn tcg_hand_card(&mut self, x: f32, y: f32, w: f32, h: f32, c: &HandCard, tok: &str, st: State) {
+    fn tcg_hand_card(
+        &mut self,
+        x: f32,
+        y: f32,
+        w: f32,
+        h: f32,
+        c: &HandCard,
+        tok: &str,
+        st: State,
+    ) {
         let p = self.cx.pal.clone();
         let th = self.cx.th;
         let dark = th.dark;
         let col = kind_color(th, c);
         let r = 9.0;
-        let lift = if matches!(st, State::Hint | State::Selected) { -6.0 } else { 0.0 };
+        let lift = if matches!(st, State::Hint | State::Selected) {
+            -6.0
+        } else {
+            0.0
+        };
         let y = y + lift;
-        self.sc.push(Prim::Rect { x, y, w, h, r, fill: Paint::VGrad(p.panel.lighten(if dark { 0.07 } else { 0.5 }), p.panel.mix(col, 0.2)), stroke: Some(Stroke { color: col.a(230), w: 1.8 }), shadow: 6.0 });
-        self.sc.push(Prim::Rect { x: x + 2.5, y: y + 2.5, w: w - 5.0, h: h - 5.0, r: r - 2.0, fill: Paint::None, stroke: Some(Stroke { color: col.a(70), w: 1.0 }), shadow: 0.0 });
+        self.sc.push(Prim::Rect {
+            x,
+            y,
+            w,
+            h,
+            r,
+            fill: Paint::VGrad(
+                p.panel.lighten(if dark { 0.07 } else { 0.5 }),
+                p.panel.mix(col, 0.2),
+            ),
+            stroke: Some(Stroke {
+                color: col.a(230),
+                w: 1.8,
+            }),
+            shadow: 6.0,
+        });
+        self.sc.push(Prim::Rect {
+            x: x + 2.5,
+            y: y + 2.5,
+            w: w - 5.0,
+            h: h - 5.0,
+            r: r - 2.0,
+            fill: Paint::None,
+            stroke: Some(Stroke {
+                color: col.a(70),
+                w: 1.0,
+            }),
+            shadow: 0.0,
+        });
         let pad = 6.0;
         let ah = h * 0.36;
         let ay = y + 16.0;
         // panglică tip
         let kl = kind_label(c);
-        self.sc.text(x + w - pad - 1.0, y + 9.0, &fit(kl, 8.5, w - 36.0), 8.5, col, Align::Right, true);
+        self.sc.text(
+            x + w - pad - 1.0,
+            y + 9.0,
+            &fit(kl, 8.5, w - 36.0),
+            8.5,
+            col,
+            Align::Right,
+            true,
+        );
         if c.source {
             // cristal mare
-            self.sc.push(Prim::Rect { x: x + pad, y: ay, w: w - 2.0 * pad, h: ah, r: 5.0, fill: Paint::VGrad(th.gold.a(70), th.gold.a(150)), stroke: Some(Stroke { color: th.gold.a(200), w: 1.0 }), shadow: 0.0 });
-            icon(&mut self.sc, Icon::Gem, x + w / 2.0, ay + ah / 2.0, ah * 0.36, th.gold);
+            self.sc.push(Prim::Rect {
+                x: x + pad,
+                y: ay,
+                w: w - 2.0 * pad,
+                h: ah,
+                r: 5.0,
+                fill: Paint::VGrad(th.gold.a(70), th.gold.a(150)),
+                stroke: Some(Stroke {
+                    color: th.gold.a(200),
+                    w: 1.0,
+                }),
+                shadow: 0.0,
+            });
+            icon(
+                &mut self.sc,
+                Icon::Gem,
+                x + w / 2.0,
+                ay + ah / 2.0,
+                ah * 0.36,
+                th.gold,
+            );
         } else {
-            motif(&mut self.sc, x + pad, ay, w - 2.0 * pad, ah, gfx::hash(&c.name), col.mix(th.tint(gfx::hash(&c.name) % 8), 0.45), dark);
+            motif(
+                &mut self.sc,
+                x + pad,
+                ay,
+                w - 2.0 * pad,
+                ah,
+                gfx::hash(&c.name),
+                col.mix(th.tint(gfx::hash(&c.name) % 8), 0.45),
+                dark,
+            );
         }
         let size = if w < 84.0 { 10.0 } else { 11.0 };
         let ny = ay + ah + 10.0;
-        let nm = if c.source && c.name.is_empty() { "Carte-sursă".to_string() } else { c.name.clone() };
+        let nm = if c.source && c.name.is_empty() {
+            "Carte-sursă".to_string()
+        } else {
+            c.name.clone()
+        };
         let lines = wrap(&nm, size, w - 2.0 * pad);
         for (i, l) in lines.iter().take(2).enumerate() {
-            self.sc.text(x + w / 2.0, ny + i as f32 * (size + 2.0), &fit(l, size, w - 8.0), size, p.ink, Align::Center, true);
+            self.sc.text(
+                x + w / 2.0,
+                ny + i as f32 * (size + 2.0),
+                &fit(l, size, w - 8.0),
+                size,
+                p.ink,
+                Align::Center,
+                true,
+            );
         }
         let ty = ny + lines.len().min(2) as f32 * (size + 2.0) + 4.0;
         if !c.text.is_empty() {
             let room = ((y + h - 22.0 - ty) / 10.0).floor().max(0.0) as usize;
-            for (i, l) in wrap(&c.text, 8.5, w - 2.0 * pad).iter().take(room.min(3)).enumerate() {
-                self.sc.text(x + w / 2.0, ty + 3.0 + i as f32 * 10.0, &fit(l, 8.5, w - 8.0), 8.5, p.dim, Align::Center, false);
+            for (i, l) in wrap(&c.text, 8.5, w - 2.0 * pad)
+                .iter()
+                .take(room.min(3))
+                .enumerate()
+            {
+                self.sc.text(
+                    x + w / 2.0,
+                    ty + 3.0 + i as f32 * 10.0,
+                    &fit(l, 8.5, w - 8.0),
+                    8.5,
+                    p.dim,
+                    Align::Center,
+                    false,
+                );
             }
         }
         if let Some(a) = c.atk {
-            badge(&mut self.sc, x + 13.0, y + h - 13.0, 11.0, th.tint(0), &a.to_string(), None);
+            badge(
+                &mut self.sc,
+                x + 13.0,
+                y + h - 13.0,
+                11.0,
+                th.tint(0),
+                &a.to_string(),
+                None,
+            );
         }
         if let Some(hp) = c.hp {
-            badge(&mut self.sc, x + w - 13.0, y + h - 13.0, 11.0, th.tint(1), &hp.to_string(), None);
+            badge(
+                &mut self.sc,
+                x + w - 13.0,
+                y + h - 13.0,
+                11.0,
+                th.tint(1),
+                &hp.to_string(),
+                None,
+            );
         }
         // cost
         if let Some(cost) = c.cost {
-            self.sc.push(Prim::Circle { x: x + 12.0, y: y + 12.0, r: 11.0, fill: Paint::Radial(th.tint(3).lighten(0.5), th.tint(3)), stroke: Some(Stroke { color: Color(255, 255, 255, 200), w: 1.4 }), shadow: 3.0 });
-            self.sc.text(x + 12.0, y + 12.5, &cost.to_string(), 12.0, Color(255, 255, 255, 255), Align::Center, true);
+            self.sc.push(Prim::Circle {
+                x: x + 12.0,
+                y: y + 12.0,
+                r: 11.0,
+                fill: Paint::Radial(th.tint(3).lighten(0.5), th.tint(3)),
+                stroke: Some(Stroke {
+                    color: Color(255, 255, 255, 200),
+                    w: 1.4,
+                }),
+                shadow: 3.0,
+            });
+            self.sc.text(
+                x + 12.0,
+                y + 12.5,
+                &cost.to_string(),
+                12.0,
+                Color(255, 255, 255, 255),
+                Align::Center,
+                true,
+            );
         }
         ring(&mut self.sc, th, x, y, w, h, r, st);
         if !tok.is_empty() {
@@ -701,7 +1023,11 @@ impl<'a> Cv<'a> {
         let mut pills: Vec<(Icon, String, String)> = vec![];
         for (k, v) in &s.stats {
             let ic = icon_for_key(k);
-            let nums: Vec<i32> = v.split(|c: char| !(c.is_ascii_digit() || c == '-')).filter(|t| !t.is_empty() && *t != "-").filter_map(|t| t.parse().ok()).collect();
+            let nums: Vec<i32> = v
+                .split(|c: char| !(c.is_ascii_digit() || c == '-'))
+                .filter(|t| !t.is_empty() && *t != "-")
+                .filter_map(|t| t.parse().ok())
+                .collect();
             let kl = k.to_lowercase();
             if (kl.contains("zone") || kl.contains("zonă")) && nums.len() >= 2 {
                 for (i, n) in nums.iter().enumerate() {
@@ -726,7 +1052,15 @@ impl<'a> Cv<'a> {
             }
             pills.push((ic, k.clone(), v.clone()));
         }
-        let name = if s.name.is_empty() { if j1 { "J1".to_string() } else { "J2".to_string() } } else { s.name.clone() };
+        let name = if s.name.is_empty() {
+            if j1 {
+                "J1".to_string()
+            } else {
+                "J2".to_string()
+            }
+        } else {
+            s.name.clone()
+        };
         // înălțime: rând 1 = 52; pastile pe rând 2
         let pill_h = 22.0;
         let mut px = x0 + 66.0;
@@ -746,23 +1080,92 @@ impl<'a> Cv<'a> {
             pill_pos.push((px, py, *ic, k.clone(), txt));
             px += pw + 6.0;
         }
-        let crys_h = if crystals.is_empty() { 0.0 } else { 20.0 * crystals.len() as f32 };
+        let crys_h = if crystals.is_empty() {
+            0.0
+        } else {
+            20.0 * crystals.len() as f32
+        };
         let zone_h = if zones.is_empty() { 0.0 } else { 34.0 };
         let h = 34.0 + rows as f32 * (pill_h + 5.0) + crys_h + zone_h + 8.0;
         let top = if is_enemy { 0.0 } else { 0.0 };
         let _ = top;
-        self.sc.push(Prim::Rect { x: x0, y: y0, w, h, r: 14.0, fill: Paint::VGrad(p.panel.lighten(0.2).mix(side_col, 0.06), p.panel.mix(side_col, 0.16)), stroke: Some(Stroke { color: side_col.a(190), w: 1.4 }), shadow: 5.0 });
+        self.sc.push(Prim::Rect {
+            x: x0,
+            y: y0,
+            w,
+            h,
+            r: 14.0,
+            fill: Paint::VGrad(
+                p.panel.lighten(0.2).mix(side_col, 0.06),
+                p.panel.mix(side_col, 0.16),
+            ),
+            stroke: Some(Stroke {
+                color: side_col.a(190),
+                w: 1.4,
+            }),
+            shadow: 5.0,
+        });
         // avatar
         let (ax, ay) = (x0 + 32.0, y0 + 30.0);
         let _ = &life;
-        self.sc.push(Prim::Circle { x: ax, y: ay, r: 22.0, fill: Paint::Radial(side_col.lighten(0.45), side_col.darken(0.15)), stroke: Some(Stroke { color: p.frame, w: 2.0 }), shadow: 4.0 });
-        let ch: String = name.chars().next().map(|c| c.to_uppercase().to_string()).unwrap_or_default();
-        self.sc.text(ax, ay, &ch, 20.0, Color(255, 255, 255, 255), Align::Center, true);
+        self.sc.push(Prim::Circle {
+            x: ax,
+            y: ay,
+            r: 22.0,
+            fill: Paint::Radial(side_col.lighten(0.45), side_col.darken(0.15)),
+            stroke: Some(Stroke {
+                color: p.frame,
+                w: 2.0,
+            }),
+            shadow: 4.0,
+        });
+        let ch: String = name
+            .chars()
+            .next()
+            .map(|c| c.to_uppercase().to_string())
+            .unwrap_or_default();
+        self.sc.text(
+            ax,
+            ay,
+            &ch,
+            20.0,
+            Color(255, 255, 255, 255),
+            Align::Center,
+            true,
+        );
         // nume + rol
-        self.sc.text(x0 + 62.0, y0 + 14.0, &fit(&name, 15.0, w - 62.0 - 60.0), 15.0, p.ink, Align::Left, true);
+        self.sc.text(
+            x0 + 62.0,
+            y0 + 14.0,
+            &fit(&name, 15.0, w - 62.0 - 60.0),
+            15.0,
+            p.ink,
+            Align::Left,
+            true,
+        );
         let tag = if j1 { "J1" } else { "J2" };
-        self.sc.rect_s(x0 + w - 36.0, y0 + 7.0, 28.0, 15.0, 7.5, Paint::Solid(side_col.a(40)), Stroke { color: side_col.a(170), w: 1.0 }, 0.0);
-        self.sc.text(x0 + w - 22.0, y0 + 14.5, tag, 10.0, side_col, Align::Center, true);
+        self.sc.rect_s(
+            x0 + w - 36.0,
+            y0 + 7.0,
+            28.0,
+            15.0,
+            7.5,
+            Paint::Solid(side_col.a(40)),
+            Stroke {
+                color: side_col.a(170),
+                w: 1.0,
+            },
+            0.0,
+        );
+        self.sc.text(
+            x0 + w - 22.0,
+            y0 + 14.5,
+            tag,
+            10.0,
+            side_col,
+            Align::Center,
+            true,
+        );
         // pastile
         for (px, py, ic, k, txt) in &pill_pos {
             let col = match ic {
@@ -774,23 +1177,59 @@ impl<'a> Cv<'a> {
                 Icon::Heart => th.tint(0),
                 _ => th.tint(gfx::hash(k)),
             };
-            pill(&mut self.sc, *px, *py, pill_h, *ic, txt, col, p.ink, p.panel);
+            pill(
+                &mut self.sc,
+                *px,
+                *py,
+                pill_h,
+                *ic,
+                txt,
+                col,
+                p.ink,
+                p.panel,
+            );
             let _ = k;
         }
         let mut cy = y0 + 34.0 + rows as f32 * (pill_h + 5.0) + 3.0;
         for (k, a, b) in &crystals {
             let gs: f32 = 7.5;
             let step = (gs * 2.0 + 3.0).min((w - 120.0) / (*b as f32).max(1.0));
-            self.sc.text(x0 + 12.0, cy + 7.0, &fit(k, 10.5, 74.0), 10.5, p.dim, Align::Left, true);
+            self.sc.text(
+                x0 + 12.0,
+                cy + 7.0,
+                &fit(k, 10.5, 74.0),
+                10.5,
+                p.dim,
+                Align::Left,
+                true,
+            );
             for i in 0..*b {
                 let gx = x0 + 90.0 + i as f32 * step + gs;
                 if i < *a {
                     icon(&mut self.sc, Icon::Drop, gx, cy + 7.0, gs, th.tint(3));
                 } else {
-                    self.sc.push(Prim::Circle { x: gx, y: cy + 8.0, r: gs * 0.55, fill: Paint::Solid(p.dim.a(40)), stroke: Some(Stroke { color: p.dim.a(130), w: 1.0 }), shadow: 0.0 });
+                    self.sc.push(Prim::Circle {
+                        x: gx,
+                        y: cy + 8.0,
+                        r: gs * 0.55,
+                        fill: Paint::Solid(p.dim.a(40)),
+                        stroke: Some(Stroke {
+                            color: p.dim.a(130),
+                            w: 1.0,
+                        }),
+                        shadow: 0.0,
+                    });
                 }
             }
-            self.sc.text(x0 + w - 10.0, cy + 7.0, &format!("{a}/{b}"), 11.0, p.ink, Align::Right, true);
+            self.sc.text(
+                x0 + w - 10.0,
+                cy + 7.0,
+                &format!("{a}/{b}"),
+                11.0,
+                p.ink,
+                Align::Right,
+                true,
+            );
             cy += 20.0;
         }
         if !zones.is_empty() {
@@ -798,11 +1237,35 @@ impl<'a> Cv<'a> {
             let zw = ((w - 24.0) / n - 8.0).clamp(46.0, 110.0);
             let mut zx = x0 + 12.0;
             for (tk, v) in &zones {
-                let st = if zone_toks { self.state_of(tk) } else { State::Normal };
+                let st = if zone_toks {
+                    self.state_of(tk)
+                } else {
+                    State::Normal
+                };
                 let col = if *v <= 0 { th.tint(0) } else { th.tint(2) };
-                self.sc.push(Prim::Rect { x: zx, y: cy, w: zw, h: 26.0, r: 8.0, fill: Paint::VGrad(p.panel.lighten(0.2), p.panel.mix(col, 0.2)), stroke: Some(Stroke { color: col.a(200), w: 1.3 }), shadow: 2.0 });
+                self.sc.push(Prim::Rect {
+                    x: zx,
+                    y: cy,
+                    w: zw,
+                    h: 26.0,
+                    r: 8.0,
+                    fill: Paint::VGrad(p.panel.lighten(0.2), p.panel.mix(col, 0.2)),
+                    stroke: Some(Stroke {
+                        color: col.a(200),
+                        w: 1.3,
+                    }),
+                    shadow: 2.0,
+                });
                 icon(&mut self.sc, Icon::Shield, zx + 14.0, cy + 13.0, 8.0, col);
-                self.sc.text(zx + 28.0, cy + 13.5, &format!("{} · {}", &tk[1..], v), 12.0, p.ink, Align::Left, true);
+                self.sc.text(
+                    zx + 28.0,
+                    cy + 13.5,
+                    &format!("{} · {}", &tk[1..], v),
+                    12.0,
+                    p.ink,
+                    Align::Left,
+                    true,
+                );
                 ring(&mut self.sc, th, zx, cy, zw, 26.0, 8.0, st);
                 if zone_toks {
                     self.add_hit_live(Shape::Rect(zx, cy, zw, 26.0), tk, tk);
@@ -826,17 +1289,57 @@ impl<'a> Cv<'a> {
         let side_col = if j1 { th.tint(3) } else { th.tint(0) };
         let cw = if w >= 520.0 { 88.0 } else { 74.0 };
         let ch = cw * 1.38;
-        let mut items: Vec<(Option<&Unit>, bool)> = s.units.iter().map(|u| (Some(u), false)).collect();
+        let mut items: Vec<(Option<&Unit>, bool)> =
+            s.units.iter().map(|u| (Some(u), false)).collect();
         if let Some(l) = &s.leader {
             items.insert(0, (Some(l), true));
         }
         let per = (((w - 16.0) + 6.0) / (cw + 6.0)).floor().max(1.0) as usize;
-        let rows = if items.is_empty() { 1 } else { items.len().div_ceil(per) };
-        let h = if items.is_empty() { 30.0 } else { rows as f32 * (ch + 8.0) + 14.0 } + if s.extra.is_empty() { 0.0 } else { 14.0 * s.extra.len().min(3) as f32 };
+        let rows = if items.is_empty() {
+            1
+        } else {
+            items.len().div_ceil(per)
+        };
+        let h = if items.is_empty() {
+            30.0
+        } else {
+            rows as f32 * (ch + 8.0) + 14.0
+        } + if s.extra.is_empty() {
+            0.0
+        } else {
+            14.0 * s.extra.len().min(3) as f32
+        };
         let y0 = self.y;
-        self.sc.push(Prim::Rect { x: x0, y: y0, w, h: h.max(30.0), r: 16.0, fill: Paint::VGrad(p.sq_a.mix(side_col, 0.05).a(if th.dark { 120 } else { 150 }), p.sq_b.mix(side_col, 0.09).a(if th.dark { 130 } else { 140 })), stroke: Some(Stroke { color: p.panel_edge.a(200), w: 1.0 }), shadow: 0.0 });
+        self.sc.push(Prim::Rect {
+            x: x0,
+            y: y0,
+            w,
+            h: h.max(30.0),
+            r: 16.0,
+            fill: Paint::VGrad(
+                p.sq_a
+                    .mix(side_col, 0.05)
+                    .a(if th.dark { 120 } else { 150 }),
+                p.sq_b
+                    .mix(side_col, 0.09)
+                    .a(if th.dark { 130 } else { 140 }),
+            ),
+            stroke: Some(Stroke {
+                color: p.panel_edge.a(200),
+                w: 1.0,
+            }),
+            shadow: 0.0,
+        });
         if items.is_empty() && s.extra.is_empty() {
-            self.sc.text(x0 + w / 2.0, y0 + 16.0, "câmp liber", 12.0, p.dim, Align::Center, false);
+            self.sc.text(
+                x0 + w / 2.0,
+                y0 + 16.0,
+                "câmp liber",
+                12.0,
+                p.dim,
+                Align::Center,
+                false,
+            );
         }
         for (i, (u, is_leader)) in items.iter().enumerate() {
             let (col, row) = (i % per, i / per);
@@ -846,12 +1349,29 @@ impl<'a> Cv<'a> {
             let y = y0 + 8.0 + row as f32 * (ch + 8.0);
             let u = u.unwrap();
             let tok = unit_token(u, mover_side, *is_leader);
-            let st = if tok.is_empty() { State::Normal } else { self.state_of(&tok) };
+            let st = if tok.is_empty() {
+                State::Normal
+            } else {
+                self.state_of(&tok)
+            };
             self.tcg_unit(x, y, cw, ch, u, side_col, &tok, st);
         }
-        let mut yy = y0 + if items.is_empty() { 18.0 } else { rows as f32 * (ch + 8.0) + 12.0 };
+        let mut yy = y0
+            + if items.is_empty() {
+                18.0
+            } else {
+                rows as f32 * (ch + 8.0) + 12.0
+            };
         for e in s.extra.iter().take(3) {
-            self.sc.text(x0 + 10.0, yy, &fit(e, 10.5, w - 20.0), 10.5, p.dim, Align::Left, false);
+            self.sc.text(
+                x0 + 10.0,
+                yy,
+                &fit(e, 10.5, w - 20.0),
+                10.5,
+                p.dim,
+                Align::Left,
+                false,
+            );
             yy += 14.0;
         }
         self.y = y0 + h.max(30.0) + 6.0;
@@ -863,11 +1383,21 @@ fn unit_token(u: &Unit, mover_side: bool, is_leader: bool) -> String {
         return "lead".to_string();
     }
     let l = &u.label;
-    if l.chars().next().map(|c| c.is_ascii_alphabetic()).unwrap_or(false) && l.chars().skip(1).all(|c| c.is_ascii_digit()) && l.len() >= 2 {
+    if l.chars()
+        .next()
+        .map(|c| c.is_ascii_alphabetic())
+        .unwrap_or(false)
+        && l.chars().skip(1).all(|c| c.is_ascii_digit())
+        && l.len() >= 2
+    {
         return l.clone();
     }
     if l.chars().all(|c| c.is_ascii_digit()) && !l.is_empty() {
-        return if mover_side { format!("m{l}") } else { format!("e{l}") };
+        return if mover_side {
+            format!("m{l}")
+        } else {
+            format!("e{l}")
+        };
     }
     String::new()
 }
@@ -888,51 +1418,147 @@ pub fn draw(cv: &mut Cv, render: &str, title: &str, mover_one: bool) -> bool {
         let x0 = M;
         let w = cv.w - 2.0 * M;
         let y0 = cv.y;
-        cv.sc.push(Prim::Rect { x: x0, y: y0, w, h: 34.0, r: 17.0, fill: Paint::VGrad(p.panel.lighten(0.15), p.panel.mix(p.accent, 0.1)), stroke: Some(Stroke { color: p.panel_edge, w: 1.0 }), shadow: 3.0 });
+        cv.sc.push(Prim::Rect {
+            x: x0,
+            y: y0,
+            w,
+            h: 34.0,
+            r: 17.0,
+            fill: Paint::VGrad(p.panel.lighten(0.15), p.panel.mix(p.accent, 0.1)),
+            stroke: Some(Stroke {
+                color: p.panel_edge,
+                w: 1.0,
+            }),
+            shadow: 3.0,
+        });
         let mut x = x0 + 12.0;
         if let Some((t, tot)) = m.turn {
             icon(&mut cv.sc, Icon::Clock, x + 7.0, y0 + 17.0, 7.5, th.tint(5));
-            let lab = if tot > 0 { format!("tura {t}/{tot}") } else { format!("tura {t}") };
-            cv.sc.text(x + 20.0, y0 + 17.5, &lab, 12.5, p.ink, Align::Left, true);
+            let lab = if tot > 0 {
+                format!("tura {t}/{tot}")
+            } else {
+                format!("tura {t}")
+            };
+            cv.sc
+                .text(x + 20.0, y0 + 17.5, &lab, 12.5, p.ink, Align::Left, true);
             x += tw(&lab, 12.5) + 30.0;
             if tot > 0 {
-                cv.sc.push(Prim::Gauge { x, y: y0 + 14.0, w: 54.0_f32.min(w * 0.14), h: 6.0, value: t as f32, max: tot as f32, color: th.tint(5), label: String::new() });
+                cv.sc.push(Prim::Gauge {
+                    x,
+                    y: y0 + 14.0,
+                    w: 54.0_f32.min(w * 0.14),
+                    h: 6.0,
+                    value: t as f32,
+                    max: tot as f32,
+                    color: th.tint(5),
+                    label: String::new(),
+                });
                 x += 54.0_f32.min(w * 0.14) + 10.0;
             }
         }
         if !m.phase.is_empty() {
             let ph = fit(&m.phase, 11.5, (x0 + w - x - 120.0).max(40.0));
-            cv.sc.text(x, y0 + 17.5, &ph, 11.5, p.dim, Align::Left, true);
+            cv.sc
+                .text(x, y0 + 17.5, &ph, 11.5, p.dim, Align::Left, true);
         }
         let who = if mover_one { "J1" } else { "J2" };
         let col = if mover_one { th.tint(3) } else { th.tint(0) };
         let lab = format!("la mutare: {who}");
         let lw = tw(&lab, 11.5) + 26.0;
-        cv.sc.rect_s(x0 + w - lw - 6.0, y0 + 5.0, lw, 24.0, 12.0, Paint::Solid(col.a(40)), Stroke { color: col.a(190), w: 1.2 }, 0.0);
-        cv.sc.circle(x0 + w - lw + 6.0, y0 + 17.0, 5.0, Paint::Radial(col.lighten(0.4), col));
-        cv.sc.text(x0 + w - lw + 15.0, y0 + 17.5, &lab, 11.5, p.ink, Align::Left, true);
+        cv.sc.rect_s(
+            x0 + w - lw - 6.0,
+            y0 + 5.0,
+            lw,
+            24.0,
+            12.0,
+            Paint::Solid(col.a(40)),
+            Stroke {
+                color: col.a(190),
+                w: 1.2,
+            },
+            0.0,
+        );
+        cv.sc.circle(
+            x0 + w - lw + 6.0,
+            y0 + 17.0,
+            5.0,
+            Paint::Radial(col.lighten(0.4), col),
+        );
+        cv.sc.text(
+            x0 + w - lw + 15.0,
+            y0 + 17.5,
+            &lab,
+            11.5,
+            p.ink,
+            Align::Left,
+            true,
+        );
         cv.y = y0 + 34.0 + 8.0;
     }
     let mover_idx = if mover_one { 1 } else { 0 };
     let has_face = cv.cx.union.contains("face");
     // jucătorul de sus (J2)
     let (top, bot) = (&m.sides[0], &m.sides[1]);
-    cv.tcg_banner(top, false, mover_idx != 0, has_face && mover_idx != 0, mover_idx != 0);
+    cv.tcg_banner(
+        top,
+        false,
+        mover_idx != 0,
+        has_face && mover_idx != 0,
+        mover_idx != 0,
+    );
     cv.tcg_field(top, false, mover_idx == 0);
     // separator
-    cv.sc.push(Prim::Line { x1: M + 20.0, y1: cv.y + 2.0, x2: cv.w - M - 20.0, y2: cv.y + 2.0, w: 1.2, color: p.dim.a(110), dash: true });
+    cv.sc.push(Prim::Line {
+        x1: M + 20.0,
+        y1: cv.y + 2.0,
+        x2: cv.w - M - 20.0,
+        y2: cv.y + 2.0,
+        w: 1.2,
+        color: p.dim.a(110),
+        dash: true,
+    });
     cv.y += 10.0;
     cv.tcg_field(bot, true, mover_idx == 1);
-    cv.tcg_banner(bot, true, mover_idx != 1, has_face && mover_idx != 1, mover_idx != 1);
+    cv.tcg_banner(
+        bot,
+        true,
+        mover_idx != 1,
+        has_face && mover_idx != 1,
+        mover_idx != 1,
+    );
     // mâna
     if !m.hand.is_empty() {
         let w = cv.w - 2.0 * M;
         let own = m.hand_j1 == mover_one;
-        let lab = if m.hand_j1 { "Mâna lui J1" } else { "Mâna lui J2" };
-        cv.sc.text(M + 6.0, cv.y + 8.0, lab, 12.0, p.dim.mix(p.ink, 0.3), Align::Left, true);
-        cv.sc.text(cv.w - M - 6.0, cv.y + 8.0, &format!("{} cărți", m.hand.len()), 11.0, p.dim, Align::Right, false);
+        let lab = if m.hand_j1 {
+            "Mâna lui J1"
+        } else {
+            "Mâna lui J2"
+        };
+        cv.sc.text(
+            M + 6.0,
+            cv.y + 8.0,
+            lab,
+            12.0,
+            p.dim.mix(p.ink, 0.3),
+            Align::Left,
+            true,
+        );
+        cv.sc.text(
+            cv.w - M - 6.0,
+            cv.y + 8.0,
+            &format!("{} cărți", m.hand.len()),
+            11.0,
+            p.dim,
+            Align::Right,
+            false,
+        );
         cv.y += 20.0;
-        let cw = if w >= 560.0 { 96.0 } else { ((w - 6.0 - 3.0 * 6.0) / 4.0).floor().clamp(70.0, 90.0) };
+        let cw = if w >= 560.0 {
+            96.0
+        } else {
+            ((w - 6.0 - 3.0 * 6.0) / 4.0).floor().clamp(70.0, 90.0)
+        };
         let ch = cw * 1.46;
         let per = (((w - 6.0) + 6.0) / (cw + 6.0)).floor().max(1.0) as usize;
         let n = m.hand.len();
@@ -951,8 +1577,16 @@ pub fn draw(cv: &mut Cv, render: &str, title: &str, mover_one: bool) -> bool {
                 0.0
             };
             let y = y0 + row as f32 * (ch + 8.0) + arc;
-            let tok = if own { format!("h{}", c.id) } else { String::new() };
-            let st = if tok.is_empty() { State::Normal } else { cv.state_of(&tok) };
+            let tok = if own {
+                format!("h{}", c.id)
+            } else {
+                String::new()
+            };
+            let st = if tok.is_empty() {
+                State::Normal
+            } else {
+                cv.state_of(&tok)
+            };
             cv.tcg_hand_card(x, y, cw, ch, c, &tok, st);
         }
         let _ = th;
@@ -962,7 +1596,8 @@ pub fn draw(cv: &mut Cv, render: &str, title: &str, mover_one: bool) -> bool {
     for n in m.notes.iter().take(4) {
         let ls = wrap(n, 11.5, cv.w - 2.0 * M - 16.0);
         for l in ls.iter().take(2) {
-            cv.sc.text(M + 8.0, cv.y + 8.0, l, 11.5, p.dim, Align::Left, false);
+            cv.sc
+                .text(M + 8.0, cv.y + 8.0, l, 11.5, p.dim, Align::Left, false);
             cv.y += 15.0;
         }
     }

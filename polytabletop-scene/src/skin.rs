@@ -22,7 +22,19 @@ pub struct Pal {
 
 /// Toate numele de skin acceptate.
 pub const SKINS: &[&str] = &[
-    "wood", "marble", "kaya", "felt", "parchment", "slate", "ember", "ocean", "forest", "candy", "paper", "neon", "generic",
+    "wood",
+    "marble",
+    "kaya",
+    "felt",
+    "parchment",
+    "slate",
+    "ember",
+    "ocean",
+    "forest",
+    "candy",
+    "paper",
+    "neon",
+    "generic",
 ];
 
 struct Base {
@@ -35,7 +47,14 @@ struct Base {
 }
 
 fn base(skin: &str) -> Base {
-    let h = |bt, bb, a, b, f, ac| Base { bg_top: bt, bg_bot: bb, a, b, frame: f, accent: ac };
+    let h = |bt, bb, a, b, f, ac| Base {
+        bg_top: bt,
+        bg_bot: bb,
+        a,
+        b,
+        frame: f,
+        accent: ac,
+    };
     match skin {
         "wood" => h(0xf1e6cf, 0xe4d2ae, 0xe9cf9b, 0xb98649, 0x6b4421, 0xb3261e),
         "marble" => h(0xeef0f0, 0xd9dfe0, 0xeeeae0, 0x7f9aa0, 0x3f5459, 0x1f6f5c),
@@ -65,7 +84,11 @@ pub fn pal(skin: &str, th: &Theme) -> Pal {
             sq_b: c(b.b),
             frame: c(b.frame),
             panel: if felt { c(0x2a5e45) } else { c(0xfffaf0) },
-            panel_edge: if felt { c(0x173a2a) } else { c(b.frame).lighten(0.55) },
+            panel_edge: if felt {
+                c(0x173a2a)
+            } else {
+                c(b.frame).lighten(0.55)
+            },
             accent: c(b.accent),
             ink: if felt { c(0xf5ecd9) } else { th.ink },
             dim: if felt { c(0xc3d8c9) } else { th.dim },

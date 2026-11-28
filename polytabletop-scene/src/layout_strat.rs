@@ -27,10 +27,15 @@ pub struct Edge {
 }
 
 fn list_after_arrow(s: &str) -> Vec<usize> {
-    let Some(i) = s.find("-> [") else { return vec![] };
+    let Some(i) = s.find("-> [") else {
+        return vec![];
+    };
     let inner = &s[i + 4..];
     let inner = inner.split(']').next().unwrap_or("");
-    inner.split(',').filter_map(|x| x.trim().parse().ok()).collect()
+    inner
+        .split(',')
+        .filter_map(|x| x.trim().parse().ok())
+        .collect()
 }
 
 fn owner_word(w: &str) -> Option<Option<bool>> {
@@ -65,9 +70,24 @@ pub fn parse_graph(lines: &[&str]) -> (Vec<Node>, Vec<Edge>, Vec<usize>) {
                     let rest = t[ci + 1..].trim();
                     let w: Vec<&str> = rest.split_whitespace().collect();
                     let owner = w.first().and_then(|x| owner_word(x)).unwrap_or(None);
-                    let big = w.get(1).map(|x| x.to_string()).filter(|x| x.chars().all(|c| c.is_ascii_digit())).unwrap_or_default();
-                    let small = w.iter().find(|x| x.starts_with("val")).map(|x| x.trim_start_matches("val").to_string()).unwrap_or_default();
-                    nodes.push(Node { id, owner, big, small, fort: rest.contains("fort"), adj: list_after_arrow(rest) });
+                    let big = w
+                        .get(1)
+                        .map(|x| x.to_string())
+                        .filter(|x| x.chars().all(|c| c.is_ascii_digit()))
+                        .unwrap_or_default();
+                    let small = w
+                        .iter()
+                        .find(|x| x.starts_with("val"))
+                        .map(|x| x.trim_start_matches("val").to_string())
+                        .unwrap_or_default();
+                    nodes.push(Node {
+                        id,
+                        owner,
+                        big,
+                        small,
+                        fort: rest.contains("fort"),
+                        adj: list_after_arrow(rest),
+                    });
                     used.push(li);
                     continue;
                 }
@@ -75,14 +95,30 @@ pub fn parse_graph(lines: &[&str]) -> (Vec<Node>, Vec<Edge>, Vec<usize>) {
         }
         // F2: „nod  0 val 1 stab 1 J1:0 J2:1 control J2 -> [..]”
         if t.starts_with("nod ") && t.contains("-> [") {
-            let id: usize = num_prefix(t[4..].trim_start()).parse().unwrap_or(usize::MAX);
+            let id: usize = num_prefix(t[4..].trim_start())
+                .parse()
+                .unwrap_or(usize::MAX);
             if id != usize::MAX {
-                let owner = after_key(t, "control ").and_then(|r| r.split_whitespace().next()).and_then(owner_word).unwrap_or(None);
+                let owner = after_key(t, "control ")
+                    .and_then(|r| r.split_whitespace().next())
+                    .and_then(owner_word)
+                    .unwrap_or(None);
                 let val = after_key(t, "val ").map(num_prefix).unwrap_or_default();
                 let j1 = after_key(t, "J1:").map(num_prefix).unwrap_or_default();
                 let j2 = after_key(t, "J2:").map(num_prefix).unwrap_or_default();
-                let small = if !j1.is_empty() || !j2.is_empty() { format!("{j1}|{j2}") } else { String::new() };
-                nodes.push(Node { id, owner, big: val, small, fort: false, adj: list_after_arrow(t) });
+                let small = if !j1.is_empty() || !j2.is_empty() {
+                    format!("{j1}|{j2}")
+                } else {
+                    String::new()
+                };
+                nodes.push(Node {
+                    id,
+                    owner,
+                    big: val,
+                    small,
+                    fort: false,
+                    adj: list_after_arrow(t),
+                });
                 used.push(li);
                 continue;
             }
@@ -90,14 +126,25 @@ pub fn parse_graph(lines: &[&str]) -> (Vec<Node>, Vec<Edge>, Vec<usize>) {
         // F3: „muchia  0: 0-1 cost 2 proprietar — cuburi [0, 1]”
         if t.starts_with("muchia") {
             if let Some((h, rest)) = t.split_once(':') {
-                let idx: usize = num_prefix(h.trim_start_matches("muchia").trim()).parse().unwrap_or(usize::MAX);
+                let idx: usize = num_prefix(h.trim_start_matches("muchia").trim())
+                    .parse()
+                    .unwrap_or(usize::MAX);
                 let w: Vec<&str> = rest.split_whitespace().collect();
                 if let (Some(pair), true) = (w.first(), idx != usize::MAX) {
                     if let Some((a, b)) = pair.split_once('-') {
                         if let (Ok(a), Ok(b)) = (a.parse::<usize>(), b.parse::<usize>()) {
-                            let owner = after_key(rest, "proprietar ").and_then(|r| r.split_whitespace().next()).and_then(owner_word).unwrap_or(None);
+                            let owner = after_key(rest, "proprietar ")
+                                .and_then(|r| r.split_whitespace().next())
+                                .and_then(owner_word)
+                                .unwrap_or(None);
                             let cost = after_key(rest, "cost ").map(num_prefix).unwrap_or_default();
-                            edges.push(Edge { idx, a, b, owner, cost });
+                            edges.push(Edge {
+                                idx,
+                                a,
+                                b,
+                                owner,
+                                cost,
+                            });
                             used.push(li);
                         }
                     }
@@ -147,7 +194,9 @@ pub fn layout(n: usize, links: &[(usize, usize)]) -> Vec<(f32, f32)> {
             disp[b].1 += dy / d * f;
         }
         for i in 0..n {
-            let d = (disp[i].0 * disp[i].0 + disp[i].1 * disp[i].1).sqrt().max(0.0001);
+            let d = (disp[i].0 * disp[i].0 + disp[i].1 * disp[i].1)
+                .sqrt()
+                .max(0.0001);
             let m = d.min(temp);
             pos[i].0 = (pos[i].0 + disp[i].0 / d * m).clamp(0.0, 1.0);
             pos[i].1 = (pos[i].1 + disp[i].1 / d * m).clamp(0.0, 1.0);
@@ -163,7 +212,9 @@ pub fn layout(n: usize, links: &[(usize, usize)]) -> Vec<(f32, f32)> {
         y1 = y1.max(p.1);
     }
     let (sx, sy) = ((x1 - x0).max(0.001), (y1 - y0).max(0.001));
-    pos.iter().map(|p| ((p.0 - x0) / sx, (p.1 - y0) / sy)).collect()
+    pos.iter()
+        .map(|p| ((p.0 - x0) / sx, (p.1 - y0) / sy))
+        .collect()
 }
 
 fn side_col(th: &Theme, o: Option<bool>) -> Option<Color> {
@@ -177,9 +228,16 @@ pub fn kv_pairs(s: &str) -> Vec<(String, String)> {
         let mut key = String::new();
         let mut it = seg.split_whitespace().peekable();
         while let Some(w) = it.next() {
-            let numeric = w.chars().next().map(|c| c.is_ascii_digit() || c == '[' || c == '-' && w.len() > 1).unwrap_or(false);
+            let numeric = w
+                .chars()
+                .next()
+                .map(|c| c.is_ascii_digit() || c == '[' || c == '-' && w.len() > 1)
+                .unwrap_or(false);
             if numeric && !key.is_empty() {
-                out.push((std::mem::take(&mut key), w.trim_end_matches(',').to_string()));
+                out.push((
+                    std::mem::take(&mut key),
+                    w.trim_end_matches(',').to_string(),
+                ));
             } else if !numeric {
                 key = w.trim_end_matches(',').to_string();
             }
@@ -202,18 +260,51 @@ impl<'a> Cv<'a> {
                 let rest = &low[i + key.len()..];
                 let a: String = rest.chars().take_while(|c| c.is_ascii_digit()).collect();
                 if let Ok(a) = a.parse::<i32>() {
-                    let b = rest[a.to_string().len()..].strip_prefix('/').map(|r| r.chars().take_while(|c| c.is_ascii_digit()).collect::<String>().parse::<i32>().unwrap_or(0)).unwrap_or(0);
+                    let b = rest[a.to_string().len()..]
+                        .strip_prefix('/')
+                        .map(|r| {
+                            r.chars()
+                                .take_while(|c| c.is_ascii_digit())
+                                .collect::<String>()
+                                .parse::<i32>()
+                                .unwrap_or(0)
+                        })
+                        .unwrap_or(0);
                     round = Some((a, b));
                     break;
                 }
             }
         }
-        self.sc.push(Prim::Rect { x: x0, y: y0, w, h: 34.0, r: 17.0, fill: Paint::VGrad(p.panel.lighten(0.15), p.panel.mix(p.accent, 0.1)), stroke: Some(Stroke { color: p.panel_edge, w: 1.0 }), shadow: 3.0 });
+        self.sc.push(Prim::Rect {
+            x: x0,
+            y: y0,
+            w,
+            h: 34.0,
+            r: 17.0,
+            fill: Paint::VGrad(p.panel.lighten(0.15), p.panel.mix(p.accent, 0.1)),
+            stroke: Some(Stroke {
+                color: p.panel_edge,
+                w: 1.0,
+            }),
+            shadow: 3.0,
+        });
         let mut x = x0 + 12.0;
         if let Some((a, b)) = round {
-            icon(&mut self.sc, Icon::Clock, x + 7.0, y0 + 17.0, 7.5, th.tint(5));
-            let lab = if b > 0 { format!("{a}/{b}") } else { format!("{a}") };
-            self.sc.text(x + 20.0, y0 + 17.5, &lab, 12.5, p.ink, Align::Left, true);
+            icon(
+                &mut self.sc,
+                Icon::Clock,
+                x + 7.0,
+                y0 + 17.0,
+                7.5,
+                th.tint(5),
+            );
+            let lab = if b > 0 {
+                format!("{a}/{b}")
+            } else {
+                format!("{a}")
+            };
+            self.sc
+                .text(x + 20.0, y0 + 17.5, &lab, 12.5, p.ink, Align::Left, true);
             x += tw(&lab, 12.5) + 28.0;
             if b > 0 {
                 let gw = (w * 0.22).clamp(40.0, 120.0);
@@ -222,10 +313,26 @@ impl<'a> Cv<'a> {
                     let step = gw / b as f32;
                     for i in 0..b {
                         let on = i < a;
-                        self.sc.rect(x + i as f32 * step, y0 + 12.0, (step - 2.0).max(2.0), 10.0, 2.0, Paint::Solid(if on { th.tint(5) } else { p.dim.a(60) }));
+                        self.sc.rect(
+                            x + i as f32 * step,
+                            y0 + 12.0,
+                            (step - 2.0).max(2.0),
+                            10.0,
+                            2.0,
+                            Paint::Solid(if on { th.tint(5) } else { p.dim.a(60) }),
+                        );
                     }
                 } else {
-                    self.sc.push(Prim::Gauge { x, y: y0 + 14.0, w: gw, h: 6.0, value: a as f32, max: b as f32, color: th.tint(5), label: String::new() });
+                    self.sc.push(Prim::Gauge {
+                        x,
+                        y: y0 + 14.0,
+                        w: gw,
+                        h: 6.0,
+                        value: a as f32,
+                        max: b as f32,
+                        color: th.tint(5),
+                        label: String::new(),
+                    });
                 }
                 x += gw + 12.0;
             }
@@ -235,16 +342,42 @@ impl<'a> Cv<'a> {
         let lab = format!("la mutare: {who}");
         let lw = tw(&lab, 11.5) + 26.0;
         if x + lw < x0 + w {
-            self.sc.rect_s(x0 + w - lw - 6.0, y0 + 5.0, lw, 24.0, 12.0, Paint::Solid(col.a(40)), Stroke { color: col.a(190), w: 1.2 }, 0.0);
-            self.sc.circle(x0 + w - lw + 6.0, y0 + 17.0, 5.0, Paint::Radial(col.lighten(0.4), col));
-            self.sc.text(x0 + w - lw + 15.0, y0 + 17.5, &lab, 11.5, p.ink, Align::Left, true);
+            self.sc.rect_s(
+                x0 + w - lw - 6.0,
+                y0 + 5.0,
+                lw,
+                24.0,
+                12.0,
+                Paint::Solid(col.a(40)),
+                Stroke {
+                    color: col.a(190),
+                    w: 1.2,
+                },
+                0.0,
+            );
+            self.sc.circle(
+                x0 + w - lw + 6.0,
+                y0 + 17.0,
+                5.0,
+                Paint::Radial(col.lighten(0.4), col),
+            );
+            self.sc.text(
+                x0 + w - lw + 15.0,
+                y0 + 17.5,
+                &lab,
+                11.5,
+                p.ink,
+                Align::Left,
+                true,
+            );
         }
         self.y = y0 + 42.0;
         // restul antetului (după prima „—”) ca text discret
         let head = first.split(" — ").skip(1).collect::<Vec<_>>().join(" — ");
         if !head.is_empty() {
             for l in wrap(&head, 11.0, w - 14.0).iter().take(2) {
-                self.sc.text(M + 7.0, self.y + 6.0, l, 11.0, p.dim, Align::Left, false);
+                self.sc
+                    .text(M + 7.0, self.y + 6.0, l, 11.0, p.dim, Align::Left, false);
                 self.y += 14.0;
             }
             self.y += 2.0;
@@ -271,9 +404,39 @@ impl<'a> Cv<'a> {
         }
         let h = (rows.len() as f32 * (ph + 6.0) + 10.0).max(46.0);
         let y0 = self.y;
-        self.sc.push(Prim::Rect { x: x0, y: y0, w, h, r: 14.0, fill: Paint::VGrad(p.panel.lighten(0.2).mix(col, 0.05), p.panel.mix(col, 0.15)), stroke: Some(Stroke { color: col.a(180), w: 1.3 }), shadow: 4.0 });
-        self.sc.push(Prim::Circle { x: x0 + 26.0, y: y0 + 23.0, r: 15.0, fill: Paint::Radial(col.lighten(0.45), col.darken(0.12)), stroke: Some(Stroke { color: p.frame, w: 1.5 }), shadow: 3.0 });
-        self.sc.text(x0 + 26.0, y0 + 23.0, if j1 { "1" } else { "2" }, 15.0, Color(255, 255, 255, 255), Align::Center, true);
+        self.sc.push(Prim::Rect {
+            x: x0,
+            y: y0,
+            w,
+            h,
+            r: 14.0,
+            fill: Paint::VGrad(p.panel.lighten(0.2).mix(col, 0.05), p.panel.mix(col, 0.15)),
+            stroke: Some(Stroke {
+                color: col.a(180),
+                w: 1.3,
+            }),
+            shadow: 4.0,
+        });
+        self.sc.push(Prim::Circle {
+            x: x0 + 26.0,
+            y: y0 + 23.0,
+            r: 15.0,
+            fill: Paint::Radial(col.lighten(0.45), col.darken(0.12)),
+            stroke: Some(Stroke {
+                color: p.frame,
+                w: 1.5,
+            }),
+            shadow: 3.0,
+        });
+        self.sc.text(
+            x0 + 26.0,
+            y0 + 23.0,
+            if j1 { "1" } else { "2" },
+            15.0,
+            Color(255, 255, 255, 255),
+            Align::Center,
+            true,
+        );
         let _ = label;
         for (ri, row) in rows.iter().enumerate() {
             let mut x = x0 + 52.0;
@@ -288,9 +451,29 @@ impl<'a> Cv<'a> {
                     _ => th.tint(gfx::hash(k) % 8),
                 };
                 // eticheta mică deasupra valorii
-                self.sc.push(Prim::Rect { x, y, w: pw + 4.0, h: ph, r: ph / 2.0, fill: Paint::VGrad(p.panel.mix(c, 0.1), p.panel.mix(c, 0.24)), stroke: Some(Stroke { color: c.a(150), w: 1.0 }), shadow: 0.0 });
+                self.sc.push(Prim::Rect {
+                    x,
+                    y,
+                    w: pw + 4.0,
+                    h: ph,
+                    r: ph / 2.0,
+                    fill: Paint::VGrad(p.panel.mix(c, 0.1), p.panel.mix(c, 0.24)),
+                    stroke: Some(Stroke {
+                        color: c.a(150),
+                        w: 1.0,
+                    }),
+                    shadow: 0.0,
+                });
                 icon(&mut self.sc, ic, x + ph * 0.5, y + ph * 0.5, ph * 0.3, c);
-                self.sc.text(x + ph * 0.95, y + ph / 2.0, v, 12.0, p.ink, Align::Left, true);
+                self.sc.text(
+                    x + ph * 0.95,
+                    y + ph / 2.0,
+                    v,
+                    12.0,
+                    p.ink,
+                    Align::Left,
+                    true,
+                );
                 // numele resursei, mic, sub pastilă dacă încape
                 let _ = k;
                 x += pw + 10.0;
@@ -300,7 +483,15 @@ impl<'a> Cv<'a> {
         self.y = y0 + h + 6.0;
         let keys: Vec<String> = pairs.iter().map(|(k, _)| k.clone()).collect();
         let line = keys.join(" · ");
-        self.sc.text(M + 8.0, self.y + 4.0, &fit(&line, 10.0, w - 16.0), 10.0, p.dim.a(200), Align::Left, false);
+        self.sc.text(
+            M + 8.0,
+            self.y + 4.0,
+            &fit(&line, 10.0, w - 16.0),
+            10.0,
+            p.dim.a(200),
+            Align::Left,
+            false,
+        );
         self.y += 14.0;
     }
 
@@ -338,8 +529,22 @@ impl<'a> Cv<'a> {
         let pos = layout(n, &links);
         let bh = (w * 0.78).clamp(220.0, 520.0).min(60.0 + n as f32 * 34.0);
         let y0 = self.y;
-        let r = (if n > 16 { 14.0_f32 } else { 18.0_f32 }).min(w / 14.0).max(11.0);
-        self.sc.push(Prim::Rect { x: M, y: y0, w, h: bh, r: 16.0, fill: Paint::VGrad(p.sq_a.lighten(0.05), p.sq_b.mix(p.sq_a, 0.5)), stroke: Some(Stroke { color: p.frame.a(180), w: 1.5 }), shadow: 6.0 });
+        let r = (if n > 16 { 14.0_f32 } else { 18.0_f32 })
+            .min(w / 14.0)
+            .max(11.0);
+        self.sc.push(Prim::Rect {
+            x: M,
+            y: y0,
+            w,
+            h: bh,
+            r: 16.0,
+            fill: Paint::VGrad(p.sq_a.lighten(0.05), p.sq_b.mix(p.sq_a, 0.5)),
+            stroke: Some(Stroke {
+                color: p.frame.a(180),
+                w: 1.5,
+            }),
+            shadow: 6.0,
+        });
         let (px, py) = (M + r + 14.0, y0 + r + 14.0);
         let (pw, ph) = (w - 2.0 * (r + 14.0), bh - 2.0 * (r + 14.0));
         let at = |i: usize| (px + pos[i].0 * pw, py + pos[i].1 * ph);
@@ -347,19 +552,50 @@ impl<'a> Cv<'a> {
         for &(a, b) in &links {
             let (x1, y1) = at(a);
             let (x2, y2) = at(b);
-            let e = edges.iter().find(|e| ix(e.a).min(ix(e.b)) == a && ix(e.a).max(ix(e.b)) == b);
+            let e = edges
+                .iter()
+                .find(|e| ix(e.a).min(ix(e.b)) == a && ix(e.a).max(ix(e.b)) == b);
             let (col, wd) = match e.and_then(|e| side_col(th, e.owner)) {
                 Some(c) => (c, 5.0),
-                None => (p.dim.a(if e.is_some() { 170 } else { 110 }), if e.is_some() { 3.5 } else { 2.0 }),
+                None => (
+                    p.dim.a(if e.is_some() { 170 } else { 110 }),
+                    if e.is_some() { 3.5 } else { 2.0 },
+                ),
             };
             self.sc.line(x1, y1, x2, y2, wd, col);
             if let Some(e) = e {
                 let (mx, my) = ((x1 + x2) / 2.0, (y1 + y2) / 2.0);
                 let tok = e.idx.to_string();
                 let st = self.state_of(&tok);
-                self.sc.push(Prim::Circle { x: mx, y: my, r: 9.5, fill: Paint::Solid(p.panel), stroke: Some(Stroke { color: if st == State::Hint { th.hint } else { col }, w: if st == State::Hint { 2.5 } else { 1.3 } }), shadow: 1.5 });
-                self.sc.text(mx, my + 0.5, &if e.cost.is_empty() { tok.clone() } else { e.cost.clone() }, 10.5, p.ink, Align::Center, true);
-                self.add_hit_live(Shape::Circle(mx, my, 14.0), &tok, &format!("muchia {}", e.idx));
+                self.sc.push(Prim::Circle {
+                    x: mx,
+                    y: my,
+                    r: 9.5,
+                    fill: Paint::Solid(p.panel),
+                    stroke: Some(Stroke {
+                        color: if st == State::Hint { th.hint } else { col },
+                        w: if st == State::Hint { 2.5 } else { 1.3 },
+                    }),
+                    shadow: 1.5,
+                });
+                self.sc.text(
+                    mx,
+                    my + 0.5,
+                    &if e.cost.is_empty() {
+                        tok.clone()
+                    } else {
+                        e.cost.clone()
+                    },
+                    10.5,
+                    p.ink,
+                    Align::Center,
+                    true,
+                );
+                self.add_hit_live(
+                    Shape::Circle(mx, my, 14.0),
+                    &tok,
+                    &format!("muchia {}", e.idx),
+                );
             }
         }
         // noduri
@@ -375,25 +611,98 @@ impl<'a> Cv<'a> {
             let tok = id.to_string();
             let st = self.state_of(&tok);
             let fort = nd.map(|n| n.fort).unwrap_or(false);
-            self.sc.push(Prim::Circle { x, y, r, fill, stroke: Some(Stroke { color: p.frame, w: if fort { 3.2 } else { 1.6 } }), shadow: 4.0 });
+            self.sc.push(Prim::Circle {
+                x,
+                y,
+                r,
+                fill,
+                stroke: Some(Stroke {
+                    color: p.frame,
+                    w: if fort { 3.2 } else { 1.6 },
+                }),
+                shadow: 4.0,
+            });
             if fort {
-                self.sc.push(Prim::Circle { x, y, r: r + 3.5, fill: Paint::None, stroke: Some(Stroke { color: th.gold, w: 1.4 }), shadow: 0.0 });
+                self.sc.push(Prim::Circle {
+                    x,
+                    y,
+                    r: r + 3.5,
+                    fill: Paint::None,
+                    stroke: Some(Stroke {
+                        color: th.gold,
+                        w: 1.4,
+                    }),
+                    shadow: 0.0,
+                });
             }
-            let ink = if col.is_some() { Color(255, 255, 255, 255) } else { p.ink };
-            let big = nd.map(|n| n.big.clone()).filter(|s| !s.is_empty()).unwrap_or_else(|| tok.clone());
-            self.sc.text(x, y + 0.5, &fit(&big, r * 1.0, r * 1.8), r * 1.0, ink, Align::Center, true);
+            let ink = if col.is_some() {
+                Color(255, 255, 255, 255)
+            } else {
+                p.ink
+            };
+            let big = nd
+                .map(|n| n.big.clone())
+                .filter(|s| !s.is_empty())
+                .unwrap_or_else(|| tok.clone());
+            self.sc.text(
+                x,
+                y + 0.5,
+                &fit(&big, r * 1.0, r * 1.8),
+                r * 1.0,
+                ink,
+                Align::Center,
+                true,
+            );
             // id mic deasupra
-            self.sc.text(x - r * 0.8, y - r - 3.0, &tok, 9.5, p.dim, Align::Center, true);
+            self.sc.text(
+                x - r * 0.8,
+                y - r - 3.0,
+                &tok,
+                9.5,
+                p.dim,
+                Align::Center,
+                true,
+            );
             if let Some(nd) = nd {
                 if !nd.small.is_empty() {
-                    self.sc.rect_s(x - r * 0.9, y + r - 3.0, r * 1.8, 12.0, 6.0, Paint::Solid(p.panel), Stroke { color: th.gold.a(200), w: 1.0 }, 0.0);
-                    self.sc.text(x, y + r + 3.5, &fit(&nd.small, 9.5, r * 1.7), 9.5, p.ink, Align::Center, true);
+                    self.sc.rect_s(
+                        x - r * 0.9,
+                        y + r - 3.0,
+                        r * 1.8,
+                        12.0,
+                        6.0,
+                        Paint::Solid(p.panel),
+                        Stroke {
+                            color: th.gold.a(200),
+                            w: 1.0,
+                        },
+                        0.0,
+                    );
+                    self.sc.text(
+                        x,
+                        y + r + 3.5,
+                        &fit(&nd.small, 9.5, r * 1.7),
+                        9.5,
+                        p.ink,
+                        Align::Center,
+                        true,
+                    );
                 }
             }
             if nodes.iter().any(|n| n.id == *id) {
                 gfx::ring(&mut self.sc, th, x - r, y - r, 2.0 * r, 2.0 * r, r, st);
                 if st != State::Normal {
-                    self.sc.push(Prim::Circle { x, y, r: r + 4.0, fill: Paint::None, stroke: Some(Stroke { color: if st == State::Hint { th.hint } else { th.last }, w: 2.6 }), shadow: 0.0 });
+                    self.sc.push(Prim::Circle {
+                        x,
+                        y,
+                        r: r + 4.0,
+                        fill: Paint::None,
+                        stroke: Some(Stroke {
+                            color: if st == State::Hint { th.hint } else { th.last },
+                            w: 2.6,
+                        }),
+                        shadow: 0.0,
+                    });
                 }
                 self.add_hit_live(Shape::Circle(x, y, r + 4.0), &tok, &format!("nod {id}"));
             }

@@ -7,7 +7,10 @@ pub const EXT_TCG: u8 = 1;
 
 /// Mutări „de unitate”: primul număr este o unitate proprie, nu o carte din mână.
 fn unit_verb(v: &str) -> bool {
-    matches!(v, "atac" | "ataca" | "miss" | "bloc" | "retragere" | "provocare" | "lovitura")
+    matches!(
+        v,
+        "atac" | "ataca" | "miss" | "bloc" | "retragere" | "provocare" | "lovitura"
+    )
 }
 
 pub fn tcg(m: &str) -> Option<(Vec<String>, String)> {
@@ -25,7 +28,11 @@ pub fn tcg(m: &str) -> Option<(Vec<String>, String)> {
         if wl.chars().all(|c| c.is_ascii_digit()) && !wl.is_empty() {
             nums += 1;
             let t = if nums == 1 {
-                if unit { format!("m{wl}") } else { format!("h{wl}") }
+                if unit {
+                    format!("m{wl}")
+                } else {
+                    format!("h{wl}")
+                }
             } else if verb == "evo" {
                 format!("m{wl}")
             } else if unit {
@@ -34,7 +41,15 @@ pub fn tcg(m: &str) -> Option<(Vec<String>, String)> {
                 format!("t{wl}")
             };
             toks.push(t);
-        } else if wl.len() >= 2 && wl.len() <= 4 && wl.chars().next().map(|c| c.is_ascii_alphabetic()).unwrap_or(false) && wl[1..].chars().all(|c| c.is_ascii_digit()) {
+        } else if wl.len() >= 2
+            && wl.len() <= 4
+            && wl
+                .chars()
+                .next()
+                .map(|c| c.is_ascii_alphabetic())
+                .unwrap_or(false)
+            && wl[1..].chars().all(|c| c.is_ascii_digit())
+        {
             toks.push(wl);
         } else if matches!(wl.as_str(), "f" | "p" | "direct") {
             toks.push("face".to_string());
@@ -89,7 +104,11 @@ pub fn mini(m: &str) -> Option<(Vec<String>, String)> {
             suf.push_str(w);
         }
     }
-    if toks.is_empty() { None } else { Some((toks, suf)) }
+    if toks.is_empty() {
+        None
+    } else {
+        Some((toks, suf))
+    }
 }
 
 pub const EXT_STRAT: u8 = 3;
@@ -102,8 +121,15 @@ pub fn strat(m: &str) -> Option<(Vec<String>, String)> {
     }
     let (a, rest) = words[1].split_once('>')?;
     let (b, n) = rest.split_once(':').unwrap_or((rest, ""));
-    if a.is_empty() || b.is_empty() || !a.chars().all(|c| c.is_ascii_digit()) || !b.chars().all(|c| c.is_ascii_digit()) {
+    if a.is_empty()
+        || b.is_empty()
+        || !a.chars().all(|c| c.is_ascii_digit())
+        || !b.chars().all(|c| c.is_ascii_digit())
+    {
         return None;
     }
-    Some((vec![a.to_string(), b.to_string()], format!("{}{}", words[0], n)))
+    Some((
+        vec![a.to_string(), b.to_string()],
+        format!("{}{}", words[0], n),
+    ))
 }

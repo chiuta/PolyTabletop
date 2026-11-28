@@ -59,7 +59,9 @@ pub enum Kind {
 pub fn kind_of(id: &str) -> Option<Kind> {
     Some(match id {
         "chess" | "crazyhouse" | "sah960" | "shatranj" | "chaturanga" | "sittuyin" => Kind::Chess,
-        "draughts" | "shashki" | "damas" | "dame10" | "salta" | "dama" | "coloane" => Kind::Draughts,
+        "draughts" | "shashki" | "damas" | "dame10" | "salta" | "dama" | "coloane" => {
+            Kind::Draughts
+        }
         "reversi" => Kind::Reversi,
         "connect4" => Kind::Connect4,
         "gomoku" | "pente" | "renju" | "tictactoe" => Kind::Gomoku,
@@ -70,7 +72,7 @@ pub fn kind_of(id: &str) -> Option<Kind> {
         "janggi" => Kind::Janggi,
         "dara" => Kind::Dara,
         "morabaraba" => Kind::Morabaraba,
-        "mancala" | "sungka" | "ayo" | "pallanguzhi" | "oware" | "kalah" | "mangala" | "congkak" => Kind::Pits,
+        "mancala" | "sungka" | "ayo" | "pallanguzhi" | "oware" | "kalah" | "mangala" => Kind::Pits,
         "shogi" => Kind::Shogi,
         "backgammon" => Kind::Backgammon,
         "ludo" | "fia" | "petitschevaux" => Kind::Ludo,
@@ -1337,4 +1339,3 @@ impl Board {
         }
     }
 }
-

@@ -6,15 +6,24 @@ pub use data::TABLE;
 
 /// Familiile recunoscute.
 pub const FAMILIES: &[&str] = &[
-    "board", "cards", "dice", "tcg", "rpg", "coop", "strategy", "party", "kids", "family", "word", "deduce", "mini", "generic",
+    "board", "cards", "dice", "tcg", "rpg", "coop", "strategy", "party", "kids", "family", "word",
+    "deduce", "mini", "generic",
 ];
 
 fn fam_static(f: &str) -> &'static str {
-    FAMILIES.iter().find(|x| **x == f).copied().unwrap_or("generic")
+    FAMILIES
+        .iter()
+        .find(|x| **x == f)
+        .copied()
+        .unwrap_or("generic")
 }
 
 fn skin_static(s: &str) -> &'static str {
-    crate::skin::SKINS.iter().find(|x| **x == s).copied().unwrap_or("generic")
+    crate::skin::SKINS
+        .iter()
+        .find(|x| **x == s)
+        .copied()
+        .unwrap_or("generic")
 }
 
 /// (familie, skin) pentru un id; dacă lipsește din tabel, deduce din categorie.

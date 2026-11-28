@@ -10,7 +10,9 @@ fn play_n(g: &mut dyn polytabletop_core::GameObj, n: usize, seed: &mut u64) {
         if mv.is_empty() || g.outcome().is_some() {
             break;
         }
-        *seed = seed.wrapping_mul(6364136223846793005).wrapping_add(1442695040888963407);
+        *seed = seed
+            .wrapping_mul(6364136223846793005)
+            .wrapping_add(1442695040888963407);
         let m = mv[((*seed >> 33) as usize) % mv.len()].clone();
         if g.play(&m).is_err() {
             break;
@@ -33,7 +35,11 @@ fn tcg_and_mini_are_dedicated() {
             let r = g.render();
             if f == "tcg" {
                 let m = layout_tcg::parse(&r);
-                assert!(m.sides[0].present && m.sides[1].present, "{}: tcg nerecunoscut", p.id);
+                assert!(
+                    m.sides[0].present && m.sides[1].present,
+                    "{}: tcg nerecunoscut",
+                    p.id
+                );
             } else {
                 assert!(layout_mini::has_map(&r), "{}: mini fără hartă", p.id);
             }
@@ -62,7 +68,13 @@ fn clicks_on_hits_are_never_dead() {
         let sc = build(&inp);
         for i in 0..sc.hits.len() {
             let c = sc.click(&[], i);
-            assert!(c != Click::Reset, "{}: zona {} ({:?}) nu duce nicăieri", p.id, i, sc.hits[i].tok);
+            assert!(
+                c != Click::Reset,
+                "{}: zona {} ({:?}) nu duce nicăieri",
+                p.id,
+                i,
+                sc.hits[i].tok
+            );
             checked += 1;
         }
     }
@@ -72,7 +84,13 @@ fn clicks_on_hits_are_never_dead() {
 #[test]
 fn tcg_hand_cards_are_clickable() {
     let mut found = 0;
-    for id in ["altarul_sutelor", "caravane_nisip", "arena_aliatilor", "duel_fulger", "cavalerii_stelelor"] {
+    for id in [
+        "altarul_sutelor",
+        "caravane_nisip",
+        "arena_aliatilor",
+        "duel_fulger",
+        "cavalerii_stelelor",
+    ] {
         let p = pg::find(id).unwrap();
         let mut g = (p.make)();
         g.set_viewer(Some(Player::One));
@@ -83,8 +101,15 @@ fn tcg_hand_cards_are_clickable() {
         inp.title = p.title;
         inp.mover_one = g.to_move() == Player::One;
         let sc = build(&inp);
-        if legal.iter().any(|m| m.starts_with("sursa") || m.starts_with("joc")) && inp.mover_one {
-            assert!(sc.hits.iter().any(|h| h.tok.starts_with('h')), "{id}: cărțile din mână nu sunt clicabile");
+        if legal
+            .iter()
+            .any(|m| m.starts_with("sursa") || m.starts_with("joc"))
+            && inp.mover_one
+        {
+            assert!(
+                sc.hits.iter().any(|h| h.tok.starts_with('h')),
+                "{id}: cărțile din mână nu sunt clicabile"
+            );
             found += 1;
         }
     }

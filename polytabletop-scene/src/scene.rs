@@ -21,8 +21,17 @@ impl Color {
     }
     /// Amestec liniar cu `o` (t în 0..=1).
     pub fn mix(self, o: Color, t: f32) -> Color {
-        let m = |a: u8, b: u8| (a as f32 + (b as f32 - a as f32) * t).round().clamp(0.0, 255.0) as u8;
-        Color(m(self.0, o.0), m(self.1, o.1), m(self.2, o.2), m(self.3, o.3))
+        let m = |a: u8, b: u8| {
+            (a as f32 + (b as f32 - a as f32) * t)
+                .round()
+                .clamp(0.0, 255.0) as u8
+        };
+        Color(
+            m(self.0, o.0),
+            m(self.1, o.1),
+            m(self.2, o.2),
+            m(self.3, o.3),
+        )
     }
     pub fn lighten(self, t: f32) -> Color {
         self.mix(Color(255, 255, 255, self.3), t)
@@ -35,7 +44,13 @@ impl Color {
         if self.3 == 255 {
             format!("#{:02x}{:02x}{:02x}", self.0, self.1, self.2)
         } else {
-            format!("rgba({},{},{},{:.3})", self.0, self.1, self.2, self.3 as f32 / 255.0)
+            format!(
+                "rgba({},{},{},{:.3})",
+                self.0,
+                self.1,
+                self.2,
+                self.3 as f32 / 255.0
+            )
         }
     }
 }
@@ -349,8 +364,12 @@ impl Theme {
     }
     /// Culoare de accent indexată (0..7) — pentru culori de jucător / resurse.
     pub fn tint(&self, i: usize) -> Color {
-        const L: [u32; 8] = [0xb3261e, 0x1f6f5c, 0xc8832a, 0x3b5f9e, 0x7a4a8c, 0x8a6d1d, 0x2a7f8f, 0x8d4b3a];
-        const D: [u32; 8] = [0xe5655a, 0x4fb89b, 0xe0a447, 0x6f95d8, 0xb487c6, 0xd0b14a, 0x5cc0d0, 0xc9806c];
+        const L: [u32; 8] = [
+            0xb3261e, 0x1f6f5c, 0xc8832a, 0x3b5f9e, 0x7a4a8c, 0x8a6d1d, 0x2a7f8f, 0x8d4b3a,
+        ];
+        const D: [u32; 8] = [
+            0xe5655a, 0x4fb89b, 0xe0a447, 0x6f95d8, 0xb487c6, 0xd0b14a, 0x5cc0d0, 0xc9806c,
+        ];
         Color::hex(if self.dark { D[i % 8] } else { L[i % 8] })
     }
 }
@@ -396,7 +415,9 @@ impl Scene {
     /// Procesează click-ul pe zona `i` având selecția curentă `pick`.
     pub fn click(&self, pick: &[String], i: usize) -> crate::compose::Click {
         use crate::compose::{click_f, Click};
-        let Some(h) = self.hits.get(i) else { return Click::Reset };
+        let Some(h) = self.hits.get(i) else {
+            return Click::Reset;
+        };
         if let Some(m) = &h.mv {
             return Click::Play(m.clone());
         }
@@ -407,7 +428,13 @@ impl Scene {
     pub fn push(&mut self, p: Prim) {
         self.items.push(p);
     }
-    pub fn hit(&mut self, shape: Shape, tok: impl Into<String>, mv: Option<String>, label: impl Into<String>) {
+    pub fn hit(
+        &mut self,
+        shape: Shape,
+        tok: impl Into<String>,
+        mv: Option<String>,
+        label: impl Into<String>,
+    ) {
         self.hits.push(Hit {
             shape,
             tok: tok.into(),
@@ -417,27 +444,97 @@ impl Scene {
     }
     /// Indicele zonei de la `(x, y)`; ultimele adăugate au prioritate (sunt „deasupra”).
     pub fn hit_at(&self, x: f32, y: f32) -> Option<usize> {
-        (0..self.hits.len()).rev().find(|&i| self.hits[i].shape.contains(x, y))
+        (0..self.hits.len())
+            .rev()
+            .find(|&i| self.hits[i].shape.contains(x, y))
     }
 
     // ───── scurtături de desen ─────
     pub fn rect(&mut self, x: f32, y: f32, w: f32, h: f32, r: f32, fill: Paint) {
-        self.push(Prim::Rect { x, y, w, h, r, fill, stroke: None, shadow: 0.0 });
+        self.push(Prim::Rect {
+            x,
+            y,
+            w,
+            h,
+            r,
+            fill,
+            stroke: None,
+            shadow: 0.0,
+        });
     }
-    pub fn rect_s(&mut self, x: f32, y: f32, w: f32, h: f32, r: f32, fill: Paint, stroke: Stroke, shadow: f32) {
-        self.push(Prim::Rect { x, y, w, h, r, fill, stroke: Some(stroke), shadow });
+    pub fn rect_s(
+        &mut self,
+        x: f32,
+        y: f32,
+        w: f32,
+        h: f32,
+        r: f32,
+        fill: Paint,
+        stroke: Stroke,
+        shadow: f32,
+    ) {
+        self.push(Prim::Rect {
+            x,
+            y,
+            w,
+            h,
+            r,
+            fill,
+            stroke: Some(stroke),
+            shadow,
+        });
     }
     pub fn circle(&mut self, x: f32, y: f32, r: f32, fill: Paint) {
-        self.push(Prim::Circle { x, y, r, fill, stroke: None, shadow: 0.0 });
+        self.push(Prim::Circle {
+            x,
+            y,
+            r,
+            fill,
+            stroke: None,
+            shadow: 0.0,
+        });
     }
     pub fn circle_s(&mut self, x: f32, y: f32, r: f32, fill: Paint, stroke: Stroke, shadow: f32) {
-        self.push(Prim::Circle { x, y, r, fill, stroke: Some(stroke), shadow });
+        self.push(Prim::Circle {
+            x,
+            y,
+            r,
+            fill,
+            stroke: Some(stroke),
+            shadow,
+        });
     }
     pub fn line(&mut self, x1: f32, y1: f32, x2: f32, y2: f32, w: f32, color: Color) {
-        self.push(Prim::Line { x1, y1, x2, y2, w, color, dash: false });
+        self.push(Prim::Line {
+            x1,
+            y1,
+            x2,
+            y2,
+            w,
+            color,
+            dash: false,
+        });
     }
-    pub fn text(&mut self, x: f32, y: f32, s: &str, size: f32, color: Color, align: Align, bold: bool) {
-        self.push(Prim::Text { x, y, s: s.to_string(), size, color, align, bold, mono: false });
+    pub fn text(
+        &mut self,
+        x: f32,
+        y: f32,
+        s: &str,
+        size: f32,
+        color: Color,
+        align: Align,
+        bold: bool,
+    ) {
+        self.push(Prim::Text {
+            x,
+            y,
+            s: s.to_string(),
+            size,
+            color,
+            align,
+            bold,
+            mono: false,
+        });
     }
 
     /// Serializare JSON (fără dependențe): `{w,h,bg,fam,skin,dark,cap,items:[…],hits:[…]}`.
@@ -471,7 +568,9 @@ impl Scene {
                 o.push(',');
             }
             let sh = match h.shape {
-                Shape::Rect(x, y, w, hh) => format!("[\"r\",{},{},{},{}]", Jn(x), Jn(y), Jn(w), Jn(hh)),
+                Shape::Rect(x, y, w, hh) => {
+                    format!("[\"r\",{},{},{},{}]", Jn(x), Jn(y), Jn(w), Jn(hh))
+                }
                 Shape::Circle(x, y, r) => format!("[\"c\",{},{},{}]", Jn(x), Jn(y), Jn(r)),
             };
             o.push_str(&format!(
@@ -518,7 +617,9 @@ fn al(a: Align) -> &'static str {
 fn face_json(f: &CardFace) -> String {
     match f {
         CardFace::Back => "{\"k\":\"back\"}".into(),
-        CardFace::Generic { text, tint } => format!("{{\"k\":\"gen\",\"t\":{},\"i\":{}}}", jstr(text), tint),
+        CardFace::Generic { text, tint } => {
+            format!("{{\"k\":\"gen\",\"t\":{},\"i\":{}}}", jstr(text), tint)
+        }
         CardFace::Std(c) => {
             use crate::cards::{Deck, Rank, Suit};
             let deck = match c.deck {
@@ -557,82 +658,231 @@ fn face_json(f: &CardFace) -> String {
 fn prim_json(p: &Prim, o: &mut String) {
     use std::fmt::Write;
     match p {
-        Prim::Rect { x, y, w, h, r, fill, stroke, shadow } => {
+        Prim::Rect {
+            x,
+            y,
+            w,
+            h,
+            r,
+            fill,
+            stroke,
+            shadow,
+        } => {
             let _ = write!(
                 o,
                 "[\"rect\",{},{},{},{},{},{},{},{}]",
-                Jn(*x), Jn(*y), Jn(*w), Jn(*h), Jn(*r), paint_json(fill), stroke_json(stroke), Jn(*shadow)
+                Jn(*x),
+                Jn(*y),
+                Jn(*w),
+                Jn(*h),
+                Jn(*r),
+                paint_json(fill),
+                stroke_json(stroke),
+                Jn(*shadow)
             );
         }
-        Prim::Circle { x, y, r, fill, stroke, shadow } => {
+        Prim::Circle {
+            x,
+            y,
+            r,
+            fill,
+            stroke,
+            shadow,
+        } => {
             let _ = write!(
                 o,
                 "[\"circ\",{},{},{},{},{},{}]",
-                Jn(*x), Jn(*y), Jn(*r), paint_json(fill), stroke_json(stroke), Jn(*shadow)
+                Jn(*x),
+                Jn(*y),
+                Jn(*r),
+                paint_json(fill),
+                stroke_json(stroke),
+                Jn(*shadow)
             );
         }
-        Prim::Line { x1, y1, x2, y2, w, color, dash } => {
+        Prim::Line {
+            x1,
+            y1,
+            x2,
+            y2,
+            w,
+            color,
+            dash,
+        } => {
             let _ = write!(
                 o,
                 "[\"line\",{},{},{},{},{},{},{}]",
-                Jn(*x1), Jn(*y1), Jn(*x2), Jn(*y2), Jn(*w), col_json(*color), dash
+                Jn(*x1),
+                Jn(*y1),
+                Jn(*x2),
+                Jn(*y2),
+                Jn(*w),
+                col_json(*color),
+                dash
             );
         }
-        Prim::Poly { pts, fill, stroke, shadow } => {
-            let pp: Vec<String> = pts.iter().map(|(x, y)| format!("{},{}", Jn(*x), Jn(*y))).collect();
+        Prim::Poly {
+            pts,
+            fill,
+            stroke,
+            shadow,
+        } => {
+            let pp: Vec<String> = pts
+                .iter()
+                .map(|(x, y)| format!("{},{}", Jn(*x), Jn(*y)))
+                .collect();
             let _ = write!(
                 o,
                 "[\"poly\",[{}],{},{},{}]",
-                pp.join(","), paint_json(fill), stroke_json(stroke), Jn(*shadow)
+                pp.join(","),
+                paint_json(fill),
+                stroke_json(stroke),
+                Jn(*shadow)
             );
         }
-        Prim::Text { x, y, s, size, color, align, bold, mono } => {
+        Prim::Text {
+            x,
+            y,
+            s,
+            size,
+            color,
+            align,
+            bold,
+            mono,
+        } => {
             let _ = write!(
                 o,
                 "[\"text\",{},{},{},{},{},\"{}\",{},{}]",
-                Jn(*x), Jn(*y), jstr(s), Jn(*size), col_json(*color), al(*align), bold, mono
+                Jn(*x),
+                Jn(*y),
+                jstr(s),
+                Jn(*size),
+                col_json(*color),
+                al(*align),
+                bold,
+                mono
             );
         }
-        Prim::Card { x, y, w, h, face, state } => {
+        Prim::Card {
+            x,
+            y,
+            w,
+            h,
+            face,
+            state,
+        } => {
             let _ = write!(
                 o,
                 "[\"card\",{},{},{},{},{},\"{}\"]",
-                Jn(*x), Jn(*y), Jn(*w), Jn(*h), face_json(face), state.code()
+                Jn(*x),
+                Jn(*y),
+                Jn(*w),
+                Jn(*h),
+                face_json(face),
+                state.code()
             );
         }
-        Prim::Die { x, y, size, value, state, tint } => {
+        Prim::Die {
+            x,
+            y,
+            size,
+            value,
+            state,
+            tint,
+        } => {
             let _ = write!(
                 o,
                 "[\"die\",{},{},{},{},\"{}\",{}]",
-                Jn(*x), Jn(*y), Jn(*size), value, state.code(), col_json(*tint)
+                Jn(*x),
+                Jn(*y),
+                Jn(*size),
+                value,
+                state.code(),
+                col_json(*tint)
             );
         }
-        Prim::Domino { x, y, w, h, a, b, state } => {
+        Prim::Domino {
+            x,
+            y,
+            w,
+            h,
+            a,
+            b,
+            state,
+        } => {
             let _ = write!(
                 o,
                 "[\"domino\",{},{},{},{},{},{},\"{}\"]",
-                Jn(*x), Jn(*y), Jn(*w), Jn(*h), a, b, state.code()
+                Jn(*x),
+                Jn(*y),
+                Jn(*w),
+                Jn(*h),
+                a,
+                b,
+                state.code()
             );
         }
-        Prim::Token { x, y, r, shape, color, glyph, state } => {
+        Prim::Token {
+            x,
+            y,
+            r,
+            shape,
+            color,
+            glyph,
+            state,
+        } => {
             let _ = write!(
                 o,
                 "[\"token\",{},{},{},\"{}\",{},{},\"{}\"]",
-                Jn(*x), Jn(*y), Jn(*r), shape.code(), col_json(*color), jstr(glyph), state.code()
+                Jn(*x),
+                Jn(*y),
+                Jn(*r),
+                shape.code(),
+                col_json(*color),
+                jstr(glyph),
+                state.code()
             );
         }
-        Prim::Gauge { x, y, w, h, value, max, color, label } => {
+        Prim::Gauge {
+            x,
+            y,
+            w,
+            h,
+            value,
+            max,
+            color,
+            label,
+        } => {
             let _ = write!(
                 o,
                 "[\"gauge\",{},{},{},{},{},{},{},{}]",
-                Jn(*x), Jn(*y), Jn(*w), Jn(*h), Jn(*value), Jn(*max), col_json(*color), jstr(label)
+                Jn(*x),
+                Jn(*y),
+                Jn(*w),
+                Jn(*h),
+                Jn(*value),
+                Jn(*max),
+                col_json(*color),
+                jstr(label)
             );
         }
-        Prim::Panel { x, y, w, h, title, fill } => {
+        Prim::Panel {
+            x,
+            y,
+            w,
+            h,
+            title,
+            fill,
+        } => {
             let _ = write!(
                 o,
                 "[\"panel\",{},{},{},{},{},{}]",
-                Jn(*x), Jn(*y), Jn(*w), Jn(*h), jstr(title), paint_json(fill)
+                Jn(*x),
+                Jn(*y),
+                Jn(*w),
+                Jn(*h),
+                jstr(title),
+                paint_json(fill)
             );
         }
     }

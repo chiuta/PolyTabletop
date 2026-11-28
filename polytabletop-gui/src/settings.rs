@@ -49,7 +49,11 @@ pub fn set_key_in(path: &Path, key: &str, val: &str) -> std::io::Result<()> {
     let old = std::fs::read_to_string(path).unwrap_or_default();
     let mut out: Vec<String> = old
         .lines()
-        .filter(|l| l.split_once('=').map(|(k, _)| k.trim() != key).unwrap_or(false))
+        .filter(|l| {
+            l.split_once('=')
+                .map(|(k, _)| k.trim() != key)
+                .unwrap_or(false)
+        })
         .map(|l| l.to_string())
         .collect();
     out.push(format!("{key}={val}"));

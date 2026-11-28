@@ -636,4 +636,3 @@ pub fn dice_rows(render: &str) -> Vec<DiceRow> {
     }
     out
 }
-

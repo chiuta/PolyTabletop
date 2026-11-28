@@ -15,7 +15,12 @@ pub struct Tk {
 
 impl Tk {
     pub fn plain() -> Tk {
-        Tk { kind: None, spec: None, no_cards: false, ext: 0 }
+        Tk {
+            kind: None,
+            spec: None,
+            no_cards: false,
+            ext: 0,
+        }
     }
 
     /// (jetoane, sufix). Jetoane goale = mutare „specială” (buton).
@@ -85,7 +90,14 @@ impl Tk {
 
 fn is_pair(t: &str) -> bool {
     match t.split_once('-') {
-        Some((a, b)) => !a.is_empty() && !b.is_empty() && a.len() <= 2 && b.len() <= 2 && a.chars().all(|c| c.is_ascii_digit()) && b.chars().all(|c| c.is_ascii_digit()),
+        Some((a, b)) => {
+            !a.is_empty()
+                && !b.is_empty()
+                && a.len() <= 2
+                && b.len() <= 2
+                && a.chars().all(|c| c.is_ascii_digit())
+                && b.chars().all(|c| c.is_ascii_digit())
+        }
         None => false,
     }
 }

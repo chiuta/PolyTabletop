@@ -306,11 +306,7 @@ pub fn ends_here_f(tk: Tokf, legal: &[String], sel: &[String]) -> Vec<String> {
     if !longer {
         return vec![];
     }
-    legal
-        .iter()
-        .filter(|t| tk(t).0 == sel)
-        .cloned()
-        .collect()
+    legal.iter().filter(|t| tk(t).0 == sel).cloned().collect()
 }
 
 /// Împarte mutările în (cele indicabile prin click, cele „speciale" → butoane).

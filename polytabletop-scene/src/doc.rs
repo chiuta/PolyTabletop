@@ -38,18 +38,42 @@ pub enum Block {
     Title(String),
     Grid(Grid),
     /// șir compact de celule fără spații (`+...*..`) ; mai multe șiruri = rânduri
-    Strip { label: String, chars: Vec<char> },
+    Strip {
+        label: String,
+        chars: Vec<char>,
+    },
     /// rând de jetoane scurte (`R2 R6 G5`, `3m 4m`)
-    Tiles { label: String, toks: Vec<String> },
-    Dominoes { label: String, pairs: Vec<(u8, u8)> },
-    Dice { label: String, values: Vec<u8> },
-    Stats { label: String, items: Vec<(String, String)> },
-    Items { label: String, items: Vec<Item> },
+    Tiles {
+        label: String,
+        toks: Vec<String>,
+    },
+    Dominoes {
+        label: String,
+        pairs: Vec<(u8, u8)>,
+    },
+    Dice {
+        label: String,
+        values: Vec<u8>,
+    },
+    Stats {
+        label: String,
+        items: Vec<(String, String)>,
+    },
+    Items {
+        label: String,
+        items: Vec<Item>,
+    },
     /// desen ASCII (linii cu +--|)
     Art(Vec<String>),
-    Note { label: String, text: String },
+    Note {
+        label: String,
+        text: String,
+    },
     /// «La mutare: J1» — jucătorul la mutare (`Some(true)` = J1)
-    Turn { who: Option<bool>, text: String },
+    Turn {
+        who: Option<bool>,
+        text: String,
+    },
     /// legendă de sintaxă a mutărilor (estompată)
     Hint(String),
 }
@@ -63,7 +87,9 @@ fn is_cell_tok(t: &str) -> bool {
     if n >= 2 && t.chars().all(|c| c.is_lowercase()) {
         return false;
     }
-    if t.chars().any(|c| matches!(c, ':' | ',' | ';' | '(' | ')' | '[' | ']')) {
+    if t.chars()
+        .any(|c| matches!(c, ':' | ',' | ';' | '(' | ')' | '[' | ']'))
+    {
         return false;
     }
     if n >= 2 && t.ends_with('.') && t.chars().any(|c| c.is_alphabetic()) {
@@ -85,12 +111,19 @@ fn is_header(t: &[&str]) -> bool {
     if t.len() < 3 {
         return false;
     }
-    if t.iter().all(|x| x.chars().count() == 1 && x.chars().all(|c| c.is_ascii_alphabetic())) {
+    if t.iter()
+        .all(|x| x.chars().count() == 1 && x.chars().all(|c| c.is_ascii_alphabetic()))
+    {
         // litere consecutive
-        let v: Vec<u32> = t.iter().map(|x| x.to_ascii_lowercase().chars().next().unwrap() as u32).collect();
+        let v: Vec<u32> = t
+            .iter()
+            .map(|x| x.to_ascii_lowercase().chars().next().unwrap() as u32)
+            .collect();
         return v.windows(2).all(|w| w[1] == w[0] + 1);
     }
-    if t.iter().all(|x| x.chars().all(|c| c.is_ascii_digit()) && x.len() <= 2) {
+    if t.iter()
+        .all(|x| x.chars().all(|c| c.is_ascii_digit()) && x.len() <= 2)
+    {
         let v: Vec<i32> = t.iter().filter_map(|x| x.parse().ok()).collect();
         return v.windows(2).all(|w| w[1] == w[0] + 1) || v.windows(2).all(|w| w[1] == w[0] - 1);
     }
@@ -98,15 +131,36 @@ fn is_header(t: &[&str]) -> bool {
 }
 
 fn is_label_tok(x: &str) -> bool {
-    (x.len() <= 2 && x.chars().all(|c| c.is_ascii_digit())) || (x.chars().count() == 1 && x.chars().all(|c| c.is_alphabetic()))
+    (x.len() <= 2 && x.chars().all(|c| c.is_ascii_digit()))
+        || (x.chars().count() == 1 && x.chars().all(|c| c.is_alphabetic()))
 }
 
 fn compact_ok(line: &str) -> bool {
     let n = line.chars().count();
     n >= 6
         && !line.contains(' ')
-        && line.chars().all(|c| matches!(c, '.' | '*' | '#' | '+' | '-' | 'x' | 'X' | 'o' | 'O' | '@' | '&' | '·' | '_' | '?' | '0'..='9'))
-        && line.chars().any(|c| matches!(c, '.' | '·' | '_' | '#' | '*'))
+        && line.chars().all(|c| {
+            matches!(
+                c,
+                '.' | '*'
+                    | '#'
+                    | '+'
+                    | '-'
+                    | 'x'
+                    | 'X'
+                    | 'o'
+                    | 'O'
+                    | '@'
+                    | '&'
+                    | '·'
+                    | '_'
+                    | '?'
+                    | '0'..='9'
+            )
+        })
+        && line
+            .chars()
+            .any(|c| matches!(c, '.' | '·' | '_' | '#' | '*'))
 }
 
 /// Caută grile; întoarce (grilă, interval de linii consumate).
@@ -118,7 +172,10 @@ fn find_grids(lines: &[&str]) -> Vec<Grid> {
         if compact_ok(lines[i].trim_end()) {
             let len = lines[i].trim_end().chars().count();
             let mut j = i;
-            while j < lines.len() && compact_ok(lines[j].trim_end()) && lines[j].trim_end().chars().count() == len {
+            while j < lines.len()
+                && compact_ok(lines[j].trim_end())
+                && lines[j].trim_end().chars().count() == len
+            {
                 j += 1;
             }
             if j - i >= 3 {
@@ -127,7 +184,15 @@ fn find_grids(lines: &[&str]) -> Vec<Grid> {
                     .map(|l| l.trim_end().chars().map(|c| c.to_string()).collect())
                     .collect();
                 let names = cells.iter().map(|r| vec![String::new(); r.len()]).collect();
-                out.push(Grid { cells, names, col_labels: vec![], row_labels: vec![], ragged: false, first_line: i, last_line: j - 1 });
+                out.push(Grid {
+                    cells,
+                    names,
+                    col_labels: vec![],
+                    row_labels: vec![],
+                    ragged: false,
+                    first_line: i,
+                    last_line: j - 1,
+                });
                 i = j;
                 continue;
             }
@@ -189,7 +254,13 @@ fn grid_from(blk: &[&str], base: usize) -> Option<Grid> {
             len
         }
     };
-    let ragged = header.is_none() && data.iter().map(|r| r.len()).collect::<std::collections::BTreeSet<_>>().len() > 1;
+    let ragged = header.is_none()
+        && data
+            .iter()
+            .map(|r| r.len())
+            .collect::<std::collections::BTreeSet<_>>()
+            .len()
+            > 1;
     let mut row_labels = Vec::new();
     let mut cells = Vec::new();
     let mut right_lab = false;
@@ -231,14 +302,17 @@ fn grid_from(blk: &[&str], base: usize) -> Option<Grid> {
         let nums: Vec<i32> = first.iter().filter_map(|s| s.parse().ok()).collect();
         let labelled = nums.len() == first.len()
             && nums.len() >= 2
-            && (nums.windows(2).all(|w| w[1] == w[0] - 1) || nums.windows(2).all(|w| w[1] == w[0] + 1));
+            && (nums.windows(2).all(|w| w[1] == w[0] - 1)
+                || nums.windows(2).all(|w| w[1] == w[0] + 1));
         // etichetă literă (hex: `a . . .`) dacă literele sunt consecutive
         let letters: Vec<u32> = first
             .iter()
             .filter(|s| s.chars().count() == 1 && s.chars().all(|c| c.is_ascii_alphabetic()))
             .map(|s| s.to_ascii_lowercase().chars().next().unwrap() as u32)
             .collect();
-        let lab_letters = letters.len() == first.len() && letters.windows(2).all(|w| w[1] == w[0] + 1) && first.len() >= 3;
+        let lab_letters = letters.len() == first.len()
+            && letters.windows(2).all(|w| w[1] == w[0] + 1)
+            && first.len() >= 3;
         for r in data {
             if labelled || lab_letters {
                 row_labels.push(r[0].to_string());
@@ -266,7 +340,10 @@ fn grid_from(blk: &[&str], base: usize) -> Option<Grid> {
     for (ri, r) in cells.iter().enumerate() {
         let mut nr = Vec::new();
         for ci in 0..r.len() {
-            let cl = col_labels.get(ci).map(|s| s.to_lowercase()).unwrap_or_default();
+            let cl = col_labels
+                .get(ci)
+                .map(|s| s.to_lowercase())
+                .unwrap_or_default();
             let rl = row_labels.get(ri).cloned().unwrap_or_default();
             let nm = if !cl.is_empty() && !rl.is_empty() {
                 format!("{cl}{rl}")
@@ -279,9 +356,21 @@ fn grid_from(blk: &[&str], base: usize) -> Option<Grid> {
         }
         names.push(nr);
     }
-    let last_line = if hdr_bot { base + toks.len() - 1 } else { base + end - 1 };
+    let last_line = if hdr_bot {
+        base + toks.len() - 1
+    } else {
+        base + end - 1
+    };
     let first_line = base + start - if hdr_top { 1 } else { 0 };
-    Some(Grid { cells, names, col_labels, row_labels, ragged, first_line, last_line })
+    Some(Grid {
+        cells,
+        names,
+        col_labels,
+        row_labels,
+        ragged,
+        first_line,
+        last_line,
+    })
 }
 
 fn domino_tok(t: &str) -> Option<(u8, u8)> {
@@ -296,7 +385,10 @@ fn domino_tok(t: &str) -> Option<(u8, u8)> {
 
 fn is_tile_tok(t: &str) -> bool {
     let n = t.chars().count();
-    (1..=4).contains(&n) && !t.chars().any(|c| matches!(c, ',' | ';' | ':' | '(' | ')')) && t.chars().any(|c| c.is_ascii_digit() || c.is_uppercase()) && !(n > 1 && t.chars().all(|c| c.is_lowercase()))
+    (1..=4).contains(&n)
+        && !t.chars().any(|c| matches!(c, ',' | ';' | ':' | '(' | ')'))
+        && t.chars().any(|c| c.is_ascii_digit() || c.is_uppercase())
+        && !(n > 1 && t.chars().all(|c| c.is_lowercase()))
 }
 
 /// Lista de zaruri `[1, 2, 3]` → valori 1..=6.
@@ -332,7 +424,8 @@ fn stat_pair(seg: &str) -> Option<(String, String)> {
     let s = seg.trim().trim_matches(|c: char| c == '.' || c == ';');
     let (k, v) = s.rsplit_once(' ')?;
     let ok = !v.is_empty()
-        && v.chars().all(|c| c.is_ascii_digit() || matches!(c, '/' | '-' | '+' | '.' | '%'))
+        && v.chars()
+            .all(|c| c.is_ascii_digit() || matches!(c, '/' | '-' | '+' | '.' | '%'))
         && v.chars().any(|c| c.is_ascii_digit());
     if ok && !k.trim().is_empty() && k.chars().count() <= 28 {
         return Some((k.trim().to_string(), v.to_string()));
@@ -362,9 +455,12 @@ fn parse_stats(rest: &str) -> Option<Vec<(String, String)>> {
     };
     if segs.len() < 2 {
         let only = segs.first().map(|x| x.trim()).unwrap_or("");
-        let numeric = only
-            .rsplit_once(' ')
-            .map_or(false, |(_, v)| !v.is_empty() && v.chars().all(|c| c.is_ascii_digit() || matches!(c, '/' | '-' | '+' | '.' | '%')) && v.chars().any(|c| c.is_ascii_digit()));
+        let numeric = only.rsplit_once(' ').map_or(false, |(_, v)| {
+            !v.is_empty()
+                && v.chars()
+                    .all(|c| c.is_ascii_digit() || matches!(c, '/' | '-' | '+' | '.' | '%'))
+                && v.chars().any(|c| c.is_ascii_digit())
+        });
         if !numeric || only.chars().count() > 34 {
             return None;
         }
@@ -438,7 +534,11 @@ fn numbered_items(rest: &str) -> Option<Vec<Item>> {
     for (k, &(_, e, n)) in marks.iter().enumerate() {
         let end = marks.get(k + 1).map(|m| m.0).unwrap_or(b.len());
         let t: String = b[e..end].iter().collect();
-        let t = t.trim().trim_end_matches(|c| c == ';' || c == '|').trim().to_string();
+        let t = t
+            .trim()
+            .trim_end_matches(|c| c == ';' || c == '|')
+            .trim()
+            .to_string();
         items.push(Item { n, text: t });
     }
     Some(items)
@@ -467,7 +567,12 @@ fn parse_inner(render: &str, has_title: bool, strip_first: bool) -> Vec<Block> {
         grid_at.insert(g.first_line, g);
     }
     // desen ASCII: ≥3 linii consecutive cu +--, |
-    let is_art = |l: &str| l.contains("+--") || l.contains("--+") || (l.contains('|') && l.contains("  |")) || l.contains("+-----");
+    let is_art = |l: &str| {
+        l.contains("+--")
+            || l.contains("--+")
+            || (l.contains('|') && l.contains("  |"))
+            || l.contains("+-----")
+    };
     let mut i = 0;
     let mut first_text = strip_first;
     while i < lines.len() {
@@ -491,7 +596,18 @@ fn parse_inner(render: &str, has_title: bool, strip_first: bool) -> Vec<Block> {
         if is_art(line) {
             let mut j = i;
             let mut art = Vec::new();
-            while j < lines.len() && !skip[j] && (is_art(lines[j]) || lines[j].trim_start().starts_with('|') || lines[j].contains('+') || lines[j].trim().is_empty() == false && lines[j].chars().filter(|c| matches!(c, '|' | '+' | '-' | '/' | '\\')).count() >= 2) {
+            while j < lines.len()
+                && !skip[j]
+                && (is_art(lines[j])
+                    || lines[j].trim_start().starts_with('|')
+                    || lines[j].contains('+')
+                    || lines[j].trim().is_empty() == false
+                        && lines[j]
+                            .chars()
+                            .filter(|c| matches!(c, '|' | '+' | '-' | '/' | '\\'))
+                            .count()
+                            >= 2)
+            {
                 art.push(lines[j].to_string());
                 j += 1;
             }
@@ -549,14 +665,20 @@ fn merge_numbered(blocks: Vec<Block>) -> Vec<Block> {
     for b in blocks {
         if let Block::Note { label, text } = &b {
             if let Some(n) = label.parse::<usize>().ok().filter(|_| label.len() <= 3) {
-                let it = Item { n, text: text.clone() };
+                let it = Item {
+                    n,
+                    text: text.clone(),
+                };
                 if let Some(Block::Items { label: l, items }) = out.last_mut() {
                     if l.is_empty() {
                         items.push(it);
                         continue;
                     }
                 }
-                out.push(Block::Items { label: String::new(), items: vec![it] });
+                out.push(Block::Items {
+                    label: String::new(),
+                    items: vec![it],
+                });
                 continue;
             }
         }
@@ -567,7 +689,10 @@ fn merge_numbered(blocks: Vec<Block>) -> Vec<Block> {
         .map(|b| match b {
             Block::Items { label, items } if items.len() == 1 && label.is_empty() => {
                 let it = &items[0];
-                Block::Note { label: it.n.to_string(), text: it.text.clone() }
+                Block::Note {
+                    label: it.n.to_string(),
+                    text: it.text.clone(),
+                }
             }
             b => b,
         })
@@ -583,7 +708,11 @@ fn classify(line: &str, out: &mut Vec<Block>) {
     if line.contains(" — ") && !line.contains('|') {
         let segs: Vec<&str> = line.split(" — ").collect();
         // segmentele care nu au conținut propriu rămân lipite (ex. proză cu cezură)
-        if segs.len() <= 4 && segs.iter().all(|s| s.chars().count() <= 70 || s.contains(": ")) {
+        if segs.len() <= 4
+            && segs
+                .iter()
+                .all(|s| s.chars().count() <= 70 || s.contains(": "))
+        {
             for sg in segs {
                 if !sg.trim().is_empty() {
                     classify_seg(sg.trim(), out);
@@ -597,16 +726,27 @@ fn classify(line: &str, out: &mut Vec<Block>) {
 
 fn classify_seg(line: &str, out: &mut Vec<Block>) {
     let low = line.to_lowercase();
-    if let Some(r) = low.strip_prefix("la mutare:").or_else(|| low.strip_prefix("la rând:")) {
+    if let Some(r) = low
+        .strip_prefix("la mutare:")
+        .or_else(|| low.strip_prefix("la rând:"))
+    {
         let full = line[line.len() - r.len()..].trim().to_string();
         let (t, hint) = match full.split_once(" (") {
             Some((a, b)) => (a.trim().to_string(), Some(format!("({b}"))),
             None => (full.clone(), None),
         };
         let _ = &hint;
-        let who = if t.starts_with("J1") || t.contains("Jucătorul 1") || t.contains("Jucător 1") || t.starts_with("X") {
+        let who = if t.starts_with("J1")
+            || t.contains("Jucătorul 1")
+            || t.contains("Jucător 1")
+            || t.starts_with("X")
+        {
             Some(true)
-        } else if t.starts_with("J2") || t.contains("Jucătorul 2") || t.contains("Jucător 2") || t.starts_with("O") {
+        } else if t.starts_with("J2")
+            || t.contains("Jucătorul 2")
+            || t.contains("Jucător 2")
+            || t.starts_with("O")
+        {
             Some(false)
         } else {
             None
@@ -617,7 +757,10 @@ fn classify_seg(line: &str, out: &mut Vec<Block>) {
         }
         return;
     }
-    if low.starts_with("mutări:") || low.starts_with("mutare:") || low.starts_with("mutări posibile:") {
+    if low.starts_with("mutări:")
+        || low.starts_with("mutare:")
+        || low.starts_with("mutări posibile:")
+    {
         out.push(Block::Hint(line.to_string()));
         return;
     }
@@ -631,16 +774,35 @@ fn classify_seg(line: &str, out: &mut Vec<Block>) {
     }
     if label.is_empty() {
         let lw = line.to_lowercase();
-        for key in ["zar: ", "zarul: ", "zarul a dat ", "a dat ", "zar de început: "] {
+        for key in [
+            "zar: ",
+            "zarul: ",
+            "zarul a dat ",
+            "a dat ",
+            "zar de început: ",
+        ] {
             if let Some(ix) = lw.find(key) {
                 let tail = &line[ix + key.len()..];
-                if let Some(d) = tail.split_whitespace().next().and_then(|w| w.trim_matches(|c: char| !c.is_ascii_digit()).parse::<u8>().ok()) {
+                if let Some(d) = tail.split_whitespace().next().and_then(|w| {
+                    w.trim_matches(|c: char| !c.is_ascii_digit())
+                        .parse::<u8>()
+                        .ok()
+                }) {
                     if (1..=6).contains(&d) {
-                        out.push(Block::Dice { label: "Zar".into(), values: vec![d] });
+                        out.push(Block::Dice {
+                            label: "Zar".into(),
+                            values: vec![d],
+                        });
                         // restul liniei rămâne ca stare
-                        let head = line[..ix].trim().trim_end_matches(|c: char| c == '(' || c == '—' || c == ',').trim();
+                        let head = line[..ix]
+                            .trim()
+                            .trim_end_matches(|c: char| c == '(' || c == '—' || c == ',')
+                            .trim();
                         if !head.is_empty() {
-                            out.push(Block::Note { label: String::new(), text: head.to_string() });
+                            out.push(Block::Note {
+                                label: String::new(),
+                                text: head.to_string(),
+                            });
                         }
                         return;
                     }
@@ -652,12 +814,25 @@ fn classify_seg(line: &str, out: &mut Vec<Block>) {
     if let Some(ix) = line.find(" și ") {
         let l = &line[..ix];
         let r = &line[ix + 4..];
-        let a = l.split_whitespace().last().and_then(|w| w.parse::<u8>().ok());
-        let b = r.split_whitespace().next().and_then(|w| w.trim_matches(|c: char| !c.is_ascii_digit()).parse::<u8>().ok());
+        let a = l
+            .split_whitespace()
+            .last()
+            .and_then(|w| w.parse::<u8>().ok());
+        let b = r.split_whitespace().next().and_then(|w| {
+            w.trim_matches(|c: char| !c.is_ascii_digit())
+                .parse::<u8>()
+                .ok()
+        });
         if let (Some(a), Some(b)) = (a, b) {
             let lw = l.to_lowercase();
-            if (1..=6).contains(&a) && (1..=6).contains(&b) && (lw.contains("zar") || lw.contains("arunc")) {
-                out.push(Block::Dice { label: label.clone(), values: vec![a, b] });
+            if (1..=6).contains(&a)
+                && (1..=6).contains(&b)
+                && (lw.contains("zar") || lw.contains("arunc"))
+            {
+                out.push(Block::Dice {
+                    label: label.clone(),
+                    values: vec![a, b],
+                });
                 return;
             }
         }
@@ -665,7 +840,10 @@ fn classify_seg(line: &str, out: &mut Vec<Block>) {
     // șiruri de domino
     let toks: Vec<&str> = rest.split_whitespace().collect();
     if !toks.is_empty() && toks.len() <= 40 && toks.iter().all(|t| domino_tok(t).is_some()) {
-        out.push(Block::Dominoes { label, pairs: toks.iter().filter_map(|t| domino_tok(t)).collect() });
+        out.push(Block::Dominoes {
+            label,
+            pairs: toks.iter().filter_map(|t| domino_tok(t)).collect(),
+        });
         return;
     }
     // liste numerotate
@@ -674,12 +852,28 @@ fn classify_seg(line: &str, out: &mut Vec<Block>) {
         return;
     }
     // șir de jetoane scurte
-    if toks.len() >= 2 && toks.len() <= 40 && toks.iter().all(|t| is_tile_tok(t)) && !label.is_empty() {
-        out.push(Block::Tiles { label, toks: toks.iter().map(|s| s.to_string()).collect() });
+    if toks.len() >= 2
+        && toks.len() <= 40
+        && toks.iter().all(|t| is_tile_tok(t))
+        && !label.is_empty()
+    {
+        out.push(Block::Tiles {
+            label,
+            toks: toks.iter().map(|s| s.to_string()).collect(),
+        });
         return;
     }
-    if label.is_empty() && !line.contains('|') && !line.contains(';') && toks.len() >= 3 && toks.len() <= 40 && toks.iter().all(|t| is_tile_tok(t)) {
-        out.push(Block::Tiles { label: String::new(), toks: toks.iter().map(|s| s.to_string()).collect() });
+    if label.is_empty()
+        && !line.contains('|')
+        && !line.contains(';')
+        && toks.len() >= 3
+        && toks.len() <= 40
+        && toks.iter().all(|t| is_tile_tok(t))
+    {
+        out.push(Block::Tiles {
+            label: String::new(),
+            toks: toks.iter().map(|s| s.to_string()).collect(),
+        });
         return;
     }
     // statistici
@@ -689,10 +883,16 @@ fn classify_seg(line: &str, out: &mut Vec<Block>) {
     }
     // șir compact după etichetă (pistă)
     if !label.is_empty() && compact_ok(rest) {
-        out.push(Block::Strip { label, chars: rest.chars().collect() });
+        out.push(Block::Strip {
+            label,
+            chars: rest.chars().collect(),
+        });
         return;
     }
-    out.push(Block::Note { label, text: rest.to_string() });
+    out.push(Block::Note {
+        label,
+        text: rest.to_string(),
+    });
 }
 
 #[cfg(test)]
@@ -703,7 +903,16 @@ mod tests {
     fn grid_chess_like() {
         let r = "    a b c d\n 4  . . X .  4\n 3  . O . .  3\n 2  . . . .  2\n 1  . . . .  1\n    a b c d\nLa mutare: J1";
         let b = parse(r, false);
-        let g = b.iter().find_map(|b| if let Block::Grid(g) = b { Some(g) } else { None }).unwrap();
+        let g = b
+            .iter()
+            .find_map(|b| {
+                if let Block::Grid(g) = b {
+                    Some(g)
+                } else {
+                    None
+                }
+            })
+            .unwrap();
         assert_eq!(g.rows(), 4);
         assert_eq!(g.cols(), 4);
         assert_eq!(g.names[0][2], "c4");
@@ -715,13 +924,19 @@ mod tests {
         let r = "Joc — tura 1\nJ1 (Tribul): viață 20 | energie 1/1 | mână 5\nMâna ta (J1): 1) A (unitate cost 5, 6/5); 2) B (vrajă cost 2)";
         let b = parse(r, false);
         assert!(b.iter().any(|b| matches!(b, Block::Stats { .. })));
-        assert!(b.iter().any(|b| matches!(b, Block::Items { items, .. } if items.len() == 2)));
+        assert!(b
+            .iter()
+            .any(|b| matches!(b, Block::Items { items, .. } if items.len() == 2)));
     }
 
     #[test]
     fn dice_dom() {
         let b = parse("T\nZaruri: [2, 3, 5]\nMâna: 3-4 0-3", false);
-        assert!(b.iter().any(|b| matches!(b, Block::Dice { values, .. } if values.len() == 3)));
-        assert!(b.iter().any(|b| matches!(b, Block::Dominoes { pairs, .. } if pairs.len() == 2)));
+        assert!(b
+            .iter()
+            .any(|b| matches!(b, Block::Dice { values, .. } if values.len() == 3)));
+        assert!(b
+            .iter()
+            .any(|b| matches!(b, Block::Dominoes { pairs, .. } if pairs.len() == 2)));
     }
 }

@@ -24,4 +24,3 @@ pub const RACE_LEGEND: &str = "X/O =";
 pub const RACE_DICE: [&str; 2] = ["Zar:", "a aruncat"];
 /// Coridor: linia cu zidurile rămase.
 pub const CORRIDOR_WALLS: &str = "Ziduri";
-

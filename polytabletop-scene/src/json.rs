@@ -116,7 +116,9 @@ fn value(b: &[char], i: &mut usize, d: usize) -> bool {
         Some(c) if c.is_ascii_digit() || *c == '-' => {
             let s = *i;
             *i += 1;
-            while *i < b.len() && (b[*i].is_ascii_digit() || matches!(b[*i], '.' | 'e' | 'E' | '+' | '-')) {
+            while *i < b.len()
+                && (b[*i].is_ascii_digit() || matches!(b[*i], '.' | 'e' | 'E' | '+' | '-'))
+            {
                 *i += 1;
             }
             b[s..*i].iter().collect::<String>().parse::<f64>().is_ok()
