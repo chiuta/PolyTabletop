@@ -3,6 +3,7 @@
 use polytabletop_core::i18n::Lang;
 use polytabletop_core::{ai, GameObj, Outcome, Player};
 use polytabletop_games as pg;
+use polytabletop_scene as sc;
 use wasm_bindgen::prelude::*;
 
 fn lang_of(code: &str) -> Lang {
@@ -80,6 +81,14 @@ pub struct Match {
     mode: u8,
     seed: u64,
     step: u64,
+    id: String,
+    cat: &'static str,
+    /// ultima mutare jucată (evidențiată în scenă)
+    last: Option<String>,
+    /// jetoanele deja apăsate pentru mutarea în curs
+    pick: Vec<String>,
+    /// ultima scenă construită (pentru `scene_click`)
+    scene: Option<sc::Scene>,
 }
 
 #[wasm_bindgen]
@@ -99,6 +108,11 @@ impl Match {
             mode,
             seed: seed as u64,
             step: 0,
+            id: id.to_string(),
+            cat: p.category,
+            last: None,
+            pick: Vec::new(),
+            scene: None,
         })
     }
 
@@ -116,7 +130,11 @@ impl Match {
     /// Joacă o mutare scrisă de om. Întoarce textul canonic sau mesajul de eroare precedat de „!”.
     pub fn play(&mut self, mv: &str) -> String {
         match self.g.play(mv) {
-            Ok(t) => t,
+            Ok(t) => {
+                self.last = Some(t.clone());
+                self.pick.clear();
+                t
+            }
             Err(e) => format!("!{e}"),
         }
     }
@@ -142,9 +160,72 @@ impl Match {
         self.step += 1;
         let s = self.seed ^ self.step.wrapping_mul(0x9E37_79B9_7F4A_7C15);
         match self.g.ai_move(s) {
-            Some(m) => self.g.play(&m).unwrap_or_default(),
+            Some(m) => {
+                let t = self.g.play(&m).unwrap_or_default();
+                if !t.is_empty() {
+                    self.last = Some(t.clone());
+                }
+                self.pick.clear();
+                t
+            }
             None => String::new(),
         }
+    }
+
+    /// Scena 2D a stării curente, ca JSON (primitive + zone clicabile).
+    /// `width` = lățimea logică disponibilă (px CSS), `dark` = temă întunecată.
+    pub fn scene_json(&mut self, width: f32, dark: bool) -> String {
+        let legal = if self.ai_turn() || self.g.outcome().is_some() {
+            Vec::new()
+        } else {
+            self.g.legal_moves()
+        };
+        let render = self.g.render();
+        let mut inp = sc::Input::new(&self.id, &render, &legal);
+        inp.category = self.cat;
+        inp.last_move = self.last.as_deref();
+        inp.pick = &self.pick;
+        inp.dark = dark;
+        inp.width = width;
+        let s = sc::build(&inp);
+        let j = s.to_json();
+        self.scene = Some(s);
+        j
+    }
+
+    /// Click pe zona `idx` din ultima scenă. Întoarce JSON:
+    /// `{"a":"play","m":"…"}` (joacă mutarea), `{"a":"pick"}` (selecție parțială, cere scenă nouă),
+    /// `{"a":"choose","c":[…]}` (mai multe mutări posibile) sau `{"a":"reset"}`.
+    pub fn scene_click(&mut self, idx: u32) -> String {
+        use sc::compose::Click;
+        let Some(s) = &self.scene else {
+            return "{\"a\":\"reset\"}".into();
+        };
+        let tok = s.hits.get(idx as usize).map(|h| h.tok.clone()).unwrap_or_default();
+        match s.click(&self.pick, idx as usize) {
+            Click::Play(m) => {
+                self.pick.clear();
+                format!("{{\"a\":\"play\",\"m\":{}}}", json_str(&m))
+            }
+            Click::Choose(c) => {
+                self.pick.push(tok);
+                let v: Vec<String> = c.iter().map(|m| json_str(m)).collect();
+                format!("{{\"a\":\"choose\",\"c\":[{}]}}", v.join(","))
+            }
+            Click::Pending { sel, .. } => {
+                self.pick = sel;
+                "{\"a\":\"pick\"}".into()
+            }
+            Click::Reset => {
+                self.pick.clear();
+                "{\"a\":\"reset\"}".into()
+            }
+        }
+    }
+
+    /// Anulează selecția parțială.
+    pub fn scene_reset(&mut self) {
+        self.pick.clear();
     }
 
     /// 1 sau 2 = jucătorul la mutare.
