@@ -316,7 +316,7 @@ fn coridor(cv: &mut Cv, b: &Board) {
     for &(x, y) in &v {
         let cx = g.ox + (x as f32 + 1.0) * pitch;
         let cy = g.oy + (8.0 - y as f32) * pitch;
-        wall(cv, cx - t / 2.0, cy - 2.0 * pitch + gp * 0.2, t, 2.0 * pitch - gp * 0.4, wall_col);
+        wall(cv, cx - t / 2.0, cy - pitch + gp * 0.2, t, 2.0 * pitch - gp * 0.4, wall_col);
     }
     // pioni
     for c in b.cells.iter().filter(|c| c.col % 2 == 0 && c.row % 2 == 0 && (c.ch == 'X' || c.ch == 'O')) {
