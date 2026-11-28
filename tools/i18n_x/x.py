@@ -75,7 +75,7 @@ def build(lang):
             p=[x.strip() for x in l.strip().split(' ||| ')]
             if len(p)==3: full[p[0]]=(p[1],p[2])
     rows=[];old={}
-    fn=D+f'titles_X_{lang}.tsv'
+    fn=outf(lang)
     if os.path.exists(fn):  # keep existing rows (titles, earlier rules); only games completed now are replaced
         for l in open(fn,encoding='utf8'):
             p=l.rstrip('\n').split('\t')
