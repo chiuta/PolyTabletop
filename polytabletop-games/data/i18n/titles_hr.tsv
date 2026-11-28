@@ -1,0 +1,1202 @@
+# hr: titluri localizate pentru toate cele 1200 de jocuri (id<TAB>lang<TAB>titlu<TAB>reguli).
+# Regulile rămase goale revin automat la română (fallback din i18n.rs) până la traducere.
+chess	hr	Šah	
+draughts	hr	Dama (8×8)	
+reversi	hr	Reversi	
+connect4	hr	Četiri u nizu	
+gomoku	hr	Gomoku (15×15)	
+hex	hr	Hex (11×11)	
+amazoane	hr	Amazonke (10×10)	
+linii	hr	Linije akcije (8×8)	
+nim	hr	Nim s hrpama	
+morris	hr	Mlin	
+mancala	hr	Mankala (Kalah)	
+go	hr	Go (9×9)	
+xiangqi	hr	Xiangqi (kineski šah)	
+shogi	hr	Shogi (japanski šah)	
+dara	hr	Dara (Nigerija)	
+morabaraba	hr	Morabaraba (Južna Afrika)	
+sungka	hr	Sungka (Filipini)	
+makruk	hr	Makruk (tajlandski šah)	
+janggi	hr	Janggi (korejski šah)	
+popa	hr	Crni Petar (Popa prostul)	
+pescuit	hr	Ribolov (Go Fish)	
+treizeci1	hr	Trideset i jedan (31)	
+casino	hr	Kasino (hvatanje)	
+zarpoker	hr	Poker s kockama	
+septica	hr	Septica	
+macao	hr	Makao	
+domino	hr	Domine (dvostruka šestica)	
+backgammon	hr	Backgammon (tavla)	
+ludo	hr	Čovječe, ne ljuti se (Ludo)	
+snakes	hr	Zmije i ljestve	
+barbut	hr	Barbut (pojednostavljeni dvoboj)	
+66	hr	Šezdeset i šest (Santase)	
+blackjack	hr	Blackjack (21)	
+rummy	hr	Remi (Rummy, 13 karata)	
+poker	hr	Poker (Texas hold'em, jedan na jedan)	
+tcg	hr	Kolekcionarske karte (Pepeljasta zemlja)	
+miniaturi	hr	Heksagonalne minijature (Pepeljasti prijevoj)	
+mahjong	hr	Mahjong (Hong Kong, 2 igrača)	
+hanafuda	hr	Hanafuda (Koi-Koi)	
+hwatu	hr	Hwatu (Go-Stop)	
+karuta	hr	Karuta (recitiranje protiv UI-ja, poslovice)	
+doudizhu	hr	Dou dizhu (2 igrača)	
+paigow	hr	Pai Gow (kineske domine)	
+teenpatti	hr	Teen Patti (jedan na jedan)	
+ganjifa	hr	Ganjifa (igra štihova)	
+yut	hr	Yut (Yunnori)	
+sugoroku	hr	Sugoroku (utrka po poljima)	
+chaupar	hr	Chaupar (školjke, 2 igrača)	
+culori	hr	Boje (slaganje obojenih karata)	
+mosii	hr	Posjedi (trgovina nekretninama s kockama)	
+magistrale	hr	Magistrale (rute s kartama vagona)	
+conac	hr	Misterij u dvorcu (dedukcija)	
+insula	hr	Otok (kolonizacija resursima)	
+mozaic	hr	Mozaik (pločice s cestama, tvrđavama, samostanima)	
+litere	hr	Slova (riječi na ploči)	
+faianta	hr	Keramika (izvorna varijanta)	
+bresla	hr	Ceh (izvorna varijanta)	
+cristale	hr	Kristali (izvorna varijanta)	
+curieri	hr	Kuriri (izvorna varijanta)	
+fitil	hr	Fitilj (izvorna varijanta)	
+bufet	hr	Švedski stol (izvorna varijanta)	
+expeditii	hr	Ekspedicije	
+artificii	hr	Vatromet (suradnička igra, UI partner)	
+orasel	hr	Gradić (izvorna varijanta)	
+capcana	hr	Zamka (izvorna varijanta)	
+congkak	hr	Congkak (Malezija)	
+pallanguzhi	hr	Pallanguzhi (Tamil Nadu)	
+ayo	hr	Ayo (Ayoayo, Joruba)	
+battleship	hr	Potapanje brodova (10×10)	
+mastermind	hr	Razbijač šifre (sa zamjenom uloga)	
+memory	hr	Parovi (igra pamćenja)	
+bingo	hr	Bingo (75 kuglica)	
+loteria	hr	Lotería (slike)	
+pachisi	hr	Pachisi (utrka sa školjkama)	
+carrom	hr	Carrom (diskretno, bez fizike)	
+arhipelag	hr	Arhipelag u plamenu (osvajanje s kockama)	
+roata	hr	Kolo sudbine (životni put)	
+zaruri5	hr	Pet kockica (13 kategorija)	
+placute	hr	Pločice (skupovi i nizovi)	
+turnul	hr	Klimavi toranj (toranj od blokova)	
+cunoastere	hr	Pehar znanja (pitanja, 6 isječaka)	
+ceata	hr	Polje magle (skrivene figure, 10×10)	
+umbra	hr	Sjena grada (potjera s kartama)	
+zidurile	hr	Pomični zidovi (labirint s kliznim pločicama)	
+prajituri	hr	Put kolačića (utrka boja)	
+portret	hr	Tajanstveni portret (pogodi lik)	
+briscola	hr	Briscola (Italija)	
+scopa	hr	Scopa (Italija)	
+durak	hr	Durak (Rusija)	
+belote	hr	Belote (Francuska, 2 igrača)	
+skat	hr	Skat (2 igrača)	
+tarot	hr	Francuski tarot (78 karata, 2 igrača)	
+cribbage	hr	Cribbage	
+euchre	hr	Euchre (2 igrača)	
+inimi	hr	Srca (izbjegavanje bodova, 2 igrača)	
+pica	hr	Pik (licitacija s pikom kao adutom, 2 igrača)	
+prinde	hr	Catch (točna licitacija, 2 igrača)	
+whist	hr	Whist (2 igrača)	
+tarneeb	hr	Tarneeb (2 igrača)	
+baloot	hr	Baloot (2 igrača)	
+tablanet	hr	Tablanet	
+truco	hr	Truco (Argentina)	
+trix	hr	Trix (2 igrača)	
+bridge	hr	Duplicirani bridž (2 igrača)	
+canasta	hr	Canasta (2 igrača, jedna ruka)	
+nave	hr	Eskadrile Rifta (tajni manevri)	
+patrula	hr	Patrola (okršaj malih timova)	
+reactii	hr	Zapovijedi i reakcije (okršaj s reakcijama)	
+ordine	hr	Bojni red (pješaštvo, kockice zapovijedi)	
+gridiron	hr	Gridiron (fantastični sport na poteze)	
+focare	hr	Izbijanja (suradnička igra, bolesti na karti, UI partner)	
+strajile	hr	Čuvari Zelene šume (suradnička obrana, karte moći)	
+farul	hr	Svjetionik duhova (suradnička dedukcija s vizualnim tragovima)	
+cenusii	hr	Siva noć (suradnički opstanak na mreži)	
+cripta	hr	Kripta zvona (taktička avantura s kartama akcije)	
+lupii	hr	Vukovi iz Hârtopa (skrivene uloge, stol = botovi)	
+santinela	hr	Čuvari svjetionika (timske misije, skrivene uloge)	
+consiliul	hr	Vijeće trgovaca (izbori i zakoni, skrivene uloge)	
+valea	hr	Suha dolina (vestern dvoboj, skrivene uloge)	
+hruba	hr	Lutalice po tamnici (čudovišta i blago, stol = botovi)	
+apus	hr	Carstva u sumraku (osvajanje s narodima u opadanju)	
+fulger	hr	Munja (zajednički simbol, simulirani mjerač vremena)	
+roade	hr	Jesenja žetva (povrće i razmjene, stol = botovi)	
+tcg_evo	hr	Kolekcionarske karte: evolucija i energija (Stvorenja polja)	
+tcg_zone	hr	Kolekcionarske karte: čudovišta u zonama i zamke (Granice magle)	
+tcg_lant	hr	Kolekcionarske karte: pitch, lanac i oprema (Čelični lanci)	
+tcg_cerneala	hr	Kolekcionarske karte: tinta, zadaci i izazovi (Priče u tinti)	
+spionii	hr	Špijuni riječi (mreža 5×5)	
+povestitor	hr	Pripovjedač (karte-simboli, 2 igrača)	
+gura	hr	Seoske tračerice (dopuni rečenicu)	
+treicai	hr	Tri puta (reci, glumi, nacrtaj)	
+oprite	hr	Zabranjene riječi (opiši bez zabranjenih riječi)	
+schita	hr	Skica (simbolični crtež)	
+dictionar	hr	Živi rječnik (objasni u žurbi)	
+impostor	hr	Varalica u mreži (4 mjesta)	
+cuvantunic	hr	Jedna riječ (tragovi koji se poništavaju)	
+mosia	hr	Imanje (uloge, plantaže i zgrade)	
+gospodaria	hr	Gospodarstvo (postavljanje radnika i farma)	
+cetatuia	hr	Mala tvrđava (radnici na cesti zgrada, dvorac)	
+taramuri	hr	Kraljevstva (preoblikovanje terena i staze rituala)	
+furnale	hr	Peći (mreža veza i industrija)	
+reverdire	hr	Ozelenjavanje (izvorna varijanta)	
+salina	hr	Solana (izvorna varijanta)	
+catun	hr	Zaselak (izvorna varijanta)	
+solzi	hr	Ljuske (izvorna varijanta)	
+poieni	hr	Čistine (izvorna varijanta)	
+epoci	hr	Doba (izvorna varijanta)	
+tinuturi	hr	Zemlje (izvorna varijanta)	
+rezervatia	hr	Rezervat (izvorna varijanta)	
+hotar	hr	Granica (izvorna varijanta)	
+codru	hr	Neukroćena šuma (asimetrični rat, izvorna varijanta)	
+sideral	hr	Zvjezdana kruna (kompaktni 4X, izvorna varijanta)	
+ceasornic	hr	Sat iz Doline magle (dedukcija s pripovjedačem, stol = roboti)	
+coroana	hr	Put prema kruni (avantura na prstenovima, čovjek protiv robota)	
+coridor	hr	Hodnik (utrka pješaka sa zidovima)	
+drum	hr	Kameni put (5×5, stogovi)	
+tripierd	hr	Tri-gubi (heksagonalno)	
+konane	hr	Konane (havajska dama)	
+fanorona	hr	Fanorona (Madagaskar)	
+tigri	hr	Tigrovi i koze (Nepal)	
+surakarta	hr	Surakarta (Java)	
+hasami	hr	Hasami Shogi (Japan)	
+puncte	hr	Točkice i kućice (5×5)	
+strapungere	hr	Probijanje (8×8)	
+izolare	hr	Izolacija (7×7)	
+rotire	hr	Pet s rotacijom (6×6)	
+coloane	hr	Stupovi (dama u tornjevima)	
+bile	hr	Kuglice na heksagonima (5 po strani)	
+patru	hr	Četiri atributa (zadana figura)	
+cupe	hr	Ugniježđene čaše (4×4)	
+poliedre	hr	Poliedri (duo, 14×14)	
+impletitura	hr	Isprepletanje (ravnoteža na prostirci s obojenim krugovima)	
+cursa_probelor	hr	Staza izazova (obiteljska igra s mini-izazovima, 2–4 igrača)	
+itinerar	hr	Veliki itinerar (turistička društvena igra)	
+turnul_zorilor	hr	Toranj slomljenih zora (suradnička avantura, herojska fantastika)	
+arhiva_abisala	hr	Bezdani arhiv (suradnička avantura, kozmički užas istražitelja)	
+ruinele_cartografilor	hr	Ruševine kartografa (suradnička avantura, ekspedicija u džungli)	
+noapte_de_catifea	hr	Baršunasta noć (suradnička avantura, urbana fantastika s vampirima)	
+padurea_sticlei	hr	Šuma staklenih očiju (suradnička avantura, mračna bajkovita fantastika)	
+neon_si_rune	hr	Neon i rune (suradnička avantura, urbani cyber s magijom)	
+targul_ciumat	hr	Sajam kuge (suradnička avantura, surova fantastika)	
+insula_celor_doua_luni	hr	Otok dvaju mjeseca (suradnička avantura, klasična fantastika)	
+hotii_din_ceata	hr	Lopovi u magli (suradnička avantura, pljačka u gradu s maglom)	
+crucea_de_cenusa	hr	Križ od pepela (suradnička avantura, mračna apokalipsa)	
+strada_de_otel	hr	Čelična ulica (suradnička avantura, cyberpunk iz susjedstva)	
+tinutul_furtunilor	hr	Zemlja živih oluja (suradnička avantura, šarena fantastika)	
+epava_din_inelul_sapte	hr	Olupina Prstena sedam (suradnička avantura, svemirska opera)	
+fiordul_gheatii_negre	hr	Fjord crnog leda (suradnička avantura, nordijska fantastika)	
+mlastina_strigoilor	hr	Močvara strigoja (suradnička avantura, lov na čudovišta)	
+satul_lanternelor	hr	Selo ugašenih fenjera (suradnička avantura, seoski horor s duhovima)	
+oware	hr	Oware (Gana)	
+bao	hr	Bao (Bao la Kiswahili)	
+seega	hr	Seega	
+yote	hr	Yote	
+hus	hr	Hus (Namibija)	
+tab	hr	Tâb (Egipat)	
+senet	hr	Senet	
+whot	hr	Whot (nigerijske karte)	
+chkobba	hr	Chkobba (Tunis)	
+ronda	hr	Ronda (Maroko / Španjolska)	
+shologuti	hr	Sholo Guti (Šesnaest vojnika)	
+aadupuli	hr	Aadu Puli Attam (Janjci i tigrovi)	
+mangala	hr	Mangala (turska mankala)	
+dama	hr	Dama (turska dama)	
+okey	hr	Okey (2 igrača)	
+riichi	hr	Riichi Mahjong (2 igrača)	
+sicbo	hr	Sic Bo	
+ashtachamma	hr	Ashta Chamma	
+daifugo	hr	Daifugo (Daihinmin)	
+tienlen	hr	Tiến lên	
+bigtwo	hr	Big Two (Pusoy dos)	
+tongits	hr	Tong-its	
+pasur	hr	Pasur	
+hokm	hr	Hokm	
+pisti	hr	Piști	
+courtpiece	hr	Court Piece (Rang, Mendikot)	
+callbreak	hr	Call Break	
+pinochle	hr	Pinochle	
+gin_rummy	hr	Gin Rummy	
+crazy_eights	hr	Ludi osmaci (Crazy Eights)	
+pitch	hr	Pitch (Setback)	
+bid_whist	hr	Bid Whist (2 igrača)	
+all_fours	hr	All Fours	
+conquian	hr	Conquian	
+chicken_foot	hr	Chicken Foot (domine)	
+bunco	hr	Šest ciljeva (kockice)	
+farkle	hr	Deset tisuća bodova (kockice)	
+liars_dice	hr	Lažljivčeve kockice	
+crokinole	hr	Crokinole	
+chinchon	hr	Chinchón (španjolski remi)	
+burako	hr	Burako (Buraco)	
+escoba	hr	Escoba (Escoba de 15)	
+cuarenta	hr	Cuarenta (Ekvador)	
+generala	hr	Generala (kockice)	
+parques	hr	Parqués (Kolumbija)	
+fivehundred	hr	Five Hundred (500, dva igrača)	
+pontoon	hr	Pontoon	
+twoup	hr	Two-up (Australija)	
+ancora	hr	Sidro i kruna	
+mutorere	hr	Mū tōrere (Novi Zeland)	
+tictactoe	hr	Križić-kružić (Tic-tac-toe)	
+ur	hr	Kraljevska igra iz Ura	
+crazyhouse	hr	Crazyhouse	
+omweso	hr	Omweso	
+twixt	hr	TwixT	
+halma	hr	Halma	
+mahjong_hk	hr	Hong Kong Mahjong (minimalno 3 fana)	
+fia	hr	Fia s Knuffom	
+tiengow	hr	Tien Gow (Nebo i devet)	
+aceydeucey	hr	Acey-deucey	
+barbilliards	hr	Bar biljar (Bar billiards)	
+tabula	hr	Tabula	
+petitschevaux	hr	Mali konji (Petits chevaux)	
+coganh	hr	Cờ gánh	
+petteia	hr	Petteia	
+morra	hr	Morra	
+sanma	hr	Sanma (riichi s troje igrača, prilagodba za dvoje)	
+flipcup	hr	Flip Cup	
+madgab	hr	Mad Gab	
+pubquiz	hr	Pub kviz	
+oldmaid	hr	Stara usidjelica (Old Maid)	
+mus	hr	Mus	
+bezique	hr	Bézique	
+twentynine	hr	Dvadeset i devet (29)	
+tute	hr	Tute	
+sotron	hr	Školica (Hopscotch)	
+duckduckgoose	hr	Duck Duck Goose	
+statuile	hr	Kipovi	
+conkers	hr	Conkers	
+craps	hr	Craps	
+mexico	hr	Meksiko (Mäxchen)	
+schocken	hr	Schocken	
+passedix	hr	Passe-dix	
+dicebaseball	hr	Bejzbol s kockicama	
+dropdead	hr	Drop Dead	
+dame10	hr	Međunarodna dama (10×10)	
+toguz	hr	Toguz Kumalak (Kazahstan)	
+sittuyin	hr	Sittuyin (burmanski šah)	
+gebeta	hr	Gebeta (Etiopija)	
+sprouts	hr	Sprouts (Conway–Paterson)	
+pegsol	hr	Peg Solitaire (dvoboj)	
+shuffleboard	hr	Stolni shuffleboard	
+yatzy	hr	Yatzy (Skandinavija)	
+ceelo	hr	Cee-lo (ulične kockice)	
+oversevens	hr	Iznad i ispod sedam	
+skunk	hr	Skunk	
+hazard	hr	Hazard (preteča crapsa)	
+howzat	hr	Kriket s kockicama (Howzat!)	
+dreidel	hr	Dreidel	
+parimpar	hr	Parno ili neparno	
+mehen	hr	Mehen (stari Egipat)	
+cinci_pietricele	hr	Pet kamenčića (Jacks)	
+jocuri_ata	hr	Igre s koncem (mačja kolijevka)	
+skittles	hr	Stolne čunjeve (Table Skittles)	
+doppelkopf	hr	Doppelkopf (2 igrača)	
+tarock	hr	Tarock (2 igrača)	
+sevens	hr	Sedmice (Fan Tan)	
+skitgubbe	hr	Skitgubbe	
+ombre	hr	Ombre (L'Hombre)	
+domino9	hr	Kubanske domine (dvostruka devetka)	
+narde	hr	Kratke nardi	
+dog	hr	Dog (kartaška utrka)	
+toc	hr	Toc (kartaška utrka)	
+trictrac	hr	Trictrac (pojednostavljen)	
+tangram	hr	Tangram (dvoboj na mreži)	
+zipzapzop	hr	Zip Zap Zop	
+wouldyourather	hr	Što bi radije	
+chinesewhispers	hr	Gluhi telefon	
+namethattune	hr	Pogodi melodiju	
+babaoarba	hr	Slijepi miš	
+capturetheflag	hr	Zauzmi zastavu	
+shut_box	hr	Zatvori kutiju	
+chuck	hr	Chuck-a-luck	
+bar_dice	hr	Bar Dice	
+cosmic	hr	Kozmičke kockice (prema Cosmic Wimpout)	
+tombola	hr	Tombola (Italija)	
+pachinko	hr	Pachinko (Japan)	
+fan_tan	hr	Fan-Tan (Kina)	
+hanoi	hr	Hanojski tornjevi	
+pingpong	hr	Stolni tenis (ping-pong)	
+hounds	hr	Psi i šakali (58 rupa)	
+ataxx	hr	Ataxx (7×7)	
+shatranj	hr	Shatranj (Perzija)	
+shashki	hr	Ruska dama (Shashki)	
+o_an_quan	hr	Ô ăn quan (Vijetnam)	
+hypergammon	hr	Hypergammon	
+jacquet	hr	Jacquet (Francuska)	
+moultezim	hr	Moultezim (Grčka / Turska)	
+chu_shogi	hr	Chu Shogi (12×12)	
+chowka_bara	hr	Chowka Bara	
+uckers	hr	Uckers	
+mau_mau	hr	Mau-Mau	
+muggins	hr	Muggins (All Fives)	
+schafkopf	hr	Schafkopf (2 igrača)	
+preferans	hr	Preferans (2 igrača)	
+ulti	hr	Ulti (2 igrača)	
+brag	hr	Three Card Brag	
+crossword	hr	Križaljka	
+perquackey	hr	Perquackey	
+ligretto	hr	Ligretto	
+truth_dare	hr	Istina ili izazov	
+sticla	hr	Vrtnja boce	
+sardines	hr	Srdele	
+scaune_muzicale	hr	Glazbene stolice	
+mikado	hr	Mikado (Pick-up Sticks)	
+kick_can	hr	Kick the Can	
+mingea	hr	Graničar (Dodgeball)	
+kalah	hr	Kalah	
+foxgeese	hr	Lisica i guske	
+alquerque	hr	Alquerque	
+jungle	hr	Džungla (Dou Shou Qi)	
+chaturanga	hr	Chaturanga (Indija)	
+camelot	hr	Camelot	
+fotbalmasa	hr	Stolni nogomet na poteze	
+tiddlywinks	hr	Tiddlywinks (na poteze)	
+joc15	hr	Igra 15 (utrka)	
+sudoku	hr	Sudoku dvoboj	
+biliard	hr	Francuski biljar (karambol)	
+tavli	hr	Tavli (Portes, Plakoto, Fevga)	
+gulbara	hr	Gul bara (Perzijski zaljev)	
+chinchirorin	hr	Chinchirorin (kockice u zdjeli)	
+shipcrew	hr	Brod, kapetan i posada	
+beetle	hr	Beetle	
+kismet	hr	Kismet (obojene kockice)	
+deadmansdice	hr	Kockice mrtvaca	
+snap	hr	Snap	
+simon	hr	Simon kaže	
+settemezzo	hr	Sette e mezzo (sedam i pol)	
+baccarat	hr	Baccarat (Punto Banco)	
+hangman	hr	Vješala	
+douazeci	hr	Dvadeset pitanja	
+ispy	hr	Vidim, vidim (I Spy)	
+comori	hr	Potraga za blagom	
+mima	hr	Pantomima (Charades)	
+crima	hr	Ubojica namigivanjem (Wink Murder)	
+sheepshead	hr	Sheepshead	
+tysiac	hr	Tysiac (Tisuću)	
+mariash	hr	Marias (češki)	
+texas42	hr	Texas 42	
+pit	hr	Pit	
+mahjong_am	hr	Američki mahjong	
+damas	hr	Brazilska dama (Damas)	
+renju	hr	Renju	
+tablut	hr	Tablut	
+lasca	hr	Lasca	
+ruleta	hr	Ruleta	
+marbles	hr	Kuglice (parno ili neparno)	
+mahjong_tw	hr	Tajvanski mahjong	
+matador	hr	Matador (domine)	
+bagatelle	hr	Bagatelle	
+salta	hr	Salta	
+chaturaji	hr	Chaturaji	
+sjoelen	hr	Sjoelen	
+nonogram	hr	Nonogram (Picross) dvoboj	
+snooker	hr	Snooker	
+scattergories	hr	Scattergories	
+nhie	hr	Ja još nikad (Never Have I Ever)	
+spoons	hr	Žlice (Spoons)	
+parcel	hr	Pakiranje koje putuje (Pass the Parcel)	
+klondike	hr	Solitaire (Klondike) dvoboj	
+jass	hr	Jass (Schieber)	
+manille	hr	Manille	
+klaverjas	hr	Klaverjas	
+sueca	hr	Sueca	
+coarda	hr	Skakanje užeta	
+capra	hr	Preskoči magarca (Leapfrog)	
+kim	hr	Kimova igra	
+slapjack	hr	Slapjack	
+chohan	hr	Cho-han	
+balut	hr	Balut	
+tali	hr	Zglobne kosti (Tali)	
+crag	hr	Crag	
+bobing	hr	Bo Bing (Pua Tiong Chiu)	
+rps	hr	Kamen, škare, papir	
+latrunculi	hr	Latrunculi	
+hnefatafl	hr	Hnefatafl	
+brandubh	hr	Brandubh	
+pente	hr	Pente	
+havannah	hr	Havannah	
+chinese_checkers	hr	Kineska dama (Sternhalma)	
+goose	hr	Igra guske	
+keno	hr	Keno	
+sichuan_mahjong	hr	Sichuanski mahjong	
+long_nard	hr	Duge nardi (Narde)	
+shove_ha_penny	hr	Shove ha'penny	
+rithmomachia	hr	Rithmomachia	
+pong_hau_kiki	hr	Pong hau k'i	
+patolli	hr	Patolli	
+duodecim_scripta	hr	Duodecim scripta	
+jigsaw	hr	Slagalica (puzzle)	
+guobiao	hr	Kineski službeni mahjong (Guobiao)	
+boggle	hr	Boggle	
+kings	hr	Kraljevi (Ring of Fire)	
+celebrity	hr	Slavne osobe (Fishbowl)	
+pin_the_tail	hr	Prikvači rep magarcu	
+war	hr	Rat	
+tressette	hr	Tressette	
+piquet	hr	Piquet	
+batak	hr	Batak	
+yaniv	hr	Yaniv	
+ascunselea	hr	Skrivača	
+de_a_prinselea	hr	Lovica (Tag)	
+elasticul	hr	Kineski konop	
+oina	hr	Oină	
+loto_imagini	hr	Slikovni loto	
+bau_cua	hr	Bầu cua cá cọp	
+yacht	hr	Yacht	
+chicago	hr	Chicago (kockice)	
+zara	hr	Zara (igra)	
+daldos	hr	Daldøs	
+ambuteiaj	hr	Gužva (dvoboj kliznih auta na ploči 6x6)	
+banchiza	hr	Santa leda (pingvini skupljaju ribu na heksagonalnom ledu)	
+balans	hr	Ravnoteža kamenja (utezi na gredi)	
+pietre_puzzle	hr	Mozaični dijelovi (slagalica oblika za dvoje)	
+firul	hr	Nit svjetla (pločice putova na ploči 6x6)	
+genial	hr	Pametni mozaik (heksagonalna domina sa šest boja)	
+pelerin	hr	Hodočasnički put (putovanje sa stajalištima na stazi)	
+morcovi	hr	Utrka mrkvi (utrka s resursom energije)	
+rapide	hr	Brzaci (kanui jure prema slapu)	
+vapor	hr	Riječni parobrod (utrka s brzinom i ugljenom)	
+lumina	hr	Svjetlo šume (stabla bacaju sjene na heksagonalnoj ploči)	
+zgarie_nori	hr	Visoka četvrt (većine nebodera)	
+turnuri_piatra	hr	Kamene kule (vitezovi se penju na rastuće dvorce)	
+templele	hr	Hramovi džungle (istraživanje i hramovi na mreži 5x5)	
+caravana	hr	Karavana začina (trgovina robom za dva trgovca)	
+poteca	hr	Kameni put (pet obojenih uzlaznih staza)	
+evadare	hr	Bijeg iz tamnice (gusari bježe kroz tunel)	
+cetate_intrigi	hr	Spletke u citadeli (biranje uloga i gradnja četvrti)	
+menajerie	hr	Zoološki vrt (kola sa životinjama i obori)	
+tinut_zane	hr	Zemlja vila (putovanje s kartama prijevoza)	
+postalioni	hr	Poštanske kočije (gradnja dostavnih ruta)	
+cazanul	hr	Začarani kotao (riskiraj-ili-stani s vrećicama sastojaka)	
+santier	hr	Radionice piramide (kamenje na brodovima do pet gradilišta)	
+marele_bazar	hr	Veliki bazar (trgovci na mreži lokacija)	
+curierii_vraji	hr	Vještičji kuriri (karte uloga hrabrih ili kukavica)	
+vamesul	hr	Carinik na vratima (blefiranje s trgovčevom torbom)	
+agenti	hr	Šutljivi agenti (agenti na ulici s tajnim vrijednostima)	
+tablou	hr	Skrivena skica (tragovi iz slike)	
+detectiv	hr	Grad detektiva (praćenje osumnjičenih na karti)	
+tinuturi_negociate	hr	Pregovorene zemlje (moja cijena, tvoj izbor)	
+peisaj	hr	Mirni krajolik (heksagonalne pločice s rubovima terena)	
+cariera	hr	Karijera iz snova (formula uspjeha i kockica)	
+salariu	hr	Dan plaće (proračunska utrka kroz tri mjeseca)	
+plapuma	hr	Popluna (krpice, vrijeme i gumbi)	
+pisici	hr	Mačke na brodu (poliomine mačaka spakirane na brod)	
+triunghiuri	hr	Numerirani trokuti (trokutasta domina)	
+banane	hr	Riječne banane (utrka riječi iz vlastitih slova)	
+turnuri_litere	hr	Kule slova (križaljke sa složenim slovima)	
+lanturi	hr	Lanci hotela (spajanja i dionice na maloj ploči)	
+bambuzeria	hr	Bambusov vrt (vrtlar, panda i bambusovi ciljevi)	
+colturi	hr	Kutovi (poliomino dvoboj, 10×10)	
+sah960	hr	Šah s izmiješanim početkom (bez rokade)	
+impingere	hr	Kvadratno guranje (7×7)	
+roiul	hr	Roj (pločice insekata)	
+terase	hr	Terase (gradnja 5×5)	
+cartimut	hr	Potezi kartama (5×5)	
+sferturi	hr	Kvadranti (rotacija 6×6)	
+inele	hr	Prstenovi i oznake (heks)	
+sase	hr	Šest u nizu (13×13)	
+morpiuri9	hr	Križić-kružić s devet ploča (9×9)	
+drumul_stivelor	hr	Put stogova (5×5)	
+margine	hr	S ruba (heks s 37 polja)	
+izvoare	hr	Izvori (povezani stogovi 7×7)	
+trei_tipuri	hr	Tri vrste (stogovi 6×6)	
+bilinele	hr	Kuglice i prstenovi (heks s 37 prstenova)	
+animale	hr	Životinje (mini-šah 3×4)	
+iepuri	hr	Zečevi i slon (8×8)	
+asalt	hr	Juriš (pješaci 7×7)	
+dar4	hr	Poklonjena figura (4×4)	
+piramida	hr	Piramida (kuglice na 4 razine)	
+cuburi	hr	Klizne kocke (5×5)	
+culori_pas	hr	Lanac boja (tornjevi 8×8)	
+hochei_masa	hr	Stolni hokej (na poteze)	
+trenuri	hr	Vlakovi domina (2 igrača)	
+marmure	hr	Kuglice (utrka sa prečacem)	
+blocaje	hr	Blokatori (utrka s blokovima)	
+zbor	hr	Let (utrka sa skokovima)	
+perechi_duel	hr	Parovi u piramidi (dvoboj)	
+discuri	hr	Diskovi (nogomet na poteze)	
+armonia	hr	Sklad cvijeća (7×7)	
+cai_de_curse	hr	Konjska utrka (staza od 40 polja)	
+cub2	hr	Kocka 2×2: dvoboj	
+flipper_duel	hr	Flipper (dvoboj bodova)	
+scuze	hr	Oprosti (kartaška utrka)	
+forme6	hr	Oblici i boje (pločice)	
+palate	hr	Palače (grad od kovanica)	
+sir5	hr	Niz od pet (karte i žetoni)	
+kilometri	hr	Kilometri (kartaška utrka)	
+camile	hr	Devina utrka (klađenje)	
+tren_jaf	hr	Pljačka vlaka (programi)	
+vorbe_scurte	hr	Opis u tri riječi	
+semne_icoane	hr	Jezik ikona	
+grunturi	hr	Odabrano mrmljanje	
+gesturi_mute	hr	Tihi mim	
+trei_runde	hr	Iste karte, tri kruga	
+schite_rapide	hr	Žurne skice	
+crima_din_port	hr	Istraga zločina u luci	
+primarul_si_lupul	hr	Gradonačelnik i vuk	
+intrusul_tacut	hr	Tihi uljez	
+bentita	hr	Zagonetka s trakom na čelu	
+povesti_negre	hr	Mračni slučajevi	
+indicii_cascada	hr	Slap tragova	
+zece_usi	hr	Deset vrata	
+valul_ideilor	hr	Val ideja	
+categoria_indrazneata	hr	Smjela kategorija	
+totem_grabit	hr	Užurbani totem	
+palmuta_pe_cuvant	hr	Pljesak na riječ	
+duel_categorii	hr	Dvoboj kategorija	
+duelul_argumentelor	hr	Dvoboj argumenata	
+legenda_potrivita	hr	Pravi natpis	
+banda_nebuna	hr	Ludi strip	
+favoritul_judecatorului	hr	Sudčev miljenik	
+ganduri_impartasite	hr	Zajedničke misli	
+obiect_fulger	hr	Munjeviti predmet	
+fitilul_cuvintelor	hr	Fitilj riječi	
+pariu_pe_cifre	hr	Klađenje na brojeve	
+provocari_trasnite	hr	Otkačeni izazovi	
+provocarea_mintii	hr	Izazov za um	
+zaruri_povestit	hr	Kockice za pripovijedanje	
+definitii_false	hr	Lažne definicije	
+ciocnirea_literelor	hr	Sudar slova	
+nuanta_ghicita	hr	Odgovarajuća nijansa	
+camere_fitil	hr	Dvije sobe, jedan fitilj	
+aruncari_cupe	hr	Bacanje čaše	
+duel_gloante	hr	Dvoboj sa skrivenim mecima	
+vama_bacsis	hr	Carina s mitom	
+gandaci_blufati	hr	Blefirani kukci	
+bal_masti	hr	Bal zamijenjenih maski	
+reguli_schimbatoare	hr	Pravila koja se stalno mijenjaju	
+palat_intrigi	hr	Dvorske spletke	
+plapuma_cal	hr	Popluna od krpica (slagalica s pločicama)	
+poteci_munte	hr	Planinske staze (slagalica s pločicama)	
+poiana_ursului	hr	Medvjeđa livada (slagalica s pločicama)	
+strada_case	hr	Ulica novih kuća (slagalica s pločicama)	
+exploratori	hr	Istraživači hramova (slagalica s pločicama)	
+orasul_comun	hr	Zajednički grad (slagalica s pločicama)	
+atlas_pierdut	hr	Izgubljeni atlas (slagalica s pločicama)	
+parc_dino	hr	Park dinosaura (slagalica s pločicama)	
+asezari_noi	hr	Nova naselja (slagalica s pločicama)	
+curtea_reginei	hr	Kraljičin dvor (slagalica s pločicama)	
+sat_mic	hr	Malo selo (slagalica s pločicama)	
+turnul_cifrelor	hr	Toranj brojeva (slagalica s pločicama)	
+pavilion_vesel	hr	Veseli paviljon (slagalica s pločicama)	
+oras_straturi	hr	Grad u slojevima (slagalica s pločicama)	
+padurea_spiridusilor	hr	Šuma vilenjaka (slagalica s pločicama)	
+pictura_manastire	hr	Freska samostana (slagalica s pločicama)	
+vanatorii_campie	hr	Lovci ravnice (slagalica s pločicama)	
+gradina_corali	hr	Koraljni vrt (slagalica s pločicama)	
+duel_giuvaeruri	hr	Dvoboj dragulja (motor resursa)	
+atelier_mecanisme	hr	Radionica naprava (motor resursa)	
+caravana_aromelor	hr	Karavana aroma (motor resursa)	
+golemii_atelier	hr	Golemi iz radionice (motor resursa)	
+lampioane_lac	hr	Lampioni na jezeru (motor resursa)	
+rivalii_colonizarii	hr	Suparnici naselja (motor resursa)	
+ferma_animalelor	hr	Životinjska farma (motor resursa)	
+linii_urbane	hr	Gradske linije (željezničke rute)	
+cai_continentale	hr	Kontinentalne željeznice (željezničke rute)	
+peloton	hr	Peloton (kartaške utrke)	
+cursa_motoare	hr	Utrka motora (kartaške utrke)	
+fronturi_mari	hr	Velike bojišnice (rat na karti)	
+tratat_fragil	hr	Krhki ugovor (rat na karti)	
+darurile_serii	hr	Darovi večeri (dvoboj sa skrivenim kartama)	
+insule_punti	hr	Otoci mostova (mostovi među otocima)	
+pasari_sarma	hr	Ptice na žici (skupljanje boja)	
+carti_cascada	hr	Slap karata (kartaška utrka)	
+debarcader	hr	Sretni dok (luka riskiraj-ili-stani)	
+reteaua_luminii	hr	Svjetlosna mreža (ekonomija elektroenergetske mreže)	
+poteca_turmelor	hr	Staza stada (put stoke)	
+planete_verzi	hr	Zeleni planeti (terraformiranje)	
+targul_marii	hr	Morski sajam (pomorska trgovina)	
+insule_zeii	hr	Otoci bogova (osvajanje arhipelaga)	
+lant_dominatie	hr	Lanac dominacije (vrste na prstenu zemalja)	
+elefanti_alpi	hr	Slonovi preko Alpa (asimetričan pohod na glavni grad)	
+reteaua_umbrelor	hr	Mreža sjena (kontrola čvorova s čvorištem i zrakama)	
+pacea_caravane	hr	Mir karavane (lojalnosti kupljene zlatom)	
+epoca_coloniilor	hr	Doba kolonija (istraživanje i naseljavanje otoka)	
+imperii_lupta	hr	Sukob carstava (pukovnije na karti 4x4)	
+senior_cetati	hr	Gospodar utvrda (vitezovi i tvrđave)	
+castel_rasarit	hr	Istočni dvorac (juriš na glavni grad)	
+campia_cetei	hr	Ravnica magle (dva tabora, jedan dvorac)	
+marea_disputa	hr	Veliki spor (sljedbenici i ključne točke)	
+cetati_ascensiune	hr	Gradovi u usponu (kolonije na mreži)	
+carari_civilizatie	hr	Staze napretka (plemena preko otoka)	
+calatoria_oracolului	hr	Proročićevo putovanje (darovi, ceste i obraćenja)	
+forum_imperial	hr	Carski forum (rondel akcija)	
+manastirea_harnica	hr	Zaposleni samostan (lanci proizvodnje)	
+cartierele_catedralei	hr	Katedralne četvrti (održavanje i utjecaj)	
+tesatura_epocilor	hr	Tkanina doba (napredak kroz pet era)	
+cronica_natiunilor	hr	Kronika naroda (karte napretka i hrana)	
+esente_arcane	hr	Arkanske esencije (artefakti i transmutacije)	
+orasul_fabricilor	hr	Tvornički grad (industrija i roba)	
+companii_coasta	hr	Obalne kompanije (trgovački rondel)	
+schimb_stelar	hr	Zvjezdana burza (trgovina među civilizacijama)	
+magnificul_mecena	hr	Veličanstveni pokrovitelj (karte pokroviteljstva)	
+paradox_temporal	hr	Paradoks vremena (rondel s održavanjem)	
+portul_reconstruit	hr	Obnovljena luka (zgrade i brodovi)	
+soarele_licitat	hr	Dražba sunca (dražbe paketa)	
+mecenatul_mesterilor	hr	Pokroviteljstvo majstora (dražbe raznolikosti)	
+palatul_majoritati	hr	Palača većina (dražbe za regije)	
+castelul_capricios	hr	Hirovit dvorac (graditelj određuje cijene)	
+duelul_cartilor	hr	Kartaški dvoboj (špil koji raste)	
+pestera_monstrilor	hr	Špilja čudovišta (selo, svjetlo i tama)	
+cvartet_istet	hr	Pametni kvartet (četiri vrste izazova)	
+potrivirea_cuvintelor	hr	Par riječi (sudac sa skrivenim ukusima)	
+telefon_desenat	hr	Telefon skica (djelomične skice i mamci)	
+trei_runde5	hr	Riječi u tri kruga (iste karte, oskudniji tragovi)	
+cadranul_ascuns	hr	Skriveni brojčanik (jedna ljestvica, različite percepcije)	
+cod_indicii	hr	Kod tragova (tajne poruke i presretanje)	
+noaptea_lupilor	hr	Noć vukova (skrivene uloge u jednoj noći)	
+misterul_locatiei	hr	Misterij lokacije (tko ne zna gdje smo?)	
+negustori_port	hr	Lučki trgovci	
+podgoria	hr	Vinogradarsko imanje	
+roata_zilelor	hr	Kotač dana	
+vanatorii_mamut	hr	Lovci na mamute	
+pestera_livezilor	hr	Špilja voćnjaka	
+ospatul_fiordului	hr	Gozba u fjordu	
+corabii_nord	hr	Dugi brodovi prema sjeveru	
+mesterii_catedralei	hr	Graditelji katedrale	
+cavalerii_hotarului	hr	Granični vitezovi	
+drumul_matasii	hr	Svilena karavana	
+orasul_piramidelor	hr	Grad piramida	
+cupolele_abisului	hr	Kupole bezdana	
+barajele	hr	Suparnici brane	
+expeditia_ruinelor	hr	Ekspedicija u ruševine	
+cetatea_mirodeniilor	hr	Tvrđava začina	
+colonii_stelare	hr	Zvjezdane kolonije	
+treptele_civilizatiei	hr	Koraci civilizacije	
+asezarile_imperiului	hr	Naselja carstva	
+portul_vechi	hr	Stara luka	
+targul_mestesugarilor	hr	Sajam obrtnika	
+castele_pe_rau	hr	Dvorci na rijeci	
+tara_dintre_fluvii	hr	Zemlja među rijekama	
+tara_faraonilor	hr	Zemlja faraona	
+imperii_stelare	hr	Zvjezdana carstva	
+marsul_umbrelor	hr	Marš sjena	
+linia_frontului	hr	Linija fronte	
+cronicile_popoarelor	hr	Kronike naroda	
+cortina_influentei	hr	Zavjesa utjecaja	
+marile_puteri	hr	Velike sile	
+calea_ferata_preriei	hr	Prerijska pruga	
+fabrici_si_canale	hr	Mlinovi i kanali	
+liga_orasului	hr	Savez gradova	
+navigatorii	hr	Oceanski piloti	
+cap_de_pod	hr	Okršaj na obali	
+legiuni_si_falange	hr	Legije i falange	
+flotele_cosmice	hr	Kozmičke flote	
+drumul_comorii	hr	Staza blaga	
+hoinarii_pesterii	hr	Špiljski lutalice	
+lantul_bufetelor	hr	Lanac restorana	
+frontiera_stelara	hr	Zvjezdana granica	
+epoci_sub_lupa	hr	Doba pod lupom (trek: ruševine)	
+faclia_din_hornuri	hr	Baklja u dimnjacima (trek: špilja)	
+cununa_veacurilor	hr	Kruna doba (dvoboj: grad)	
+genezele_prafului	hr	Postanak prašine (trek: pustinja)	
+luna_in_cioburi	hr	Slomljeni mjesec (dvoboj: noć)	
+tinutul_zimtat	hr	Nazubljena zemlja (dvoboj: planina)	
+cenusa_neuronilor	hr	Pepeo neurona (trek: pepeo)	
+turneul_celor_trei	hr	Turnir trojice (dvoboj: grad)	
+zmeul_de_cremene	hr	Zmaj od kremena (dvoboj: špilja)	
+umbre_pe_lande	hr	Sjene nad močvarama (trek: magla)	
+somnorosii_din_vale	hr	Usnuli iz doline (dvoboj: noć)	
+prinsi_intre_ceruri	hr	Zarobljeni između nebesa (trek: hram)	
+sabatul_de_pe_deal	hr	Sabat na brdu (dvoboj: šuma)	
+vizuina_cu_comori	hr	Jazbina blaga (trek: špilja)	
+cimitirul_de_papusi	hr	Groblje lutaka (dvoboj: grobnice)	
+umbre_cu_lame	hr	Sjene s oštricama (dvoboj: noć)	
+calatorii_cu_ceai	hr	Putnici s čajem (trek: ravnica)	
+pustiul_mutantilor	hr	Pustoš mutanata (trek: pustinja)	
+ucenicii_de_otel	hr	Šegrti čelika (dvoboj: željezo)	
+turnul_razvratitilor	hr	Toranj buntovnika (trek: toranj)	
+coborarea_fara_lumina	hr	Silazak bez svjetla (trek: rudnik)	
+stele_fara_catastif	hr	Zvijezde bez knjige (trek: zvijezde)	
+zarul_taios	hr	Oštra kocka (dvoboj: željezo)	
+sania_cu_clopote	hr	Saonice sa zvončićima (trek: led)	
+urme_in_ceata_adanca	hr	Tragovi u gustoj magli (trek: magla)	
+corbul_de_furtuna	hr	Gavran oluje (dvoboj: vjetar)	
+pastorii_viei	hr	Pastiri loze (dvoboj: selo)	
+seniorul_hatisurilor	hr	Gospodar šikare (trek: šuma)	
+otel_si_soapte	hr	Čelik i šaptanje (dvoboj: toranj)	
+bocetul_vapaii	hr	Tužaljka plamena (dvoboj: pepeo)	
+mana_stanga_cu_pumnal	hr	Lijeva ruka s bodežom (dvoboj: grad)	
+movila_de_piatra	hr	Brdo kamenih gomila (trek: planina)	
+hornul_cu_masinarii	hr	Dimnjak strojeva (trek: grad)	
+povesti_din_han	hr	Priče iz gostionice (dvoboj: selo)	
+agentia_tacuta	hr	Tiha agencija (trek: noć)	
+epoca_cenusie	hr	Sivo doba (dvoboj: ruševine)	
+orizont_de_astrolabe	hr	Obzor astrolaba (trek: zvijezde)	
+faptura_din_fag	hr	Stvorenje bukve (trek: šuma)	
+regimente_pe_cimpie	hr	Pukovnije na ravnici (bitka: ravnica)	
+tancuri_in_lan	hr	Tenkovi u kukuruzu (bitka: selo)	
+veacul_regimentelor	hr	Doba pukovnija (bitka: most)	
+trupe_sub_trei_sori	hr	Vojska pod tri sunca (bitka: zvijezde)	
+bande_in_hrube	hr	Bande u podrumu (bitka: grad)	
+zidul_de_scuturi	hr	Zid od štitova (bitka: ravnica)	
+straja_pe_culme	hr	Straža na grebenu (bitka: planina)	
+fratii_dezbinati	hr	Podijeljena braća (bitka: tvrđava)	
+insula_scufundata	hr	Potonuli otok	
+furtuna_de_nisip	hr	Pješčana oluja	
+focare_si_leacuri	hr	Izbijanja i lijekovi	
+ceasul_apocalipsei	hr	Sat propasti	
+soarecii_din_castel	hr	Miševi iz tvrđave	
+monstrii_din_sat	hr	Seoska čudovišta	
+labirint_fara_cuvinte	hr	Labirint bez riječi	
+naufragiati_pe_insula	hr	Brodolomci na otoku	
+focul_in_bloc	hr	Požar u zgradi	
+asediul_turnului	hr	Opsada tornja	
+jaf_in_zgarie_nori	hr	Pljačka nebodera	
+aparatorii_orasului	hr	Branitelji grada	
+vrajitorii_din_ruine	hr	Čarobnjaci ruševina	
+gardienii_multiversului	hr	Čuvari multiverzuma	
+drumul_prin_mlastini	hr	Put kroz močvaru	
+anchetatori_in_ceata	hr	Istražitelji u magli	
+lamele_in_pivnita	hr	Oštrice u podrumu	
+ger_peste_avanpost	hr	Mraz nad ispostavom	
+conacul_cu_ghicitori	hr	Kuća zagonetki	
+camera_cu_cifru	hr	Soba šifri	
+evadare_cu_cartele	hr	Bijeg kartama	
+dosarul_cu_trei_fire	hr	Slučaj triju niti	
+scene_din_patru_anotimpuri	hr	Prizori četiriju godišnjih doba	
+sincron_numerelor	hr	Brojevi u skladu	
+cabina_dubla	hr	Dvostruka kabina	
+expeditia_levatelor	hr	Ekspedicija trikova	
+tema_in_doi	hr	Tema za dvoje	
+transee_tacute	hr	Tihi rovovi	
+sala_de_comanda_stelara	hr	Zapovjedna soba zvijezda	
+lupii_din_ceata	hr	Vukovi magle	
+vampirii_din_ceata	hr	Vampiri magle	
+axa_inventiilor	hr	Vremenska crta izuma	
+modelaj_in_tacere	hr	Tiho kiparenje	
+pictorul_pretins	hr	Lažni slikar	
+placinta_in_obraz	hr	Torta u lice	
+minciuna_savoroasa	hr	Ukusna laž	
+sala_cu_mini_jocuri	hr	Dvorana mini-igara	
+cina_cu_suspecti	hr	Večera s osumnjičenima	
+rebus_in_cadre	hr	Rebus u kadrovima	
+ritualul_adancului	hr	Ritual dubine	
+sigiliul_batran	hr	Pečat starijih	
+ceata_tenebrelor	hr	Mračna ratna družina	
+galeria_prabusita	hr	Urušena galerija	
+ceasul_templului	hr	Sat hrama	
+scrisori_amestecate	hr	Izmiješana slova	
+urcus_coboras	hr	Penji se i spuštaj	
+paleta_evadarii	hr	Paleta bijega	
+ancheta_nocturna	hr	Noćna istraga	
+tunelul_blocat	hr	Blokirani tunel	
+cripta_eroilor	hr	Kripta heroja	
+pachetul_aventurierilor	hr	Špil pustolova	
+orasul_asediat	hr	Opkoljeni grad	
+fisuri_temporale	hr	Pukotine vremena	
+camera_cu_ghicitori	hr	Soba zagonetki	
+zborul_bufnitelor	hr	Let sova	
+ogrul_pe_urme	hr	Ogar na stazi	
+cetele_pustiei	hr	Bande pustoši	
+tinutul_ceturilor	hr	Zemlja magli	
+garnizoana_cuibului	hr	Posada gnijezda	
+calatoria_cetei	hr	Putovanje družine	
+vanatorii_de_umbre	hr	Lovci na sjene	
+focar_zero	hr	Izbijanje nula	
+calea_cavalerului	hr	Vitezov put	
+hotarul_cazut	hr	Pala granica	
+padurea_juramintelor	hr	Šuma zakletvi	
+atu_si_perechi	hr	Aduti i parovi	
+randurile_cu_boi	hr	Nizovi volova	
+mana_sigura	hr	Čvrsta ruka	
+hipopotamii_lacomi	hr	Pohlepni nilski konji	
+pioni_prinsi	hr	Zarobljeni klinovi	
+cursa_cascavalului	hr	Utrka za sirom	
+bilele_in_tub	hr	Kuglice u cijevi	
+livada_cu_cirese	hr	Trešnjik	
+gheata_subtire	hr	Tanki led	
+avionul_hapsan	hr	Pohlepni avion	
+livada_si_corbul	hr	Voćnjak i gavran	
+gainile_pe_cerc	hr	Kokoši u krugu	
+clopotelul_fructelor	hr	Voćni zvonac	
+trezirea_reginelor	hr	Buđenje kraljica	
+gheata_alunecoasa	hr	Mače na ledu	
+turnul_rinocerului	hr	Neboder od kartona	
+turnul_fermei	hr	Toranj životinja	
+oua_din_cuib	hr	Jaja iz gnijezda	
+vulpea_dibace	hr	Lukava lisica	
+plansa_cu_poze	hr	Slikovna karta	
+memoria_luminilor	hr	Pamćenje svjetala	
+catarul_incarcat	hr	Natovareni magarac	
+butoiasul_corsar	hr	Gusarova bačva	
+piesa_la_timp	hr	Zagonetka pješčanog sata	
+iepuras_galop	hr	Zeko i rupe	
+balansul_cerdacului	hr	Ravnoteža na trijemu	
+gandacelul_adunat	hr	Kukac od dijelova	
+camara_adormita	hr	Pospana soba	
+piratii_din_golf	hr	Gusari zaljeva	
+cetatea_si_drumul	hr	Put do dvorca	
+insula_dragonilor	hr	Otok mladih zmajeva	
+copii_contra_stafiilor	hr	Djeca brane kolibu	
+labirint_nevazut	hr	Labirint s nevidljivim zidovima	
+fantoma_de_pe_turn	hr	Duh na tornju	
+trepte_soaptelor	hr	Stube šapata	
+stafia_din_castel	hr	Sablast dvorca	
+soricei_pe_branza	hr	Miševi na siru	
+stafii_comoara	hr	Duhovi i blago	
+viermi_in_mar	hr	Crv u jabuci	
+fantoma_fugara	hr	Odbjegli duh	
+paianjen_pe_fir	hr	Pauk na niti	
+satul_din_piatra	hr	Selo od kamena i drva	
+zaruri_grabite	hr	Žurne kockice	
+pietre_sclipitoare	hr	Svjetlucavo kamenje	
+corabii_din_vale	hr	Brodovi doline	
+piramida_bolovani	hr	Piramida od gromada	
+fantoma_blanda	hr	Nježni duh	
+chei_si_usi	hr	Ključevi i vrata	
+tort_pe_tort	hr	Slojevita torta	
+insula_cu_furtuni	hr	Otok oluja	
+parcul_perechilor	hr	Park parova	
+purcei_cursa_mare	hr	Velika utrka praščića	
+bolizi_oval	hr	Trkači na ovalu	
+pirat_cernit	hr	Čađavi gusar	
+tapul_sprinten	hr	Hitri jarac	
+balaur_dinti	hr	Zmaj mliječnih zubi	
+corsari_larg	hr	Gusari na moru	
+parame_largate	hr	Odvezana užad	
+caiace_nord	hr	Sjeverni kajaci	
+cursa_testoase	hr	Utrka kornjača	
+gandaci_mascati	hr	Maskirane bube	
+soricei_cascaval	hr	Miševi i sir	
+vanatori_imagini	hr	Lovci na slike	
+ricosetul_bilelor	hr	Odbijene kuglice	
+catapulta_nucilor	hr	Katapult za orahe	
+furnici_zburdalnice	hr	Živahni mravi	
+fluturi_prinsi	hr	Leptiri za hvatanje	
+leul_frizerie	hr	Lav kod brijača	
+vinovat_tainuit	hr	Skriveni krivac	
+prieteni_la_ghicit	hr	Prijatelji pogađaju	
+dinti_crocodil	hr	Krokodilovi zubi	
+arbori_poiana	hr	Drveće čistine	
+porcusorul_lacom	hr	Pohlepno prase	
+hoti_fructe	hr	Kradljivci voća	
+jetoane_cerc	hr	Žetoni u krugu	
+catarare_coloane	hr	Uspon stupom	
+viermisori_gratar	hr	Crvi na roštilju	
+randuri_colorate	hr	Obojeni redovi	
+trei_randuri_zar	hr	Tri reda kockica	
+ager_zaruri	hr	Oštar s kockicama	
+dublu_istet	hr	Dvostruko pametan	
+istet_la_cub	hr	Pametan na kub	
+monstrii_orasului	hr	Gradska čudovišta	
+duel_prerie	hr	Prerijski dvoboj	
+eroi_arena	hr	Heroji arene	
+fauri_zaruri	hr	Kovači kockica	
+cariere_zaruri	hr	Kamenolomi kockica	
+maestri_zar	hr	Majstori kocke	
+sfetnici_cetate	hr	Savjetnici citadele	
+zaruri_cosmice	hr	Kozmičke kockice	
+zaruri_asezari	hr	Kockice naselja	
+satul_stafiilor	hr	Selo sablasti	
+paznicii_padurii	hr	Čuvari šume	
+scutierii_pasului	hr	Štitonoše prijevoja	
+alarma_nava	hr	Alarm na brodu	
+automate_contra_roiului	hr	Automati protiv roja	
+temnita_clepsidrei	hr	Tamnica pješčanog sata	
+campionii_urbei	hr	Gradski prvaci	
+academia_vrajilor	hr	Akademija čarolija	
+apararea_planetei	hr	Obrana planeta	
+bastionul_cenusiu	hr	Pepeljasti bedem	
+umbre_peste_cetate	hr	Sjene nad citadelom	
+calea_flacarii	hr	Put plamena	
+temnita_unui_pachet	hr	Tamnica u špilu	
+hoinarii_cu_zaruri	hr	Kockasti lutalice	
+eroi_cu_fise	hr	Heroji s lista	
+tinutul_cetelor	hr	Zemlja bandi	
+jucariile_curajoase	hr	Hrabre igračke	
+conacul_infectat	hr	Zaraženi dvorac	
+ultima_supravietuitoare	hr	Posljednji preživjeli	
+cripta_corbilor	hr	Kripta gavranova	
+continentul_necunoscut	hr	Nepoznati kontinent	
+zeii_adormiti	hr	Usnuli bogovi	
+apele_uitate	hr	Zaboravljena mora	
+cantecul_hoinar	hr	Pjesma lutalice	
+orasul_cu_ceata	hr	Grad magle	
+detectivii_magiei	hr	Čarobni detektivi	
+vasul_pustiit	hr	Razoreni brod	
+iarna_taberei	hr	Zimski logor	
+neamul_pietrei	hr	Klan kamena	
+insula_apelor_urcate	hr	Otok rastućih voda	
+nava_fara_capitan	hr	Brod bez kapetana	
+ultimele_animale	hr	Posljednje životinje	
+zorii_climei	hr	Zora klime	
+calea_ascunsa	hr	Skriveni put	
+focare_dupa_catastrofa	hr	Izbijanja nakon pada	
+furtuna_interzisa	hr	Zabranjena oluja	
+conacul_tradarii	hr	Dvorac izdaje	
+flota_infiltrata	hr	Infiltrirana flota	
+complotul_din_umbra	hr	Zavjera iz sjene	
+farfurii_zburatoare	hr	Leteći tanjuri	
+verde_galben_rosu	hr	Zeleno, žuto, crveno	
+pofta_zarurilor	hr	Glad kockica	
+purcei_pe_masa	hr	Svinje na stolu	
+zarul_nebuniei	hr	Kocka ludila	
+peritorii_coroanei	hr	Prosci krune	
+cifra_cea_mare	hr	Veliki broj	
+zece_la_fel	hr	Deset istih	
+vartej_de_zaruri	hr	Vrtlog kockica	
+petale_si_spini	hr	Latice i trnje	
+zaruri_in_duel	hr	Kockice u dvoboju	
+zar_peste_masa	hr	Kocka preko stola	
+coridorul_incercarilor	hr	Hodnik iskušenja	
+bancnote_si_zaruri	hr	Novčanice i kockice	
+satul_de_la_rascruce	hr	Selo na raskrižju	
+soarta_e_aruncata	hr	Kocka je bačena	
+bazarul_persan	hr	Perzijski bazar	
+cetatea_breslelor	hr	Grad cehova	
+santierul_orbital	hr	Orbitalno brodogradilište	
+schite_de_constructie	hr	Građevinske skice	
+tinta_fixata	hr	Fiksna meta	
+popoarele_si_epocile	hr	Narodi i epohe	
+baza_stelara	hr	Zvjezdana ispostava	
+orasul_in_crestere	hr	Grad u rastu	
+infirmeria_de_noapte	hr	Noćna ambulanta	
+descalecatorii	hr	Iskrcavanje doseljenika	
+colorat_si_barat	hr	Boja i križ	
+harta_cu_cifre	hr	Karta brojeva	
+vitraliul_zarurilor	hr	Vitraj od kockica	
+drumuri_si_sine	hr	Ceste i tračnice	
+eroul_din_zaruri	hr	Junak kockica	
+regele_metropolei	hr	Kralj metropole	
+ere_si_monumente	hr	Doba i spomenici	
+echipa_de_aventurieri	hr	Družina pustolova	
+oastea_de_zaruri	hr	Vojska kockica	
+leacul_molimei	hr	Lijek za kugu	
+scufundarea_adanca	hr	Duboki zaron	
+cursa_cuburilor	hr	Utrka kocaka	
+fitilul_aprins	hr	Zapaljeni fitilj	
+curierii_stelelor	hr	Zvjezdani kuriri	
+fisa_fara_clase	hr	List bez klasa	
+runa_si_lama	hr	Runa i oštrica	
+saga_in_graba	hr	Žurna saga	
+aspectul_destinului	hr	Aspekt sudbine	
+pustiul_cenusiu	hr	Pepeljasta pustoš	
+hrube_cu_comori	hr	Jazbine blaga	
+pivnita_strabuna	hr	Pradjedovski podrum	
+palnia_mortilor	hr	Lijevak mrtvih	
+nava_fara_raspuns	hr	Tihi brod	
+faclia_stinsa	hr	Ugašena baklja	
+mutantii_zonei	hr	Mutanti zone	
+ceremonia_sabiei	hr	Ceremonija mača	
+paradoxul_trezit	hr	Probuđeni paradoks	
+furia_haitei	hr	Bijes čopora	
+ordinul_luminii	hr	Red svjetla	
+pragul_dificultatii	hr	Prag težine	
+ruinele_eonilor	hr	Ruševine eona	
+vara_masinilor	hr	Ljeto strojeva	
+padurea_coruptiei	hr	Šuma pokvarenosti	
+iluzia_cenusie	hr	Siva iluzija	
+tinutul_uitat	hr	Zaboravljena zemlja	
+cargoul_din_abis	hr	Teret iz bezdana	
+carti_si_gloante	hr	Karte i meci	
+trepte_de_destin	hr	Koraci sudbine	
+clona_credincioasa	hr	Vjerni klon	
+planul_scapat	hr	Plan koji je skrenuo	
+jurament_si_obstacol	hr	Zakletva i prepreka	
+galerii_cu_dubluri	hr	Galerije udvojenih	
+cavaler_si_magician	hr	Vitez i mađioničar	
+tabele_fara_sfarsit	hr	Beskrajni stolovi	
+puncte_nu_clase	hr	Bodovi, a ne klase	
+lupta_cu_pelerine	hr	Sukob s ogrtačima	
+tabara_regelui	hr	Kraljev logor	
+spadasinii_marilor	hr	Mačevaoci mora	
+aurul_solar	hr	Sunčevo zlato	
+echipajul_exploratorilor	hr	Posada istraživača	
+inchizitorul_umbrei	hr	Inkvizitor sjene	
+contrabandistii_cetii	hr	Krijumčari magle	
+legiunea_in_retragere	hr	Legija u povlačenju	
+inimi_din_umbra	hr	Srca u sjeni	
+tineri_cu_pelerine	hr	Mladi junaci s ogrtačima	
+biciclete_si_taine	hr	Bicikli i tajne	
+juramant_de_otel	hr	Čelična zakletva	
+lumina_care_scade	hr	Svjetlo koje blijedi	
+turnul_clatinat	hr	Toranj koji se ljulja	
+eroi_pe_acoperis	hr	Junaci na krovovima	
+razboinici_de_fiord	hr	Ratne družine fjorda	
+osti_pe_o_fila	hr	Vojske na jednom listu	
+bande_in_ruine	hr	Bande u ruševinama	
+masinarii_de_abur	hr	Parni uređaji	
+strigoi_de_targ	hr	Duhovi sajmišta	
+giganti_de_otel	hr	Čelični divovi	
+salve_si_baionete	hr	Plotuni i bajunete	
+arena_pietrelor	hr	Arena kamenja	
+chemarea_hoardelor	hr	Zov horde	
+escadre_in_nebuloasa	hr	Eskadrile u maglici	
+blindate_pe_sosea	hr	Oklop na autocesti	
+patrule_in_lan	hr	Patrole u pšeničnom polju	
+vrajitori_in_ger	hr	Čarobnjaci na mrazu	
+bolizi_de_pustiu	hr	Trkači pustoši	
+legiuni_si_cohorte	hr	Legije i kohorte	
+falange_si_calarime	hr	Falanga i konjica	
+gardieni_si_corsari	hr	Čuvari i gusari	
+carosate_de_fier	hr	Željezne bojne kočije	
+titani_de_ceata	hr	Titani magle	
+nave_in_deriva	hr	Brodovi na odrifu	
+balada_vitejilor	hr	Balada o hrabrima	
+echipaj_de_epava	hr	Posada olupine	
+armate_de_buzunar	hr	Džepne vojske	
+roata_puterilor	hr	Kotač moći	
+escadrile_de_hartie	hr	Papirnate eskadrile	
+mersatori_si_pusasi	hr	Hodači i strijelci	
+aterizare_peste_oras	hr	Iskrcavanje nad gradom	
+case_si_ierni	hr	Kuće i zime	
+osti_de_hotar	hr	Granične horde	
+pusasi_pe_planeta_rosie	hr	Strijelci na crvenom planetu	
+coridorul_ruinat	hr	Srušeni hodnik	
+ringul_cu_bila	hr	Prsten lopte	
+domni_si_arcasi	hr	Gospodari i strijelci	
+basm_cu_balauri	hr	Zmajeva priča	
+avioane_in_amurg	hr	Zrakoplovi u sumraku	
+torpiloare_in_noapte	hr	Torpedni čamci noću	
+corabii_cu_tunuri	hr	Brodovi s topovima	
+panze_si_ghiulele	hr	Jedra i topovske kugle	
+pe_valuri_de_otel	hr	Na valovima čelika	
+flote_cu_aburi	hr	Parne flote	
+flote_in_inel	hr	Flote u prstenu	
+fregate_in_vid	hr	Fregate u praznini	
+scuturi_si_raze	hr	Štitovi i zrake	
+orbita_in_flacari	hr	Orbita u plamenu	
+nave_de_expeditie	hr	Ekspedicijski brodovi	
+ulita_neagra	hr	Crna uličica	
+mingea_de_piele	hr	Kožna lopta	
+regate_de_cenusa	hr	Kraljevstva pepela	
+fiare_si_vrajitori	hr	Zvijeri i čarobnjaci	
+cadranul_ostasului	hr	Vojnikov brojčanik	
+trupe_de_plumb	hr	Olovne čete	
+hrube_si_comori	hr	Jazbine i blago	
+inaltimi_cu_eroi	hr	Junaci na visinama	
+lame_si_ghiare	hr	Oštrice i kandže	
+strajeri_de_umbra	hr	Čuvari sumraka	
+padure_cu_muschete	hr	Šume mušketa	
+catuse_si_baionete	hr	Patrone i bajunete	
+armata_de_cimpie	hr	Vojska ravnice	
+sulite_si_archebuze	hr	Koplja i arkebuze	
+patrula_linia_rosie	hr	Patrola crvene linije	
+pistoale_in_praf	hr	Pištolji u prašini	
+carti_prafuite	hr	Prašnjave karte	
+aventurieri_de_foileton	hr	Pustolovi u nastavcima	
+clanuri_de_orhidee	hr	Klanovi orhideja	
+spada_fara_stapan	hr	Mač bez gospodara	
+legamant_de_piatra	hr	Kamena zakletva	
+armuri_de_abur	hr	Parni oklop	
+zbor_de_lancii	hr	Let kopalja	
+douasprezece_elemente	hr	Dvanaest elemenata	
+oastea_cea_mare	hr	Velika vojska	
+mestesugul_razboiului	hr	Umijeće rata	
+ordine_pe_caroiaj	hr	Zapovijedi na mreži	
+cavaleri_si_pavaze	hr	Vitezovi i štitovi	
+maresali_de_fier	hr	Željezni maršali	
+salve_pe_front	hr	Plotuni na fronti	
+foc_si_pulbere	hr	Vatra i barut	
+pasi_de_otel	hr	Čelični koraci	
+escadrila_cerului_rosu	hr	Eskadrila crvenog neba	
+lupta_in_nori	hr	Zračna borba u oblacima	
+echipajul_ratacit	hr	Izgubljena posada	
+planeta_cu_spini	hr	Planet trnja	
+zeii_de_lut	hr	Glineni bogovi	
+asalt_pe_statia_veche	hr	Juriš na staru postaju	
+culoare_de_otel	hr	Čelični hodnici	
+pirati_de_hartie	hr	Papirnati gusari	
+evolutia_circuitelor	hr	Evolucija sklopa	
+energia_luptatorilor	hr	Energija boraca	
+ceasul_alb_negru	hr	Crno-bijeli sat	
+trepte_de_avangarda	hr	Koraci prethodnice	
+doua_arene_o_baza	hr	Dvije arene, jedna baza	
+scuturi_si_mana	hr	Štitovi i mana	
+cristale_chemari	hr	Kristali i prizivanja	
+duhuri_pirjol	hr	Duhovi plamena	
+cursa_prin_retea	hr	Utrka kroz mrežu	
+chei_chihlimbar	hr	Tri jantarna ključa	
+provincii_de_jad	hr	Pokrajine žada	
+mercenari_stelari	hr	Zvjezdani plaćenici	
+pecetea_magilor	hr	Pečat mađioničara	
+biblioteca_umbrelor	hr	Knjižnica sjena	
+tinutul_cenusiu	hr	Pepeljasta zemlja	
+cavaleri_mecanici	hr	Mehanički vitezovi	
+arena_aliatilor	hr	Arena saveznika	
+creaturi_necunoscute	hr	Nepoznata stvorenja	
+sangele_noptii	hr	Krv noći	
+misiuni_dincolo_de_stele	hr	Misije iza zvijezda	
+lumea_dintre_lumini	hr	Svijet između svjetala	
+drum_peste_munti	hr	Planinski put	
+pumnul_din_umbra	hr	Šaka iz sjene	
+tinuturi_si_vraji	hr	Kraljevstva i čarolije	
+papusarii_umbrei	hr	Lutkari sjena	
+povesti_din_ceata	hr	Priče iz magle	
+scaunul_cu_colti	hr	Sjedalo s bodljama	
+trei_cetati	hr	Tri citadele	
+sase_lumi_in_flacari	hr	Šest svjetova u plamenu	
+magii_mici	hr	Mali čarobnjaci	
+luptatori_cu_aura	hr	Borci aure	
+ucenicii_vantului	hr	Šegrti vjetra	
+cosasii_de_suflete	hr	Žeteoci duša	
+tovarasul_din_gong	hr	Pratitelj gonga	
+zero_contra_infinit	hr	Nula protiv beskonačnosti	
+duel_fulger	hr	Munjeviti dvoboj	
+domeniul_monstrilor	hr	Kraljevstvo čudovišta	
+taramuri_paralele	hr	Paralelna kraljevstva	
+cristale_de_aura	hr	Kristali aure	
+lupta_pe_etape	hr	Borba po fazama	
+eroi_contra_raufacatori	hr	Junaci protiv zlikovaca	
+roata_anotimpurilor	hr	Kotač godišnjih doba	
+roboti_de_lupta	hr	Bojni roboti	
+statia_dintre_stele	hr	Postaja među zvijezdama	
+scoala_de_vraji	hr	Škola čarolija	
+varful_fumegand	hr	Dimni vrh	
+cetatile_din_furtuna	hr	Citadele u oluji	
+dragoni_la_hotar	hr	Zmajevi na granici	
+ucenicii_cenusii	hr	Šegrti pepela	
+eroi_de_targ	hr	Junaci sajma	
+spartura_dintre_lumi	hr	Procjep među svjetovima	
+orasul_prafuit	hr	Prašnjavi gradić	
+spargatori_retea	hr	Provaljivači mreže	
+duelul_puterilor	hr	Dvoboj moći	
+altarul_sutelor	hr	Oltar stotine	
+straji_ceruri	hr	Čuvari nebesa	
+haita_furioasa	hr	Razjareni čopor	
+caravane_nisip	hr	Pješčane karavane	
+legiuni_frante	hr	Slomljene legije	
+marginea_nevazuta	hr	Nevidljiva oštrica	
+imperii_de_stele	hr	Zvjezdana carstva	
+dosare_sub_sigiliu	hr	Zapečaćeni spisi	
+umbre_de_neon	hr	Neonske sjene	
+roiul_si_vanatorii	hr	Roj i lovci	
+corsari_si_amirali	hr	Gusari i admirali	
+soapte_din_abis	hr	Šaptaji iz bezdana	
+clanuri_de_oaza	hr	Klanovi oaze	
+cautatorii_de_cripte	hr	Tragači kripti	
+razboinica_de_bronz	hr	Brončani ratnik	
+muncile_semizeului	hr	Pothvati polubožanstva	
+ucenicii_luminii	hr	Šegrti svjetla	
+gardiene_de_cristal	hr	Čuvari kristala	
+masini_ceas_zero	hr	Strojevi nultog sata	
+creaturi_de_pixeli	hr	Piksel stvorenja	
+scoala_darurilor	hr	Škola darova	
+vanatoarea_de_noapte	hr	Noćni lov	
+cavalerii_stelelor	hr	Vitezovi zvijezda	
+flotele_in_duel	hr	Flote u dvoboju	
+cruciada_de_otel	hr	Čelični križarski pohod	
+orasel_caraghios	hr	Smiješni gradić	
+recif_zburdalnic	hr	Razigrani greben	
+turnirul_animalutelor	hr	Turnir ljubimaca	
+comando_de_elita	hr	Elitni komandosi	
+fratii_de_carapace	hr	Braća u oklopima	
+raid_in_tinuturi_vechi	hr	Pohod u stare zemlje	
+detectivii_spiritelor	hr	Detektivi duhova	
+stapanii_elementelor	hr	Majstori elemenata	
+cercurile_noptii	hr	Krugovi noći	
+pasi_de_evolutie	hr	Koraci evolucije	
+scena_virtuala	hr	Virtualna pozornica	
+papusile_dorintei	hr	Lutke želja	
+eroi_intre_lumi	hr	Junaci između svjetova	
+mituri_si_zei	hr	Mitovi i bogovi	
+lupta_fuziunii	hr	Bitka fuzije	
+ur_scurt	hr	Ur, pet figura (kratka utrka)	
+latrunculi_mic	hr	Mali Latrunculi (6×6)	
+rps_scurt	hr	Kamen, škare, papir — kratki meč	
+tarimuri_in_furtuna	hr	Kraljevstva u oluji	

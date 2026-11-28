@@ -1,0 +1,1201 @@
+# uk: titluri localizate; regulile lipsesc deocamdata (revin la fallback-ul românesc)
+chess	uk	Шахи	
+draughts	uk	Шашки (8×8)	
+reversi	uk	Реверсі	
+connect4	uk	Чотири в ряд	
+gomoku	uk	Гомоку (15×15)	
+hex	uk	Гекс (11×11)	
+amazoane	uk	Амазонки (10×10)	
+linii	uk	Лінії дії (8×8)	
+nim	uk	Нім із купками	
+morris	uk	Млин (Дев'ять каменів)	
+mancala	uk	Манкала (Калах)	
+go	uk	Го (9×9)	
+xiangqi	uk	Сянці (китайські шахи)	
+shogi	uk	Сьоґі (японські шахи)	
+dara	uk	Дара (Нігерія)	
+morabaraba	uk	Морабараба (Південна Африка)	
+sungka	uk	Сунгка (Філіппіни)	
+makruk	uk	Макрук (тайські шахи)	
+janggi	uk	Чанги (корейські шахи)	
+popa	uk	Старий дівак	
+pescuit	uk	Рибалка (Go Fish)	
+treizeci1	uk	Тридцять одне (31)	
+casino	uk	Касино (захоплення карт)	
+zarpoker	uk	Покер на кубиках	
+septica	uk	Септика	
+macao	uk	Макао	
+domino	uk	Доміно (дубль-шість)	
+backgammon	uk	Нарди (Backgammon)	
+ludo	uk	Не сердься (Лудо)	
+snakes	uk	Змії та драбини	
+barbut	uk	Барбут (спрощена дуель)	
+66	uk	Шістдесят шість (Сантасе)	
+blackjack	uk	Блекджек (21)	
+rummy	uk	Рамі (13 карт)	
+poker	uk	Покер (Texas hold'em, сам на сам)	
+tcg	uk	Колекційна карткова гра (Попелястий край)	
+miniaturi	uk	Гексагональні мініатюри (Попелястий перевал)	
+mahjong	uk	Маджонг (Гонконг, 2 гравці)	
+hanafuda	uk	Ханафуда (Кої-Кої)	
+hwatu	uk	Хвату (Го-Стоп)	
+karuta	uk	Карута (декламація проти ШІ, прислів'я)	
+doudizhu	uk	Доу діжу (2 гравці)	
+paigow	uk	Пай гоу (китайське доміно)	
+teenpatti	uk	Тін патті (сам на сам)	
+ganjifa	uk	Ганджифа (на взятки)	
+yut	uk	Ют (Юннорі)	
+sugoroku	uk	Сугороку (перегони по клітинках)	
+chaupar	uk	Чаупар (каурі, 2 гравці)	
+culori	uk	Кольори (добір кольорових карт)	
+mosii	uk	Маєтки (торгівля нерухомістю з кубиками)	
+magistrale	uk	Магістралі (маршрути з вагонними картами)	
+conac	uk	Таємниця в маєтку (дедукція)	
+insula	uk	Острів (колонізація з ресурсами)	
+mozaic	uk	Мозаїка (плитки з дорогами, замками й монастирями)	
+litere	uk	Літери (слова на дошці)	
+faianta	uk	Кахель (авторський варіант)	
+bresla	uk	Цех (авторський варіант)	
+cristale	uk	Кристали (авторський варіант)	
+curieri	uk	Кур'єри (авторський варіант)	
+fitil	uk	Гніт (авторський варіант)	
+bufet	uk	Буфет (авторський варіант)	
+expeditii	uk	Експедиції	
+artificii	uk	Феєрверки (кооперативна, партнер — ШІ)	
+orasel	uk	Містечко (авторський варіант)	
+capcana	uk	Пастка (авторський варіант)	
+congkak	uk	Конгкак (Малайзія)	
+pallanguzhi	uk	Палангужі (Таміл-Наду)	
+ayo	uk	Айо (Айоайо, йоруба)	
+battleship	uk	Морський бій (10×10)	
+mastermind	uk	Зломник коду (зі зміною ролей)	
+memory	uk	Пари (гра на пам'ять)	
+bingo	uk	Бінго (75 кульок)	
+loteria	uk	Лотерія (картинки)	
+pachisi	uk	Пачизі (перегони з каурі)	
+carrom	uk	Карром (дискретна, без фізики)	
+arhipelag	uk	Архіпелаг у вогні (завоювання з кубиками)	
+roata	uk	Колесо долі (життєвий шлях)	
+zaruri5	uk	П'ять кубиків (13 категорій)	
+placute	uk	Плитки (набори та послідовності)	
+turnul	uk	Хитка вежа (вежа з блоків)	
+cunoastere	uk	Кубок знань (запитання, 6 секторів)	
+ceata	uk	Туманне поле (приховані фігури, 10×10)	
+umbra	uk	Тінь міста (переслідування з квитками)	
+zidurile	uk	Рухомі стіни (лабіринт із зсувними плитками)	
+prajituri	uk	Дорога печива (кольорові перегони)	
+portret	uk	Загадковий портрет (вгадай персонажа)	
+briscola	uk	Бріскола (Італія)	
+scopa	uk	Скопа (Італія)	
+durak	uk	Дурак (Росія)	
+belote	uk	Белот (Франція, 2 гравці)	
+skat	uk	Скат (2 гравці)	
+tarot	uk	Французьке таро (78 карт, 2 гравці)	
+cribbage	uk	Крибедж	
+euchre	uk	Юкер (2 гравці)	
+inimi	uk	Чирви (уникання очок, 2 гравці)	
+pica	uk	Піки (торги з пікою як козирем, 2 гравці)	
+prinde	uk	Лови (точні торги, 2 гравці)	
+whist	uk	Віст (2 гравці)	
+tarneeb	uk	Тарніб (2 гравці)	
+baloot	uk	Балут (2 гравці)	
+tablanet	uk	Табланет	
+truco	uk	Труко (Аргентина)	
+trix	uk	Трікс (2 гравці)	
+bridge	uk	Дубльований бридж (2 гравці)	
+canasta	uk	Канаста (2 гравці, одна роздача)	
+nave	uk	Ескадрильї з Ріфту (таємні маневри)	
+patrula	uk	Патруль (сутичка малих загонів)	
+reactii	uk	Накази та реакції (сутичка з реакціями)	
+ordine	uk	Бойовий порядок (піхота, кубики наказів)	
+gridiron	uk	Ґрідірон (фентезійний покроковий спорт)	
+focare	uk	Осередки (кооперативна, хвороби на мапі, партнер — ШІ)	
+strajile	uk	Вартові Зеленого лісу (кооперативна оборона, карти сил)	
+farul	uk	Примарний маяк (кооперативна дедукція з візуальними підказками)	
+cenusii	uk	Сіра ніч (кооперативне виживання на сітці)	
+cripta	uk	Крипта дзвонів (тактична пригода з картами дій)	
+lupii	uk	Вовки з Гіртопу (приховані ролі, стіл = боти)	
+santinela	uk	Вартові маяка (командні місії, приховані ролі)	
+consiliul	uk	Рада купців (вибори та закони, приховані ролі)	
+valea	uk	Суха долина (вестерн-дуель, приховані ролі)	
+hruba	uk	Мандрівники підземеллям (монстри й скарб, стіл = боти)	
+apus	uk	Імперії заходу сонця (завоювання з занепадом народів)	
+fulger	uk	Блискавка (спільний символ, імітований таймер)	
+roade	uk	Осінній урожай (городина й ремесла, стіл = боти)	
+tcg_evo	uk	Колекційні карти: еволюція та енергія (Створіння поля)	
+tcg_zone	uk	Колекційні карти: монстри в зонах і пастки (Межі туману)	
+tcg_lant	uk	Колекційні карти: скидання, ланцюг і спорядження (Сталеві ланцюги)	
+tcg_cerneala	uk	Колекційні карти: чорнило, завдання та виклики (Казки з чорнила)	
+spionii	uk	Словесні шпигуни (сітка 5×5)	
+povestitor	uk	Оповідач (карти-символи, 2 гравці)	
+gura	uk	Поговір села (добудуй речення)	
+treicai	uk	Три шляхи (скажи, покажи, намалюй)	
+oprite	uk	Заборонені слова (опиши без заборонених слів)	
+schita	uk	Ескіз (символічний малюнок)	
+dictionar	uk	Живий словник (пояснюй у темпі)	
+impostor	uk	Самозванець у сітці (4 місця)	
+cuvantunic	uk	Одне слово (підказки, що скасовують одна одну)	
+mosia	uk	Маєток (ролі, плантації та будівлі)	
+gospodaria	uk	Господарство (розміщення робітників і ферма)	
+cetatuia	uk	Мала цитадель (робітники на дорозі будівель, замок)	
+taramuri	uk	Краї (тераформування та ритуальні треки)	
+furnale	uk	Домни (мережа зв'язків і галузей)	
+reverdire	uk	Відродження зелені (авторський варіант)	
+salina	uk	Солянка (авторський варіант)	
+catun	uk	Хутір (авторський варіант)	
+solzi	uk	Луска (авторський варіант)	
+poieni	uk	Галявини (авторський варіант)	
+epoci	uk	Епохи (авторський варіант)	
+tinuturi	uk	Землі (авторський варіант)	
+rezervatia	uk	Заповідник (авторський варіант)	
+hotar	uk	Межа (авторський варіант)	
+codru	uk	Непокірний ліс (асиметрична війна, авторський варіант)	
+sideral	uk	Зоряна корона (компактна 4X, авторський варіант)	
+ceasornic	uk	Годинник Туманної долини (дедукція з оповідачем, стіл = роботи)	
+coroana	uk	Шлях до корони (пригода на колах, людина проти роботів)	
+coridor	uk	Коридор (перегони пішаків зі стінами)	
+drum	uk	Кам'яна дорога (5×5, стоси)	
+tripierd	uk	Три-програш (шестикутне)	
+konane	uk	Конане (гавайські шашки)	
+fanorona	uk	Фанорона (Мадагаскар)	
+tigri	uk	Тигри та кози (Непал)	
+surakarta	uk	Суракарта (Ява)	
+hasami	uk	Хасамі сьоґі (Японія)	
+puncte	uk	Крапки та клітинки (5×5)	
+strapungere	uk	Прорив (8×8)	
+izolare	uk	Ізоляція (7×7)	
+rotire	uk	П'ять обертанням (6×6)	
+coloane	uk	Колони (шашки у вежах)	
+bile	uk	Кульки на шестикутниках (по 5 на бік)	
+patru	uk	Чотири атрибути (подарована фігура)	
+cupe	uk	Вкладені чашки (4×4)	
+poliedre	uk	Багатогранники (дует, 14×14)	
+impletitura	uk	Плетіння (рівновага на килимку з кольоровими колами)	
+cursa_probelor	uk	Перегони випробувань (сімейна гра з міні-випробуваннями, 2–4 гравці)	
+itinerar	uk	Великий маршрут (туристична настільна гра)	
+turnul_zorilor	uk	Вежа зламаних світанків (кооперативна пригода, героїчне фентезі)	
+arhiva_abisala	uk	Безодненний архів (кооперативна пригода, космічний жах слідчих)	
+ruinele_cartografilor	uk	Руїни картографів (кооперативна пригода, експедиція в джунглі)	
+noapte_de_catifea	uk	Оксамитова ніч (кооперативна пригода, міське фентезі з вампірами)	
+padurea_sticlei	uk	Ліс скляних очей (кооперативна пригода, темне казкове фентезі)	
+neon_si_rune	uk	Неон і руни (кооперативна пригода, міський кібер із магією)	
+targul_ciumat	uk	Чумний ярмарок (кооперативна пригода, похмуре фентезі)	
+insula_celor_doua_luni	uk	Острів двох місяців (кооперативна пригода, класичне фентезі)	
+hotii_din_ceata	uk	Злодії в тумані (кооперативна пригода, пограбування в туманному місті)	
+crucea_de_cenusa	uk	Попелястий хрест (кооперативна пригода, похмурий апокаліпсис)	
+strada_de_otel	uk	Сталева вулиця (кооперативна пригода, вуличний кіберпанк)	
+tinutul_furtunilor	uk	Край живих бур (кооперативна пригода, барвисте фентезі)	
+epava_din_inelul_sapte	uk	Уламки з Кільця сім (кооперативна пригода, космічна опера)	
+fiordul_gheatii_negre	uk	Фіорд чорної криги (кооперативна пригода, північне фентезі)	
+mlastina_strigoilor	uk	Болото стригоїв (кооперативна пригода, полювання на почвар)	
+satul_lanternelor	uk	Село згаслих ліхтарів (кооперативна пригода, сільський жах)	
+colturi	uk	Кути (поліміно-дуель, 10×10)	
+sah960	uk	Шахи з перемішаним стартом (без рокіровки)	
+impingere	uk	Штовхання на квадратах (7×7)	
+roiul	uk	Рій (плитки комах)	
+terase	uk	Тераси (будівництво 5×5)	
+cartimut	uk	Ходи з карт (5×5)	
+sferturi	uk	Чверті (обертання 6×6)	
+inele	uk	Кільця й позначки (гекс)	
+sase	uk	Шість у ряд (13×13)	
+morpiuri9	uk	Хрестики-нулики на дев'яти дошках (9×9)	
+drumul_stivelor	uk	Дорога стосів (5×5)	
+margine	uk	Від краю (гекс на 37 клітинок)	
+izvoare	uk	Джерела (з'єднані стоси 7×7)	
+trei_tipuri	uk	Три види (стоси 6×6)	
+bilinele	uk	Кульки й кільця (гекс із 37 кілець)	
+animale	uk	Тварини (мініатюрні шахи 3×4)	
+iepuri	uk	Зайці та слон (8×8)	
+asalt	uk	Штурм (пішаки 7×7)	
+dar4	uk	Подарована фігура (4×4)	
+piramida	uk	Піраміда (кульки на 4 рівнях)	
+cuburi	uk	Зсувні кубики (5×5)	
+culori_pas	uk	Ланцюг кольорів (вежі 8×8)	
+hochei_masa	uk	Настільний хокей (покроковий)	
+trenuri	uk	Доміно-потяги (2 гравці)	
+marmure	uk	Кульки (перегони зі скороченням)	
+blocaje	uk	Блокувальники (перегони з блоками)	
+zbor	uk	Політ (перегони зі стрибками)	
+perechi_duel	uk	Пари в піраміді (дуель)	
+discuri	uk	Диски (покроковий футбол)	
+armonia	uk	Гармонія квітів (7×7)	
+cai_de_curse	uk	Кінні перегони (траса на 40 клітинок)	
+cub2	uk	Кубик 2×2: дуель	
+flipper_duel	uk	Пінбол (дуель за очки)	
+scuze	uk	Пробач (карткові перегони)	
+forme6	uk	Форми та кольори (плитки)	
+palate	uk	Палаци (місто з монет)	
+sir5	uk	П'ятірка в ряд (карти й фішки)	
+kilometri	uk	Кілометри (карткові перегони)	
+camile	uk	Верблюжі перегони (ставки)	
+tren_jaf	uk	Пограбування потяга (програми)	
+ambuteiaj	uk	Дуель у заторі (дуель зсувних машин на дошці 6×6)	
+banchiza	uk	Крижина (пінгвіни збирають рибу на шестикутному льоду)	
+balans	uk	Рівновага каменів (вантажі на балці)	
+pietre_puzzle	uk	Деталі мозаїки (головоломка з форм для двох)	
+firul	uk	Нитка світла (плитки з дорогами на дошці 6×6)	
+genial	uk	Тямуща мозаїка (шестикутне доміно із шести кольорів)	
+pelerin	uk	Шлях паломника (подорож із зупинками)	
+morcovi	uk	Морквяні перегони (перегони з ресурсом енергії)	
+rapide	uk	Пороги (каное до водоспаду)	
+vapor	uk	Річковий пароплав (перегони зі швидкістю та вугіллям)	
+lumina	uk	Світло лісу (дерева з тінями на гекс-дошці)	
+zgarie_nori	uk	Висока дільниця (більшості хмарочосів)	
+turnuri_piatra	uk	Кам'яні вежі (лицарі, що здираються на зростаючі замки)	
+templele	uk	Храми в джунглях (розвідка та храми на сітці 5×5)	
+caravana	uk	Караван прянощів (торгівля товаром двох купців)	
+poteca	uk	Кам'яна стежка (п'ять кольорових стежок угору)	
+evadare	uk	Втеча з в'язниці (пірати тікають тунелем)	
+cetate_intrigi	uk	Інтриги цитаделі (драфт ролей і будівництво кварталів)	
+menajerie	uk	Звіринець (вози з тваринами та загони)	
+tinut_zane	uk	Край фей (подорож із транспортними картами)	
+postalioni	uk	Поштові диліжанси (прокладання маршрутів доставки)	
+cazanul	uk	Зачарований казан (ризикуй із мішечками інгредієнтів)	
+santier	uk	Будівництво піраміди (камені на кораблях до п'яти майданчиків)	
+marele_bazar	uk	Великий базар (купці на сітці локацій)	
+curierii_vraji	uk	Кур'єри відьом (відважні чи полохливі карти ролей)	
+vamesul	uk	Митник біля брами (блеф із купецьким мішком)	
+agenti	uk	Мовчазні агенти (агенти на вулиці з таємними значеннями)	
+tablou	uk	Прихований ескіз (підказки з картини)	
+detectiv	uk	Місто детективів (стеження за підозрюваними на мапі)	
+tinuturi_negociate	uk	Договірні землі (моя ціна, твій вибір)	
+peisaj	uk	Тихий краєвид (шестикутні плитки з краями рельєфу)	
+cariera	uk	Омріяна кар'єра (формула успіху та кубик)	
+salariu	uk	День зарплати (бюджетні перегони на три місяці)	
+plapuma	uk	Ковдра (клаптики, час і ґудзики)	
+pisici	uk	Коти на човні (поліміно-коти, упаковані на човен)	
+triunghiuri	uk	Пронумеровані трикутники (трикутне доміно)	
+banane	uk	Словесні банани (словесні перегони зі своїх літер)	
+turnuri_litere	uk	Літерні вежі (кросворди зі складеними літерами)	
+lanturi	uk	Готельні мережі (злиття й акції на малій дошці)	
+bambuzeria	uk	Бамбуковий сад (садівник, панда й бамбукові цілі)	
+plapuma_cal	uk	Клаптикова ковдра (головоломка з розкладання плиток)	
+poteci_munte	uk	Гірські стежки (головоломка з розкладання плиток)	
+poiana_ursului	uk	Ведмежа галявина (головоломка з розкладання плиток)	
+strada_case	uk	Вулиця нових будинків (головоломка з розкладання плиток)	
+exploratori	uk	Дослідники храму (головоломка з розкладання плиток)	
+orasul_comun	uk	Спільне місто (головоломка з розкладання плиток)	
+atlas_pierdut	uk	Втрачений атлас (головоломка з розкладання плиток)	
+parc_dino	uk	Дино-парк (головоломка з розкладання плиток)	
+asezari_noi	uk	Нові поселення (головоломка з розкладання плиток)	
+curtea_reginei	uk	Королевин двір (головоломка з розкладання плиток)	
+sat_mic	uk	Маленьке село (головоломка з розкладання плиток)	
+turnul_cifrelor	uk	Вежа цифр (головоломка з розкладання плиток)	
+pavilion_vesel	uk	Веселий павільйон (головоломка з розкладання плиток)	
+oras_straturi	uk	Місто в шарах (головоломка з розкладання плиток)	
+padurea_spiridusilor	uk	Ліс гномів (головоломка з розкладання плиток)	
+pictura_manastire	uk	Фреска монастиря (головоломка з розкладання плиток)	
+vanatorii_campie	uk	Мисливці рівнин (головоломка з розкладання плиток)	
+gradina_corali	uk	Кораловий сад (головоломка з розкладання плиток)	
+duel_giuvaeruri	uk	Дуель коштовностей (ресурсний двигун)	
+atelier_mecanisme	uk	Майстерня механізмів (ресурсний двигун)	
+caravana_aromelor	uk	Караван ароматів (ресурсний двигун)	
+golemii_atelier	uk	Големи з майстерні (ресурсний двигун)	
+lampioane_lac	uk	Ліхтарики на озері (ресурсний двигун)	
+rivalii_colonizarii	uk	Суперники колонізації (ресурсний двигун)	
+ferma_animalelor	uk	Тваринна ферма (ресурсний двигун)	
+linii_urbane	uk	Міські лінії (залізничні маршрути)	
+cai_continentale	uk	Континентальні залізниці (залізничні маршрути)	
+peloton	uk	Пелотон (карткові перегони)	
+cursa_motoare	uk	Перегони моторів (карткові перегони)	
+fronturi_mari	uk	Великі фронти (війна на мапі)	
+tratat_fragil	uk	Крихкий договір (війна на мапі)	
+darurile_serii	uk	Дари вечора (дуель із прихованими картами)	
+insule_punti	uk	Острови мостів (мости між островами)	
+pasari_sarma	uk	Птахи на дроті (збирання кольорів)	
+carti_cascada	uk	Каскад карт (карткові перегони)	
+debarcader	uk	Щаслива пристань (ризик у гавані)	
+reteaua_luminii	uk	Світлова мережа (економіка енергомережі)	
+poteca_turmelor	uk	Стежка отар (скотогінний шлях)	
+planete_verzi	uk	Зелені планети (тераформування)	
+targul_marii	uk	Морський ярмарок (морська торгівля)	
+negustori_port	uk	Портові купці	
+podgoria	uk	Виноградний маєток	
+roata_zilelor	uk	Колесо днів	
+vanatorii_mamut	uk	Мисливці на мамонтів	
+pestera_livezilor	uk	Печера садів	
+ospatul_fiordului	uk	Бенкет у фіорді	
+corabii_nord	uk	Драккари на північ	
+mesterii_catedralei	uk	Будівничі собору	
+cavalerii_hotarului	uk	Лицарі кордону	
+drumul_matasii	uk	Шовковий караван	
+orasul_piramidelor	uk	Місто пірамід	
+cupolele_abisului	uk	Куполи безодні	
+barajele	uk	Суперники гребель	
+expeditia_ruinelor	uk	Експедиція до руїн	
+cetatea_mirodeniilor	uk	Фортеця прянощів	
+colonii_stelare	uk	Зоряні колонії	
+treptele_civilizatiei	uk	Щаблі цивілізації	
+asezarile_imperiului	uk	Поселення імперії	
+portul_vechi	uk	Старий порт	
+targul_mestesugarilor	uk	Ярмарок ремісників	
+castele_pe_rau	uk	Замки на річці	
+tara_dintre_fluvii	uk	Країна між річками	
+tara_faraonilor	uk	Країна фараонів	
+imperii_stelare	uk	Зоряні імперії	
+marsul_umbrelor	uk	Марш тіней	
+linia_frontului	uk	Лінія фронту	
+cronicile_popoarelor	uk	Хроніки народів	
+cortina_influentei	uk	Завіса впливу	
+marile_puteri	uk	Великі держави	
+calea_ferata_preriei	uk	Залізниця прерій	
+fabrici_si_canale	uk	Фабрики та канали	
+liga_orasului	uk	Ліга міст	
+navigatorii	uk	Океанські навігатори	
+cap_de_pod	uk	Сутичка за плацдарм	
+legiuni_si_falange	uk	Легіони та фаланги	
+flotele_cosmice	uk	Космічні флоти	
+drumul_comorii	uk	Стежка до скарбу	
+hoinarii_pesterii	uk	Мандрівники печери	
+lantul_bufetelor	uk	Мережа буфетів	
+frontiera_stelara	uk	Зоряний кордон	
+insule_zeii	uk	Острови богів (завоювання архіпелагу)	
+lant_dominatie	uk	Ланцюг панування (види на колі земель)	
+elefanti_alpi	uk	Слони через Альпи (асиметричний похід на столицю)	
+reteaua_umbrelor	uk	Мережа тіней (контроль вузлів типу зірка)	
+pacea_caravane	uk	Мир каравану (вірність, куплена золотом)	
+epoca_coloniilor	uk	Доба колоній (відкриття й заселення островів)	
+imperii_lupta	uk	Зіткнення імперій (полки на мапі 4×4)	
+senior_cetati	uk	Володар фортець (лицарі та твердині)	
+castel_rasarit	uk	Східний замок (штурм столиці)	
+campia_cetei	uk	Туманна рівнина (два табори, один замок)	
+marea_disputa	uk	Великий спір (прибічники та ключові пункти)	
+cetati_ascensiune	uk	Міста на підйомі (колонії на сітці)	
+carari_civilizatie	uk	Стежки прогресу (племена через острови)	
+calatoria_oracolului	uk	Подорож оракула (дари, дороги й навернення)	
+forum_imperial	uk	Імператорський форум (рондель дій)	
+manastirea_harnica	uk	Працьовитий монастир (виробничі ланцюги)	
+cartierele_catedralei	uk	Квартали собору (утримання та вплив)	
+tesatura_epocilor	uk	Тканина віків (прогрес крізь п'ять епох)	
+cronica_natiunilor	uk	Хроніка націй (карти прогресу та їжа)	
+esente_arcane	uk	Таємничі есенції (артефакти й трансмутації)	
+orasul_fabricilor	uk	Місто фабрик (промисловість і товари)	
+companii_coasta	uk	Прибережні компанії (торговий рондель)	
+schimb_stelar	uk	Зоряний обмін (торгівля між цивілізаціями)	
+magnificul_mecena	uk	Величний меценат (карти меценатства)	
+paradox_temporal	uk	Часовий парадокс (рондель з утриманням)	
+portul_reconstruit	uk	Відбудований порт (будівлі та кораблі)	
+soarele_licitat	uk	Продане на аукціоні сонце (аукціони пакетів)	
+mecenatul_mesterilor	uk	Меценатство майстрів (аукціони різноманітності)	
+palatul_majoritati	uk	Палац більшостей (аукціони за регіони)	
+castelul_capricios	uk	Примхливий замок (будівничий встановлює ціни)	
+duelul_cartilor	uk	Дуель карт (колода, що зростає)	
+pestera_monstrilor	uk	Печера почвар (село, світло й темрява)	
+cvartet_istet	uk	Кмітливий квартет (чотири види викликів)	
+potrivirea_cuvintelor	uk	Збіг слів (суддя з прихованими смаками)	
+telefon_desenat	uk	Малюнковий телефон (часткові ескізи й приманки)	
+trei_runde5	uk	Слова за три раунди (ті самі карти, скромніші підказки)	
+cadranul_ascuns	uk	Прихований циферблат (одна шкала, різне сприйняття)	
+cod_indicii	uk	Код підказок (таємні повідомлення й перехоплення)	
+noaptea_lupilor	uk	Ніч вовків (приховані ролі за одну ніч)	
+misterul_locatiei	uk	Таємниця місця (хто не знає, де ми?)	
+vorbe_scurte	uk	Опис трьома словами	
+semne_icoane	uk	Мова іконок	
+grunturi	uk	Обрані хрюкання	
+gesturi_mute	uk	Німа пантоміма	
+trei_runde	uk	Ті самі карти, три раунди	
+schite_rapide	uk	Швидкі ескізи	
+crima_din_port	uk	Розслідування злочину в порту	
+primarul_si_lupul	uk	Мер і вовк	
+intrusul_tacut	uk	Мовчазний зловмисник	
+bentita	uk	Загадка з пов'язкою	
+povesti_negre	uk	Темні справи	
+indicii_cascada	uk	Каскад підказок	
+zece_usi	uk	Десять дверей	
+valul_ideilor	uk	Хвиля ідей	
+categoria_indrazneata	uk	Смілива категорія	
+totem_grabit	uk	Квапливий тотем	
+palmuta_pe_cuvant	uk	Ляпас на слово	
+duel_categorii	uk	Дуель категорій	
+duelul_argumentelor	uk	Дуель аргументів	
+legenda_potrivita	uk	Влучний підпис	
+banda_nebuna	uk	Шалений комікс	
+favoritul_judecatorului	uk	Улюбленець судді	
+ganduri_impartasite	uk	Спільні думки	
+obiect_fulger	uk	Блискавичний предмет	
+fitilul_cuvintelor	uk	Гніт слів	
+pariu_pe_cifre	uk	Парі на числа	
+provocari_trasnite	uk	Навіжені виклики	
+provocarea_mintii	uk	Виклик для розуму	
+zaruri_povestit	uk	Кубики для оповідей	
+definitii_false	uk	Хибні визначення	
+ciocnirea_literelor	uk	Зіткнення літер	
+nuanta_ghicita	uk	Вгаданий відтінок	
+camere_fitil	uk	Дві кімнати, один гніт	
+aruncari_cupe	uk	Кидання в чашки	
+duel_gloante	uk	Дуель із прихованими кулями	
+vama_bacsis	uk	Митниця з хабарями	
+gandaci_blufati	uk	Блефуючі жуки	
+bal_masti	uk	Бал обмінюваних масок	
+reguli_schimbatoare	uk	Правила, що постійно змінюються	
+palat_intrigi	uk	Палацові інтриги	
+insula_scufundata	uk	Острів, що тоне	
+furtuna_de_nisip	uk	Піщана буря	
+focare_si_leacuri	uk	Осередки та ліки	
+ceasul_apocalipsei	uk	Годинник Судного дня	
+soarecii_din_castel	uk	Миші з фортеці	
+monstrii_din_sat	uk	Сільські почвари	
+labirint_fara_cuvinte	uk	Лабіринт без слів	
+naufragiati_pe_insula	uk	Загиблі моряки на острові	
+focul_in_bloc	uk	Пожежа в багатоповерхівці	
+asediul_turnului	uk	Облога вежі	
+jaf_in_zgarie_nori	uk	Пограбування в хмарочосі	
+aparatorii_orasului	uk	Захисники міста	
+vrajitorii_din_ruine	uk	Чарівники з руїн	
+gardienii_multiversului	uk	Охоронці мультивсесвіту	
+drumul_prin_mlastini	uk	Дорога крізь болота	
+anchetatori_in_ceata	uk	Слідчі в тумані	
+lamele_in_pivnita	uk	Леза в погребі	
+ger_peste_avanpost	uk	Мороз над форпостом	
+conacul_cu_ghicitori	uk	Маєток із загадками	
+camera_cu_cifru	uk	Кімната із шифром	
+evadare_cu_cartele	uk	Втеча з картами	
+dosarul_cu_trei_fire	uk	Справа трьох ниток	
+scene_din_patru_anotimpuri	uk	Сцени чотирьох пір року	
+sincron_numerelor	uk	Синхрон чисел	
+cabina_dubla	uk	Подвійна кабіна	
+expeditia_levatelor	uk	Експедиція взяток	
+tema_in_doi	uk	Тема для двох	
+transee_tacute	uk	Тихі окопи	
+sala_de_comanda_stelara	uk	Зоряна командна кімната	
+lupii_din_ceata	uk	Вовки з туману	
+vampirii_din_ceata	uk	Вампіри з туману	
+axa_inventiilor	uk	Вісь винаходів	
+modelaj_in_tacere	uk	Тихе ліплення	
+pictorul_pretins	uk	Удаваний художник	
+placinta_in_obraz	uk	Пиріг в обличчя	
+minciuna_savoroasa	uk	Смачна брехня	
+sala_cu_mini_jocuri	uk	Зала мініігор	
+cina_cu_suspecti	uk	Вечеря з підозрюваними	
+rebus_in_cadre	uk	Ребус у рамках	
+satul_stafiilor	uk	Село примар	
+paznicii_padurii	uk	Охоронці лісу	
+scutierii_pasului	uk	Зброєносці перевалу	
+alarma_nava	uk	Корабельна тривога	
+automate_contra_roiului	uk	Автомати проти рою	
+temnita_clepsidrei	uk	Підземелля клепсидри	
+campionii_urbei	uk	Чемпіони міста	
+academia_vrajilor	uk	Академія заклять	
+apararea_planetei	uk	Оборона планети	
+bastionul_cenusiu	uk	Попелястий бастіон	
+umbre_peste_cetate	uk	Тіні над цитаделлю	
+calea_flacarii	uk	Шлях полум'я	
+temnita_unui_pachet	uk	Підземелля в колоді	
+hoinarii_cu_zaruri	uk	Мандрівники з кубиками	
+eroi_cu_fise	uk	Герої з аркушів	
+tinutul_cetelor	uk	Край загонів	
+jucariile_curajoase	uk	Відважні іграшки	
+conacul_infectat	uk	Заражений маєток	
+ultima_supravietuitoare	uk	Остання вціліла	
+cripta_corbilor	uk	Крипта круків	
+continentul_necunoscut	uk	Невідомий континент	
+zeii_adormiti	uk	Сплячі боги	
+apele_uitate	uk	Забуті моря	
+cantecul_hoinar	uk	Пісня мандрівника	
+orasul_cu_ceata	uk	Місто туманів	
+detectivii_magiei	uk	Детективи магії	
+vasul_pustiit	uk	Спустошений корабель	
+iarna_taberei	uk	Зима табору	
+neamul_pietrei	uk	Кам'яний рід	
+insula_apelor_urcate	uk	Острів зростаючих вод	
+nava_fara_capitan	uk	Корабель без капітана	
+ultimele_animale	uk	Останні тварини	
+zorii_climei	uk	Світанок клімату	
+calea_ascunsa	uk	Прихований шлях	
+focare_dupa_catastrofa	uk	Осередки після катастрофи	
+furtuna_interzisa	uk	Заборонена буря	
+conacul_tradarii	uk	Маєток зради	
+flota_infiltrata	uk	Інфільтрований флот	
+complotul_din_umbra	uk	Змова з тіні	
+ritualul_adancului	uk	Ритуал безодні	
+sigiliul_batran	uk	Давня печатка	
+ceata_tenebrelor	uk	Загін темряви	
+galeria_prabusita	uk	Зруйнована галерея	
+ceasul_templului	uk	Храмовий годинник	
+scrisori_amestecate	uk	Перемішані літери	
+urcus_coboras	uk	Підйом і спуск	
+paleta_evadarii	uk	Палітра втечі	
+ancheta_nocturna	uk	Нічне розслідування	
+tunelul_blocat	uk	Заблокований тунель	
+cripta_eroilor	uk	Крипта героїв	
+pachetul_aventurierilor	uk	Колода авантюристів	
+orasul_asediat	uk	Обложене місто	
+fisuri_temporale	uk	Часові розколини	
+camera_cu_ghicitori	uk	Кімната загадок	
+zborul_bufnitelor	uk	Політ сов	
+ogrul_pe_urme	uk	Огр на сліду	
+cetele_pustiei	uk	Загони пустки	
+tinutul_ceturilor	uk	Край туманів	
+garnizoana_cuibului	uk	Гарнізон гнізда	
+calatoria_cetei	uk	Подорож загону	
+vanatorii_de_umbre	uk	Мисливці на тіні	
+focar_zero	uk	Осередок нуль	
+calea_cavalerului	uk	Шлях лицаря	
+hotarul_cazut	uk	Занепалий кордон	
+padurea_juramintelor	uk	Ліс присяг	
+atu_si_perechi	uk	Козирі та пари	
+randurile_cu_boi	uk	Ряди волів	
+mana_sigura	uk	Певна рука	
+hipopotamii_lacomi	uk	Ненажерливі бегемоти	
+pioni_prinsi	uk	Упіймані кілочки	
+cursa_cascavalului	uk	Перегони за сиром	
+bilele_in_tub	uk	Кульки в трубі	
+livada_cu_cirese	uk	Вишневий сад	
+gheata_subtire	uk	Тонкий лід	
+avionul_hapsan	uk	Жадібний літак	
+livada_si_corbul	uk	Сад і крук	
+gainile_pe_cerc	uk	Кури по колу	
+clopotelul_fructelor	uk	Дзвіночок фруктів	
+trezirea_reginelor	uk	Пробудження королев	
+gheata_alunecoasa	uk	Кошеня на льоду	
+turnul_rinocerului	uk	Картонний хмарочос	
+turnul_fermei	uk	Вежа тварин	
+oua_din_cuib	uk	Яйця з гнізда	
+vulpea_dibace	uk	Спритна лисиця	
+plansa_cu_poze	uk	Картка з малюнками	
+memoria_luminilor	uk	Пам'ять вогнів	
+catarul_incarcat	uk	Навантажений віслюк	
+butoiasul_corsar	uk	Корсарська бочка	
+piesa_la_timp	uk	Головоломка з клепсидрою	
+iepuras_galop	uk	Зайчик і ямки	
+balansul_cerdacului	uk	Рівновага на ґанку	
+gandacelul_adunat	uk	Жучок, зібраний із частин	
+camara_adormita	uk	Сонна комора	
+piratii_din_golf	uk	Пірати із затоки	
+cetatea_si_drumul	uk	Дорога до замку	
+insula_dragonilor	uk	Острів дракончиків	
+copii_contra_stafiilor	uk	Діти захищають хатину	
+labirint_nevazut	uk	Лабіринт із невидимими стінами	
+fantoma_de_pe_turn	uk	Привид на вежі	
+trepte_soaptelor	uk	Сходи шепотів	
+stafia_din_castel	uk	Примара із замку	
+soricei_pe_branza	uk	Миші на сирі	
+stafii_comoara	uk	Примари та скарб	
+viermi_in_mar	uk	Черв'як у яблуці	
+fantoma_fugara	uk	Утікач-привид	
+paianjen_pe_fir	uk	Павук на нитці	
+satul_din_piatra	uk	Село з каменю й дерева	
+zaruri_grabite	uk	Квапливі кубики	
+pietre_sclipitoare	uk	Блискучі камені	
+corabii_din_vale	uk	Кораблі з долини	
+piramida_bolovani	uk	Піраміда валунів	
+fantoma_blanda	uk	Лагідний привид	
+chei_si_usi	uk	Ключі та двері	
+tort_pe_tort	uk	Торт на торті	
+insula_cu_furtuni	uk	Острів бур	
+parcul_perechilor	uk	Парк пар	
+purcei_cursa_mare	uk	Великі перегони поросят	
+bolizi_oval	uk	Гонщики на овалі	
+pirat_cernit	uk	Закопчений пірат	
+tapul_sprinten	uk	Моторний цап	
+balaur_dinti	uk	Дракон із молочними зубами	
+corsari_larg	uk	Корсари у відкритому морі	
+parame_largate	uk	Відпущені линви	
+caiace_nord	uk	Північні каяки	
+cursa_testoase	uk	Перегони черепах	
+gandaci_mascati	uk	Замасковані жуки	
+soricei_cascaval	uk	Миші та сир	
+vanatori_imagini	uk	Мисливці за малюнками	
+ricosetul_bilelor	uk	Рикошет кульок	
+catapulta_nucilor	uk	Катапульта горіхів	
+furnici_zburdalnice	uk	Грайливі мурахи	
+fluturi_prinsi	uk	Метелики для ловлі	
+leul_frizerie	uk	Лев у перукаря	
+vinovat_tainuit	uk	Прихований винуватець	
+prieteni_la_ghicit	uk	Друзі вгадують	
+dinti_crocodil	uk	Зуби крокодила	
+arbori_poiana	uk	Дерева на галявині	
+porcusorul_lacom	uk	Ненажерливе поросятко	
+hoti_fructe	uk	Злодії фруктів	
+jetoane_cerc	uk	Фішки по колу	
+catarare_coloane	uk	Лазіння колонами	
+viermisori_gratar	uk	Черв'ячки на грилі	
+randuri_colorate	uk	Кольорові ряди	
+trei_randuri_zar	uk	Три ряди кубиків	
+ager_zaruri	uk	Кмітливий із кубиками	
+dublu_istet	uk	Подвійно кмітливий	
+istet_la_cub	uk	Кмітливий у кубі	
+monstrii_orasului	uk	Міські почвари	
+duel_prerie	uk	Дуель у прерії	
+eroi_arena	uk	Герої арени	
+fauri_zaruri	uk	Ковалі кубиків	
+cariere_zaruri	uk	Кар'єри кубиків	
+maestri_zar	uk	Майстри кубика	
+sfetnici_cetate	uk	Радники цитаделі	
+zaruri_cosmice	uk	Космічні кубики	
+zaruri_asezari	uk	Кубики поселень	
+farfurii_zburatoare	uk	Літаючі тарілки	
+verde_galben_rosu	uk	Зелений, жовтий, червоний	
+pofta_zarurilor	uk	Апетит кубиків	
+purcei_pe_masa	uk	Поросята на столі	
+zarul_nebuniei	uk	Кубик божевілля	
+peritorii_coroanei	uk	Претенденти на корону	
+cifra_cea_mare	uk	Велике число	
+zece_la_fel	uk	Десять однакових	
+vartej_de_zaruri	uk	Вир кубиків	
+petale_si_spini	uk	Пелюстки й шипи	
+zaruri_in_duel	uk	Кубики в дуелі	
+zar_peste_masa	uk	Кубик через стіл	
+coridorul_incercarilor	uk	Коридор випробувань	
+bancnote_si_zaruri	uk	Банкноти й кубики	
+satul_de_la_rascruce	uk	Село на роздоріжжі	
+soarta_e_aruncata	uk	Жереб кинуто	
+bazarul_persan	uk	Перський базар	
+cetatea_breslelor	uk	Місто цехів	
+santierul_orbital	uk	Орбітальна верф	
+schite_de_constructie	uk	Будівельні ескізи	
+tinta_fixata	uk	Визначена ціль	
+popoarele_si_epocile	uk	Народи й епохи	
+baza_stelara	uk	Зоряна база	
+orasul_in_crestere	uk	Місто, що росте	
+infirmeria_de_noapte	uk	Нічна лікарня	
+descalecatorii	uk	Висадка поселенців	
+colorat_si_barat	uk	Розфарбуй і закресли	
+harta_cu_cifre	uk	Мапа чисел	
+vitraliul_zarurilor	uk	Вітраж із кубиків	
+drumuri_si_sine	uk	Дороги та рейки	
+eroul_din_zaruri	uk	Герой із кубиків	
+regele_metropolei	uk	Король метрополії	
+ere_si_monumente	uk	Епохи та пам'ятки	
+echipa_de_aventurieri	uk	Загін авантюристів	
+oastea_de_zaruri	uk	Армія кубиків	
+leacul_molimei	uk	Ліки від чуми	
+scufundarea_adanca	uk	Глибоке занурення	
+cursa_cuburilor	uk	Перегони кубиків	
+fitilul_aprins	uk	Запалений гніт	
+ur_scurt	uk	Ур, п'ять фігур (короткі перегони)	
+latrunculi_mic	uk	Малі латрункулі (6×6)	
+rps_scurt	uk	Камінь, ножиці, папір — короткий матч	
+tarimuri_in_furtuna	uk	Краї в бурі	
+oware	uk	Оваре (Гана)	
+bao	uk	Бао (Бао ла Кісвахілі)	
+seega	uk	Сіґа	
+yote	uk	Йоте	
+hus	uk	Хус (Намібія)	
+tab	uk	Таб (Єгипет)	
+senet	uk	Сенет	
+whot	uk	Вот (нігерійські карти)	
+chkobba	uk	Чкобба (Туніс)	
+ronda	uk	Ронда (Марокко / Іспанія)	
+shologuti	uk	Шоло ґуті (Шістнадцять солдатів)	
+aadupuli	uk	Аду пулі аттам (Ягнята й тигри)	
+mangala	uk	Мангала (турецька манкала)	
+dama	uk	Дама (турецькі шашки)	
+okey	uk	Окей (2 гравці)	
+riichi	uk	Ріті маджонг (2 гравці)	
+sicbo	uk	Сік бо	
+ashtachamma	uk	Ашта чамма	
+daifugo	uk	Дайфуґо (Дайхінмін)	
+tienlen	uk	Тьєн лен	
+bigtwo	uk	Біг ту (Пусой дос)	
+tongits	uk	Тонг-іц	
+pasur	uk	Пасур	
+hokm	uk	Хокм	
+pisti	uk	Пішті	
+courtpiece	uk	Корт піс (Ранг, Мендікот)	
+callbreak	uk	Кол брейк	
+pinochle	uk	Пінокль	
+gin_rummy	uk	Джин рамі	
+crazy_eights	uk	Божевільні вісімки	
+pitch	uk	Пітч (Сетбек)	
+bid_whist	uk	Бід віст (2 гравці)	
+all_fours	uk	Ол форз	
+conquian	uk	Конкіан	
+chicken_foot	uk	Куряча лапка (доміно)	
+bunco	uk	Шість цілей (кубики)	
+farkle	uk	Десять тисяч очок (кубики)	
+liars_dice	uk	Кубики брехуна	
+crokinole	uk	Крокінол	
+chinchon	uk	Чінчон (іспанське рамі)	
+burako	uk	Бураку (Буракко)	
+escoba	uk	Ескоба (Ескоба 15)	
+cuarenta	uk	Куарента (Еквадор)	
+generala	uk	Хенерала (кубики)	
+parques	uk	Паркес (Колумбія)	
+fivehundred	uk	П'ятсот (500, двоє гравців)	
+pontoon	uk	Понтун	
+twoup	uk	Ту-ап (Австралія)	
+ancora	uk	Якір і корона	
+mutorere	uk	Му торере (Нова Зеландія)	
+tictactoe	uk	Хрестики-нулики	
+ur	uk	Королівська гра Ура	
+crazyhouse	uk	Крейзіхаус	
+omweso	uk	Омвесо	
+twixt	uk	Твіксті	
+halma	uk	Хальма	
+mahjong_hk	uk	Гонконзький маджонг (мінімум 3 фани)	
+fia	uk	Фіа з Кнуфом	
+tiengow	uk	Тьєн гоу (Небо й дев'ять)	
+aceydeucey	uk	Ейсі-дьюсі	
+barbilliards	uk	Барний більярд	
+tabula	uk	Табула	
+petitschevaux	uk	Маленькі коники	
+coganh	uk	Ко ґань	
+petteia	uk	Петтея	
+morra	uk	Морра	
+sanma	uk	Санма (ріті для трьох, адаптація для двох)	
+flipcup	uk	Фліп кап	
+madgab	uk	Мед ґеб	
+pubquiz	uk	Паб-квіз	
+oldmaid	uk	Стара діва (Old Maid)	
+mus	uk	Мус	
+bezique	uk	Безик	
+twentynine	uk	Двадцять дев'ять (29)	
+tute	uk	Туте	
+sotron	uk	Класики	
+duckduckgoose	uk	Качка, качка, гуска	
+statuile	uk	Статуї	
+conkers	uk	Каштани на шнурку	
+craps	uk	Крепс	
+mexico	uk	Мексика (Мексхен)	
+schocken	uk	Шоккен	
+passedix	uk	Пас-діс	
+dicebaseball	uk	Кубиковий бейсбол	
+dropdead	uk	Дроп дед	
+dame10	uk	Міжнародні шашки (10×10)	
+toguz	uk	Тогиз кумалак (Казахстан)	
+sittuyin	uk	Сіттуйін (бірманські шахи)	
+gebeta	uk	Гебета (Ефіопія)	
+sprouts	uk	Спраутс (Конвей–Патерсон)	
+pegsol	uk	Солітер із кілочками (дуель)	
+shuffleboard	uk	Настільний шафлборд	
+yatzy	uk	Яцзі (Скандинавія)	
+ceelo	uk	Сі-ло (вуличні кубики)	
+oversevens	uk	Понад і менше семи	
+skunk	uk	Скунс	
+hazard	uk	Газард (предок крепсу)	
+howzat	uk	Кубиковий крикет (Howzat!)	
+dreidel	uk	Дрейдл	
+parimpar	uk	Парне й непарне	
+mehen	uk	Мехен (стародавній Єгипет)	
+cinci_pietricele	uk	П'ять камінців (Jacks)	
+jocuri_ata	uk	Гра з мотузкою (фігури з нитки)	
+skittles	uk	Настільні кеґлі	
+doppelkopf	uk	Доппелькопф (2 гравці)	
+tarock	uk	Тарок (2 гравці)	
+sevens	uk	Сімки (Fan Tan)	
+skitgubbe	uk	Скітгуббе	
+ombre	uk	Омбр (Л'Омбр)	
+domino9	uk	Кубинське доміно (дубль-дев'ять)	
+narde	uk	Короткі нарди	
+dog	uk	Дог (карткові перегони)	
+toc	uk	Ток (карткові перегони)	
+trictrac	uk	Трик-трак (спрощений)	
+tangram	uk	Танграм (дуель на сітці)	
+zipzapzop	uk	Зіп зап зоп	
+wouldyourather	uk	Що б ти обрав	
+chinesewhispers	uk	Зіпсований телефон	
+namethattune	uk	Вгадай мелодію	
+babaoarba	uk	Сліпий цап	
+capturetheflag	uk	Захопи прапор	
+shut_box	uk	Закрий коробку	
+chuck	uk	Чак-а-лак	
+bar_dice	uk	Барні кубики	
+cosmic	uk	Космічні кубики (за Cosmic Wimpout)	
+tombola	uk	Томбола (Італія)	
+pachinko	uk	Пачінко (Японія)	
+fan_tan	uk	Фань-тань (Китай)	
+hanoi	uk	Ханойські вежі	
+pingpong	uk	Настільний теніс (пінг-понг)	
+hounds	uk	Пси та шакали (58 лунок)	
+ataxx	uk	Атакс (7×7)	
+shatranj	uk	Шатрандж (Персія)	
+shashki	uk	Російські шашки	
+o_an_quan	uk	О ан куан (В'єтнам)	
+hypergammon	uk	Гіпергаммон	
+jacquet	uk	Жаке (Франція)	
+moultezim	uk	Мултезім (Греція / Туреччина)	
+chu_shogi	uk	Тю сьоґі (12×12)	
+chowka_bara	uk	Чоука бара	
+uckers	uk	Аккерс	
+mau_mau	uk	Мау-Мау	
+muggins	uk	Маґґінс (All Fives)	
+schafkopf	uk	Шафкопф (2 гравці)	
+preferans	uk	Преферанс (2 гравці)	
+ulti	uk	Ульті (2 гравці)	
+brag	uk	Брег із трьома картами	
+crossword	uk	Кросворд	
+perquackey	uk	Перквекі	
+ligretto	uk	Лігретто	
+truth_dare	uk	Правда чи дія	
+sticla	uk	Крутити пляшку	
+sardines	uk	Сардини	
+scaune_muzicale	uk	Музичні стільці	
+mikado	uk	Мікадо (збирання паличок)	
+kick_can	uk	Підбий бляшанку	
+mingea	uk	Квач із м'ячем	
+kalah	uk	Калах	
+foxgeese	uk	Лисиця й гуси	
+alquerque	uk	Алькерке	
+jungle	uk	Джунглі (Доу шоу ці)	
+chaturanga	uk	Чатуранга (Індія)	
+camelot	uk	Камелот	
+fotbalmasa	uk	Покроковий настільний футбол	
+tiddlywinks	uk	Тідлівінкс (покроковий)	
+joc15	uk	П'ятнашки (перегони)	
+sudoku	uk	Дуель у судоку	
+biliard	uk	Французький більярд (карамболь)	
+tavli	uk	Таврі (Портес, Плакото, Февга)	
+gulbara	uk	Гул бара (Перська затока)	
+chinchirorin	uk	Чінчіроррін (кубики в мисці)	
+shipcrew	uk	Корабель, капітан і екіпаж	
+beetle	uk	Жук	
+kismet	uk	Кісмет (кольорові кубики)	
+deadmansdice	uk	Кубики мерця	
+snap	uk	Снеп	
+simon	uk	Саймон каже	
+settemezzo	uk	Сетте е меццо (сім з половиною)	
+baccarat	uk	Баккара (Пунто банко)	
+hangman	uk	Шибениця	
+douazeci	uk	Двадцять запитань	
+ispy	uk	Я бачу	
+comori	uk	Пошук скарбу	
+mima	uk	Шаради	
+crima	uk	Вбивство підморгуванням	
+sheepshead	uk	Шипсгед	
+tysiac	uk	Тисяча	
+mariash	uk	Маріяш (Чехія)	
+texas42	uk	Техас 42	
+pit	uk	Піт	
+mahjong_am	uk	Американський маджонг	
+damas	uk	Бразильські шашки (Damas)	
+renju	uk	Ренджу	
+tablut	uk	Таблут	
+lasca	uk	Ласка	
+ruleta	uk	Рулетка	
+marbles	uk	Кульки (парне чи непарне)	
+mahjong_tw	uk	Тайванський маджонг	
+matador	uk	Матадор (доміно)	
+bagatelle	uk	Багатель	
+salta	uk	Сальта	
+chaturaji	uk	Чатураджі	
+sjoelen	uk	Сьюлен	
+nonogram	uk	Нонограма (Picross) дуель	
+snooker	uk	Снукер	
+scattergories	uk	Скетергоріс	
+nhie	uk	Я ніколи не	
+spoons	uk	Ложки	
+parcel	uk	Передай пакунок	
+klondike	uk	Пасьянс (Klondike) дуель	
+jass	uk	Яс (Шибер)	
+manille	uk	Манілья	
+klaverjas	uk	Клаверьяс	
+sueca	uk	Суека	
+coarda	uk	Скакалка	
+capra	uk	Скачки через друга	
+kim	uk	Гра Кіма	
+slapjack	uk	Слепджек	
+chohan	uk	Чо-хан	
+balut	uk	Балут	
+tali	uk	Кості (Tali)	
+crag	uk	Краґ	
+bobing	uk	Бо бін (Пуа тьонґ чіу)	
+rps	uk	Камінь, ножиці, папір	
+latrunculi	uk	Латрункулі	
+hnefatafl	uk	Хнефатафл	
+brandubh	uk	Бранду	
+pente	uk	Пенте	
+havannah	uk	Гавана	
+chinese_checkers	uk	Китайські шашки (Sternhalma)	
+goose	uk	Гра в гуску	
+keno	uk	Кено	
+sichuan_mahjong	uk	Сичуанський маджонг	
+long_nard	uk	Довгі нарди	
+shove_ha_penny	uk	Шов гейпенні	
+rithmomachia	uk	Ритмомахія	
+pong_hau_kiki	uk	Понг хау ки	
+patolli	uk	Патоллі	
+duodecim_scripta	uk	Дуодецим скрипта	
+jigsaw	uk	Пазл	
+guobiao	uk	Китайський офіційний маджонг (Гобяо)	
+boggle	uk	Боґл	
+kings	uk	Королі (Ring of Fire)	
+celebrity	uk	Селебріті (Fishbowl)	
+pin_the_tail	uk	Прикріпи хвіст віслюкові	
+war	uk	Війна	
+tressette	uk	Трессетте	
+piquet	uk	Піке	
+batak	uk	Батак	
+yaniv	uk	Янів	
+ascunselea	uk	Хованки	
+de_a_prinselea	uk	Квач	
+elasticul	uk	Гумка	
+oina	uk	Ойна	
+loto_imagini	uk	Картинкове лото	
+bau_cua	uk	Бау куа ка коп	
+yacht	uk	Яхта	
+chicago	uk	Чикаго (кубики)	
+zara	uk	Зара (гра)	
+daldos	uk	Далдьос	
+curierii_stelelor	uk	Зоряні кур'єри	
+fisa_fara_clase	uk	Аркуш без класів	
+runa_si_lama	uk	Руна й лезо	
+saga_in_graba	uk	Поспішна сага	
+aspectul_destinului	uk	Аспект долі	
+pustiul_cenusiu	uk	Попелясті пустища	
+hrube_cu_comori	uk	Нори зі скарбами	
+pivnita_strabuna	uk	Прадавній льох	
+palnia_mortilor	uk	Лійка мерців	
+nava_fara_raspuns	uk	Мовчазний корабель	
+faclia_stinsa	uk	Згаслий смолоскип	
+mutantii_zonei	uk	Мутанти зони	
+ceremonia_sabiei	uk	Обряд меча	
+paradoxul_trezit	uk	Пробуджений парадокс	
+furia_haitei	uk	Лють зграї	
+ordinul_luminii	uk	Орден світла	
+pragul_dificultatii	uk	Поріг складності	
+ruinele_eonilor	uk	Руїни еонів	
+vara_masinilor	uk	Літо машин	
+padurea_coruptiei	uk	Ліс розбещення	
+iluzia_cenusie	uk	Сіра ілюзія	
+tinutul_uitat	uk	Забутий край	
+cargoul_din_abis	uk	Вантаж із безодні	
+carti_si_gloante	uk	Карти й кулі	
+trepte_de_destin	uk	Щаблі долі	
+clona_credincioasa	uk	Вірний клон	
+planul_scapat	uk	Втрачений план	
+jurament_si_obstacol	uk	Присяга та перешкода	
+galerii_cu_dubluri	uk	Галереї з двійниками	
+cavaler_si_magician	uk	Лицар і чарівник	
+tabele_fara_sfarsit	uk	Нескінченні таблиці	
+puncte_nu_clase	uk	Очки, а не класи	
+lupta_cu_pelerine	uk	Бій у плащах	
+tabara_regelui	uk	Табір короля	
+spadasinii_marilor	uk	Шабельники морів	
+aurul_solar	uk	Сонячне золото	
+echipajul_exploratorilor	uk	Екіпаж дослідників	
+inchizitorul_umbrei	uk	Інквізитор тіні	
+contrabandistii_cetii	uk	Контрабандисти туману	
+legiunea_in_retragere	uk	Легіон, що відступає	
+inimi_din_umbra	uk	Серця в тіні	
+tineri_cu_pelerine	uk	Юні герої в плащах	
+biciclete_si_taine	uk	Велосипеди й таємниці	
+juramant_de_otel	uk	Сталева присяга	
+lumina_care_scade	uk	Світло, що меркне	
+turnul_clatinat	uk	Хитка вежа	
+epoci_sub_lupa	uk	Епохи під лупою (похід: руїни)	
+faclia_din_hornuri	uk	Смолоскип у димарях (похід: печера)	
+cununa_veacurilor	uk	Вінок віків (дуель: місто)	
+genezele_prafului	uk	Генези пилу (похід: пустеля)	
+luna_in_cioburi	uk	Розбитий місяць (дуель: ніч)	
+tinutul_zimtat	uk	Зазублений край (дуель: гори)	
+cenusa_neuronilor	uk	Попіл нейронів (похід: попіл)	
+turneul_celor_trei	uk	Турнір трьох (дуель: місто)	
+zmeul_de_cremene	uk	Кременевий змій (дуель: печера)	
+umbre_pe_lande	uk	Тіні на пустищах (похід: туман)	
+somnorosii_din_vale	uk	Сонько з долини (дуель: ніч)	
+prinsi_intre_ceruri	uk	Упіймані між небесами (похід: храм)	
+sabatul_de_pe_deal	uk	Шабаш на пагорбі (дуель: ліс)	
+vizuina_cu_comori	uk	Нора зі скарбом (похід: печера)	
+cimitirul_de_papusi	uk	Цвинтар ляльок (дуель: гробниці)	
+umbre_cu_lame	uk	Тіні з лезами (дуель: ніч)	
+calatorii_cu_ceai	uk	Мандрівники з чаєм (похід: рівнина)	
+pustiul_mutantilor	uk	Пустище мутантів (похід: пустеля)	
+ucenicii_de_otel	uk	Учні зі сталі (дуель: залізо)	
+turnul_razvratitilor	uk	Вежа повсталих (похід: вежа)	
+coborarea_fara_lumina	uk	Спуск без світла (похід: шахта)	
+stele_fara_catastif	uk	Зірки без книги обліку (похід: зірки)	
+zarul_taios	uk	Гострий кубик (дуель: залізо)	
+sania_cu_clopote	uk	Сани з дзвіночками (похід: лід)	
+urme_in_ceata_adanca	uk	Сліди в густому тумані (похід: туман)	
+corbul_de_furtuna	uk	Буремний крук (дуель: вітер)	
+pastorii_viei	uk	Пастухи лози (дуель: село)	
+seniorul_hatisurilor	uk	Володар хащ (похід: ліс)	
+otel_si_soapte	uk	Сталь і шепіт (дуель: вежа)	
+bocetul_vapaii	uk	Плач полум'я (дуель: попіл)	
+mana_stanga_cu_pumnal	uk	Ліва рука з кинджалом (дуель: місто)	
+movila_de_piatra	uk	Кам'яний курган (похід: гори)	
+hornul_cu_masinarii	uk	Димар механізмів (похід: місто)	
+povesti_din_han	uk	Оповіді з корчми (дуель: село)	
+agentia_tacuta	uk	Мовчазне агентство (похід: ніч)	
+epoca_cenusie	uk	Сіра епоха (дуель: руїни)	
+orizont_de_astrolabe	uk	Обрій астролябій (похід: зірки)	
+faptura_din_fag	uk	Створіння з бука (похід: ліс)	
+regimente_pe_cimpie	uk	Полки на рівнині (битва: рівнина)	
+tancuri_in_lan	uk	Танки на лані (битва: село)	
+veacul_regimentelor	uk	Вік полків (битва: міст)	
+trupe_sub_trei_sori	uk	Війська під трьома сонцями (битва: зірки)	
+bande_in_hrube	uk	Банди в підвалі (битва: місто)	
+zidul_de_scuturi	uk	Стіна зі щитів (битва: рівнина)	
+straja_pe_culme	uk	Варта на хребті (битва: гори)	
+fratii_dezbinati	uk	Розділені брати (битва: фортеця)	
+eroi_pe_acoperis	uk	Герої на дахах	
+razboinici_de_fiord	uk	Фіордові загони воїнів	
+osti_pe_o_fila	uk	Армії на одному аркуші	
+bande_in_ruine	uk	Банди в руїнах	
+masinarii_de_abur	uk	Парові механізми	
+strigoi_de_targ	uk	Примари ярмарку	
+giganti_de_otel	uk	Сталеві велетні	
+salve_si_baionete	uk	Залпи та багнети	
+arena_pietrelor	uk	Арена каменів	
+chemarea_hoardelor	uk	Поклик орд	
+escadre_in_nebuloasa	uk	Ескадри в туманності	
+blindate_pe_sosea	uk	Бронетехніка на шосе	
+patrule_in_lan	uk	Патрулі в пшениці	
+vrajitori_in_ger	uk	Чарівники в морозі	
+bolizi_de_pustiu	uk	Гонщики пустищ	
+legiuni_si_cohorte	uk	Легіони та когорти	
+falange_si_calarime	uk	Фаланга й кіннота	
+gardieni_si_corsari	uk	Вартові й корсари	
+carosate_de_fier	uk	Залізні колісниці	
+titani_de_ceata	uk	Титани туману	
+nave_in_deriva	uk	Кораблі, що дрейфують	
+balada_vitejilor	uk	Балада про звитяжців	
+echipaj_de_epava	uk	Екіпаж уламків	
+armate_de_buzunar	uk	Кишенькові армії	
+roata_puterilor	uk	Колесо сил	
+escadrile_de_hartie	uk	Паперові ескадрильї	
+mersatori_si_pusasi	uk	Піхотинці та стрільці	
+aterizare_peste_oras	uk	Висадка над містом	
+case_si_ierni	uk	Доми та зими	
+osti_de_hotar	uk	Прикордонні війська	
+pusasi_pe_planeta_rosie	uk	Стрільці на червоній планеті	
+coridorul_ruinat	uk	Зруйнований коридор	
+ringul_cu_bila	uk	Ринг із кулею	
+domni_si_arcasi	uk	Пани та лучники	
+basm_cu_balauri	uk	Казка про драконів	
+avioane_in_amurg	uk	Літаки в присмерку	
+torpiloare_in_noapte	uk	Торпедні катери вночі	
+corabii_cu_tunuri	uk	Кораблі з гарматами	
+panze_si_ghiulele	uk	Вітрила й ядра	
+pe_valuri_de_otel	uk	На сталевих хвилях	
+flote_cu_aburi	uk	Парові флотилії	
+flote_in_inel	uk	Флотилії в кільці	
+fregate_in_vid	uk	Фрегати в порожнечі	
+scuturi_si_raze	uk	Щити й промені	
+orbita_in_flacari	uk	Орбіта у вогні	
+nave_de_expeditie	uk	Експедиційні кораблі	
+ulita_neagra	uk	Чорний провулок	
+mingea_de_piele	uk	Шкіряний м'яч	
+regate_de_cenusa	uk	Королівства попелу	
+fiare_si_vrajitori	uk	Звірі та чарівники	
+cadranul_ostasului	uk	Циферблат воїна	
+trupe_de_plumb	uk	Олов'яні війська	
+hrube_si_comori	uk	Лігва й скарби	
+inaltimi_cu_eroi	uk	Герої на висотах	
+lame_si_ghiare	uk	Леза й пазурі	
+strajeri_de_umbra	uk	Вартові сутінків	
+padure_cu_muschete	uk	Ліс із мушкетами	
+catuse_si_baionete	uk	Набої та багнети	
+armata_de_cimpie	uk	Армія рівнини	
+sulite_si_archebuze	uk	Списи та аркебузи	
+patrula_linia_rosie	uk	Патруль Червоної лінії	
+pistoale_in_praf	uk	Пістолети в пилу	
+carti_prafuite	uk	Запилені карти	
+aventurieri_de_foileton	uk	Авантюристи з фейлетонів	
+clanuri_de_orhidee	uk	Орхідейні клани	
+spada_fara_stapan	uk	Меч без господаря	
+legamant_de_piatra	uk	Кам'яна клятва	
+armuri_de_abur	uk	Парові обладунки	
+zbor_de_lancii	uk	Політ списів	
+douasprezece_elemente	uk	Дванадцять елементів	
+oastea_cea_mare	uk	Велике військо	
+mestesugul_razboiului	uk	Ремесло війни	
+ordine_pe_caroiaj	uk	Накази на сітці	
+cavaleri_si_pavaze	uk	Лицарі та щити	
+maresali_de_fier	uk	Залізні маршали	
+salve_pe_front	uk	Залпи на фронті	
+foc_si_pulbere	uk	Вогонь і порох	
+pasi_de_otel	uk	Сталеві кроки	
+escadrila_cerului_rosu	uk	Ескадрилья Червоного неба	
+lupta_in_nori	uk	Бій у хмарах	
+echipajul_ratacit	uk	Заблукалий екіпаж	
+planeta_cu_spini	uk	Планета з терням	
+zeii_de_lut	uk	Глиняні боги	
+asalt_pe_statia_veche	uk	Штурм старої станції	
+culoare_de_otel	uk	Сталеві коридори	
+pirati_de_hartie	uk	Паперові пірати	
+evolutia_circuitelor	uk	Еволюція схем	
+energia_luptatorilor	uk	Енергія бійців	
+ceasul_alb_negru	uk	Чорно-білий годинник	
+trepte_de_avangarda	uk	Щаблі авангарду	
+doua_arene_o_baza	uk	Дві арени, одна база	
+scuturi_si_mana	uk	Щити й мана	
+cristale_chemari	uk	Кристали й виклики	
+duhuri_pirjol	uk	Духи полум'я	
+cursa_prin_retea	uk	Перегони мережею	
+chei_chihlimbar	uk	Три бурштинові ключі	
+provincii_de_jad	uk	Нефритові провінції	
+mercenari_stelari	uk	Зоряні найманці	
+pecetea_magilor	uk	Печатка магів	
+biblioteca_umbrelor	uk	Бібліотека тіней	
+tinutul_cenusiu	uk	Попелястий край	
+cavaleri_mecanici	uk	Механічні лицарі	
+arena_aliatilor	uk	Арена союзників	
+creaturi_necunoscute	uk	Невідомі створіння	
+sangele_noptii	uk	Кров ночі	
+misiuni_dincolo_de_stele	uk	Місії за зорями	
+lumea_dintre_lumini	uk	Світ між світлами	
+drum_peste_munti	uk	Дорога через гори	
+pumnul_din_umbra	uk	Кулак із тіні	
+tinuturi_si_vraji	uk	Краї й чари	
+papusarii_umbrei	uk	Ляльководи тіні	
+povesti_din_ceata	uk	Оповіді з туману	
+scaunul_cu_colti	uk	Крісло з шипами	
+trei_cetati	uk	Три цитаделі	
+sase_lumi_in_flacari	uk	Шість світів у вогні	
+magii_mici	uk	Малі маги	
+luptatori_cu_aura	uk	Бійці з аурою	
+ucenicii_vantului	uk	Учні вітру	
+cosasii_de_suflete	uk	Женці душ	
+tovarasul_din_gong	uk	Супутник гонга	
+zero_contra_infinit	uk	Нуль проти нескінченності	
+duel_fulger	uk	Блискавична дуель	
+domeniul_monstrilor	uk	Царство почвар	
+taramuri_paralele	uk	Паралельні світи	
+cristale_de_aura	uk	Кристали аури	
+lupta_pe_etape	uk	Бій по етапах	
+eroi_contra_raufacatori	uk	Герої проти лиходіїв	
+roata_anotimpurilor	uk	Колесо пір року	
+roboti_de_lupta	uk	Бойові роботи	
+statia_dintre_stele	uk	Станція між зірками	
+scoala_de_vraji	uk	Школа заклять	
+varful_fumegand	uk	Димна вершина	
+cetatile_din_furtuna	uk	Цитаделі в бурі	
+dragoni_la_hotar	uk	Дракони на кордоні	
+ucenicii_cenusii	uk	Попелясті учні	
+eroi_de_targ	uk	Герої ярмарку	
+spartura_dintre_lumi	uk	Розлом між світами	
+orasul_prafuit	uk	Запилене місто	
+spargatori_retea	uk	Зломщики мережі	
+duelul_puterilor	uk	Дуель сил	
+altarul_sutelor	uk	Вівтар сотень	
+straji_ceruri	uk	Вартові небес	
+haita_furioasa	uk	Розлючена зграя	
+caravane_nisip	uk	Піщані каравани	
+legiuni_frante	uk	Розбиті легіони	
+marginea_nevazuta	uk	Невидимий край	
+imperii_de_stele	uk	Зоряні імперії	
+dosare_sub_sigiliu	uk	Запечатані справи	
+umbre_de_neon	uk	Неонові тіні	
+roiul_si_vanatorii	uk	Рій і мисливці	
+corsari_si_amirali	uk	Корсари й адмірали	
+soapte_din_abis	uk	Шепіт із безодні	
+clanuri_de_oaza	uk	Клани оази	
+cautatorii_de_cripte	uk	Шукачі крипт	
+razboinica_de_bronz	uk	Бронзова воїтелька	
+muncile_semizeului	uk	Подвиги напівбога	
+ucenicii_luminii	uk	Учні світла	
+gardiene_de_cristal	uk	Кришталеві охоронниці	
+masini_ceas_zero	uk	Машини нульової години	
+creaturi_de_pixeli	uk	Піксельні створіння	
+scoala_darurilor	uk	Школа дарів	
+vanatoarea_de_noapte	uk	Нічне полювання	
+cavalerii_stelelor	uk	Лицарі зірок	
+flotele_in_duel	uk	Флотилії в дуелі	
+cruciada_de_otel	uk	Сталевий хрестовий похід	
+orasel_caraghios	uk	Кумедне містечко	
+recif_zburdalnic	uk	Грайливий риф	
+turnirul_animalutelor	uk	Турнір улюбленців	
+comando_de_elita	uk	Елітний спецзагін	
+fratii_de_carapace	uk	Брати в панцирах	
+raid_in_tinuturi_vechi	uk	Рейд у давні краї	
+detectivii_spiritelor	uk	Детективи духів	
+stapanii_elementelor	uk	Володарі стихій	
+cercurile_noptii	uk	Кола ночі	
+pasi_de_evolutie	uk	Кроки еволюції	
+scena_virtuala	uk	Віртуальна сцена	
+papusile_dorintei	uk	Ляльки бажань	
+eroi_intre_lumi	uk	Герої між світами	
+mituri_si_zei	uk	Міфи й боги	
+lupta_fuziunii	uk	Битва злиття	

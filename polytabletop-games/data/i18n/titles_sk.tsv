@@ -1,0 +1,1201 @@
+# sk: titluri localizate; regulile lipsesc deocamdata (revin la fallback-ul românesc)
+chess	sk	Šach	
+draughts	sk	Dáma (8×8)	
+reversi	sk	Reversi	
+connect4	sk	Štyri v rade	
+gomoku	sk	Gomoku (15×15)	
+hex	sk	Hex (11×11)	
+amazoane	sk	Amazonky (10×10)	
+linii	sk	Línie akcie (8×8)	
+nim	sk	Nim s kôpkami	
+morris	sk	Mlyn (Nine Men's Morris)	
+mancala	sk	Mancala (Kalah)	
+go	sk	Go (9×9)	
+xiangqi	sk	Xiangqi (čínsky šach)	
+shogi	sk	Šógi (japonský šach)	
+dara	sk	Dara (Nigéria)	
+morabaraba	sk	Morabaraba (Južná Afrika)	
+sungka	sk	Sungka (Filipíny)	
+makruk	sk	Makruk (thajský šach)	
+janggi	sk	Janggi (kórejský šach)	
+popa	sk	Čierny Peter	
+pescuit	sk	Rybolov (Go Fish)	
+treizeci1	sk	Tridsaťjeden (31)	
+casino	sk	Cassino (zbieranie kariet)	
+zarpoker	sk	Kockový poker	
+septica	sk	Septica	
+macao	sk	Macao	
+domino	sk	Domino (dvojitá šestka)	
+backgammon	sk	Backgammon	
+ludo	sk	Nehnevaj sa (Ludo)	
+snakes	sk	Hady a rebríky	
+barbut	sk	Barbut (zjednodušený súboj)	
+66	sk	Šesťdesiatšesť (Santase)	
+blackjack	sk	Blackjack (21)	
+rummy	sk	Rummy (13 kariet)	
+poker	sk	Poker (Texas hold'em, hlava na hlavu)	
+tcg	sk	Zberateľská kartová hra (Popolnatá zem)	
+miniaturi	sk	Šesťhranné miniatúry (Popolnatý priesmyk)	
+mahjong	sk	Mahjong (Hongkong, 2 hráči)	
+hanafuda	sk	Hanafuda (Koi-Koi)	
+hwatu	sk	Hwatu (Go-Stop)	
+karuta	sk	Karuta (recitácia proti AI, príslovia)	
+doudizhu	sk	Dou dizhu (2 hráči)	
+paigow	sk	Pai Gow (čínske domino)	
+teenpatti	sk	Teen Patti (hlava na hlavu)	
+ganjifa	sk	Ganjifa (na zdvihy)	
+yut	sk	Jut (Junnori)	
+sugoroku	sk	Sugoroku (závod po políčkach)	
+chaupar	sk	Čaupar (kauri, 2 hráči)	
+culori	sk	Farby (priraďovanie farebných kariet)	
+mosii	sk	Statky (obchod s nehnuteľnosťami s kockami)	
+magistrale	sk	Magistrály (trasy s vagónovými kartami)	
+conac	sk	Záhada na kaštieli (dedukcia)	
+insula	sk	Ostrov (kolonizácia so surovinami)	
+mozaic	sk	Mozaika (dlaždice s cestami, hradmi a kláštormi)	
+litere	sk	Písmená (slová na doske)	
+faianta	sk	Kachličky (vlastná verzia)	
+bresla	sk	Cech (vlastná verzia)	
+cristale	sk	Kryštály (vlastná verzia)	
+curieri	sk	Kuriéri (vlastná verzia)	
+fitil	sk	Knôt (vlastná verzia)	
+bufet	sk	Bufet (vlastná verzia)	
+expeditii	sk	Expedície	
+artificii	sk	Ohňostroje (kooperatívna, partner AI)	
+orasel	sk	Mestečko (vlastná verzia)	
+capcana	sk	Pasca (vlastná verzia)	
+congkak	sk	Congkak (Malajzia)	
+pallanguzhi	sk	Pallanguzhi (Tamilnádu)	
+ayo	sk	Ayo (Ayoayo, Jorubovia)	
+battleship	sk	Námorná bitka (10×10)	
+mastermind	sk	Lámač kódov (s výmenou rolí)	
+memory	sk	Páry (pamäťová hra)	
+bingo	sk	Bingo (75 guľôčok)	
+loteria	sk	Lotería (obrázky)	
+pachisi	sk	Pačísí (závod s kauri)	
+carrom	sk	Karóm (diskrétna, bez fyziky)	
+arhipelag	sk	Archipelág v plameňoch (dobýjanie s kockami)	
+roata	sk	Koleso osudu (životná dráha)	
+zaruri5	sk	Päť kociek (13 kategórií)	
+placute	sk	Dlaždice (sady a rady)	
+turnul	sk	Vratká veža (veža z blokov)	
+cunoastere	sk	Pohár vedomostí (otázky, 6 výsekov)	
+ceata	sk	Hmlové pole (skryté figúrky, 10×10)	
+umbra	sk	Tieň mesta (naháňačka s lístkami)	
+zidurile	sk	Pohyblivé múry (bludisko s posuvnými dlaždicami)	
+prajituri	sk	Cesta koláčikov (farebné preteky)	
+portret	sk	Tajomný portrét (hádaj postavu)	
+briscola	sk	Briscola (Taliansko)	
+scopa	sk	Scopa (Taliansko)	
+durak	sk	Durak (Rusko)	
+belote	sk	Belote (Francúzsko, 2 hráči)	
+skat	sk	Skat (2 hráči)	
+tarot	sk	Francúzske tarot (78 kariet, 2 hráči)	
+cribbage	sk	Cribbage	
+euchre	sk	Euchre (2 hráči)	
+inimi	sk	Srdcia (vyhýbanie sa bodom, 2 hráči)	
+pica	sk	Piky (licitácia s pikami ako tromfmi, 2 hráči)	
+prinde	sk	Chyť (presná licitácia, 2 hráči)	
+whist	sk	Whist (2 hráči)	
+tarneeb	sk	Tarneeb (2 hráči)	
+baloot	sk	Baloot (2 hráči)	
+tablanet	sk	Tablanet	
+truco	sk	Truco (Argentína)	
+trix	sk	Trix (2 hráči)	
+bridge	sk	Duplicitný bridž (2 hráči)	
+canasta	sk	Kanasta (2 hráči, jedna ruka)	
+nave	sk	Letky z Riftu (tajné manévre)	
+patrula	sk	Hliadka (potýčka malých družstiev)	
+reactii	sk	Rozkazy a reakcie (potýčka s reakciami)	
+ordine	sk	Bojový poriadok (pechota, kocky rozkazov)	
+gridiron	sk	Gridiron (fantasy ťahový šport)	
+focare	sk	Ohniská (kooperatívna, choroby na mape, partner AI)	
+strajile	sk	Strážcovia Zeleného lesa (kooperatívna obrana, karty síl)	
+farul	sk	Strašidelný maják (kooperatívna dedukcia s vizuálnymi stopami)	
+cenusii	sk	Sivá noc (kooperatívne prežitie na sieti)	
+cripta	sk	Krypta zvonov (taktické dobrodružstvo s akčnými kartami)	
+lupii	sk	Vlci z Hârtopu (skryté roly, stôl = boti)	
+santinela	sk	Strážcovia majáka (tímové misie, skryté roly)	
+consiliul	sk	Rada obchodníkov (voľby a zákony, skryté roly)	
+valea	sk	Suché údolie (westernový súboj, skryté roly)	
+hruba	sk	Tuláci kobkou (príšery a poklad, stôl = boti)	
+apus	sk	Ríše západu (dobýjanie s upadajúcimi národmi)	
+fulger	sk	Blesk (spoločný symbol, simulovaný časovač)	
+roade	sk	Jesenná úroda (zelenina a remeslá, stôl = boti)	
+tcg_evo	sk	Zberateľské karty: evolúcia a energia (Tvory poľa)	
+tcg_zone	sk	Zberateľské karty: príšery v zónach a pasce (Hranice hmly)	
+tcg_lant	sk	Zberateľské karty: odhadzovanie, reťaz a výstroj (Oceľové reťaze)	
+tcg_cerneala	sk	Zberateľské karty: atrament, úlohy a výzvy (Rozprávky z atramentu)	
+spionii	sk	Slovní špióni (sieť 5×5)	
+povestitor	sk	Rozprávač (symbolové karty, 2 hráči)	
+gura	sk	Dedinské klebety (doplň vetu)	
+treicai	sk	Tri cesty (povedz, mimuj, nakresli)	
+oprite	sk	Zakázané slová (opíš bez zakázaných slov)	
+schita	sk	Skica (symbolická kresba)	
+dictionar	sk	Živý slovník (vysvetľuj v rýchlosti)	
+impostor	sk	Podvodník v sieti (4 miesta)	
+cuvantunic	sk	Jedno slovo (stopy, ktoré sa rušia)	
+mosia	sk	Panstvo (roly, plantáže a budovy)	
+gospodaria	sk	Gazdovstvo (umiestňovanie robotníkov a farma)	
+cetatuia	sk	Malá citadela (robotníci na ceste budov, hrad)	
+taramuri	sk	Ríše (terraformácia a rituálne dráhy)	
+furnale	sk	Pece (sieť spojení a odvetví)	
+reverdire	sk	Znovuzazelenanie (vlastná verzia)	
+salina	sk	Soľnica (vlastná verzia)	
+catun	sk	Osada (vlastná verzia)	
+solzi	sk	Šupiny (vlastná verzia)	
+poieni	sk	Čistinky (vlastná verzia)	
+epoci	sk	Veky (vlastná verzia)	
+tinuturi	sk	Krajiny (vlastná verzia)	
+rezervatia	sk	Rezervácia (vlastná verzia)	
+hotar	sk	Hranica (vlastná verzia)	
+codru	sk	Nespútaný les (asymetrická vojna, vlastná verzia)	
+sideral	sk	Hviezdna koruna (kompaktné 4X, vlastná verzia)	
+ceasornic	sk	Hodiny Hmlistého údolia (dedukcia s rozprávačom, stôl = roboty)	
+coroana	sk	Cesta ku korune (dobrodružstvo na kruhoch, človek proti robotom)	
+coridor	sk	Koridor (preteky pešiakov so stenami)	
+drum	sk	Kamenná cesta (5×5, veže)	
+tripierd	sk	Tri-prehry (šesťhranné)	
+konane	sk	Konane (havajská dáma)	
+fanorona	sk	Fanorona (Madagaskar)	
+tigri	sk	Tigre a kozy (Nepál)	
+surakarta	sk	Surakarta (Jáva)	
+hasami	sk	Hasami šógi (Japonsko)	
+puncte	sk	Bodky a štvorčeky (5×5)	
+strapungere	sk	Prielom (8×8)	
+izolare	sk	Izolácia (7×7)	
+rotire	sk	Päť otáčaním (6×6)	
+coloane	sk	Stĺpce (dáma vo vežiach)	
+bile	sk	Guľôčky na šesťuholníkoch (5 na stranu)	
+patru	sk	Štyri atribúty (daná figúrka)	
+cupe	sk	Vnorené poháre (4×4)	
+poliedre	sk	Mnohosteny (duo, 14×14)	
+impletitura	sk	Pletenec (rovnováha na farebnej podložke)	
+cursa_probelor	sk	Preteky skúšok (rodinná hra s miniskúškami, 2–4 hráči)	
+itinerar	sk	Veľký itinerár (turistická spoločenská hra)	
+turnul_zorilor	sk	Veža zlomených úsvitov (kooperatívne dobrodružstvo, hrdinské fantasy)	
+arhiva_abisala	sk	Hlbinný archív (kooperatívne dobrodružstvo, kozmický horor vyšetrovateľov)	
+ruinele_cartografilor	sk	Ruiny kartografov (kooperatívne dobrodružstvo, expedícia do džungle)	
+noapte_de_catifea	sk	Zamatová noc (kooperatívne dobrodružstvo, mestské fantasy s upírmi)	
+padurea_sticlei	sk	Les sklenených očí (kooperatívne dobrodružstvo, temné rozprávkové fantasy)	
+neon_si_rune	sk	Neón a runy (kooperatívne dobrodružstvo, mestský kyber s mágiou)	
+targul_ciumat	sk	Morový jarmok (kooperatívne dobrodružstvo, pochmúrne fantasy)	
+insula_celor_doua_luni	sk	Ostrov dvoch mesiacov (kooperatívne dobrodružstvo, klasické fantasy)	
+hotii_din_ceata	sk	Zlodeji v hmle (kooperatívne dobrodružstvo, vlámanie v hmlistom meste)	
+crucea_de_cenusa	sk	Popolový kríž (kooperatívne dobrodružstvo, pochmúrna apokalypsa)	
+strada_de_otel	sk	Oceľová ulica (kooperatívne dobrodružstvo, pouličný kyberpunk)	
+tinutul_furtunilor	sk	Krajina živých búrok (kooperatívne dobrodružstvo, farebné fantasy)	
+epava_din_inelul_sapte	sk	Vrak z Prstenca sedem (kooperatívne dobrodružstvo, vesmírna opera)	
+fiordul_gheatii_negre	sk	Fjord čierneho ľadu (kooperatívne dobrodružstvo, nordické fantasy)	
+mlastina_strigoilor	sk	Strigojská bažina (kooperatívne dobrodružstvo, lov príšer)	
+satul_lanternelor	sk	Dedina zhasnutých lampášov (kooperatívne dobrodružstvo, dedinský horor)	
+colturi	sk	Rohy (polyominový súboj, 10×10)	
+sah960	sk	Šach s premiešaným štartom (bez rošády)	
+impingere	sk	Tlačenie na štvorcoch (7×7)	
+roiul	sk	Roj (hmyzie dlaždice)	
+terase	sk	Terasy (stavanie 5×5)	
+cartimut	sk	Ťahy z kariet (5×5)	
+sferturi	sk	Kvadranty (otáčanie 6×6)	
+inele	sk	Prstene a značky (hex)	
+sase	sk	Šesť v rade (13×13)	
+morpiuri9	sk	Piškvorky na deviatich doskách (9×9)	
+drumul_stivelor	sk	Cesta vrstiev (5×5)	
+margine	sk	Od okraja (hex 37 políčok)	
+izvoare	sk	Pramene (spojené veže 7×7)	
+trei_tipuri	sk	Tri druhy (veže 6×6)	
+bilinele	sk	Guľôčky a prstene (hex s 37 prsteňmi)	
+animale	sk	Zvieratá (minišach 3×4)	
+iepuri	sk	Zajace a slon (8×8)	
+asalt	sk	Útok (pešiaci 7×7)	
+dar4	sk	Darovaná figúrka (4×4)	
+piramida	sk	Pyramída (guľôčky na 4 úrovniach)	
+cuburi	sk	Posuvné kocky (5×5)	
+culori_pas	sk	Reťaz farieb (veže 8×8)	
+hochei_masa	sk	Stolný hokej (ťahový)	
+trenuri	sk	Dominové vlaky (2 hráči)	
+marmure	sk	Guľôčky (preteky so skratkou)	
+blocaje	sk	Blokátory (preteky s blokmi)	
+zbor	sk	Let (preteky so skokmi)	
+perechi_duel	sk	Páry v pyramíde (súboj)	
+discuri	sk	Disky (futbal po ťahoch)	
+armonia	sk	Harmónia kvetov (7×7)	
+cai_de_curse	sk	Dostihy (dráha so 40 políčkami)	
+cub2	sk	Kocka 2×2: súboj	
+flipper_duel	sk	Flipper (súboj o skóre)	
+scuze	sk	Prepáč (kartové preteky)	
+forme6	sk	Tvary a farby (dlaždice)	
+palate	sk	Paláce (mesto z mincí)	
+sir5	sk	Päťka v rade (karty a žetóny)	
+kilometri	sk	Kilometre (kartové preteky)	
+camile	sk	Ťavie preteky (stávky)	
+tren_jaf	sk	Vlaková lúpež (programy)	
+ambuteiaj	sk	Súboj v zápche (súboj posuvných áut na doske 6×6)	
+banchiza	sk	Ľadová kryha (tučniaky zbierajúce ryby na šesťhrannom ľade)	
+balans	sk	Rovnováha kameňov (závažia na trámci)	
+pietre_puzzle	sk	Mozaikové diely (puzzle tvarov pre dvoch)	
+firul	sk	Nit svetla (dlaždice s cestami na doske 6×6)	
+genial	sk	Šikovná mozaika (šesťhranné domino so šiestimi farbami)	
+pelerin	sk	Cesta pútnika (cesta so zastávkami po trase)	
+morcovi	sk	Mrkvové preteky (preteky so zdrojom energie)	
+rapide	sk	Perejte (kanoe pred vodopádom)	
+vapor	sk	Riečny parník (preteky s rýchlosťou a uhlím)	
+lumina	sk	Svetlo lesa (stromy vrhajúce tiene na hexovej doske)	
+zgarie_nori	sk	Vysoká štvrť (väčšiny mrakodrapov)	
+turnuri_piatra	sk	Kamenné veže (rytieri šplhajúci na rastúce hrady)	
+templele	sk	Chrámy v džungli (prieskum a chrámy na sieti 5×5)	
+caravana	sk	Karaván korenia (obchod s tovarom dvoch kupcov)	
+poteca	sk	Kamenná cestička (päť farebných stúpajúcich ciest)	
+evadare	sk	Útek z väzenia (piráti utekajúci tunelom)	
+cetate_intrigi	sk	Intrigy citadely (výber rolí a stavba štvrtí)	
+menajerie	sk	Zverinec (vozíky so zvieratami a ohrady)	
+tinut_zane	sk	Krajina víl (cestovanie s dopravnými kartami)	
+postalioni	sk	Poštové koče (budovanie doručovacích trás)	
+cazanul	sk	Začarovaný kotol (riskuj s vreckami ingrediencií)	
+santier	sk	Stavba pyramídy (kamene na lodiach k piatim staveniskám)	
+marele_bazar	sk	Veľký bazár (obchodníci na sieti miest)	
+curierii_vraji	sk	Kuriérky čarodejníc (odvážne alebo zbabelé karty rolí)	
+vamesul	sk	Colník pri bráne (blafovanie s obchodníkovým vakom)	
+agenti	sk	Tichí agenti (agenti na ulici s tajnými hodnotami)	
+tablou	sk	Skrytá skica (stopy z obrazu)	
+detectiv	sk	Mesto detektívov (sledovanie podozrivých na mape)	
+tinuturi_negociate	sk	Vyjednané krajiny (moja cena, tvoja voľba)	
+peisaj	sk	Tichá krajina (šesťhranné dlaždice s okrajmi terénu)	
+cariera	sk	Vysnená kariéra (vzorec úspechu a kocka)	
+salariu	sk	Výplatný deň (rozpočtové preteky cez tri mesiace)	
+plapuma	sk	Prešívaná deka (záplaty, čas a gombíky)	
+pisici	sk	Mačky na lodi (polyomino mačky zbalené na lodi)	
+triunghiuri	sk	Očíslované trojuholníky (trojuholníkové domino)	
+banane	sk	Slovné banány (slovné preteky z vlastných písmen)	
+turnuri_litere	sk	Písmenové veže (krížovky s naskladanými písmenami)	
+lanturi	sk	Hotelové reťazce (fúzie a akcie na malej doske)	
+bambuzeria	sk	Bambusová záhrada (záhradník, panda a bambusové ciele)	
+plapuma_cal	sk	Patchwork prešívaná deka (puzzle s kladením dlaždíc)	
+poteci_munte	sk	Horské chodníky (puzzle s kladením dlaždíc)	
+poiana_ursului	sk	Medvedia čistinka (puzzle s kladením dlaždíc)	
+strada_case	sk	Ulica nových domov (puzzle s kladením dlaždíc)	
+exploratori	sk	Skúmatelia chrámu (puzzle s kladením dlaždíc)	
+orasul_comun	sk	Spoločné mesto (puzzle s kladením dlaždíc)	
+atlas_pierdut	sk	Stratený atlas (puzzle s kladením dlaždíc)	
+parc_dino	sk	Dino park (puzzle s kladením dlaždíc)	
+asezari_noi	sk	Nové osady (puzzle s kladením dlaždíc)	
+curtea_reginei	sk	Kráľovnin dvor (puzzle s kladením dlaždíc)	
+sat_mic	sk	Malá dedinka (puzzle s kladením dlaždíc)	
+turnul_cifrelor	sk	Veža čísel (puzzle s kladením dlaždíc)	
+pavilion_vesel	sk	Veselý pavilón (puzzle s kladením dlaždíc)	
+oras_straturi	sk	Mesto vo vrstvách (puzzle s kladením dlaždíc)	
+padurea_spiridusilor	sk	Les škriatkov (puzzle s kladením dlaždíc)	
+pictura_manastire	sk	Fresky kláštora (puzzle s kladením dlaždíc)	
+vanatorii_campie	sk	Lovci planín (puzzle s kladením dlaždíc)	
+gradina_corali	sk	Koralová záhrada (puzzle s kladením dlaždíc)	
+duel_giuvaeruri	sk	Súboj klenotov (zdrojový motor)	
+atelier_mecanisme	sk	Dielňa mechanizmov (zdrojový motor)	
+caravana_aromelor	sk	Karaván vôní (zdrojový motor)	
+golemii_atelier	sk	Golemovia z dielne (zdrojový motor)	
+lampioane_lac	sk	Lampióny na jazere (zdrojový motor)	
+rivalii_colonizarii	sk	Rivali kolonizácie (zdrojový motor)	
+ferma_animalelor	sk	Zvieracia farma (zdrojový motor)	
+linii_urbane	sk	Mestské linky (železničné trasy)	
+cai_continentale	sk	Kontinentálne železnice (železničné trasy)	
+peloton	sk	Peloton (kartové preteky)	
+cursa_motoare	sk	Preteky motorov (kartové preteky)	
+fronturi_mari	sk	Veľké fronty (vojna na mape)	
+tratat_fragil	sk	Krehká zmluva (vojna na mape)	
+darurile_serii	sk	Dary večera (súboj so skrytými kartami)	
+insule_punti	sk	Ostrovy mostov (mosty medzi ostrovmi)	
+pasari_sarma	sk	Vtáky na drôte (zbieranie farieb)	
+carti_cascada	sk	Kaskádové karty (kartové preteky)	
+debarcader	sk	Šťastné mólo (riskuj v prístave)	
+reteaua_luminii	sk	Svetelná sieť (ekonomika elektrickej siete)	
+poteca_turmelor	sk	Cesta stád (dobytčia cesta)	
+planete_verzi	sk	Zelené planéty (terraformácia)	
+targul_marii	sk	Morský trh (morský obchod)	
+negustori_port	sk	Prístavní obchodníci	
+podgoria	sk	Vinohradnícke panstvo	
+roata_zilelor	sk	Koleso dní	
+vanatorii_mamut	sk	Lovci mamutov	
+pestera_livezilor	sk	Jaskyňa sadov	
+ospatul_fiordului	sk	Hostina vo fjorde	
+corabii_nord	sk	Drakkary na sever	
+mesterii_catedralei	sk	Staviteľi katedrály	
+cavalerii_hotarului	sk	Rytieri hraníc	
+drumul_matasii	sk	Hodvábny karaván	
+orasul_piramidelor	sk	Mesto pyramíd	
+cupolele_abisului	sk	Kupoly priepasti	
+barajele	sk	Rivali priehrad	
+expeditia_ruinelor	sk	Výprava do ruín	
+cetatea_mirodeniilor	sk	Pevnosť korenia	
+colonii_stelare	sk	Hviezdne kolónie	
+treptele_civilizatiei	sk	Stupne civilizácie	
+asezarile_imperiului	sk	Osady ríše	
+portul_vechi	sk	Starý prístav	
+targul_mestesugarilor	sk	Jarmok remeselníkov	
+castele_pe_rau	sk	Hrady na rieke	
+tara_dintre_fluvii	sk	Krajina medzi riekami	
+tara_faraonilor	sk	Krajina faraónov	
+imperii_stelare	sk	Hviezdne ríše	
+marsul_umbrelor	sk	Pochod tieňov	
+linia_frontului	sk	Frontová línia	
+cronicile_popoarelor	sk	Kroniky národov	
+cortina_influentei	sk	Opona vplyvu	
+marile_puteri	sk	Veľmoci	
+calea_ferata_preriei	sk	Železnica v prérii	
+fabrici_si_canale	sk	Továrne a kanály	
+liga_orasului	sk	Liga miest	
+navigatorii	sk	Oceánski navigátori	
+cap_de_pod	sk	Potýčka o predmostie	
+legiuni_si_falange	sk	Légie a falangy	
+flotele_cosmice	sk	Kozmické flotily	
+drumul_comorii	sk	Cesta za pokladom	
+hoinarii_pesterii	sk	Tuláci jaskyne	
+lantul_bufetelor	sk	Reťazec bufetov	
+frontiera_stelara	sk	Hviezdna hranica	
+insule_zeii	sk	Ostrovy bohov (dobývanie súostrovia)	
+lant_dominatie	sk	Reťaz nadvlády (druhy na prstenci krajín)	
+elefanti_alpi	sk	Slony cez Alpy (asymetrický pochod na hlavné mesto)	
+reteaua_umbrelor	sk	Sieť tieňov (ovládanie uzlov typu hviezda)	
+pacea_caravane	sk	Mier karavány (lojalita kúpená zlatom)	
+epoca_coloniilor	sk	Doba kolónií (objavovanie a osídľovanie ostrovov)	
+imperii_lupta	sk	Zrážka ríš (pluky na mape 4×4)	
+senior_cetati	sk	Pán pevností (rytieri a pevnosti)	
+castel_rasarit	sk	Východný hrad (útok na hlavné mesto)	
+campia_cetei	sk	Hmlistá rovina (dva tábory, jeden hrad)	
+marea_disputa	sk	Veľký spor (stúpenci a kľúčové body)	
+cetati_ascensiune	sk	Mestá na vzostupe (kolónie na sieti)	
+carari_civilizatie	sk	Chodníky pokroku (kmene cez ostrovy)	
+calatoria_oracolului	sk	Cesta orákula (dary, cesty a obrátenia)	
+forum_imperial	sk	Cisárske fórum (akčný rondel)	
+manastirea_harnica	sk	Pracovitý kláštor (výrobné reťazce)	
+cartierele_catedralei	sk	Štvrte katedrály (údržba a vplyv)	
+tesatura_epocilor	sk	Tkanivo vekov (pokrok cez päť období)	
+cronica_natiunilor	sk	Kronika národov (karty pokroku a jedlo)	
+esente_arcane	sk	Tajomné esencie (artefakty a transmutácie)	
+orasul_fabricilor	sk	Mesto tovární (priemysel a tovar)	
+companii_coasta	sk	Pobrežné spoločnosti (obchodný rondel)	
+schimb_stelar	sk	Hviezdna burza (obchod medzi civilizáciami)	
+magnificul_mecena	sk	Veľkolepý mecenáš (karty mecenášstva)	
+paradox_temporal	sk	Časový paradox (rondel s údržbou)	
+portul_reconstruit	sk	Obnovený prístav (budovy a lode)	
+soarele_licitat	sk	Vydražené slnko (aukcie balíkov)	
+mecenatul_mesterilor	sk	Mecenášstvo majstrov (aukcie rozmanitosti)	
+palatul_majoritati	sk	Palác väčšín (aukcie o regióny)	
+castelul_capricios	sk	Vrtošivý hrad (staviteľ určuje ceny)	
+duelul_cartilor	sk	Súboj kariet (rastúci balíček)	
+pestera_monstrilor	sk	Jaskyňa príšer (dedina, svetlo a tma)	
+cvartet_istet	sk	Šikovné kvarteto (štyri druhy výziev)	
+potrivirea_cuvintelor	sk	Zhoda slov (rozhodca so skrytými chuťami)	
+telefon_desenat	sk	Kreslený telefón (čiastočné skice a návnady)	
+trei_runde5	sk	Slová v troch kolách (rovnaké karty, chudšie stopy)	
+cadranul_ascuns	sk	Skrytý ciferník (jedna stupnica, rôzne vnímania)	
+cod_indicii	sk	Kód stôp (tajné správy a odpočúvanie)	
+noaptea_lupilor	sk	Noc vlkov (skryté roly za jednu noc)	
+misterul_locatiei	sk	Záhada miesta (kto nevie, kde sme?)	
+vorbe_scurte	sk	Opis tromi slovami	
+semne_icoane	sk	Jazyk ikon	
+grunturi	sk	Zvolené chrochtanie	
+gesturi_mute	sk	Tichá pantomíma	
+trei_runde	sk	Rovnaké karty, tri kolá	
+schite_rapide	sk	Rýchle skice	
+crima_din_port	sk	Vyšetrovanie zločinu v prístave	
+primarul_si_lupul	sk	Starosta a vlk	
+intrusul_tacut	sk	Tichý votrelec	
+bentita	sk	Hádanka s čelenkou	
+povesti_negre	sk	Čierne prípady	
+indicii_cascada	sk	Kaskádové stopy	
+zece_usi	sk	Desať dverí	
+valul_ideilor	sk	Vlna nápadov	
+categoria_indrazneata	sk	Odvážna kategória	
+totem_grabit	sk	Ukvapený totem	
+palmuta_pe_cuvant	sk	Plesk na slovo	
+duel_categorii	sk	Súboj kategórií	
+duelul_argumentelor	sk	Súboj argumentov	
+legenda_potrivita	sk	Vhodný popis	
+banda_nebuna	sk	Šialený komiks	
+favoritul_judecatorului	sk	Favorit rozhodcu	
+ganduri_impartasite	sk	Zdieľané myšlienky	
+obiect_fulger	sk	Bleskový predmet	
+fitilul_cuvintelor	sk	Knôt slov	
+pariu_pe_cifre	sk	Stávka na čísla	
+provocari_trasnite	sk	Bláznivé výzvy	
+provocarea_mintii	sk	Výzva pre myseľ	
+zaruri_povestit	sk	Kocky na rozprávanie	
+definitii_false	sk	Falošné definície	
+ciocnirea_literelor	sk	Zrážka písmen	
+nuanta_ghicita	sk	Uhádnutý odtieň	
+camere_fitil	sk	Dve izby, jeden knôt	
+aruncari_cupe	sk	Hod do pohárov	
+duel_gloante	sk	Súboj so skrytými guľkami	
+vama_bacsis	sk	Colnica s úplatkami	
+gandaci_blufati	sk	Blafujúce chrobáky	
+bal_masti	sk	Ples vymenených masiek	
+reguli_schimbatoare	sk	Stále sa meniace pravidlá	
+palat_intrigi	sk	Palácové intrigy	
+insula_scufundata	sk	Potápajúci sa ostrov	
+furtuna_de_nisip	sk	Piesočná búrka	
+focare_si_leacuri	sk	Ohniská a lieky	
+ceasul_apocalipsei	sk	Hodiny skazy	
+soarecii_din_castel	sk	Myši z pevnosti	
+monstrii_din_sat	sk	Dedinské príšery	
+labirint_fara_cuvinte	sk	Bezslovné bludisko	
+naufragiati_pe_insula	sk	Stroskotanci na ostrove	
+focul_in_bloc	sk	Požiar v bytovke	
+asediul_turnului	sk	Obliehanie veže	
+jaf_in_zgarie_nori	sk	Lúpež v mrakodrape	
+aparatorii_orasului	sk	Obrancovia mesta	
+vrajitorii_din_ruine	sk	Čarodeji z ruín	
+gardienii_multiversului	sk	Strážcovia multivesmíru	
+drumul_prin_mlastini	sk	Cesta cez močiare	
+anchetatori_in_ceata	sk	Vyšetrovatelia v hmle	
+lamele_in_pivnita	sk	Čepele v pivnici	
+ger_peste_avanpost	sk	Mráz nad strážnicou	
+conacul_cu_ghicitori	sk	Kaštieľ hádaniek	
+camera_cu_cifru	sk	Šifrovaná miestnosť	
+evadare_cu_cartele	sk	Útek s kartami	
+dosarul_cu_trei_fire	sk	Prípad troch nití	
+scene_din_patru_anotimpuri	sk	Scény štyroch ročných období	
+sincron_numerelor	sk	Čísla v súlade	
+cabina_dubla	sk	Dvojitá kabína	
+expeditia_levatelor	sk	Výprava zdvihov	
+tema_in_doi	sk	Téma pre dvoch	
+transee_tacute	sk	Tiché zákopy	
+sala_de_comanda_stelara	sk	Hviezdna veliteľská miestnosť	
+lupii_din_ceata	sk	Vlci z hmly	
+vampirii_din_ceata	sk	Upíri z hmly	
+axa_inventiilor	sk	Os vynálezov	
+modelaj_in_tacere	sk	Tiché modelovanie	
+pictorul_pretins	sk	Domnelý maliar	
+placinta_in_obraz	sk	Koláč do tváre	
+minciuna_savoroasa	sk	Chutná lož	
+sala_cu_mini_jocuri	sk	Sála minihier	
+cina_cu_suspecti	sk	Večera s podozrivými	
+rebus_in_cadre	sk	Rébus v rámikoch	
+satul_stafiilor	sk	Dedina strašidiel	
+paznicii_padurii	sk	Strážcovia lesa	
+scutierii_pasului	sk	Zbrojnosi priesmyku	
+alarma_nava	sk	Lodný poplach	
+automate_contra_roiului	sk	Automaty proti roju	
+temnita_clepsidrei	sk	Kobka presýpacích hodín	
+campionii_urbei	sk	Šampióni mesta	
+academia_vrajilor	sk	Akadémia kúziel	
+apararea_planetei	sk	Obrana planéty	
+bastionul_cenusiu	sk	Popolová bašta	
+umbre_peste_cetate	sk	Tiene nad citadelou	
+calea_flacarii	sk	Cesta plameňa	
+temnita_unui_pachet	sk	Kobka v balíčku	
+hoinarii_cu_zaruri	sk	Tuláci s kockami	
+eroi_cu_fise	sk	Hrdinovia z kariet postáv	
+tinutul_cetelor	sk	Krajina družín	
+jucariile_curajoase	sk	Odvážne hračky	
+conacul_infectat	sk	Nakazený kaštieľ	
+ultima_supravietuitoare	sk	Posledná preživšia	
+cripta_corbilor	sk	Krypta havranov	
+continentul_necunoscut	sk	Neznámy kontinent	
+zeii_adormiti	sk	Driemajúci bohovia	
+apele_uitate	sk	Zabudnuté moria	
+cantecul_hoinar	sk	Pieseň tuláka	
+orasul_cu_ceata	sk	Hmlové mesto	
+detectivii_magiei	sk	Detektívi mágie	
+vasul_pustiit	sk	Spustošená loď	
+iarna_taberei	sk	Zima v tábore	
+neamul_pietrei	sk	Kamenný klan	
+insula_apelor_urcate	sk	Ostrov stúpajúcich vôd	
+nava_fara_capitan	sk	Loď bez kapitána	
+ultimele_animale	sk	Posledné zvieratá	
+zorii_climei	sk	Úsvit klímy	
+calea_ascunsa	sk	Skrytá cesta	
+focare_dupa_catastrofa	sk	Ohniská po katastrofe	
+furtuna_interzisa	sk	Zakázaná búrka	
+conacul_tradarii	sk	Kaštieľ zrady	
+flota_infiltrata	sk	Infiltrovaná flotila	
+complotul_din_umbra	sk	Sprisahanie z tieňa	
+ritualul_adancului	sk	Rituál hlbín	
+sigiliul_batran	sk	Starodávna pečať	
+ceata_tenebrelor	sk	Družina temnôt	
+galeria_prabusita	sk	Zrútená galéria	
+ceasul_templului	sk	Chrámové hodiny	
+scrisori_amestecate	sk	Zmiešané písmená	
+urcus_coboras	sk	Stúpanie a klesanie	
+paleta_evadarii	sk	Paleta úteku	
+ancheta_nocturna	sk	Nočné vyšetrovanie	
+tunelul_blocat	sk	Zablokovaný tunel	
+cripta_eroilor	sk	Krypta hrdinov	
+pachetul_aventurierilor	sk	Balíček dobrodruhov	
+orasul_asediat	sk	Obliehané mesto	
+fisuri_temporale	sk	Časové trhliny	
+camera_cu_ghicitori	sk	Miestnosť hádaniek	
+zborul_bufnitelor	sk	Let sov	
+ogrul_pe_urme	sk	Obor na stope	
+cetele_pustiei	sk	Družiny pustatiny	
+tinutul_ceturilor	sk	Krajina hmiel	
+garnizoana_cuibului	sk	Posádka hniezda	
+calatoria_cetei	sk	Cesta družiny	
+vanatorii_de_umbre	sk	Lovci tieňov	
+focar_zero	sk	Ohnisko nula	
+calea_cavalerului	sk	Rytierova cesta	
+hotarul_cazut	sk	Padlá hranica	
+padurea_juramintelor	sk	Les prísah	
+atu_si_perechi	sk	Tromfy a páry	
+randurile_cu_boi	sk	Rady volov	
+mana_sigura	sk	Istá ruka	
+hipopotamii_lacomi	sk	Nenásytné hrochy	
+pioni_prinsi	sk	Chytené kolíky	
+cursa_cascavalului	sk	Preteky o syr	
+bilele_in_tub	sk	Guľôčky v rúre	
+livada_cu_cirese	sk	Čerešňový sad	
+gheata_subtire	sk	Tenký ľad	
+avionul_hapsan	sk	Chamtivé lietadlo	
+livada_si_corbul	sk	Sad a havran	
+gainile_pe_cerc	sk	Sliepky v kruhu	
+clopotelul_fructelor	sk	Zvonček ovocia	
+trezirea_reginelor	sk	Prebudenie kráľovien	
+gheata_alunecoasa	sk	Mačiatko na ľade	
+turnul_rinocerului	sk	Kartónový mrakodrap	
+turnul_fermei	sk	Veža zvierat	
+oua_din_cuib	sk	Vajcia z hniezda	
+vulpea_dibace	sk	Šikovná líška	
+plansa_cu_poze	sk	Obrázková karta	
+memoria_luminilor	sk	Pamäť svetiel	
+catarul_incarcat	sk	Naložený somár	
+butoiasul_corsar	sk	Pirátsky sud	
+piesa_la_timp	sk	Hlavolam s presýpacími hodinami	
+iepuras_galop	sk	Zajačik a diery	
+balansul_cerdacului	sk	Rovnováha na verande	
+gandacelul_adunat	sk	Chrobáčik poskladaný z dielov	
+camara_adormita	sk	Driemajúca komora	
+piratii_din_golf	sk	Piráti zo zálivu	
+cetatea_si_drumul	sk	Cesta k zámku	
+insula_dragonilor	sk	Ostrov dráčikov	
+copii_contra_stafiilor	sk	Deti bránia chatu	
+labirint_nevazut	sk	Bludisko s neviditeľnými stenami	
+fantoma_de_pe_turn	sk	Duch na veži	
+trepte_soaptelor	sk	Schody šepotov	
+stafia_din_castel	sk	Strašidlo z hradu	
+soricei_pe_branza	sk	Myši na syre	
+stafii_comoara	sk	Strašidlá a poklad	
+viermi_in_mar	sk	Červ v jablku	
+fantoma_fugara	sk	Ušlý duch	
+paianjen_pe_fir	sk	Pavúk na vlákne	
+satul_din_piatra	sk	Dedina z kameňa a dreva	
+zaruri_grabite	sk	Ukvapené kocky	
+pietre_sclipitoare	sk	Trblietavé kamene	
+corabii_din_vale	sk	Lode z údolia	
+piramida_bolovani	sk	Pyramída balvanov	
+fantoma_blanda	sk	Nežný duch	
+chei_si_usi	sk	Kľúče a dvere	
+tort_pe_tort	sk	Torta na torte	
+insula_cu_furtuni	sk	Ostrov búrok	
+parcul_perechilor	sk	Park párov	
+purcei_cursa_mare	sk	Veľké preteky prasiatok	
+bolizi_oval	sk	Pretekári na ovále	
+pirat_cernit	sk	Zadymený pirát	
+tapul_sprinten	sk	Šikovný capko	
+balaur_dinti	sk	Dráčik s mliečnymi zúbkami	
+corsari_larg	sk	Korzári na mori	
+parame_largate	sk	Vypustené laná	
+caiace_nord	sk	Severské kajaky	
+cursa_testoase	sk	Korytnačie preteky	
+gandaci_mascati	sk	Maskované chrobáky	
+soricei_cascaval	sk	Myši a syr	
+vanatori_imagini	sk	Lovci obrázkov	
+ricosetul_bilelor	sk	Odraz guľôčok	
+catapulta_nucilor	sk	Katapult na orechy	
+furnici_zburdalnice	sk	Hravé mravce	
+fluturi_prinsi	sk	Motýle na chytanie	
+leul_frizerie	sk	Lev u holiča	
+vinovat_tainuit	sk	Skrytý vinník	
+prieteni_la_ghicit	sk	Priatelia hádajú	
+dinti_crocodil	sk	Krokodílie zuby	
+arbori_poiana	sk	Stromy na čistinke	
+porcusorul_lacom	sk	Nenásytné prasiatko	
+hoti_fructe	sk	Zlodeji ovocia	
+jetoane_cerc	sk	Žetóny v kruhu	
+catarare_coloane	sk	Lezenie po stĺpoch	
+viermisori_gratar	sk	Červíky na grile	
+randuri_colorate	sk	Farebné rady	
+trei_randuri_zar	sk	Tri rady kociek	
+ager_zaruri	sk	Bystrý s kockami	
+dublu_istet	sk	Dvojnásobne šikovný	
+istet_la_cub	sk	Šikovný na kocku	
+monstrii_orasului	sk	Mestské príšery	
+duel_prerie	sk	Súboj v prérii	
+eroi_arena	sk	Hrdinovia arény	
+fauri_zaruri	sk	Kováči kociek	
+cariere_zaruri	sk	Kamenolomy kociek	
+maestri_zar	sk	Majstri kocky	
+sfetnici_cetate	sk	Radcovia citadely	
+zaruri_cosmice	sk	Kozmické kocky	
+zaruri_asezari	sk	Kocky osád	
+farfurii_zburatoare	sk	Lietajúce taniere	
+verde_galben_rosu	sk	Zelená, žltá, červená	
+pofta_zarurilor	sk	Chuť kociek	
+purcei_pe_masa	sk	Prasiatka na stole	
+zarul_nebuniei	sk	Kocka šialenstva	
+peritorii_coroanei	sk	Nápadníci koruny	
+cifra_cea_mare	sk	Veľké číslo	
+zece_la_fel	sk	Desať rovnakých	
+vartej_de_zaruri	sk	Vír kociek	
+petale_si_spini	sk	Lupene a tŕne	
+zaruri_in_duel	sk	Kocky v súboji	
+zar_peste_masa	sk	Kocka cez stôl	
+coridorul_incercarilor	sk	Chodba skúšok	
+bancnote_si_zaruri	sk	Bankovky a kocky	
+satul_de_la_rascruce	sk	Dedina na rázcestí	
+soarta_e_aruncata	sk	Kocka je hodená	
+bazarul_persan	sk	Perzský bazár	
+cetatea_breslelor	sk	Mesto cechov	
+santierul_orbital	sk	Orbitálna loď	
+schite_de_constructie	sk	Stavebné náčrty	
+tinta_fixata	sk	Stanovený cieľ	
+popoarele_si_epocile	sk	Národy a veky	
+baza_stelara	sk	Hviezdna základňa	
+orasul_in_crestere	sk	Rastúce mesto	
+infirmeria_de_noapte	sk	Nočná ošetrovňa	
+descalecatorii	sk	Vylodenie osadníkov	
+colorat_si_barat	sk	Vyfarbi a prečiarkni	
+harta_cu_cifre	sk	Mapa čísel	
+vitraliul_zarurilor	sk	Vitráž z kociek	
+drumuri_si_sine	sk	Cesty a koľaje	
+eroul_din_zaruri	sk	Hrdina z kociek	
+regele_metropolei	sk	Kráľ metropoly	
+ere_si_monumente	sk	Veky a pamiatky	
+echipa_de_aventurieri	sk	Družina dobrodruhov	
+oastea_de_zaruri	sk	Armáda kociek	
+leacul_molimei	sk	Liek proti moru	
+scufundarea_adanca	sk	Hlboký ponor	
+cursa_cuburilor	sk	Preteky kociek	
+fitilul_aprins	sk	Zapálený knôt	
+ur_scurt	sk	Ur, päť figúrok (krátke preteky)	
+latrunculi_mic	sk	Malé latrunculi (6×6)	
+rps_scurt	sk	Kameň, papier, nožnice — krátky zápas	
+tarimuri_in_furtuna	sk	Ríše v búrke	
+oware	sk	Oware (Ghana)	
+bao	sk	Bao (Bao la Kiswahili)	
+seega	sk	Seega	
+yote	sk	Yote	
+hus	sk	Hus (Namíbia)	
+tab	sk	Tâb (Egypt)	
+senet	sk	Senet	
+whot	sk	Whot (nigérijské karty)	
+chkobba	sk	Chkobba (Tunisko)	
+ronda	sk	Ronda (Maroko / Španielsko)	
+shologuti	sk	Sholo Guti (Šestnásť vojakov)	
+aadupuli	sk	Aadu Puli Attam (Jahňatá a tigre)	
+mangala	sk	Mangala (turecká mancala)	
+dama	sk	Dáma (turecká dáma)	
+okey	sk	Okey (2 hráči)	
+riichi	sk	Riichi mahjong (2 hráči)	
+sicbo	sk	Sic Bo	
+ashtachamma	sk	Ashta Chamma	
+daifugo	sk	Daifugo (Daihinmin)	
+tienlen	sk	Tiến lên	
+bigtwo	sk	Big Two (Pusoy dos)	
+tongits	sk	Tong-its	
+pasur	sk	Pasur	
+hokm	sk	Hokm	
+pisti	sk	Piști	
+courtpiece	sk	Court Piece (Rang, Mendikot)	
+callbreak	sk	Call Break	
+pinochle	sk	Pinochle	
+gin_rummy	sk	Gin Rummy	
+crazy_eights	sk	Bláznivé osmičky	
+pitch	sk	Pitch (Setback)	
+bid_whist	sk	Bid Whist (2 hráči)	
+all_fours	sk	All Fours	
+conquian	sk	Conquián	
+chicken_foot	sk	Chicken Foot (domino)	
+bunco	sk	Šesť cieľov (kocky)	
+farkle	sk	Desaťtisíc bodov (kocky)	
+liars_dice	sk	Luhárske kocky	
+crokinole	sk	Crokinole	
+chinchon	sk	Chinchón (španielsky rummy)	
+burako	sk	Burako (Buraco)	
+escoba	sk	Escoba (Escoba de 15)	
+cuarenta	sk	Cuarenta (Ekvádor)	
+generala	sk	Generala (kocky)	
+parques	sk	Parqués (Kolumbia)	
+fivehundred	sk	Päťsto (500, dvaja hráči)	
+pontoon	sk	Pontoon	
+twoup	sk	Two-up (Austrália)	
+ancora	sk	Kotva a koruna	
+mutorere	sk	Mū tōrere (Nový Zéland)	
+tictactoe	sk	Piškvorky 3×3	
+ur	sk	Kráľovská hra z Uru	
+crazyhouse	sk	Crazyhouse	
+omweso	sk	Omweso	
+twixt	sk	TwixT	
+halma	sk	Halma	
+mahjong_hk	sk	Hongkongský mahjong (minimum 3 fan)	
+fia	sk	Fia s Knuffom	
+tiengow	sk	Tien Gow (Nebo a deväť)	
+aceydeucey	sk	Acey-deucey	
+barbilliards	sk	Barový biliard	
+tabula	sk	Tabula	
+petitschevaux	sk	Malé koníky	
+coganh	sk	Cờ gánh	
+petteia	sk	Petteia	
+morra	sk	Morra	
+sanma	sk	Sanma (riichi pre troch, úprava pre dvoch)	
+flipcup	sk	Flip Cup	
+madgab	sk	Mad Gab	
+pubquiz	sk	Krčmový kvíz	
+oldmaid	sk	Čierny Peter (Old Maid)	
+mus	sk	Mus	
+bezique	sk	Bézique	
+twentynine	sk	Dvadsaťdeväť (29)	
+tute	sk	Tute	
+sotron	sk	Škôlka (Hopscotch)	
+duckduckgoose	sk	Kačka, kačka, hus	
+statuile	sk	Sochy	
+conkers	sk	Gaštany na šnúrke	
+craps	sk	Craps	
+mexico	sk	Mexiko (Mäxchen)	
+schocken	sk	Schocken	
+passedix	sk	Passe-dix	
+dicebaseball	sk	Kockový bejzbal	
+dropdead	sk	Drop Dead	
+dame10	sk	Medzinárodná dáma (10×10)	
+toguz	sk	Toguz Kumalak (Kazachstan)	
+sittuyin	sk	Sittuyin (barmský šach)	
+gebeta	sk	Gebeta (Etiópia)	
+sprouts	sk	Sprouts (Conway–Paterson)	
+pegsol	sk	Solitér s kolíkmi (súboj)	
+shuffleboard	sk	Stolový shuffleboard	
+yatzy	sk	Yatzy (Škandinávia)	
+ceelo	sk	Cee-lo (pouličné kocky)	
+oversevens	sk	Nad a pod sedem	
+skunk	sk	Skunk	
+hazard	sk	Hazard (predchodca crapsu)	
+howzat	sk	Kockový kriket (Howzat!)	
+dreidel	sk	Dreidel	
+parimpar	sk	Párne a nepárne	
+mehen	sk	Mehen (staroveký Egypt)	
+cinci_pietricele	sk	Päť kamienkov (Jacks)	
+jocuri_ata	sk	Hra s povrázkom (figúry z povrazu)	
+skittles	sk	Stolové kolky	
+doppelkopf	sk	Doppelkopf (2 hráči)	
+tarock	sk	Tarok (2 hráči)	
+sevens	sk	Sedmičky (Fan Tan)	
+skitgubbe	sk	Skitgubbe	
+ombre	sk	Ombre (L'Hombre)	
+domino9	sk	Kubánske domino (dvojitá deviatka)	
+narde	sk	Krátke nardy	
+dog	sk	Dog (kartové preteky)	
+toc	sk	Toc (kartové preteky)	
+trictrac	sk	Trictrac (zjednodušený)	
+tangram	sk	Tangram (súboj na sieti)	
+zipzapzop	sk	Zip Zap Zop	
+wouldyourather	sk	Čo by si radšej	
+chinesewhispers	sk	Pokazený telefón	
+namethattune	sk	Uhádni melódiu	
+babaoarba	sk	Slepá baba	
+capturetheflag	sk	Zachyť vlajku	
+shut_box	sk	Zatvor škatuľku	
+chuck	sk	Chuck-a-luck	
+bar_dice	sk	Barové kocky	
+cosmic	sk	Kozmické kocky (podľa Cosmic Wimpout)	
+tombola	sk	Tombola (Taliansko)	
+pachinko	sk	Pačinko (Japonsko)	
+fan_tan	sk	Fan-Tan (Čína)	
+hanoi	sk	Hanojské veže	
+pingpong	sk	Stolný tenis (ping-pong)	
+hounds	sk	Psy a šakaly (58 jamiek)	
+ataxx	sk	Ataxx (7×7)	
+shatranj	sk	Šatrandž (Perzia)	
+shashki	sk	Ruská dáma (šaški)	
+o_an_quan	sk	Ô ăn quan (Vietnam)	
+hypergammon	sk	Hypergammon	
+jacquet	sk	Jacquet (Francúzsko)	
+moultezim	sk	Moultezim (Grécko / Turecko)	
+chu_shogi	sk	Čú šógi (12×12)	
+chowka_bara	sk	Chowka Bara	
+uckers	sk	Uckers	
+mau_mau	sk	Mau-Mau	
+muggins	sk	Muggins (All Fives)	
+schafkopf	sk	Schafkopf (2 hráči)	
+preferans	sk	Preferans (2 hráči)	
+ulti	sk	Ulti (2 hráči)	
+brag	sk	Brag s tromi kartami	
+crossword	sk	Krížovka	
+perquackey	sk	Perquackey	
+ligretto	sk	Ligretto	
+truth_dare	sk	Pravda alebo úloha	
+sticla	sk	Točenie fľaše	
+sardines	sk	Sardinky	
+scaune_muzicale	sk	Hudobné stoličky	
+mikado	sk	Mikádo (zbieranie paličiek)	
+kick_can	sk	Kopni plechovku	
+mingea	sk	Vybíjaná	
+kalah	sk	Kalah	
+foxgeese	sk	Líška a husi	
+alquerque	sk	Alquerque	
+jungle	sk	Džungľa (Dou Shou Qi)	
+chaturanga	sk	Čaturanga (India)	
+camelot	sk	Camelot	
+fotbalmasa	sk	Stolný futbal po ťahoch	
+tiddlywinks	sk	Tiddlywinks (po ťahoch)	
+joc15	sk	Pätnástka (preteky)	
+sudoku	sk	Súboj v sudoku	
+biliard	sk	Francúzsky biliard (karambol)	
+tavli	sk	Tavli (Portes, Plakoto, Fevga)	
+gulbara	sk	Gul bara (Perzský záliv)	
+chinchirorin	sk	Chinčiroríń (kocky v miske)	
+shipcrew	sk	Loď, kapitán a posádka	
+beetle	sk	Chrobák	
+kismet	sk	Kismet (farebné kocky)	
+deadmansdice	sk	Kocky mŕtveho muža	
+snap	sk	Snap	
+simon	sk	Simon hovorí	
+settemezzo	sk	Sette e mezzo (sedem a pol)	
+baccarat	sk	Baccarat (Punto Banco)	
+hangman	sk	Obesenec	
+douazeci	sk	Dvadsať otázok	
+ispy	sk	Vidím, vidím	
+comori	sk	Hľadanie pokladu	
+mima	sk	Šarády	
+crima	sk	Vražda mrknutím	
+sheepshead	sk	Sheepshead	
+tysiac	sk	Tysiac (Tisíc)	
+mariash	sk	Mariáš (Česko)	
+texas42	sk	Texas 42	
+pit	sk	Pit	
+mahjong_am	sk	Americký mahjong	
+damas	sk	Brazílska dáma (Damas)	
+renju	sk	Renju	
+tablut	sk	Tablut	
+lasca	sk	Lasca	
+ruleta	sk	Ruleta	
+marbles	sk	Guľôčky (párne či nepárne)	
+mahjong_tw	sk	Taiwanský mahjong	
+matador	sk	Matador (domino)	
+bagatelle	sk	Bagatela	
+salta	sk	Salta	
+chaturaji	sk	Čaturadží	
+sjoelen	sk	Sjoelen	
+nonogram	sk	Nonogram (Picross) súboj	
+snooker	sk	Snooker	
+scattergories	sk	Scattergories	
+nhie	sk	Ešte nikdy som	
+spoons	sk	Lyžice	
+parcel	sk	Posielanie balíka	
+klondike	sk	Solitér (Klondike) súboj	
+jass	sk	Jass (Schieber)	
+manille	sk	Manille	
+klaverjas	sk	Klaverjas	
+sueca	sk	Sueca	
+coarda	sk	Skákanie cez švihadlo	
+capra	sk	Skákanie žabky	
+kim	sk	Kimova hra	
+slapjack	sk	Slapjack	
+chohan	sk	Cho-han	
+balut	sk	Balut	
+tali	sk	Kosti (Tali)	
+crag	sk	Crag	
+bobing	sk	Bo Bing (Pua Tiong Chiu)	
+rps	sk	Kameň, papier, nožnice	
+latrunculi	sk	Latrunculi	
+hnefatafl	sk	Hnefatafl	
+brandubh	sk	Brandubh	
+pente	sk	Pente	
+havannah	sk	Havannah	
+chinese_checkers	sk	Čínska dáma (Sternhalma)	
+goose	sk	Hra o hus	
+keno	sk	Keno	
+sichuan_mahjong	sk	Sečuánsky mahjong	
+long_nard	sk	Dlhé nardy	
+shove_ha_penny	sk	Shove ha'penny	
+rithmomachia	sk	Rithmomachia	
+pong_hau_kiki	sk	Pong hau k'i	
+patolli	sk	Patolli	
+duodecim_scripta	sk	Duodecim scripta	
+jigsaw	sk	Puzzle	
+guobiao	sk	Čínsky oficiálny mahjong (Guobiao)	
+boggle	sk	Boggle	
+kings	sk	Králi (Ring of Fire)	
+celebrity	sk	Celebrity (Fishbowl)	
+pin_the_tail	sk	Pripni oslovi chvost	
+war	sk	Vojna	
+tressette	sk	Tressette	
+piquet	sk	Piquet	
+batak	sk	Batak	
+yaniv	sk	Yaniv	
+ascunselea	sk	Na schovávačku	
+de_a_prinselea	sk	Naháňačka	
+elasticul	sk	Čínske skákanie cez gumu	
+oina	sk	Oină	
+loto_imagini	sk	Obrázkové loto	
+bau_cua	sk	Bầu cua cá cọp	
+yacht	sk	Yacht	
+chicago	sk	Chicago (kocky)	
+zara	sk	Zara (hra)	
+daldos	sk	Daldøs	
+curierii_stelelor	sk	Hviezdni kuriéri	
+fisa_fara_clase	sk	List bez tried	
+runa_si_lama	sk	Runa a čepeľ	
+saga_in_graba	sk	Ukvapená sága	
+aspectul_destinului	sk	Aspekt osudu	
+pustiul_cenusiu	sk	Popolová pustatina	
+hrube_cu_comori	sk	Nory s pokladmi	
+pivnita_strabuna	sk	Prastarý pivnica	
+palnia_mortilor	sk	Lievik mŕtvych	
+nava_fara_raspuns	sk	Mlčiaca loď	
+faclia_stinsa	sk	Zhasnutá fakľa	
+mutantii_zonei	sk	Mutanti zóny	
+ceremonia_sabiei	sk	Obrad meča	
+paradoxul_trezit	sk	Prebudený paradox	
+furia_haitei	sk	Zúrivosť svorky	
+ordinul_luminii	sk	Rád svetla	
+pragul_dificultatii	sk	Prah obtiažnosti	
+ruinele_eonilor	sk	Ruiny eónov	
+vara_masinilor	sk	Leto strojov	
+padurea_coruptiei	sk	Les skazy	
+iluzia_cenusie	sk	Sivá ilúzia	
+tinutul_uitat	sk	Zabudnutá krajina	
+cargoul_din_abis	sk	Náklad z priepasti	
+carti_si_gloante	sk	Karty a guľky	
+trepte_de_destin	sk	Stupne osudu	
+clona_credincioasa	sk	Verný klon	
+planul_scapat	sk	Stratený plán	
+jurament_si_obstacol	sk	Prísaha a prekážka	
+galerii_cu_dubluri	sk	Galérie s dvojníkmi	
+cavaler_si_magician	sk	Rytier a mág	
+tabele_fara_sfarsit	sk	Nekonečné tabuľky	
+puncte_nu_clase	sk	Body, nie triedy	
+lupta_cu_pelerine	sk	Súboj s plášťami	
+tabara_regelui	sk	Kráľov tábor	
+spadasinii_marilor	sk	Šermiari morí	
+aurul_solar	sk	Slnečné zlato	
+echipajul_exploratorilor	sk	Posádka prieskumníkov	
+inchizitorul_umbrei	sk	Inkvizítor tieňa	
+contrabandistii_cetii	sk	Pašeráci hmly	
+legiunea_in_retragere	sk	Ustupujúca légia	
+inimi_din_umbra	sk	Srdcia v tieni	
+tineri_cu_pelerine	sk	Mladí hrdinovia v plášťoch	
+biciclete_si_taine	sk	Bicykle a tajomstvá	
+juramant_de_otel	sk	Oceľová prísaha	
+lumina_care_scade	sk	Slabnúce svetlo	
+turnul_clatinat	sk	Kolísajúca sa veža	
+epoci_sub_lupa	sk	Veky pod lupou (výprava: ruiny)	
+faclia_din_hornuri	sk	Fakľa v komínoch (výprava: jaskyňa)	
+cununa_veacurilor	sk	Veniec vekov (súboj: mesto)	
+genezele_prafului	sk	Genéza prachu (výprava: púšť)	
+luna_in_cioburi	sk	Rozbitý mesiac (súboj: noc)	
+tinutul_zimtat	sk	Zúbkovaná krajina (súboj: hory)	
+cenusa_neuronilor	sk	Popol neurónov (výprava: popol)	
+turneul_celor_trei	sk	Turnaj troch (súboj: mesto)	
+zmeul_de_cremene	sk	Pazúrik z pazúrika (súboj: jaskyňa)	
+umbre_pe_lande	sk	Tiene na vresoviskách (výprava: hmla)	
+somnorosii_din_vale	sk	Driemajúci z doliny (súboj: noc)	
+prinsi_intre_ceruri	sk	Uväznení medzi nebesami (výprava: chrám)	
+sabatul_de_pe_deal	sk	Sabat na kopci (súboj: les)	
+vizuina_cu_comori	sk	Nora s pokladmi (výprava: jaskyňa)	
+cimitirul_de_papusi	sk	Cintorín bábik (súboj: hrobky)	
+umbre_cu_lame	sk	Tiene s čepeľami (súboj: noc)	
+calatorii_cu_ceai	sk	Cestovatelia s čajom (výprava: nížina)	
+pustiul_mutantilor	sk	Pustatina mutantov (výprava: púšť)	
+ucenicii_de_otel	sk	Učni z ocele (súboj: železo)	
+turnul_razvratitilor	sk	Veža rebelov (výprava: veža)	
+coborarea_fara_lumina	sk	Zostup bez svetla (výprava: baňa)	
+stele_fara_catastif	sk	Hviezdy bez účtovnej knihy (výprava: hviezdy)	
+zarul_taios	sk	Ostrá kocka (súboj: železo)	
+sania_cu_clopote	sk	Sane so zvončekmi (výprava: ľad)	
+urme_in_ceata_adanca	sk	Stopy v hlbokej hmle (výprava: hmla)	
+corbul_de_furtuna	sk	Búrkový havran (súboj: vietor)	
+pastorii_viei	sk	Pastieri viniča (súboj: dedina)	
+seniorul_hatisurilor	sk	Pán húštin (výprava: les)	
+otel_si_soapte	sk	Oceľ a šepot (súboj: veža)	
+bocetul_vapaii	sk	Nárek plameňa (súboj: popol)	
+mana_stanga_cu_pumnal	sk	Ľavá ruka s dýkou (súboj: mesto)	
+movila_de_piatra	sk	Kamenná mohyla (výprava: hory)	
+hornul_cu_masinarii	sk	Komín strojov (výprava: mesto)	
+povesti_din_han	sk	Príbehy z hostinca (súboj: dedina)	
+agentia_tacuta	sk	Tichá agentúra (výprava: noc)	
+epoca_cenusie	sk	Sivý vek (súboj: ruiny)	
+orizont_de_astrolabe	sk	Horizont astrolábov (výprava: hviezdy)	
+faptura_din_fag	sk	Stvorenie z buka (výprava: les)	
+regimente_pe_cimpie	sk	Pluky na pláni (bitka: pláň)	
+tancuri_in_lan	sk	Tanky v poli (bitka: dedina)	
+veacul_regimentelor	sk	Vek plukov (bitka: most)	
+trupe_sub_trei_sori	sk	Vojská pod tromi slnkami (bitka: hviezdy)	
+bande_in_hrube	sk	Gangy v pivnici (bitka: mesto)	
+zidul_de_scuturi	sk	Múr zo štítov (bitka: pláň)	
+straja_pe_culme	sk	Hliadka na hrebeni (bitka: hory)	
+fratii_dezbinati	sk	Rozdelení bratia (bitka: pevnosť)	
+eroi_pe_acoperis	sk	Hrdinovia na strechách	
+razboinici_de_fiord	sk	Fjordové bojové družiny	
+osti_pe_o_fila	sk	Armády na jednom liste	
+bande_in_ruine	sk	Gangy v ruinách	
+masinarii_de_abur	sk	Parné stroje	
+strigoi_de_targ	sk	Strašidlá z jarmoku	
+giganti_de_otel	sk	Oceľoví obri	
+salve_si_baionete	sk	Salvy a bodáky	
+arena_pietrelor	sk	Aréna kameňov	
+chemarea_hoardelor	sk	Volanie hord	
+escadre_in_nebuloasa	sk	Eskadry v hmlovine	
+blindate_pe_sosea	sk	Obrnenci na ceste	
+patrule_in_lan	sk	Hliadky v pšenici	
+vrajitori_in_ger	sk	Čarodeji v mraze	
+bolizi_de_pustiu	sk	Pretekári pustatiny	
+legiuni_si_cohorte	sk	Légie a kohorty	
+falange_si_calarime	sk	Falanga a jazda	
+gardieni_si_corsari	sk	Strážcovia a korzári	
+carosate_de_fier	sk	Železné vozy	
+titani_de_ceata	sk	Titani hmly	
+nave_in_deriva	sk	Plaviace sa lode	
+balada_vitejilor	sk	Balada o udatných	
+echipaj_de_epava	sk	Posádka vraku	
+armate_de_buzunar	sk	Vreckové armády	
+roata_puterilor	sk	Koleso mocí	
+escadrile_de_hartie	sk	Papierové letky	
+mersatori_si_pusasi	sk	Pechota a strelci	
+aterizare_peste_oras	sk	Pristátie nad mestom	
+case_si_ierni	sk	Domy a zimy	
+osti_de_hotar	sk	Pohraničné vojská	
+pusasi_pe_planeta_rosie	sk	Strelci na červenej planéte	
+coridorul_ruinat	sk	Zrúcaná chodba	
+ringul_cu_bila	sk	Ring s guľou	
+domni_si_arcasi	sk	Páni a lukostrelci	
+basm_cu_balauri	sk	Rozprávka o drakoch	
+avioane_in_amurg	sk	Lietadlá za súmraku	
+torpiloare_in_noapte	sk	Torpédové člny v noci	
+corabii_cu_tunuri	sk	Lode s delami	
+panze_si_ghiulele	sk	Plachty a delové gule	
+pe_valuri_de_otel	sk	Na oceľových vlnách	
+flote_cu_aburi	sk	Parné flotily	
+flote_in_inel	sk	Flotily v prstenci	
+fregate_in_vid	sk	Fregaty v prázdnote	
+scuturi_si_raze	sk	Štíty a lúče	
+orbita_in_flacari	sk	Obežná dráha v plameňoch	
+nave_de_expeditie	sk	Expedičné lode	
+ulita_neagra	sk	Čierna ulička	
+mingea_de_piele	sk	Kožená lopta	
+regate_de_cenusa	sk	Kráľovstvá popola	
+fiare_si_vrajitori	sk	Zvery a čarodeji	
+cadranul_ostasului	sk	Vojakov ciferník	
+trupe_de_plumb	sk	Olovené vojská	
+hrube_si_comori	sk	Pelechy a poklady	
+inaltimi_cu_eroi	sk	Hrdinovia na výšinách	
+lame_si_ghiare	sk	Čepele a pazúry	
+strajeri_de_umbra	sk	Strážcovia šera	
+padure_cu_muschete	sk	Les s mušketami	
+catuse_si_baionete	sk	Náboje a bodáky	
+armata_de_cimpie	sk	Armáda pláne	
+sulite_si_archebuze	sk	Kopije a arkebuzy	
+patrula_linia_rosie	sk	Hliadka Červenej línie	
+pistoale_in_praf	sk	Pištole v prachu	
+carti_prafuite	sk	Zaprášené karty	
+aventurieri_de_foileton	sk	Dobrodruhovia z fejtónov	
+clanuri_de_orhidee	sk	Orchideové klany	
+spada_fara_stapan	sk	Meč bez pána	
+legamant_de_piatra	sk	Kamenná prísaha	
+armuri_de_abur	sk	Parné brnenia	
+zbor_de_lancii	sk	Let kopijí	
+douasprezece_elemente	sk	Dvanásť prvkov	
+oastea_cea_mare	sk	Veľké vojsko	
+mestesugul_razboiului	sk	Remeslo vojny	
+ordine_pe_caroiaj	sk	Rozkazy na sieti	
+cavaleri_si_pavaze	sk	Rytieri a štíty	
+maresali_de_fier	sk	Železní maršali	
+salve_pe_front	sk	Salvy na fronte	
+foc_si_pulbere	sk	Oheň a pušný prach	
+pasi_de_otel	sk	Oceľové kroky	
+escadrila_cerului_rosu	sk	Eskadra Červenej oblohy	
+lupta_in_nori	sk	Súboj v oblakoch	
+echipajul_ratacit	sk	Zablúdená posádka	
+planeta_cu_spini	sk	Planéta s tŕním	
+zeii_de_lut	sk	Hlinení bohovia	
+asalt_pe_statia_veche	sk	Útok na starú stanicu	
+culoare_de_otel	sk	Oceľové chodby	
+pirati_de_hartie	sk	Papierové piráti	
+evolutia_circuitelor	sk	Evolúcia obvodov	
+energia_luptatorilor	sk	Energia bojovníkov	
+ceasul_alb_negru	sk	Čiernobiele hodiny	
+trepte_de_avangarda	sk	Stupne predvoja	
+doua_arene_o_baza	sk	Dve arény, jedna základňa	
+scuturi_si_mana	sk	Štíty a mana	
+cristale_chemari	sk	Kryštály a vyvolávania	
+duhuri_pirjol	sk	Duchovia plameňa	
+cursa_prin_retea	sk	Preteky sieťou	
+chei_chihlimbar	sk	Tri jantárové kľúče	
+provincii_de_jad	sk	Nefritové provincie	
+mercenari_stelari	sk	Hviezdni žoldnieri	
+pecetea_magilor	sk	Pečať mágov	
+biblioteca_umbrelor	sk	Knižnica tieňov	
+tinutul_cenusiu	sk	Popolová krajina	
+cavaleri_mecanici	sk	Mechanickí rytieri	
+arena_aliatilor	sk	Aréna spojencov	
+creaturi_necunoscute	sk	Neznáme stvorenia	
+sangele_noptii	sk	Krv noci	
+misiuni_dincolo_de_stele	sk	Misie za hviezdami	
+lumea_dintre_lumini	sk	Svet medzi svetlami	
+drum_peste_munti	sk	Cesta cez hory	
+pumnul_din_umbra	sk	Päsť z tieňa	
+tinuturi_si_vraji	sk	Krajiny a kúzla	
+papusarii_umbrei	sk	Bábkari tieňa	
+povesti_din_ceata	sk	Príbehy z hmly	
+scaunul_cu_colti	sk	Stolička s tŕňmi	
+trei_cetati	sk	Tri citadely	
+sase_lumi_in_flacari	sk	Šesť svetov v plameňoch	
+magii_mici	sk	Malí mágovia	
+luptatori_cu_aura	sk	Bojovníci s aurou	
+ucenicii_vantului	sk	Učni vetra	
+cosasii_de_suflete	sk	Kosci duší	
+tovarasul_din_gong	sk	Spoločník gongu	
+zero_contra_infinit	sk	Nula proti nekonečnu	
+duel_fulger	sk	Bleskový súboj	
+domeniul_monstrilor	sk	Ríša príšer	
+taramuri_paralele	sk	Paralelné ríše	
+cristale_de_aura	sk	Kryštály aury	
+lupta_pe_etape	sk	Boj po etapách	
+eroi_contra_raufacatori	sk	Hrdinovia proti zloduchom	
+roata_anotimpurilor	sk	Koleso ročných období	
+roboti_de_lupta	sk	Bojoví roboti	
+statia_dintre_stele	sk	Stanica medzi hviezdami	
+scoala_de_vraji	sk	Škola kúziel	
+varful_fumegand	sk	Dymiaci vrchol	
+cetatile_din_furtuna	sk	Citadely v búrke	
+dragoni_la_hotar	sk	Draci na hranici	
+ucenicii_cenusii	sk	Popolové učne	
+eroi_de_targ	sk	Hrdinovia z jarmoku	
+spartura_dintre_lumi	sk	Trhlina medzi svetmi	
+orasul_prafuit	sk	Zaprášené mesto	
+spargatori_retea	sk	Lamači siete	
+duelul_puterilor	sk	Súboj síl	
+altarul_sutelor	sk	Oltár stoviek	
+straji_ceruri	sk	Strážcovia nebies	
+haita_furioasa	sk	Zúrivá svorka	
+caravane_nisip	sk	Piesočné karavány	
+legiuni_frante	sk	Zlomené légie	
+marginea_nevazuta	sk	Neviditeľný okraj	
+imperii_de_stele	sk	Hviezdne ríše	
+dosare_sub_sigiliu	sk	Zapečatené spisy	
+umbre_de_neon	sk	Neónové tiene	
+roiul_si_vanatorii	sk	Roj a lovci	
+corsari_si_amirali	sk	Korzári a admirál	
+soapte_din_abis	sk	Šepoty z priepasti	
+clanuri_de_oaza	sk	Klany oázy	
+cautatorii_de_cripte	sk	Hľadači krýpt	
+razboinica_de_bronz	sk	Bronzová bojovníčka	
+muncile_semizeului	sk	Práce polobožstva	
+ucenicii_luminii	sk	Učni svetla	
+gardiene_de_cristal	sk	Krištáľové strážkyne	
+masini_ceas_zero	sk	Stroje hodiny nula	
+creaturi_de_pixeli	sk	Pixelové stvorenia	
+scoala_darurilor	sk	Škola darov	
+vanatoarea_de_noapte	sk	Nočný lov	
+cavalerii_stelelor	sk	Rytieri hviezd	
+flotele_in_duel	sk	Flotily v súboji	
+cruciada_de_otel	sk	Oceľová križiacka výprava	
+orasel_caraghios	sk	Smiešne mestečko	
+recif_zburdalnic	sk	Hravý útes	
+turnirul_animalutelor	sk	Turnaj maznáčikov	
+comando_de_elita	sk	Elitné komando	
+fratii_de_carapace	sk	Bratia v pancieroch	
+raid_in_tinuturi_vechi	sk	Nájazd v starých krajoch	
+detectivii_spiritelor	sk	Detektívi duchov	
+stapanii_elementelor	sk	Páni živlov	
+cercurile_noptii	sk	Kruhy noci	
+pasi_de_evolutie	sk	Kroky evolúcie	
+scena_virtuala	sk	Virtuálna scéna	
+papusile_dorintei	sk	Bábky želaní	
+eroi_intre_lumi	sk	Hrdinovia medzi svetmi	
+mituri_si_zei	sk	Mýty a bohovia	
+lupta_fuziunii	sk	Boj fúzie	

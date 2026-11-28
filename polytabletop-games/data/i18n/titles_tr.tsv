@@ -1,0 +1,1201 @@
+# tr: titluri localizate; regulile lipsesc deocamdata (revin la fallback-ul românesc)
+chess	tr	Satranç	
+draughts	tr	Dama (8×8)	
+reversi	tr	Reversi	
+connect4	tr	Dört Bir Arada	
+gomoku	tr	Gomoku (15×15)	
+hex	tr	Hex (11×11)	
+amazoane	tr	Amazonlar (10×10)	
+linii	tr	Hareket Hatları (8×8)	
+nim	tr	Yığınlı Nim	
+morris	tr	Değirmen Oyunu	
+mancala	tr	Mangala (Kalah)	
+go	tr	Go (9×9)	
+xiangqi	tr	Xiangqi (Çin satrancı)	
+shogi	tr	Shogi (Japon satrancı)	
+dara	tr	Dara (Nijerya)	
+morabaraba	tr	Morabaraba (Güney Afrika)	
+sungka	tr	Sungka (Filipinler)	
+makruk	tr	Makruk (Tay satrancı)	
+janggi	tr	Janggi (Kore satrancı)	
+popa	tr	Kara Petro	
+pescuit	tr	Balık Tutma (Go Fish)	
+treizeci1	tr	Otuz Bir (31)	
+casino	tr	Cassino (kart toplama)	
+zarpoker	tr	Zar Pokeri	
+septica	tr	Septica	
+macao	tr	Macao	
+domino	tr	Domino (çift altı)	
+backgammon	tr	Tavla (Backgammon)	
+ludo	tr	Kızma Birader (Ludo)	
+snakes	tr	Yılanlar ve Merdivenler	
+barbut	tr	Barbut (basitleştirilmiş düello)	
+66	tr	Altmış Altı (Santase)	
+blackjack	tr	Blackjack (21)	
+rummy	tr	Remi (Rummy, 13 kart)	
+poker	tr	Poker (Texas hold'em, heads-up)	
+tcg	tr	Koleksiyon Kart Oyunu (Küllü Diyar)	
+miniaturi	tr	Altıgen Minyatürler (Küllü Geçit)	
+mahjong	tr	Mahjong (Hong Kong, 2 oyuncu)	
+hanafuda	tr	Hanafuda (Koi-Koi)	
+hwatu	tr	Hwatu (Go-Stop)	
+karuta	tr	Karuta (YZ'ye karşı okuma, atasözleri)	
+doudizhu	tr	Dou dizhu (2 oyuncu)	
+paigow	tr	Pai Gow (Çin dominosu)	
+teenpatti	tr	Teen Patti (heads-up)	
+ganjifa	tr	Ganjifa (el alma)	
+yut	tr	Yut (Yunnori)	
+sugoroku	tr	Sugoroku (kare yarışı)	
+chaupar	tr	Chaupar (kauri, 2 oyuncu)	
+culori	tr	Renkler (renkli kart eşleştirme)	
+mosii	tr	Çiftlikler (zarla emlak ticareti)	
+magistrale	tr	Ana Hatlar (vagon kartlı rotalar)	
+conac	tr	Konaktaki Gizem (tümdengelim)	
+insula	tr	Ada (kaynaklarla kolonizasyon)	
+mozaic	tr	Mozaik (yollu, kaleli ve manastırlı karolar)	
+litere	tr	Harfler (tahtada kelimeler)	
+faianta	tr	Çini (özgün varyant)	
+bresla	tr	Lonca (özgün varyant)	
+cristale	tr	Kristaller (özgün varyant)	
+curieri	tr	Kuryeler (özgün varyant)	
+fitil	tr	Fitil (özgün varyant)	
+bufet	tr	Büfe (özgün varyant)	
+expeditii	tr	Seferler	
+artificii	tr	Havai Fişekler (işbirlikçi, YZ ortak)	
+orasel	tr	Küçük Kasaba (özgün varyant)	
+capcana	tr	Tuzak (özgün varyant)	
+congkak	tr	Congkak (Malezya)	
+pallanguzhi	tr	Pallanguzhi (Tamil Nadu)	
+ayo	tr	Ayo (Ayoayo, Yoruba)	
+battleship	tr	Amiral Battı (10×10)	
+mastermind	tr	Şifre Kırıcı (rol değişimli)	
+memory	tr	Eşler (hafıza oyunu)	
+bingo	tr	Bingo (75 top)	
+loteria	tr	Lotería (resimler)	
+pachisi	tr	Pachisi (kauri yarışı)	
+carrom	tr	Karom (ayrık, fiziksiz)	
+arhipelag	tr	Alevler İçindeki Takımada (zarla fetih)	
+roata	tr	Kader Çarkı (yaşam yolu)	
+zaruri5	tr	Beş Zar (13 kategori)	
+placute	tr	Taşlar (setler ve diziler)	
+turnul	tr	Sallanan Kule (bloklardan kule)	
+cunoastere	tr	Bilgi Kupası (sorular, 6 dilim)	
+ceata	tr	Sis Alanı (gizli taşlar, 10×10)	
+umbra	tr	Şehrin Gölgesi (biletlerle takip)	
+zidurile	tr	Kayan Duvarlar (kayar karolu labirent)	
+prajituri	tr	Kurabiye Yolu (renk yarışı)	
+portret	tr	Gizemli Portre (karakteri tahmin et)	
+briscola	tr	Briscola (İtalya)	
+scopa	tr	Scopa (İtalya)	
+durak	tr	Durak (Rusya)	
+belote	tr	Belote (Fransa, 2 oyuncu)	
+skat	tr	Skat (2 oyuncu)	
+tarot	tr	Fransız Tarosu (78 kart, 2 oyuncu)	
+cribbage	tr	Cribbage	
+euchre	tr	Euchre (2 oyuncu)	
+inimi	tr	Kupalar (puan kaçınma, 2 oyuncu)	
+pica	tr	Maçalar (maça kozlu ihale, 2 oyuncu)	
+prinde	tr	Yakala (kesin ihale, 2 oyuncu)	
+whist	tr	Whist (2 oyuncu)	
+tarneeb	tr	Tarneeb (2 oyuncu)	
+baloot	tr	Baloot (2 oyuncu)	
+tablanet	tr	Tablanet	
+truco	tr	Truco (Arjantin)	
+trix	tr	Trix (2 oyuncu)	
+bridge	tr	Duplicate Briç (2 oyuncu)	
+canasta	tr	Kanasta (2 oyuncu, tek el)	
+nave	tr	Rift Filoları (gizli manevralar)	
+patrula	tr	Devriye (küçük ekip çatışması)	
+reactii	tr	Emirler ve Tepkiler (tepkili çatışma)	
+ordine	tr	Muharebe Düzeni (piyade, emir zarları)	
+gridiron	tr	Gridiron (fantastik sıralı spor)	
+focare	tr	Salgın Odakları (işbirlikçi, haritada hastalıklar, YZ ortak)	
+strajile	tr	Yeşil Orman Muhafızları (işbirlikçi savunma, güç kartları)	
+farul	tr	Hayalet Fener (görsel ipuçlu işbirlikçi tümdengelim)	
+cenusii	tr	Gri Gece (ızgarada işbirlikçi hayatta kalma)	
+cripta	tr	Çanlar Mahzeni (eylem kartlı taktik macera)	
+lupii	tr	Hârtop Kurtları (gizli roller, masa = botlar)	
+santinela	tr	Fener Bekçileri (takım görevleri, gizli roller)	
+consiliul	tr	Tüccarlar Meclisi (seçimler ve yasalar, gizli roller)	
+valea	tr	Kuru Vadi (vahşi batı düellosu, gizli roller)	
+hruba	tr	Zindan Gezginleri (canavarlar ve hazine, masa = botlar)	
+apus	tr	Günbatımı İmparatorlukları (çöken halklarla fetih)	
+fulger	tr	Şimşek (ortak sembol, simüle edilmiş zamanlayıcı)	
+roade	tr	Güz Hasadı (sebzeler ve zanaatlar, masa = botlar)	
+tcg_evo	tr	Koleksiyon Kartları: evrim ve enerji (Tarla Yaratıkları)	
+tcg_zone	tr	Koleksiyon Kartları: bölgelerde canavarlar ve tuzaklar (Sis Sınırları)	
+tcg_lant	tr	Koleksiyon Kartları: harcama, zincir ve ekipman (Çelik Zincirler)	
+tcg_cerneala	tr	Koleksiyon Kartları: mürekkep, görevler ve meydan okumalar (Mürekkep Masalları)	
+spionii	tr	Kelime Casusları (5×5 ızgara)	
+povestitor	tr	Hikâyeci (sembol kartları, 2 oyuncu)	
+gura	tr	Köyün Dedikodusu (cümleyi tamamla)	
+treicai	tr	Üç Yol (söyle, canlandır, çiz)	
+oprite	tr	Yasak Kelimeler (yasak kelimeler olmadan anlat)	
+schita	tr	Taslak (sembolik çizim)	
+dictionar	tr	Canlı Sözlük (hızlıca açıkla)	
+impostor	tr	Izgaradaki Sahtekâr (4 koltuk)	
+cuvantunic	tr	Tek Kelime (birbirini götüren ipuçları)	
+mosia	tr	Malikâne (roller, plantasyonlar ve binalar)	
+gospodaria	tr	Çiftlik Evi (işçi yerleştirme ve çiftlik)	
+cetatuia	tr	Küçük Hisar (yapılar yolunda işçiler, kale)	
+taramuri	tr	Diyarlar (arazi dönüşümü ve ritüel yolları)	
+furnale	tr	Fırınlar (bağlantı ağı ve sanayiler)	
+reverdire	tr	Yeniden Yeşerme (özgün varyant)	
+salina	tr	Tuzla (özgün varyant)	
+catun	tr	Mezra (özgün varyant)	
+solzi	tr	Pullar (özgün varyant)	
+poieni	tr	Açıklıklar (özgün varyant)	
+epoci	tr	Çağlar (özgün varyant)	
+tinuturi	tr	Diyarlar (özgün varyant)	
+rezervatia	tr	Koruma Alanı (özgün varyant)	
+hotar	tr	Sınır (özgün varyant)	
+codru	tr	Boyun Eğmez Orman (asimetrik savaş, özgün varyant)	
+sideral	tr	Yıldız Tacı (kompakt 4X, özgün varyant)	
+ceasornic	tr	Sis Vadisi Saati (anlatıcılı tümdengelim, masa = robotlar)	
+coroana	tr	Tacın Yolu (halkalarda macera, insan robotlara karşı)	
+coridor	tr	Koridor (duvarlı piyon yarışı)	
+drum	tr	Taş Yol (5×5, yığınlar)	
+tripierd	tr	Üç Kayıp (altıgen)	
+konane	tr	Konane (Hawai daması)	
+fanorona	tr	Fanorona (Madagaskar)	
+tigri	tr	Kaplanlar ve Keçiler (Nepal)	
+surakarta	tr	Surakarta (Java)	
+hasami	tr	Hasami Shogi (Japonya)	
+puncte	tr	Noktalar ve Kutular (5×5)	
+strapungere	tr	Atılım (8×8)	
+izolare	tr	İzolasyon (7×7)	
+rotire	tr	Döndürerek Beşli (6×6)	
+coloane	tr	Sütunlar (kulelerde dama)	
+bile	tr	Altıgenlerde Bilyeler (kenar başına 5)	
+patru	tr	Dört Nitelik (verilen taş)	
+cupe	tr	İç İçe Kupalar (4×4)	
+poliedre	tr	Çokyüzlüler (düo, 14×14)	
+impletitura	tr	Dolaşma (renkli daire minderinde denge)	
+cursa_probelor	tr	Sınav Yarışı (mini sınavlı aile oyunu, 2–4 oyuncu)	
+itinerar	tr	Büyük Güzergâh (turizm tahta oyunu)	
+turnul_zorilor	tr	Kırık Şafaklar Kulesi (işbirlikçi macera, kahramanlık fantezisi)	
+arhiva_abisala	tr	Uçurum Arşivi (işbirlikçi macera, araştırmacıların kozmik korkusu)	
+ruinele_cartografilor	tr	Haritacıların Harabeleri (işbirlikçi macera, orman seferi)	
+noapte_de_catifea	tr	Kadife Gece (işbirlikçi macera, vampirli kent fantezisi)	
+padurea_sticlei	tr	Cam Gözler Ormanı (işbirlikçi macera, karanlık masal fantezisi)	
+neon_si_rune	tr	Neon ve Runlar (işbirlikçi macera, büyülü kentsel siber)	
+targul_ciumat	tr	Veba Panayırı (işbirlikçi macera, kasvetli fantezi)	
+insula_celor_doua_luni	tr	İki Ay Adası (işbirlikçi macera, klasik fantezi)	
+hotii_din_ceata	tr	Sisteki Hırsızlar (işbirlikçi macera, sisli şehirde soygun)	
+crucea_de_cenusa	tr	Kül Haçı (işbirlikçi macera, kasvetli kıyamet)	
+strada_de_otel	tr	Çelik Sokak (işbirlikçi macera, sokak siberpunkı)	
+tinutul_furtunilor	tr	Canlı Fırtınalar Diyarı (işbirlikçi macera, renkli fantezi)	
+epava_din_inelul_sapte	tr	Yedinci Halka'nın Enkazı (işbirlikçi macera, uzay operası)	
+fiordul_gheatii_negre	tr	Kara Buz Fiyordu (işbirlikçi macera, kuzey fantezisi)	
+mlastina_strigoilor	tr	Strigoi Bataklığı (işbirlikçi macera, canavar avı)	
+satul_lanternelor	tr	Sönmüş Fenerlerin Köyü (işbirlikçi macera, köy korkusu)	
+colturi	tr	Köşeler (poliomino düellosu, 10×10)	
+sah960	tr	Karışık Başlangıçlı Satranç (rok yok)	
+impingere	tr	Karelerde İtme (7×7)	
+roiul	tr	Sürü (böcek taşları)	
+terase	tr	Teraslar (5×5 inşa)	
+cartimut	tr	Kartlardan Hamleler (5×5)	
+sferturi	tr	Çeyrekler (6×6 döndürme)	
+inele	tr	Halkalar ve İşaretler (hex)	
+sase	tr	Sıra Altı (13×13)	
+morpiuri9	tr	Dokuz Tahtalı XOX (9×9)	
+drumul_stivelor	tr	Yığınlar Yolu (5×5)	
+margine	tr	Kenardan (37 hücreli hex)	
+izvoare	tr	Pınarlar (bağlantılı yığınlar 7×7)	
+trei_tipuri	tr	Üç Tür (yığınlar 6×6)	
+bilinele	tr	Bilyeler ve Halkalar (37 halkalı hex)	
+animale	tr	Hayvanlar (3×4 mini satranç)	
+iepuri	tr	Tavşanlar ve Fil (8×8)	
+asalt	tr	Hücum (piyonlar 7×7)	
+dar4	tr	Hediye Taş (4×4)	
+piramida	tr	Piramit (4 katta bilyeler)	
+cuburi	tr	Kayan Küpler (5×5)	
+culori_pas	tr	Renk Zinciri (kuleler 8×8)	
+hochei_masa	tr	Masa Hokeyi (sıralı)	
+trenuri	tr	Domino Trenleri (2 oyuncu)	
+marmure	tr	Misketler (kestirmeli yarış)	
+blocaje	tr	Engelleyiciler (bloklu yarış)	
+zbor	tr	Uçuş (atlamalı yarış)	
+perechi_duel	tr	Piramitte Eşler (düello)	
+discuri	tr	Diskler (sıralı futbol)	
+armonia	tr	Çiçeklerin Uyumu (7×7)	
+cai_de_curse	tr	At Yarışı (40 kareli pist)	
+cub2	tr	2×2 Küp: düello	
+flipper_duel	tr	Langırt (skor düellosu)	
+scuze	tr	Pardon (kart yarışı)	
+forme6	tr	Şekiller ve Renkler (karolar)	
+palate	tr	Saraylar (madenî paralardan şehir)	
+sir5	tr	Beşli Dizi (kartlar ve fişler)	
+kilometri	tr	Kilometreler (kart yarışı)	
+camile	tr	Deve Yarışı (bahisler)	
+tren_jaf	tr	Tren Soygunu (programlar)	
+ambuteiaj	tr	Trafik Düellosu (6×6 tahtada kayan araba düellosu)	
+banchiza	tr	Buz Kütlesi (altıgen buzda balık toplayan penguenler)	
+balans	tr	Taş Dengesi (kirişte ağırlıklar)	
+pietre_puzzle	tr	Mozaik Parçaları (iki kişilik şekil bulmacası)	
+firul	tr	Işık İpliği (6×6 tahtada yollu karolar)	
+genial	tr	Zekice Mozaik (altı renkli altıgen domino)	
+pelerin	tr	Hacı Yolu (rota boyunca duraklı yolculuk)	
+morcovi	tr	Havuç Yarışı (enerji kaynaklı yarış)	
+rapide	tr	Akıntılar (şelaleye doğru kanolar)	
+vapor	tr	Nehir Vapuru (hız ve kömürlü yarış)	
+lumina	tr	Orman Işığı (hex tahtada gölge düşüren ağaçlar)	
+zgarie_nori	tr	Yüksek Mahalle (gökdelen çoğunlukları)	
+turnuri_piatra	tr	Taş Kuleler (büyüyen kalelere tırmanan şövalyeler)	
+templele	tr	Orman Tapınakları (5×5 ızgarada keşif ve tapınaklar)	
+caravana	tr	Baharat Kervanı (iki tüccarın mal ticareti)	
+poteca	tr	Taş Patika (beş renkli yükselen yol)	
+evadare	tr	Zindandan Kaçış (tünelden kaçan korsanlar)	
+cetate_intrigi	tr	Hisar Entrikaları (rol seçimi ve mahalle inşası)	
+menajerie	tr	Hayvanat Bahçesi (hayvan arabaları ve ağıllar)	
+tinut_zane	tr	Perilerin Diyarı (ulaşım kartlarıyla seyahat)	
+postalioni	tr	Posta Arabaları (teslimat rotaları kurma)	
+cazanul	tr	Büyülü Kazan (malzeme torbalarıyla şansını zorla)	
+santier	tr	Piramit Şantiyesi (gemilerle beş şantiyeye taşlar)	
+marele_bazar	tr	Büyük Çarşı (yer ızgarasında tüccarlar)	
+curierii_vraji	tr	Cadı Kuryeleri (cesur ya da korkak rol kartları)	
+vamesul	tr	Kapı Gümrükçüsü (tüccar çuvalıyla blöf)	
+agenti	tr	Sessiz Ajanlar (sokakta gizli değerli ajanlar)	
+tablou	tr	Gizli Taslak (tablodan ipuçları)	
+detectiv	tr	Dedektifler Şehri (haritada şüphelileri izleme)	
+tinuturi_negociate	tr	Pazarlıklı Diyarlar (benim fiyatım, senin seçimin)	
+peisaj	tr	Sakin Manzara (arazi kenarlı altıgen karolar)	
+cariera	tr	Hayalî Kariyer (başarı formülü ve zar)	
+salariu	tr	Maaş Günü (üç aylık bütçe yarışı)	
+plapuma	tr	Yorgan (yamalar, zaman ve düğmeler)	
+pisici	tr	Teknedeki Kediler (tekneye yerleştirilen poliomino kediler)	
+triunghiuri	tr	Numaralı Üçgenler (üçgen domino)	
+banane	tr	Kelime Muzları (kendi harflerinle kelime yarışı)	
+turnuri_litere	tr	Harf Kuleleri (üst üste harflerle bulmaca)	
+lanturi	tr	Otel Zincirleri (küçük tahtada birleşmeler ve hisseler)	
+bambuzeria	tr	Bambu Bahçesi (bahçıvan, panda ve bambu hedefleri)	
+plapuma_cal	tr	Patchwork Yorgan (karo yerleştirme bulmacası)	
+poteci_munte	tr	Dağ Patikaları (karo yerleştirme bulmacası)	
+poiana_ursului	tr	Ayı Çayırı (karo yerleştirme bulmacası)	
+strada_case	tr	Yeni Evler Sokağı (karo yerleştirme bulmacası)	
+exploratori	tr	Tapınak Kaşifleri (karo yerleştirme bulmacası)	
+orasul_comun	tr	Ortak Kent (karo yerleştirme bulmacası)	
+atlas_pierdut	tr	Kayıp Atlas (karo yerleştirme bulmacası)	
+parc_dino	tr	Dino Parkı (karo yerleştirme bulmacası)	
+asezari_noi	tr	Yeni Yerleşimler (karo yerleştirme bulmacası)	
+curtea_reginei	tr	Kraliçenin Sarayı (karo yerleştirme bulmacası)	
+sat_mic	tr	Küçük Köy (karo yerleştirme bulmacası)	
+turnul_cifrelor	tr	Sayılar Kulesi (karo yerleştirme bulmacası)	
+pavilion_vesel	tr	Neşeli Köşk (karo yerleştirme bulmacası)	
+oras_straturi	tr	Katmanlı Şehir (karo yerleştirme bulmacası)	
+padurea_spiridusilor	tr	Cüce Ormanı (karo yerleştirme bulmacası)	
+pictura_manastire	tr	Manastır Fresği (karo yerleştirme bulmacası)	
+vanatorii_campie	tr	Ova Avcıları (karo yerleştirme bulmacası)	
+gradina_corali	tr	Mercan Bahçesi (karo yerleştirme bulmacası)	
+duel_giuvaeruri	tr	Mücevher Düellosu (kaynak motoru)	
+atelier_mecanisme	tr	Mekanizma Atölyesi (kaynak motoru)	
+caravana_aromelor	tr	Koku Kervanı (kaynak motoru)	
+golemii_atelier	tr	Atölyenin Golemleri (kaynak motoru)	
+lampioane_lac	tr	Göldeki Fenerler (kaynak motoru)	
+rivalii_colonizarii	tr	Yerleşimin Rakipleri (kaynak motoru)	
+ferma_animalelor	tr	Hayvan Çiftliği (kaynak motoru)	
+linii_urbane	tr	Şehir Hatları (demiryolu rotaları)	
+cai_continentale	tr	Kıtasal Demiryolları (demiryolu rotaları)	
+peloton	tr	Peloton (kart yarışı)	
+cursa_motoare	tr	Motor Yarışı (kart yarışı)	
+fronturi_mari	tr	Büyük Cepheler (harita savaşı)	
+tratat_fragil	tr	Kırılgan Antlaşma (harita savaşı)	
+darurile_serii	tr	Akşamın Armağanları (gizli kartlı düello)	
+insule_punti	tr	Köprülerin Adaları (adalar arası köprüler)	
+pasari_sarma	tr	Telin Üstündeki Kuşlar (renk toplama)	
+carti_cascada	tr	Kademeli Kartlar (kart yarışı)	
+debarcader	tr	Şanslı İskele (limanda şansını zorla)	
+reteaua_luminii	tr	Işık Şebekesi (elektrik şebekesi ekonomisi)	
+poteca_turmelor	tr	Sürü Patikası (sığır yolu)	
+planete_verzi	tr	Yeşil Gezegenler (karasal dönüşüm)	
+targul_marii	tr	Deniz Panayırı (deniz ticareti)	
+negustori_port	tr	Liman Tüccarları	
+podgoria	tr	Bağ Çiftliği	
+roata_zilelor	tr	Günlerin Çarkı	
+vanatorii_mamut	tr	Mamut Avcıları	
+pestera_livezilor	tr	Meyve Bahçeleri Mağarası	
+ospatul_fiordului	tr	Fiyord Şöleni	
+corabii_nord	tr	Kuzeye Uzun Gemiler	
+mesterii_catedralei	tr	Katedral Ustaları	
+cavalerii_hotarului	tr	Sınır Şövalyeleri	
+drumul_matasii	tr	İpek Kervanı	
+orasul_piramidelor	tr	Piramitler Şehri	
+cupolele_abisului	tr	Uçurum Kubbeleri	
+barajele	tr	Baraj Rakipleri	
+expeditia_ruinelor	tr	Harabe Seferi	
+cetatea_mirodeniilor	tr	Baharat Kalesi	
+colonii_stelare	tr	Yıldız Kolonileri	
+treptele_civilizatiei	tr	Medeniyetin Basamakları	
+asezarile_imperiului	tr	İmparatorluk Yerleşimleri	
+portul_vechi	tr	Eski Liman	
+targul_mestesugarilor	tr	Zanaatkârlar Panayırı	
+castele_pe_rau	tr	Nehir Üstündeki Kaleler	
+tara_dintre_fluvii	tr	Irmaklar Arası Diyar	
+tara_faraonilor	tr	Firavunlar Diyarı	
+imperii_stelare	tr	Yıldız İmparatorlukları	
+marsul_umbrelor	tr	Gölgelerin Yürüyüşü	
+linia_frontului	tr	Cephe Hattı	
+cronicile_popoarelor	tr	Halkların Kronikleri	
+cortina_influentei	tr	Nüfuz Perdesi	
+marile_puteri	tr	Büyük Güçler	
+calea_ferata_preriei	tr	Bozkır Demiryolu	
+fabrici_si_canale	tr	Fabrikalar ve Kanallar	
+liga_orasului	tr	Şehirler Ligi	
+navigatorii	tr	Okyanus Kılavuzları	
+cap_de_pod	tr	Köprübaşı Çatışması	
+legiuni_si_falange	tr	Lejyonlar ve Falanksler	
+flotele_cosmice	tr	Kozmik Filolar	
+drumul_comorii	tr	Hazine Yolu	
+hoinarii_pesterii	tr	Mağara Gezginleri	
+lantul_bufetelor	tr	Büfe Zinciri	
+frontiera_stelara	tr	Yıldızlı Sınır	
+insule_zeii	tr	Tanrıların Adaları (takımada fethi)	
+lant_dominatie	tr	Egemenlik Zinciri (toprak halkasında türler)	
+elefanti_alpi	tr	Alpler Üzerinde Filler (başkente asimetrik yürüyüş)	
+reteaua_umbrelor	tr	Gölgeler Ağı (merkez-uç düğüm kontrolü)	
+pacea_caravane	tr	Kervan Barışı (altınla satın alınan bağlılık)	
+epoca_coloniilor	tr	Kolonilerin Çağı (adaları keşfetme ve yerleşme)	
+imperii_lupta	tr	İmparatorlukların Çatışması (4×4 haritada alaylar)	
+senior_cetati	tr	Kale Efendisi (şövalyeler ve kaleler)	
+castel_rasarit	tr	Doğu Kalesi (başkente saldırı)	
+campia_cetei	tr	Sis Ovası (iki kamp, tek kale)	
+marea_disputa	tr	Büyük Çekişme (yandaşlar ve kilit noktalar)	
+cetati_ascensiune	tr	Yükselen Şehirler (ızgarada koloniler)	
+carari_civilizatie	tr	İlerleme Patikaları (adalar arasında kabileler)	
+calatoria_oracolului	tr	Kâhinin Yolculuğu (armağanlar, yollar ve din değiştirmeler)	
+forum_imperial	tr	İmparatorluk Forumu (eylem rondeli)	
+manastirea_harnica	tr	Çalışkan Manastır (üretim zincirleri)	
+cartierele_catedralei	tr	Katedral Mahalleleri (bakım ve nüfuz)	
+tesatura_epocilor	tr	Çağların Dokusu (beş çağda ilerleme)	
+cronica_natiunilor	tr	Ulusların Kroniği (ilerleme kartları ve yiyecek)	
+esente_arcane	tr	Gizemli Özler (eserler ve dönüşümler)	
+orasul_fabricilor	tr	Fabrikalar Kenti (sanayi ve mallar)	
+companii_coasta	tr	Kıyı Şirketleri (ticaret rondeli)	
+schimb_stelar	tr	Yıldız Takası (medeniyetler arası ticaret)	
+magnificul_mecena	tr	Muhteşem Hami (himaye kartları)	
+paradox_temporal	tr	Zaman Paradoksu (bakımlı rondel)	
+portul_reconstruit	tr	Yeniden İnşa Edilen Liman (binalar ve gemiler)	
+soarele_licitat	tr	Açık Artırmadaki Güneş (paket müzayedeleri)	
+mecenatul_mesterilor	tr	Ustaların Himayesi (çeşitlilik müzayedeleri)	
+palatul_majoritati	tr	Çoğunluk Sarayı (bölgeler için müzayedeler)	
+castelul_capricios	tr	Kaprisli Kale (inşaatçı fiyatları belirler)	
+duelul_cartilor	tr	Kart Düellosu (büyüyen deste)	
+pestera_monstrilor	tr	Canavar Mağarası (köy, ışık ve karanlık)	
+cvartet_istet	tr	Zeki Dörtlü (dört tür meydan okuma)	
+potrivirea_cuvintelor	tr	Kelime Eşleştirme (gizli zevkli hakem)	
+telefon_desenat	tr	Çizimli Telefon (kısmi taslaklar ve tuzaklar)	
+trei_runde5	tr	Üç Turda Kelimeler (aynı kartlar, daha yoksul ipuçları)	
+cadranul_ascuns	tr	Gizli Kadran (tek ölçek, farklı algılar)	
+cod_indicii	tr	İpucu Kodu (gizli mesajlar ve dinleme)	
+noaptea_lupilor	tr	Kurtların Gecesi (tek gecede gizli roller)	
+misterul_locatiei	tr	Mekân Gizemi (nerede olduğumuzu kim bilmiyor?)	
+vorbe_scurte	tr	Üç Kelimeyle Tarif	
+semne_icoane	tr	Simge Dili	
+grunturi	tr	Seçilmiş Homurtular	
+gesturi_mute	tr	Sessiz Pandomim	
+trei_runde	tr	Aynı Kartlar, Üç Tur	
+schite_rapide	tr	Hızlı Taslaklar	
+crima_din_port	tr	Limandaki Cinayet Soruşturması	
+primarul_si_lupul	tr	Belediye Başkanı ve Kurt	
+intrusul_tacut	tr	Sessiz Davetsiz Misafir	
+bentita	tr	Alın Bandı Bilmecesi	
+povesti_negre	tr	Kara Davalar	
+indicii_cascada	tr	Kademeli İpuçları	
+zece_usi	tr	On Kapı	
+valul_ideilor	tr	Fikir Dalgası	
+categoria_indrazneata	tr	Cesur Kategori	
+totem_grabit	tr	Aceleci Totem	
+palmuta_pe_cuvant	tr	Kelimeye Şaplak	
+duel_categorii	tr	Kategori Düellosu	
+duelul_argumentelor	tr	Argümanlar Düellosu	
+legenda_potrivita	tr	Uygun Altyazı	
+banda_nebuna	tr	Çılgın Çizgi Roman	
+favoritul_judecatorului	tr	Hakemin Gözdesi	
+ganduri_impartasite	tr	Paylaşılan Düşünceler	
+obiect_fulger	tr	Şimşek Nesne	
+fitilul_cuvintelor	tr	Kelime Fitili	
+pariu_pe_cifre	tr	Sayılara Bahis	
+provocari_trasnite	tr	Çılgın Meydan Okumalar	
+provocarea_mintii	tr	Zihin Meydan Okuması	
+zaruri_povestit	tr	Hikâye Zarları	
+definitii_false	tr	Sahte Tanımlar	
+ciocnirea_literelor	tr	Harf Çarpışması	
+nuanta_ghicita	tr	Tahmin Edilen Ton	
+camere_fitil	tr	İki Oda, Tek Fitil	
+aruncari_cupe	tr	Kupa Atışı	
+duel_gloante	tr	Gizli Kurşunlu Düello	
+vama_bacsis	tr	Rüşvetli Gümrük	
+gandaci_blufati	tr	Blöf Yapan Böcekler	
+bal_masti	tr	Değiş Tokuş Maskeler Balosu	
+reguli_schimbatoare	tr	Sürekli Değişen Kurallar	
+palat_intrigi	tr	Saray Entrikaları	
+insula_scufundata	tr	Batan Ada	
+furtuna_de_nisip	tr	Kum Fırtınası	
+focare_si_leacuri	tr	Salgın Odakları ve Çareler	
+ceasul_apocalipsei	tr	Kıyamet Saati	
+soarecii_din_castel	tr	Kaledeki Fareler	
+monstrii_din_sat	tr	Köyün Canavarları	
+labirint_fara_cuvinte	tr	Sözsüz Labirent	
+naufragiati_pe_insula	tr	Adada Gemi Kazazedeleri	
+focul_in_bloc	tr	Apartmanda Yangın	
+asediul_turnului	tr	Kule Kuşatması	
+jaf_in_zgarie_nori	tr	Gökdelende Soygun	
+aparatorii_orasului	tr	Şehrin Savunucuları	
+vrajitorii_din_ruine	tr	Harabelerin Büyücüleri	
+gardienii_multiversului	tr	Çoklu Evren Muhafızları	
+drumul_prin_mlastini	tr	Bataklıklardan Geçen Yol	
+anchetatori_in_ceata	tr	Sisteki Araştırmacılar	
+lamele_in_pivnita	tr	Mahzendeki Bıçaklar	
+ger_peste_avanpost	tr	Karakolun Üstünde Ayaz	
+conacul_cu_ghicitori	tr	Bilmeceli Konak	
+camera_cu_cifru	tr	Şifreli Oda	
+evadare_cu_cartele	tr	Kartlarla Kaçış	
+dosarul_cu_trei_fire	tr	Üç İplikli Dosya	
+scene_din_patru_anotimpuri	tr	Dört Mevsimin Sahneleri	
+sincron_numerelor	tr	Sayılarda Eşzamanlılık	
+cabina_dubla	tr	Çift Kabin	
+expeditia_levatelor	tr	El Seferi	
+tema_in_doi	tr	İki Kişilik Tema	
+transee_tacute	tr	Sessiz Siperler	
+sala_de_comanda_stelara	tr	Yıldız Komuta Odası	
+lupii_din_ceata	tr	Sis Kurtları	
+vampirii_din_ceata	tr	Sis Vampirleri	
+axa_inventiilor	tr	Buluşlar Zaman Çizgisi	
+modelaj_in_tacere	tr	Sessiz Heykel Yapımı	
+pictorul_pretins	tr	Sahte Ressam	
+placinta_in_obraz	tr	Suratına Turta	
+minciuna_savoroasa	tr	Lezzetli Yalan	
+sala_cu_mini_jocuri	tr	Mini Oyunlar Salonu	
+cina_cu_suspecti	tr	Şüphelilerle Akşam Yemeği	
+rebus_in_cadre	tr	Çerçevelerde Rebüs	
+satul_stafiilor	tr	Hayaletler Köyü	
+paznicii_padurii	tr	Orman Bekçileri	
+scutierii_pasului	tr	Geçidin Silahtarları	
+alarma_nava	tr	Gemi Alarmı	
+automate_contra_roiului	tr	Otomatlar Sürüye Karşı	
+temnita_clepsidrei	tr	Kum Saati Zindanı	
+campionii_urbei	tr	Şehrin Şampiyonları	
+academia_vrajilor	tr	Büyü Akademisi	
+apararea_planetei	tr	Gezegen Savunması	
+bastionul_cenusiu	tr	Küllü Bastion	
+umbre_peste_cetate	tr	Hisarın Üstünde Gölgeler	
+calea_flacarii	tr	Alevin Yolu	
+temnita_unui_pachet	tr	Bir Destede Zindan	
+hoinarii_cu_zaruri	tr	Zarlı Gezginler	
+eroi_cu_fise	tr	Karakter Kartlı Kahramanlar	
+tinutul_cetelor	tr	Çetelerin Diyarı	
+jucariile_curajoase	tr	Cesur Oyuncaklar	
+conacul_infectat	tr	Bulaşmış Konak	
+ultima_supravietuitoare	tr	Son Hayatta Kalan	
+cripta_corbilor	tr	Kuzgunların Mahzeni	
+continentul_necunoscut	tr	Bilinmeyen Kıta	
+zeii_adormiti	tr	Uyuyan Tanrılar	
+apele_uitate	tr	Unutulmuş Denizler	
+cantecul_hoinar	tr	Gezginin Şarkısı	
+orasul_cu_ceata	tr	Sis Şehri	
+detectivii_magiei	tr	Büyü Dedektifleri	
+vasul_pustiit	tr	Harap Olmuş Gemi	
+iarna_taberei	tr	Kampın Kışı	
+neamul_pietrei	tr	Taş Boyu	
+insula_apelor_urcate	tr	Yükselen Suların Adası	
+nava_fara_capitan	tr	Kaptansız Gemi	
+ultimele_animale	tr	Son Hayvanlar	
+zorii_climei	tr	İklimin Şafağı	
+calea_ascunsa	tr	Gizli Yol	
+focare_dupa_catastrofa	tr	Felaketten Sonra Salgın Odakları	
+furtuna_interzisa	tr	Yasak Fırtına	
+conacul_tradarii	tr	İhanet Konağı	
+flota_infiltrata	tr	Sızılmış Filo	
+complotul_din_umbra	tr	Gölgeden Komplo	
+ritualul_adancului	tr	Derinliğin Ritüeli	
+sigiliul_batran	tr	Kadim Mühür	
+ceata_tenebrelor	tr	Karanlık Savaş Çetesi	
+galeria_prabusita	tr	Çökmüş Galeri	
+ceasul_templului	tr	Tapınak Saati	
+scrisori_amestecate	tr	Karışık Harfler	
+urcus_coboras	tr	İniş Çıkış	
+paleta_evadarii	tr	Kaçış Paleti	
+ancheta_nocturna	tr	Gece Soruşturması	
+tunelul_blocat	tr	Tıkanmış Tünel	
+cripta_eroilor	tr	Kahramanlar Mahzeni	
+pachetul_aventurierilor	tr	Maceracıların Destesi	
+orasul_asediat	tr	Kuşatılmış Şehir	
+fisuri_temporale	tr	Zaman Çatlakları	
+camera_cu_ghicitori	tr	Bilmece Odası	
+zborul_bufnitelor	tr	Baykuşların Uçuşu	
+ogrul_pe_urme	tr	İz Peşinde Dev	
+cetele_pustiei	tr	Çorak Çeteleri	
+tinutul_ceturilor	tr	Sisler Diyarı	
+garnizoana_cuibului	tr	Yuva Garnizonu	
+calatoria_cetei	tr	Topluluğun Yolculuğu	
+vanatorii_de_umbre	tr	Gölge Avcıları	
+focar_zero	tr	Sıfır Salgın Odağı	
+calea_cavalerului	tr	Şövalyenin Yolu	
+hotarul_cazut	tr	Çöken Sınır	
+padurea_juramintelor	tr	Yeminler Ormanı	
+atu_si_perechi	tr	Kozlar ve Çiftler	
+randurile_cu_boi	tr	Öküz Sıraları	
+mana_sigura	tr	Sağlam El	
+hipopotamii_lacomi	tr	Açgözlü Su Aygırları	
+pioni_prinsi	tr	Yakalanan Piyonlar	
+cursa_cascavalului	tr	Peynir Yarışı	
+bilele_in_tub	tr	Borudaki Bilyeler	
+livada_cu_cirese	tr	Kiraz Bahçesi	
+gheata_subtire	tr	İnce Buz	
+avionul_hapsan	tr	Açgözlü Uçak	
+livada_si_corbul	tr	Bahçe ve Karga	
+gainile_pe_cerc	tr	Halkadaki Tavuklar	
+clopotelul_fructelor	tr	Meyve Çanı	
+trezirea_reginelor	tr	Kraliçelerin Uyanışı	
+gheata_alunecoasa	tr	Buzdaki Yavru Kedi	
+turnul_rinocerului	tr	Karton Gökdelen	
+turnul_fermei	tr	Hayvanların Kulesi	
+oua_din_cuib	tr	Yuvadan Yumurtalar	
+vulpea_dibace	tr	Becerikli Tilki	
+plansa_cu_poze	tr	Resimli Kart	
+memoria_luminilor	tr	Işıkların Hafızası	
+catarul_incarcat	tr	Yüklü Eşek	
+butoiasul_corsar	tr	Korsanın Fıçısı	
+piesa_la_timp	tr	Kum Saati Bulmacası	
+iepuras_galop	tr	Tavşan ve Delikler	
+balansul_cerdacului	tr	Sundurmanın Dengesi	
+gandacelul_adunat	tr	Parçalardan Oluşan Böcek	
+camara_adormita	tr	Uykulu Oda	
+piratii_din_golf	tr	Körfezin Korsanları	
+cetatea_si_drumul	tr	Kaleye Giden Yol	
+insula_dragonilor	tr	Yavru Ejderhalar Adası	
+copii_contra_stafiilor	tr	Çocuklar Kulübeyi Savunuyor	
+labirint_nevazut	tr	Görünmez Duvarlı Labirent	
+fantoma_de_pe_turn	tr	Kuledeki Hayalet	
+trepte_soaptelor	tr	Fısıltı Basamakları	
+stafia_din_castel	tr	Kaledeki Hayalet	
+soricei_pe_branza	tr	Peynirde Fareler	
+stafii_comoara	tr	Hayaletler ve Hazine	
+viermi_in_mar	tr	Elmadaki Kurt	
+fantoma_fugara	tr	Kaçak Hayalet	
+paianjen_pe_fir	tr	İpteki Örümcek	
+satul_din_piatra	tr	Taş ve Ahşap Köy	
+zaruri_grabite	tr	Aceleci Zarlar	
+pietre_sclipitoare	tr	Parıldayan Taşlar	
+corabii_din_vale	tr	Vadinin Gemileri	
+piramida_bolovani	tr	Kaya Parçaları Piramidi	
+fantoma_blanda	tr	Nazik Hayalet	
+chei_si_usi	tr	Anahtarlar ve Kapılar	
+tort_pe_tort	tr	Pasta Üstüne Pasta	
+insula_cu_furtuni	tr	Fırtınalar Adası	
+parcul_perechilor	tr	Çiftler Parkı	
+purcei_cursa_mare	tr	Domuz Yavrularının Büyük Yarışı	
+bolizi_oval	tr	Ovalde Yarışçılar	
+pirat_cernit	tr	Kurumlu Korsan	
+tapul_sprinten	tr	Çevik Teke	
+balaur_dinti	tr	Süt Dişli Ejderha	
+corsari_larg	tr	Denizdeki Korsanlar	
+parame_largate	tr	Fora Edilen Halatlar	
+caiace_nord	tr	Kuzey Kayakları	
+cursa_testoase	tr	Kaplumbağa Yarışı	
+gandaci_mascati	tr	Maskeli Böcekler	
+soricei_cascaval	tr	Fareler ve Peynir	
+vanatori_imagini	tr	Resim Avcıları	
+ricosetul_bilelor	tr	Bilyelerin Seken Hareketi	
+catapulta_nucilor	tr	Fındık Mancınığı	
+furnici_zburdalnice	tr	Oyuncu Karıncalar	
+fluturi_prinsi	tr	Yakalanacak Kelebekler	
+leul_frizerie	tr	Berberdeki Aslan	
+vinovat_tainuit	tr	Gizli Suçlu	
+prieteni_la_ghicit	tr	Tahmin Eden Arkadaşlar	
+dinti_crocodil	tr	Timsahın Dişleri	
+arbori_poiana	tr	Çayırdaki Ağaçlar	
+porcusorul_lacom	tr	Açgözlü Domuzcuk	
+hoti_fructe	tr	Meyve Hırsızları	
+jetoane_cerc	tr	Halkada Fişler	
+catarare_coloane	tr	Sütun Tırmanışı	
+viermisori_gratar	tr	Izgarada Kurtçuklar	
+randuri_colorate	tr	Renkli Sıralar	
+trei_randuri_zar	tr	Üç Sıra Zar	
+ager_zaruri	tr	Zarda Keskin	
+dublu_istet	tr	İki Kat Zeki	
+istet_la_cub	tr	Küp Kadar Zeki	
+monstrii_orasului	tr	Şehrin Canavarları	
+duel_prerie	tr	Bozkır Düellosu	
+eroi_arena	tr	Arena Kahramanları	
+fauri_zaruri	tr	Zar Demircileri	
+cariere_zaruri	tr	Zar Ocakları	
+maestri_zar	tr	Zarın Ustaları	
+sfetnici_cetate	tr	Hisarın Müşavirleri	
+zaruri_cosmice	tr	Kozmik Zarlar	
+zaruri_asezari	tr	Yerleşim Zarları	
+farfurii_zburatoare	tr	Uçan Daireler	
+verde_galben_rosu	tr	Yeşil, Sarı, Kırmızı	
+pofta_zarurilor	tr	Zarların İştahı	
+purcei_pe_masa	tr	Masadaki Domuzlar	
+zarul_nebuniei	tr	Çılgınlık Zarı	
+peritorii_coroanei	tr	Tacın Talipleri	
+cifra_cea_mare	tr	Büyük Sayı	
+zece_la_fel	tr	On Aynı	
+vartej_de_zaruri	tr	Zar Girdabı	
+petale_si_spini	tr	Taç Yapraklar ve Dikenler	
+zaruri_in_duel	tr	Zar Düellosu	
+zar_peste_masa	tr	Masanın Ötesine Zar	
+coridorul_incercarilor	tr	Sınavlar Koridoru	
+bancnote_si_zaruri	tr	Banknotlar ve Zarlar	
+satul_de_la_rascruce	tr	Kavşaktaki Köy	
+soarta_e_aruncata	tr	Zar Atıldı	
+bazarul_persan	tr	Acem Çarşısı	
+cetatea_breslelor	tr	Loncaların Şehri	
+santierul_orbital	tr	Yörünge Tersanesi	
+schite_de_constructie	tr	İnşaat Taslakları	
+tinta_fixata	tr	Sabitlenmiş Hedef	
+popoarele_si_epocile	tr	Halklar ve Çağlar	
+baza_stelara	tr	Yıldız Üssü	
+orasul_in_crestere	tr	Büyüyen Şehir	
+infirmeria_de_noapte	tr	Gece Reviri	
+descalecatorii	tr	Yerleşimcilerin Çıkarması	
+colorat_si_barat	tr	Boya ve Çiz	
+harta_cu_cifre	tr	Rakamlı Harita	
+vitraliul_zarurilor	tr	Zar Vitrayı	
+drumuri_si_sine	tr	Yollar ve Raylar	
+eroul_din_zaruri	tr	Zar Kahramanı	
+regele_metropolei	tr	Metropolün Kralı	
+ere_si_monumente	tr	Çağlar ve Anıtlar	
+echipa_de_aventurieri	tr	Maceracılar Takımı	
+oastea_de_zaruri	tr	Zar Ordusu	
+leacul_molimei	tr	Vebanın Çaresi	
+scufundarea_adanca	tr	Derin Dalış	
+cursa_cuburilor	tr	Küplerin Yarışı	
+fitilul_aprins	tr	Yanan Fitil	
+ur_scurt	tr	Ur, Beş Taş (kısa yarış)	
+latrunculi_mic	tr	Küçük Latrunculi (6×6)	
+rps_scurt	tr	Taş, Kâğıt, Makas — kısa maç	
+tarimuri_in_furtuna	tr	Fırtınadaki Diyarlar	
+oware	tr	Oware (Gana)	
+bao	tr	Bao (Bao la Kiswahili)	
+seega	tr	Seega	
+yote	tr	Yote	
+hus	tr	Hus (Namibya)	
+tab	tr	Tâb (Mısır)	
+senet	tr	Senet	
+whot	tr	Whot (Nijerya kartları)	
+chkobba	tr	Chkobba (Tunus)	
+ronda	tr	Ronda (Fas / İspanya)	
+shologuti	tr	Sholo Guti (On Altı Asker)	
+aadupuli	tr	Aadu Puli Attam (Kuzular ve Kaplanlar)	
+mangala	tr	Mangala (Türk mancalası)	
+dama	tr	Dama (Türk daması)	
+okey	tr	Okey (2 oyuncu)	
+riichi	tr	Riichi Mahjong (2 oyuncu)	
+sicbo	tr	Sic Bo	
+ashtachamma	tr	Ashta Chamma	
+daifugo	tr	Daifugo (Daihinmin)	
+tienlen	tr	Tiến lên	
+bigtwo	tr	Big Two (Pusoy dos)	
+tongits	tr	Tong-its	
+pasur	tr	Pasur	
+hokm	tr	Hokm	
+pisti	tr	Pişti	
+courtpiece	tr	Court Piece (Rang, Mendikot)	
+callbreak	tr	Call Break	
+pinochle	tr	Pinochle	
+gin_rummy	tr	Gin Rummy	
+crazy_eights	tr	Çılgın Sekizliler	
+pitch	tr	Pitch (Setback)	
+bid_whist	tr	Bid Whist (2 oyuncu)	
+all_fours	tr	All Fours	
+conquian	tr	Conquián	
+chicken_foot	tr	Tavuk Ayağı (domino)	
+bunco	tr	Altı Hedef (zar)	
+farkle	tr	On Bin Puan (zar)	
+liars_dice	tr	Yalancı Zarı	
+crokinole	tr	Crokinole	
+chinchon	tr	Chinchón (İspanyol remisi)	
+burako	tr	Burako (Buraco)	
+escoba	tr	Escoba (Escoba de 15)	
+cuarenta	tr	Cuarenta (Ekvador)	
+generala	tr	Generala (zar)	
+parques	tr	Parqués (Kolombiya)	
+fivehundred	tr	Beş Yüz (500, iki oyuncu)	
+pontoon	tr	Pontoon	
+twoup	tr	Two-up (Avustralya)	
+ancora	tr	Çapa ve Taç	
+mutorere	tr	Mū tōrere (Yeni Zelanda)	
+tictactoe	tr	XOX	
+ur	tr	Ur Kraliyet Oyunu	
+crazyhouse	tr	Crazyhouse	
+omweso	tr	Omweso	
+twixt	tr	TwixT	
+halma	tr	Halma	
+mahjong_hk	tr	Hong Kong Mahjong (en az 3 fan)	
+fia	tr	Fia Knuff	
+tiengow	tr	Tien Gow (Gök ve Dokuz)	
+aceydeucey	tr	Acey-deucey	
+barbilliards	tr	Bar Bilardosu	
+tabula	tr	Tabula	
+petitschevaux	tr	Küçük Atlar	
+coganh	tr	Cờ gánh	
+petteia	tr	Petteia	
+morra	tr	Morra	
+sanma	tr	Sanma (üç kişilik riichi, iki kişiye uyarlama)	
+flipcup	tr	Flip Cup	
+madgab	tr	Mad Gab	
+pubquiz	tr	Pub Quiz	
+oldmaid	tr	Kız Kurusu (Old Maid)	
+mus	tr	Mus	
+bezique	tr	Bezik	
+twentynine	tr	Yirmi Dokuz (29)	
+tute	tr	Tute	
+sotron	tr	Seksek	
+duckduckgoose	tr	Ördek Ördek Kaz	
+statuile	tr	Heykeller	
+conkers	tr	Kestane Dövüşü	
+craps	tr	Craps	
+mexico	tr	Meksika (Mäxchen)	
+schocken	tr	Schocken	
+passedix	tr	Passe-dix	
+dicebaseball	tr	Zar Beyzbolu	
+dropdead	tr	Drop Dead	
+dame10	tr	Uluslararası Dama (10×10)	
+toguz	tr	Toguz Kumalak (Kazakistan)	
+sittuyin	tr	Sittuyin (Birmanya satrancı)	
+gebeta	tr	Gebeta (Etiyopya)	
+sprouts	tr	Sprouts (Conway–Paterson)	
+pegsol	tr	Mil Solitaire (düello)	
+shuffleboard	tr	Masa Shuffleboard	
+yatzy	tr	Yatzy (İskandinavya)	
+ceelo	tr	Cee-lo (sokak zarı)	
+oversevens	tr	Yedi Üstü ve Altı	
+skunk	tr	Skunk	
+hazard	tr	Hazard (craps'in atası)	
+howzat	tr	Zar Kriketi (Howzat!)	
+dreidel	tr	Dreydel	
+parimpar	tr	Tek ve Çift	
+mehen	tr	Mehen (Antik Mısır)	
+cinci_pietricele	tr	Beş Taş (Jacks)	
+jocuri_ata	tr	İp Oyunu (ip figürleri)	
+skittles	tr	Masa Kayını	
+doppelkopf	tr	Doppelkopf (2 oyuncu)	
+tarock	tr	Tarok (2 oyuncu)	
+sevens	tr	Yedililer (Fan Tan)	
+skitgubbe	tr	Skitgubbe	
+ombre	tr	Ombre (L'Hombre)	
+domino9	tr	Küba Dominosu (çift dokuz)	
+narde	tr	Kısa Tavla	
+dog	tr	Dog (kart yarışı)	
+toc	tr	Toc (kart yarışı)	
+trictrac	tr	Trictrac (basitleştirilmiş)	
+tangram	tr	Tangram (ızgarada düello)	
+zipzapzop	tr	Zip Zap Zop	
+wouldyourather	tr	Hangisini Tercih Edersin	
+chinesewhispers	tr	Bozuk Telefon	
+namethattune	tr	Melodiyi Bul	
+babaoarba	tr	Körebe	
+capturetheflag	tr	Bayrak Kapmaca	
+shut_box	tr	Kutuyu Kapat	
+chuck	tr	Chuck-a-luck	
+bar_dice	tr	Bar Zarı	
+cosmic	tr	Kozmik Zarlar (Cosmic Wimpout'tan)	
+tombola	tr	Tombola (İtalya)	
+pachinko	tr	Pachinko (Japonya)	
+fan_tan	tr	Fan-Tan (Çin)	
+hanoi	tr	Hanoi Kuleleri	
+pingpong	tr	Masa Tenisi (ping-pong)	
+hounds	tr	Av Köpekleri ve Çakallar (58 Delik)	
+ataxx	tr	Ataxx (7×7)	
+shatranj	tr	Şatranç (İran)	
+shashki	tr	Rus Daması (Shashki)	
+o_an_quan	tr	Ô ăn quan (Vietnam)	
+hypergammon	tr	Hypergammon	
+jacquet	tr	Jacquet (Fransa)	
+moultezim	tr	Moultezim (Yunanistan / Türkiye)	
+chu_shogi	tr	Chu Shogi (12×12)	
+chowka_bara	tr	Chowka Bara	
+uckers	tr	Uckers	
+mau_mau	tr	Mau-Mau	
+muggins	tr	Muggins (All Fives)	
+schafkopf	tr	Schafkopf (2 oyuncu)	
+preferans	tr	Preferans (2 oyuncu)	
+ulti	tr	Ulti (2 oyuncu)	
+brag	tr	Üç Kartlı Brag	
+crossword	tr	Çapraz Bulmaca	
+perquackey	tr	Perquackey	
+ligretto	tr	Ligretto	
+truth_dare	tr	Doğruluk mu Cesaret mi	
+sticla	tr	Şişe Çevirme	
+sardines	tr	Sardalya	
+scaune_muzicale	tr	Sandalye Kapmaca	
+mikado	tr	Mikado (çubuk toplama)	
+kick_can	tr	Teneke Tekmeleme	
+mingea	tr	Yakar Top	
+kalah	tr	Kalah	
+foxgeese	tr	Tilki ve Kazlar	
+alquerque	tr	Alquerque	
+jungle	tr	Orman (Dou Shou Qi)	
+chaturanga	tr	Chaturanga (Hindistan)	
+camelot	tr	Camelot	
+fotbalmasa	tr	Sıralı Masa Futbolu	
+tiddlywinks	tr	Tiddlywinks (sıralı)	
+joc15	tr	15 Bulmacası (yarış)	
+sudoku	tr	Sudoku Düellosu	
+biliard	tr	Fransız Bilardosu (karambol)	
+tavli	tr	Tavli (Portes, Plakoto, Fevga)	
+gulbara	tr	Gul bara (Basra Körfezi)	
+chinchirorin	tr	Chinchirorin (kasede zar)	
+shipcrew	tr	Gemi, Kaptan ve Mürettebat	
+beetle	tr	Böcek	
+kismet	tr	Kısmet (renkli zar)	
+deadmansdice	tr	Ölü Adamın Zarları	
+snap	tr	Snap	
+simon	tr	Simon Diyor ki	
+settemezzo	tr	Sette e mezzo (yedi buçuk)	
+baccarat	tr	Bakara (Punto Banco)	
+hangman	tr	Adam Asmaca	
+douazeci	tr	Yirmi Soru	
+ispy	tr	Ben Görüyorum	
+comori	tr	Hazine Avı	
+mima	tr	Sessiz Sinema	
+crima	tr	Göz Kırpma Cinayeti	
+sheepshead	tr	Sheepshead	
+tysiac	tr	Tysiąc (Bin)	
+mariash	tr	Mariaš (Çekya)	
+texas42	tr	Texas 42	
+pit	tr	Pit	
+mahjong_am	tr	Amerikan Mahjong	
+damas	tr	Brezilya Daması (Damas)	
+renju	tr	Renju	
+tablut	tr	Tablut	
+lasca	tr	Lasca	
+ruleta	tr	Rulet	
+marbles	tr	Misketler (tek ya da çift)	
+mahjong_tw	tr	Tayvan Mahjong	
+matador	tr	Matador (domino)	
+bagatelle	tr	Bagatelle	
+salta	tr	Salta	
+chaturaji	tr	Chaturaji	
+sjoelen	tr	Sjoelen	
+nonogram	tr	Nonogram (Picross) düellosu	
+snooker	tr	Snooker	
+scattergories	tr	Scattergories	
+nhie	tr	Hiç Yapmadım	
+spoons	tr	Kaşıklar	
+parcel	tr	Paket Pas	
+klondike	tr	Solitaire (Klondike) düellosu	
+jass	tr	Jass (Schieber)	
+manille	tr	Manille	
+klaverjas	tr	Klaverjas	
+sueca	tr	Sueca	
+coarda	tr	İp Atlama	
+capra	tr	Birdirbir	
+kim	tr	Kim Oyunu	
+slapjack	tr	Slapjack	
+chohan	tr	Cho-han	
+balut	tr	Balut	
+tali	tr	Aşık Oyunu (Tali)	
+crag	tr	Crag	
+bobing	tr	Bo Bing (Pua Tiong Chiu)	
+rps	tr	Taş, Kâğıt, Makas	
+latrunculi	tr	Latrunculi	
+hnefatafl	tr	Hnefatafl	
+brandubh	tr	Brandubh	
+pente	tr	Pente	
+havannah	tr	Havannah	
+chinese_checkers	tr	Çin Daması (Sternhalma)	
+goose	tr	Kaz Oyunu	
+keno	tr	Keno	
+sichuan_mahjong	tr	Siçuan Mahjong	
+long_nard	tr	Uzun Tavla	
+shove_ha_penny	tr	Shove ha'penny	
+rithmomachia	tr	Rithmomachia	
+pong_hau_kiki	tr	Pong hau k'i	
+patolli	tr	Patolli	
+duodecim_scripta	tr	Duodecim scripta	
+jigsaw	tr	Yapboz	
+guobiao	tr	Çin Resmî Mahjong (Guobiao)	
+boggle	tr	Boggle	
+kings	tr	Krallar (Ring of Fire)	
+celebrity	tr	Ünlü (Fishbowl)	
+pin_the_tail	tr	Eşeğe Kuyruk Takma	
+war	tr	Savaş	
+tressette	tr	Tressette	
+piquet	tr	Piquet	
+batak	tr	Batak	
+yaniv	tr	Yaniv	
+ascunselea	tr	Saklambaç	
+de_a_prinselea	tr	Ebelemece	
+elasticul	tr	Lastik Atlama	
+oina	tr	Oină	
+loto_imagini	tr	Resimli Loto	
+bau_cua	tr	Bầu cua cá cọp	
+yacht	tr	Yacht	
+chicago	tr	Chicago (zar)	
+zara	tr	Zara (oyun)	
+daldos	tr	Daldøs	
+curierii_stelelor	tr	Yıldız Kuryeleri	
+fisa_fara_clase	tr	Sınıfsız Karakter Kartı	
+runa_si_lama	tr	Run ve Bıçak	
+saga_in_graba	tr	Aceleci Destan	
+aspectul_destinului	tr	Kaderin Yönü	
+pustiul_cenusiu	tr	Küllü Çorak	
+hrube_cu_comori	tr	Hazine Yuvaları	
+pivnita_strabuna	tr	Ata Mahzeni	
+palnia_mortilor	tr	Ölülerin Kıyısı	
+nava_fara_raspuns	tr	Sessiz Gemi	
+faclia_stinsa	tr	Sönmüş Meşale	
+mutantii_zonei	tr	Bölgenin Mutantları	
+ceremonia_sabiei	tr	Kılıç Töreni	
+paradoxul_trezit	tr	Uyanan Paradoks	
+furia_haitei	tr	Sürünün Öfkesi	
+ordinul_luminii	tr	Işık Tarikatı	
+pragul_dificultatii	tr	Zorluk Eşiği	
+ruinele_eonilor	tr	Çağların Harabeleri	
+vara_masinilor	tr	Makinelerin Yazı	
+padurea_coruptiei	tr	Yozlaşma Ormanı	
+iluzia_cenusie	tr	Gri İllüzyon	
+tinutul_uitat	tr	Unutulmuş Diyar	
+cargoul_din_abis	tr	Uçurumdan Kargo	
+carti_si_gloante	tr	Kartlar ve Kurşunlar	
+trepte_de_destin	tr	Kader Basamakları	
+clona_credincioasa	tr	Sadık Klon	
+planul_scapat	tr	Yoldan Çıkan Plan	
+jurament_si_obstacol	tr	Yemin ve Engel	
+galerii_cu_dubluri	tr	Çiftli Galeriler	
+cavaler_si_magician	tr	Şövalye ve Büyücü	
+tabele_fara_sfarsit	tr	Bitmeyen Tablolar	
+puncte_nu_clase	tr	Sınıf Değil, Puan	
+lupta_cu_pelerine	tr	Pelerinli Çatışma	
+tabara_regelui	tr	Kralın Kampı	
+spadasinii_marilor	tr	Denizlerin Kılıç Ustaları	
+aurul_solar	tr	Güneş Altını	
+echipajul_exploratorilor	tr	Kaşiflerin Mürettebatı	
+inchizitorul_umbrei	tr	Gölge Engizisyoncusu	
+contrabandistii_cetii	tr	Sis Kaçakçıları	
+legiunea_in_retragere	tr	Geri Çekilen Lejyon	
+inimi_din_umbra	tr	Gölgedeki Yürekler	
+tineri_cu_pelerine	tr	Pelerinli Genç Kahramanlar	
+biciclete_si_taine	tr	Bisikletler ve Sırlar	
+juramant_de_otel	tr	Çelik Yemin	
+lumina_care_scade	tr	Sönen Işık	
+turnul_clatinat	tr	Sallanan Kule	
+epoci_sub_lupa	tr	Mercek Altında Çağlar (yürüyüş: harabeler)	
+faclia_din_hornuri	tr	Bacalardaki Meşale (yürüyüş: mağara)	
+cununa_veacurilor	tr	Çağların Çelengi (düello: şehir)	
+genezele_prafului	tr	Tozun Doğuşu (yürüyüş: çöl)	
+luna_in_cioburi	tr	Parçalanmış Ay (düello: gece)	
+tinutul_zimtat	tr	Tırtıklı Diyar (düello: dağ)	
+cenusa_neuronilor	tr	Nöronların Külü (yürüyüş: kül)	
+turneul_celor_trei	tr	Üçlünün Turnuvası (düello: şehir)	
+zmeul_de_cremene	tr	Çakmaktaşı Ejderi (düello: mağara)	
+umbre_pe_lande	tr	Bozkırdaki Gölgeler (yürüyüş: sis)	
+somnorosii_din_vale	tr	Vadinin Uykucuları (düello: gece)	
+prinsi_intre_ceruri	tr	Gökler Arasında Sıkışanlar (yürüyüş: tapınak)	
+sabatul_de_pe_deal	tr	Tepedeki Şabat (düello: orman)	
+vizuina_cu_comori	tr	Hazine Yuvası (yürüyüş: mağara)	
+cimitirul_de_papusi	tr	Bebek Mezarlığı (düello: mezarlar)	
+umbre_cu_lame	tr	Bıçaklı Gölgeler (düello: gece)	
+calatorii_cu_ceai	tr	Çaylı Yolcular (yürüyüş: ova)	
+pustiul_mutantilor	tr	Mutantların Çorağı (yürüyüş: çöl)	
+ucenicii_de_otel	tr	Çeliğin Çırakları (düello: demir)	
+turnul_razvratitilor	tr	İsyancıların Kulesi (yürüyüş: kule)	
+coborarea_fara_lumina	tr	Işıksız İniş (yürüyüş: maden)	
+stele_fara_catastif	tr	Defteri Olmayan Yıldızlar (yürüyüş: yıldızlar)	
+zarul_taios	tr	Keskin Zar (düello: demir)	
+sania_cu_clopote	tr	Çıngıraklı Kızak (yürüyüş: buz)	
+urme_in_ceata_adanca	tr	Derin Sisteki İzler (yürüyüş: sis)	
+corbul_de_furtuna	tr	Fırtına Kuzgunu (düello: rüzgâr)	
+pastorii_viei	tr	Asmanın Çobanları (düello: köy)	
+seniorul_hatisurilor	tr	Çalılıkların Efendisi (yürüyüş: orman)	
+otel_si_soapte	tr	Çelik ve Fısıltı (düello: kule)	
+bocetul_vapaii	tr	Alevin Ağıtı (düello: kül)	
+mana_stanga_cu_pumnal	tr	Hançerli Sol El (düello: şehir)	
+movila_de_piatra	tr	Taş Höyük (yürüyüş: dağ)	
+hornul_cu_masinarii	tr	Makinelerin Bacası (yürüyüş: şehir)	
+povesti_din_han	tr	Handan Hikâyeler (düello: köy)	
+agentia_tacuta	tr	Sessiz Ajans (yürüyüş: gece)	
+epoca_cenusie	tr	Gri Çağ (düello: harabeler)	
+orizont_de_astrolabe	tr	Usturlap Ufku (yürüyüş: yıldızlar)	
+faptura_din_fag	tr	Kayındaki Yaratık (yürüyüş: orman)	
+regimente_pe_cimpie	tr	Ovadaki Alaylar (savaş: ova)	
+tancuri_in_lan	tr	Tarladaki Tanklar (savaş: köy)	
+veacul_regimentelor	tr	Alayların Çağı (savaş: köprü)	
+trupe_sub_trei_sori	tr	Üç Güneşin Altında Birlikler (savaş: yıldızlar)	
+bande_in_hrube	tr	Mahzendeki Çeteler (savaş: şehir)	
+zidul_de_scuturi	tr	Kalkan Duvarı (savaş: ova)	
+straja_pe_culme	tr	Tepedeki Nöbet (savaş: dağ)	
+fratii_dezbinati	tr	Bölünmüş Kardeşler (savaş: kale)	
+eroi_pe_acoperis	tr	Çatıdaki Kahramanlar	
+razboinici_de_fiord	tr	Fiyord Savaşçıları	
+osti_pe_o_fila	tr	Tek Sayfada Ordular	
+bande_in_ruine	tr	Harabelerdeki Çeteler	
+masinarii_de_abur	tr	Buhar Makineleri	
+strigoi_de_targ	tr	Panayır Hayaletleri	
+giganti_de_otel	tr	Çelik Devler	
+salve_si_baionete	tr	Salvolar ve Süngüler	
+arena_pietrelor	tr	Taşların Arenası	
+chemarea_hoardelor	tr	Orduların Çağrısı	
+escadre_in_nebuloasa	tr	Bulutsudaki Filolar	
+blindate_pe_sosea	tr	Karayolunda Zırhlılar	
+patrule_in_lan	tr	Buğday Tarlasında Devriyeler	
+vrajitori_in_ger	tr	Ayazda Büyücüler	
+bolizi_de_pustiu	tr	Çorak Yarışçıları	
+legiuni_si_cohorte	tr	Lejyonlar ve Kohortlar	
+falange_si_calarime	tr	Falanks ve Süvari	
+gardieni_si_corsari	tr	Muhafızlar ve Korsanlar	
+carosate_de_fier	tr	Demir Savaş Arabaları	
+titani_de_ceata	tr	Sis Titanları	
+nave_in_deriva	tr	Sürüklenen Gemiler	
+balada_vitejilor	tr	Yiğitlerin Baladı	
+echipaj_de_epava	tr	Enkaz Mürettebatı	
+armate_de_buzunar	tr	Cep Orduları	
+roata_puterilor	tr	Güçlerin Çarkı	
+escadrile_de_hartie	tr	Kâğıt Filoları	
+mersatori_si_pusasi	tr	Yayalar ve Nişancılar	
+aterizare_peste_oras	tr	Şehrin Üstüne İniş	
+case_si_ierni	tr	Evler ve Kışlar	
+osti_de_hotar	tr	Sınır Orduları	
+pusasi_pe_planeta_rosie	tr	Kızıl Gezegende Nişancılar	
+coridorul_ruinat	tr	Yıkık Koridor	
+ringul_cu_bila	tr	Toplu Ring	
+domni_si_arcasi	tr	Beyler ve Okçular	
+basm_cu_balauri	tr	Ejderhalı Masal	
+avioane_in_amurg	tr	Alacakaranlıkta Uçaklar	
+torpiloare_in_noapte	tr	Gecede Torpido Botları	
+corabii_cu_tunuri	tr	Toplu Gemiler	
+panze_si_ghiulele	tr	Yelkenler ve Gülleler	
+pe_valuri_de_otel	tr	Çelik Dalgalar Üzerinde	
+flote_cu_aburi	tr	Buharlı Filolar	
+flote_in_inel	tr	Halkada Filolar	
+fregate_in_vid	tr	Boşlukta Firkateynler	
+scuturi_si_raze	tr	Kalkanlar ve Işınlar	
+orbita_in_flacari	tr	Alevler İçindeki Yörünge	
+nave_de_expeditie	tr	Sefer Gemileri	
+ulita_neagra	tr	Kara Sokak	
+mingea_de_piele	tr	Deri Top	
+regate_de_cenusa	tr	Küllerin Krallıkları	
+fiare_si_vrajitori	tr	Canavarlar ve Büyücüler	
+cadranul_ostasului	tr	Askerin Kadranı	
+trupe_de_plumb	tr	Kurşun Askerler	
+hrube_si_comori	tr	İnler ve Hazineler	
+inaltimi_cu_eroi	tr	Yüksekliklerdeki Kahramanlar	
+lame_si_ghiare	tr	Bıçaklar ve Pençeler	
+strajeri_de_umbra	tr	Loşluğun Muhafızları	
+padure_cu_muschete	tr	Tüfekli Orman	
+catuse_si_baionete	tr	Fişekler ve Süngüler	
+armata_de_cimpie	tr	Ova Ordusu	
+sulite_si_archebuze	tr	Mızraklar ve Arkebüzler	
+patrula_linia_rosie	tr	Kızıl Hat Devriyesi	
+pistoale_in_praf	tr	Tozdaki Tabancalar	
+carti_prafuite	tr	Tozlu Kartlar	
+aventurieri_de_foileton	tr	Tefrika Maceracıları	
+clanuri_de_orhidee	tr	Orkide Klanları	
+spada_fara_stapan	tr	Efendisiz Kılıç	
+legamant_de_piatra	tr	Taş Yemin	
+armuri_de_abur	tr	Buhar Zırhları	
+zbor_de_lancii	tr	Mızrakların Uçuşu	
+douasprezece_elemente	tr	On İki Element	
+oastea_cea_mare	tr	Büyük Ordu	
+mestesugul_razboiului	tr	Savaş Sanatı	
+ordine_pe_caroiaj	tr	Izgarada Emirler	
+cavaleri_si_pavaze	tr	Şövalyeler ve Kalkanlar	
+maresali_de_fier	tr	Demir Mareşaller	
+salve_pe_front	tr	Cephede Salvolar	
+foc_si_pulbere	tr	Ateş ve Barut	
+pasi_de_otel	tr	Çelik Adımlar	
+escadrila_cerului_rosu	tr	Kızıl Gökyüzü Filosu	
+lupta_in_nori	tr	Bulutlarda İt Dalaşı	
+echipajul_ratacit	tr	Kaybolmuş Mürettebat	
+planeta_cu_spini	tr	Dikenli Gezegen	
+zeii_de_lut	tr	Çamur Tanrılar	
+asalt_pe_statia_veche	tr	Eski İstasyona Saldırı	
+culoare_de_otel	tr	Çelik Koridorlar	
+pirati_de_hartie	tr	Kâğıt Korsanlar	
+evolutia_circuitelor	tr	Devrelerin Evrimi	
+energia_luptatorilor	tr	Savaşçıların Enerjisi	
+ceasul_alb_negru	tr	Siyah-Beyaz Saat	
+trepte_de_avangarda	tr	Öncünün Basamakları	
+doua_arene_o_baza	tr	İki Arena, Tek Üs	
+scuturi_si_mana	tr	Kalkanlar ve Mana	
+cristale_chemari	tr	Kristaller ve Çağrılar	
+duhuri_pirjol	tr	Alevin Ruhları	
+cursa_prin_retea	tr	Ağ Boyunca Yarış	
+chei_chihlimbar	tr	Üç Kehribar Anahtar	
+provincii_de_jad	tr	Yeşim Eyaletler	
+mercenari_stelari	tr	Yıldız Paralı Askerleri	
+pecetea_magilor	tr	Büyücülerin Mührü	
+biblioteca_umbrelor	tr	Gölgeler Kütüphanesi	
+tinutul_cenusiu	tr	Küllü Diyar	
+cavaleri_mecanici	tr	Mekanik Şövalyeler	
+arena_aliatilor	tr	Müttefiklerin Arenası	
+creaturi_necunoscute	tr	Bilinmeyen Yaratıklar	
+sangele_noptii	tr	Gecenin Kanı	
+misiuni_dincolo_de_stele	tr	Yıldızların Ötesinde Görevler	
+lumea_dintre_lumini	tr	Işıklar Arasındaki Dünya	
+drum_peste_munti	tr	Dağların Ötesindeki Yol	
+pumnul_din_umbra	tr	Gölgeden Yumruk	
+tinuturi_si_vraji	tr	Diyarlar ve Büyüler	
+papusarii_umbrei	tr	Gölge Kuklacıları	
+povesti_din_ceata	tr	Sisten Hikâyeler	
+scaunul_cu_colti	tr	Dişli Koltuk	
+trei_cetati	tr	Üç Hisar	
+sase_lumi_in_flacari	tr	Alevler İçinde Altı Dünya	
+magii_mici	tr	Küçük Büyücüler	
+luptatori_cu_aura	tr	Aura Savaşçıları	
+ucenicii_vantului	tr	Rüzgârın Çırakları	
+cosasii_de_suflete	tr	Ruh Biçiciler	
+tovarasul_din_gong	tr	Gongun Yoldaşı	
+zero_contra_infinit	tr	Sıfır Sonsuza Karşı	
+duel_fulger	tr	Şimşek Düellosu	
+domeniul_monstrilor	tr	Canavarların Âlemi	
+taramuri_paralele	tr	Paralel Diyarlar	
+cristale_de_aura	tr	Aura Kristalleri	
+lupta_pe_etape	tr	Aşama Aşama Savaş	
+eroi_contra_raufacatori	tr	Kahramanlar Kötülere Karşı	
+roata_anotimpurilor	tr	Mevsimlerin Çarkı	
+roboti_de_lupta	tr	Savaş Robotları	
+statia_dintre_stele	tr	Yıldızlar Arasındaki İstasyon	
+scoala_de_vraji	tr	Büyü Okulu	
+varful_fumegand	tr	Tüten Zirve	
+cetatile_din_furtuna	tr	Fırtınadaki Hisarlar	
+dragoni_la_hotar	tr	Sınırdaki Ejderhalar	
+ucenicii_cenusii	tr	Küllü Çıraklar	
+eroi_de_targ	tr	Panayır Kahramanları	
+spartura_dintre_lumi	tr	Dünyalar Arasındaki Yarık	
+orasul_prafuit	tr	Tozlu Kasaba	
+spargatori_retea	tr	Ağ Kırıcılar	
+duelul_puterilor	tr	Güçlerin Düellosu	
+altarul_sutelor	tr	Yüzlerin Sunağı	
+straji_ceruri	tr	Göklerin Muhafızları	
+haita_furioasa	tr	Öfkeli Sürü	
+caravane_nisip	tr	Kum Kervanları	
+legiuni_frante	tr	Kırık Lejyonlar	
+marginea_nevazuta	tr	Görünmez Kenar	
+imperii_de_stele	tr	Yıldız İmparatorlukları	
+dosare_sub_sigiliu	tr	Mühürlü Dosyalar	
+umbre_de_neon	tr	Neon Gölgeler	
+roiul_si_vanatorii	tr	Sürü ve Avcılar	
+corsari_si_amirali	tr	Korsanlar ve Amiraller	
+soapte_din_abis	tr	Uçurumdan Fısıltılar	
+clanuri_de_oaza	tr	Vaha Klanları	
+cautatorii_de_cripte	tr	Mahzen Arayıcıları	
+razboinica_de_bronz	tr	Bronz Savaşçı	
+muncile_semizeului	tr	Yarı Tanrının Görevleri	
+ucenicii_luminii	tr	Işığın Çırakları	
+gardiene_de_cristal	tr	Kristal Muhafızlar	
+masini_ceas_zero	tr	Sıfır Saat Makineleri	
+creaturi_de_pixeli	tr	Piksel Yaratıkları	
+scoala_darurilor	tr	Armağanlar Okulu	
+vanatoarea_de_noapte	tr	Gece Avı	
+cavalerii_stelelor	tr	Yıldız Şövalyeleri	
+flotele_in_duel	tr	Düellodaki Filolar	
+cruciada_de_otel	tr	Çelik Haçlı Seferi	
+orasel_caraghios	tr	Komik Kasaba	
+recif_zburdalnic	tr	Oyuncu Resif	
+turnirul_animalutelor	tr	Evcil Hayvan Turnuvası	
+comando_de_elita	tr	Seçkin Komando	
+fratii_de_carapace	tr	Kabuklu Kardeşler	
+raid_in_tinuturi_vechi	tr	Eski Diyarlara Akın	
+detectivii_spiritelor	tr	Ruh Dedektifleri	
+stapanii_elementelor	tr	Elementlerin Efendileri	
+cercurile_noptii	tr	Gecenin Halkaları	
+pasi_de_evolutie	tr	Evrim Adımları	
+scena_virtuala	tr	Sanal Sahne	
+papusile_dorintei	tr	Dileklerin Bebekleri	
+eroi_intre_lumi	tr	Dünyalar Arasında Kahramanlar	
+mituri_si_zei	tr	Mitler ve Tanrılar	
+lupta_fuziunii	tr	Füzyon Savaşı	

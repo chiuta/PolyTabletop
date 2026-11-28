@@ -1,0 +1,1202 @@
+# sq: titluri localizate pentru toate cele 1200 de jocuri (id<TAB>lang<TAB>titlu<TAB>reguli).
+# Regulile rămase goale revin automat la română (fallback din i18n.rs) până la traducere.
+chess	sq	Shahu	
+draughts	sq	Damë (8×8)	
+reversi	sq	Reversi	
+connect4	sq	Katër në rresht	
+gomoku	sq	Gomoku (15×15)	
+hex	sq	Hex (11×11)	
+amazoane	sq	Amazonat (10×10)	
+linii	sq	Linjat e veprimit (8×8)	
+nim	sq	Nim me grumbuj	
+morris	sq	Mulliri i nëntë gurëve	
+mancala	sq	Mankala (Kalah)	
+go	sq	Go (9×9)	
+xiangqi	sq	Xiangqi (shahu kinez)	
+shogi	sq	Shogi (shahu japonez)	
+dara	sq	Dara (Nigeri)	
+morabaraba	sq	Morabaraba (Afrika e Jugut)	
+sungka	sq	Sungka (Filipine)	
+makruk	sq	Makruk (shahu tajlandez)	
+janggi	sq	Janggi (shahu korean)	
+popa	sq	Plaka e Vjetër (Popa prostul)	
+pescuit	sq	Peshkimi (Go Fish)	
+treizeci1	sq	Tridhjetë e një (31)	
+casino	sq	Kasino (kapje)	
+zarpoker	sq	Poker me zare	
+septica	sq	Septica	
+macao	sq	Makao	
+domino	sq	Domino (dopio-6)	
+backgammon	sq	Tavëll (Backgammon)	
+ludo	sq	Mos u inatos (Ludo)	
+snakes	sq	Gjarpërinjtë dhe shkallët	
+barbut	sq	Barbut (duel i thjeshtuar)	
+66	sq	Gjashtëdhjetë e gjashtë (Santase)	
+blackjack	sq	Blackjack (21)	
+rummy	sq	Remi (Rummy, 13 letra)	
+poker	sq	Poker (Texas hold'em, kokë më kokë)	
+tcg	sq	Letra koleksioni (Toka e Hirit)	
+miniaturi	sq	Miniatura heksagonale (Kalimi i Hirit)	
+mahjong	sq	Mahjong (Hong Kong, 2 lojtarë)	
+hanafuda	sq	Hanafuda (Koi-Koi)	
+hwatu	sq	Hwatu (Go-Stop)	
+karuta	sq	Karuta (recitim kundër IA-së, proverba)	
+doudizhu	sq	Dou dizhu (2 lojtarë)	
+paigow	sq	Pai Gow (domino kineze)	
+teenpatti	sq	Teen Patti (kokë më kokë)	
+ganjifa	sq	Ganjifa (mashtrime)	
+yut	sq	Yut (Yunnori)	
+sugoroku	sq	Sugoroku (garë me katrorë)	
+chaupar	sq	Chaupar (guaska, 2 lojtarë)	
+culori	sq	Ngjyrat (përputhje letrash me ngjyra)	
+mosii	sq	Pronat (tregti pasurish me zare)	
+magistrale	sq	Linjat Kryesore (itinerare me letra vagonësh)	
+conac	sq	Misteri në Pallat (deduktim)	
+insula	sq	Ishulli (kolonizim me burime)	
+mozaic	sq	Mozaiku (pllaka me rrugë, kështjella, manastire)	
+litere	sq	Shkronjat (fjalë në tabelë)	
+faianta	sq	Pllakat e Qeramikës (variant origjinal)	
+bresla	sq	Esnafi (variant origjinal)	
+cristale	sq	Kristalet (variant origjinal)	
+curieri	sq	Korrierët (variant origjinal)	
+fitil	sq	Fitili (variant origjinal)	
+bufet	sq	Bufeja (variant origjinal)	
+expeditii	sq	Ekspeditat	
+artificii	sq	Fishekzjarret (bashkëpunues, partner IA)	
+orasel	sq	Qyteza (variant origjinal)	
+capcana	sq	Kurthi (variant origjinal)	
+congkak	sq	Congkak (Malajzi)	
+pallanguzhi	sq	Pallanguzhi (Tamil Nadu)	
+ayo	sq	Ayo (Ayoayo, Joruba)	
+battleship	sq	Beteja detare (10×10)	
+mastermind	sq	Thyerja e kodit (me këmbim rolesh)	
+memory	sq	Çiftet (lojë kujtese)	
+bingo	sq	Bingo (75 topa)	
+loteria	sq	Lotaria (figura)	
+pachisi	sq	Pachisi (garë me guaska)	
+carrom	sq	Carrom (diskret, pa fizikë)	
+arhipelag	sq	Arkipelagu në Flakë (pushtim me zare)	
+roata	sq	Rrota e Fatit (rruga e jetës)	
+zaruri5	sq	Pesë Zare (13 kategori)	
+placute	sq	Pllakëza (seri dhe grupe)	
+turnul	sq	Kulla Lëkundëse (kullë me blloqe)	
+cunoastere	sq	Kupa e Dijes (pyetje, 6 feta)	
+ceata	sq	Fusha e Mjegullës (figura të fshehura, 10×10)	
+umbra	sq	Hija e Qytetit (ndjekje me bileta)	
+zidurile	sq	Muret Lëvizëse (labirint me pllaka rrëshqitëse)	
+prajituri	sq	Rruga e Biskotave (garë ngjyrash)	
+portret	sq	Portreti Misterioz (hamendëso personazhin)	
+briscola	sq	Briscola (Itali)	
+scopa	sq	Scopa (Itali)	
+durak	sq	Durak (Rusi)	
+belote	sq	Belote (Francë, 2 lojtarë)	
+skat	sq	Skat (2 lojtarë)	
+tarot	sq	Tarot francez (78 letra, 2 lojtarë)	
+cribbage	sq	Cribbage	
+euchre	sq	Euchre (2 lojtarë)	
+inimi	sq	Zemrat (shmangie pikësh, 2 lojtarë)	
+pica	sq	Maça (ofertë me maçën atu, 2 lojtarë)	
+prinde	sq	Kap (ofertë e saktë, 2 lojtarë)	
+whist	sq	Whist (2 lojtarë)	
+tarneeb	sq	Tarneeb (2 lojtarë)	
+baloot	sq	Baloot (2 lojtarë)	
+tablanet	sq	Tablanet	
+truco	sq	Truco (Argjentinë)	
+trix	sq	Trix (2 lojtarë)	
+bridge	sq	Bridge i dyfishtë (2 lojtarë)	
+canasta	sq	Kanasta (2 lojtarë, një dorë)	
+nave	sq	Skuadriljet e Çarjes (manovra të fshehta)	
+patrula	sq	Patrulla (përleshje me ekip të vogël)	
+reactii	sq	Urdhra dhe Reagime (përleshje me reagime)	
+ordine	sq	Radha e Betejës (këmbësoria, zare urdhrash)	
+gridiron	sq	Gridiron (sport fantazi me radhë)	
+focare	sq	Shpërthimet (bashkëpunues, sëmundje në hartë, partner IA)	
+strajile	sq	Rojet e Pyllit të Gjelbër (mbrojtje bashkëpunuese, letra fuqie)	
+farul	sq	Ndriçuesi Fantazmë (deduktim bashkëpunues me shenja pamore)	
+cenusii	sq	Nata e Hirtë (mbijetesë bashkëpunuese në rrjetë)	
+cripta	sq	Kripta e Këmbanave (aventurë taktike me letra veprimi)	
+lupii	sq	Ujqit e Hërtopit (role të fshehura, tavolina = robotë)	
+santinela	sq	Rojet e Fanarit (misione me ekipe, role të fshehura)	
+consiliul	sq	Këshilli i Tregtarëve (zgjedhje dhe ligje, role të fshehura)	
+valea	sq	Lugina e Thatë (duel uestern, role të fshehura)	
+hruba	sq	Ende Zbrazëtive (përbindësha dhe thesare, tavolina = robotë)	
+apus	sq	Perandoritë e Perëndimit (pushtim me popuj në rënie)	
+fulger	sq	Vetëtima (simboli i përbashkët, kohëmatës i simuluar)	
+roade	sq	Të Korrat e Vjeshtës (perime dhe këmbime, tavolina = robotë)	
+tcg_evo	sq	Letra koleksioni: evolucion dhe energji (Krijesat e Fushës)	
+tcg_zone	sq	Letra koleksioni: përbindësha në zona dhe kurthe (Kufijtë e Mjegullës)	
+tcg_lant	sq	Letra koleksioni: pitch, zinxhir dhe pajisje (Zinxhirët e Çelikut)	
+tcg_cerneala	sq	Letra koleksioni: bojë, misione dhe sfida (Përralla me Bojë)	
+spionii	sq	Spiunët e Fjalëve (rrjetë 5×5)	
+povestitor	sq	Rrëfimtari (letra-simbole, 2 lojtarë)	
+gura	sq	Muhabeti i Fshatit (plotëso fjalinë)	
+treicai	sq	Tri Rrugë (thuaj, imitoje, vizatoje)	
+oprite	sq	Fjalët e Ndaluara (përshkruaj pa fjalë të ndaluara)	
+schita	sq	Skica (vizatim simbolik)	
+dictionar	sq	Fjalori i Gjallë (shpjego me ngut)	
+impostor	sq	Mashtruesi në Rrjetë (4 vende)	
+cuvantunic	sq	Një Fjalë (shenja që anulohen)	
+mosia	sq	Pasuria (role, plantacione dhe ndërtesa)	
+gospodaria	sq	Gospodaria (vendosje punëtorësh dhe fermë)	
+cetatuia	sq	Kalaja e Vogël (punëtorë në rrugën e ndërtesave, kështjellë)	
+taramuri	sq	Perandoritë e Tokës (transformim terreni dhe shtigje ritualesh)	
+furnale	sq	Furrat (rrjet lidhjesh dhe industrish)	
+reverdire	sq	Ripyllëzimi (variant origjinal)	
+salina	sq	Kripore (variant origjinal)	
+catun	sq	Katundi i Vogël (variant origjinal)	
+solzi	sq	Luspat (variant origjinal)	
+poieni	sq	Çeltinat (variant origjinal)	
+epoci	sq	Epokat (variant origjinal)	
+tinuturi	sq	Trojet (variant origjinal)	
+rezervatia	sq	Rezervati (variant origjinal)	
+hotar	sq	Kufiri (variant origjinal)	
+codru	sq	Pylli i Pashtruar (luftë asimetrike, variant origjinal)	
+sideral	sq	Kurora Yjore (4X kompakt, variant origjinal)	
+ceasornic	sq	Ora e Luginës së Mjegullës (deduktim me rrëfimtar, tavolina = robotë)	
+coroana	sq	Rruga drejt Kurorës (aventurë mbi unaza, njeriu kundër robotëve)	
+coridor	sq	Korridori (garë gurësh me mure)	
+drum	sq	Rruga e Gurëve (5×5, grumbuj)	
+tripierd	sq	Tri-humb (heksagonal)	
+konane	sq	Konane (damë havajane)	
+fanorona	sq	Fanorona (Madagaskar)	
+tigri	sq	Tigrat dhe Dhitë (Nepal)	
+surakarta	sq	Surakarta (Java)	
+hasami	sq	Hasami Shogi (Japoni)	
+puncte	sq	Pika dhe kuti (5×5)	
+strapungere	sq	Depërtimi (8×8)	
+izolare	sq	Izolimi (7×7)	
+rotire	sq	Pesë me rrotullim (6×6)	
+coloane	sq	Kolonat (damë në kulla)	
+bile	sq	Gurë mbi heksagonë (5 për anë)	
+patru	sq	Katër atribute (figura e dhënë)	
+cupe	sq	Kupat e Futura (4×4)	
+poliedre	sq	Poliedrat (duo, 14×14)	
+impletitura	sq	Gërshetimi (ekuilibër mbi tapet me rrathë ngjyrash)	
+cursa_probelor	sq	Pista e Provave (lojë familjare me mini-prova, 2–4 lojtarë)	
+itinerar	sq	Itinerari i Madh (lojë turizmi në tabelë)	
+turnul_zorilor	sq	Kulla e Agimeve të Thyera (aventurë bashkëpunuese, fantazi heroike)	
+arhiva_abisala	sq	Arkivi i Humnerës (aventurë bashkëpunuese, tmerr kozmik hetuesish)	
+ruinele_cartografilor	sq	Rrënojat e Hartografëve (aventurë bashkëpunuese, ekspeditë në xhungël)	
+noapte_de_catifea	sq	Nata e Kadifenjtë (aventurë bashkëpunuese, fantazi urbane me vampirë)	
+padurea_sticlei	sq	Pylli i Syve të Qelqtë (aventurë bashkëpunuese, fantazi e errët përrallash)	
+neon_si_rune	sq	Neon dhe Runa (aventurë bashkëpunuese, qyteti kiber me magji)	
+targul_ciumat	sq	Panairi i Murtajës (aventurë bashkëpunuese, fantazi e ashpër)	
+insula_celor_doua_luni	sq	Ishulli i Dy Henëve (aventurë bashkëpunuese, fantazi klasike)	
+hotii_din_ceata	sq	Hajdutët në Mjegull (aventurë bashkëpunuese, vjedhje në qytet me mjegull)	
+crucea_de_cenusa	sq	Kryqi i Hirit (aventurë bashkëpunuese, apokalips i ashpër)	
+strada_de_otel	sq	Rruga e Çelikut (aventurë bashkëpunuese, kiberpank lagjeje)	
+tinutul_furtunilor	sq	Toka e Stuhive të Gjalla (aventurë bashkëpunuese, fantazi me ngjyra)	
+epava_din_inelul_sapte	sq	Mbetjet e Unazës së Shtatë (aventurë bashkëpunuese, operë hapësinore)	
+fiordul_gheatii_negre	sq	Fiordi i Akullit të Zi (aventurë bashkëpunuese, fantazi veriore)	
+mlastina_strigoilor	sq	Moçali i Strigojve (aventurë bashkëpunuese, gjueti përbindëshash)	
+satul_lanternelor	sq	Fshati i Fenerëve të Shuar (aventurë bashkëpunuese, tmerr fshati me shpirtra)	
+oware	sq	Oware (Gana)	
+bao	sq	Bao (Bao la Kiswahili)	
+seega	sq	Seega	
+yote	sq	Yote	
+hus	sq	Hus (Namibi)	
+tab	sq	Tâb (Egjipt)	
+senet	sq	Senet	
+whot	sq	Whot (letra nigeriane)	
+chkobba	sq	Chkobba (Tunizi)	
+ronda	sq	Ronda (Maroko / Spanjë)	
+shologuti	sq	Sholo Guti (Gjashtëmbëdhjetë ushtarë)	
+aadupuli	sq	Aadu Puli Attam (Qengjat dhe Tigrat)	
+mangala	sq	Mangala (mankala turke)	
+dama	sq	Dama (damë turke)	
+okey	sq	Okey (2 lojtarë)	
+riichi	sq	Riichi Mahjong (2 lojtarë)	
+sicbo	sq	Sic Bo	
+ashtachamma	sq	Ashta Chamma	
+daifugo	sq	Daifugo (Daihinmin)	
+tienlen	sq	Tiến lên	
+bigtwo	sq	Big Two (Pusoy dos)	
+tongits	sq	Tong-its	
+pasur	sq	Pasur	
+hokm	sq	Hokm	
+pisti	sq	Piști	
+courtpiece	sq	Court Piece (Rang, Mendikot)	
+callbreak	sq	Call Break	
+pinochle	sq	Pinochle	
+gin_rummy	sq	Gin Rummy	
+crazy_eights	sq	Tetëshet e Çmendura (Crazy Eights)	
+pitch	sq	Pitch (Setback)	
+bid_whist	sq	Bid Whist (2 lojtarë)	
+all_fours	sq	All Fours	
+conquian	sq	Conquian	
+chicken_foot	sq	Chicken Foot (domino)	
+bunco	sq	Gjashtë Objektiva (zare)	
+farkle	sq	Dhjetë Mijë Pikë (zare)	
+liars_dice	sq	Zaret e Gënjeshtarit	
+crokinole	sq	Crokinole	
+chinchon	sq	Chinchón (remi spanjoll)	
+burako	sq	Burako (Buraco)	
+escoba	sq	Escoba (Escoba de 15)	
+cuarenta	sq	Cuarenta (Ekuador)	
+generala	sq	Generala (zare)	
+parques	sq	Parqués (Kolumbi)	
+fivehundred	sq	Five Hundred (500, dy lojtarë)	
+pontoon	sq	Pontoon	
+twoup	sq	Two-up (Australi)	
+ancora	sq	Spiranca dhe Kurora	
+mutorere	sq	Mū tōrere (Zelanda e Re)	
+tictactoe	sq	Kryq e rreth (Tic-tac-toe)	
+ur	sq	Loja Mbretërore e Urit	
+crazyhouse	sq	Crazyhouse	
+omweso	sq	Omweso	
+twixt	sq	TwixT	
+halma	sq	Halma	
+mahjong_hk	sq	Mahjong Hong Kong (minimumi 3 fan)	
+fia	sq	Fia me Knuff	
+tiengow	sq	Tien Gow (Qielli dhe Nëntë)	
+aceydeucey	sq	Acey-deucey	
+barbilliards	sq	Bilardo i tavernës (Bar billiards)	
+tabula	sq	Tabula	
+petitschevaux	sq	Kuajt e Vegjël (Petits chevaux)	
+coganh	sq	Cờ gánh	
+petteia	sq	Petteia	
+morra	sq	Morra	
+sanma	sq	Sanma (riichi me tre lojtarë, përshtatje për dy)	
+flipcup	sq	Flip Cup	
+madgab	sq	Mad Gab	
+pubquiz	sq	Kuiz në pab	
+oldmaid	sq	Vajza e Vjetër (Old Maid)	
+mus	sq	Mus	
+bezique	sq	Bézique	
+twentynine	sq	Njëzet e Nëntë (29)	
+tute	sq	Tute	
+sotron	sq	Klasat (Hopscotch)	
+duckduckgoose	sq	Duck Duck Goose	
+statuile	sq	Statujat	
+conkers	sq	Conkers	
+craps	sq	Craps	
+mexico	sq	Meksika (Mäxchen)	
+schocken	sq	Schocken	
+passedix	sq	Passe-dix	
+dicebaseball	sq	Bejsbolli me zare	
+dropdead	sq	Drop Dead	
+dame10	sq	Damë ndërkombëtare (10×10)	
+toguz	sq	Toguz Kumalak (Kazakistan)	
+sittuyin	sq	Sittuyin (shahu birman)	
+gebeta	sq	Gebeta (Etiopi)	
+sprouts	sq	Sprouts (Conway–Paterson)	
+pegsol	sq	Peg Solitaire (duel)	
+shuffleboard	sq	Shuffleboard në tavolinë	
+yatzy	sq	Yatzy (Skandinavi)	
+ceelo	sq	Cee-lo (zare rruge)	
+oversevens	sq	Mbi dhe Nën Shtatë	
+skunk	sq	Skunk	
+hazard	sq	Hazard (paraardhësi i craps)	
+howzat	sq	Kriket me zare (Howzat!)	
+dreidel	sq	Dreidel	
+parimpar	sq	Çift apo Tek	
+mehen	sq	Mehen (Egjipti i lashtë)	
+cinci_pietricele	sq	Pesë Gurë (Jacks)	
+jocuri_ata	sq	Lojëra me spango (djepi i maces)	
+skittles	sq	Kegla në tavolinë (Table Skittles)	
+doppelkopf	sq	Doppelkopf (2 lojtarë)	
+tarock	sq	Tarock (2 lojtarë)	
+sevens	sq	Shtatat (Fan Tan)	
+skitgubbe	sq	Skitgubbe	
+ombre	sq	Ombre (L'Hombre)	
+domino9	sq	Domino kubane (dopio nëntë)	
+narde	sq	Nardi i shkurtër	
+dog	sq	Dog (garë me letra)	
+toc	sq	Toc (garë me letra)	
+trictrac	sq	Trictrac (i thjeshtuar)	
+tangram	sq	Tangram (duel në rrjetë)	
+zipzapzop	sq	Zip Zap Zop	
+wouldyourather	sq	Do të parapëlqeje	
+chinesewhispers	sq	Telefoni i prishur	
+namethattune	sq	Gjej melodinë	
+babaoarba	sq	Qorrja e sorrës	
+capturetheflag	sq	Merr flamurin	
+shut_box	sq	Mbyll kutinë	
+chuck	sq	Chuck-a-luck	
+bar_dice	sq	Bar Dice	
+cosmic	sq	Zare kozmike (sipas Cosmic Wimpout)	
+tombola	sq	Tombola (Itali)	
+pachinko	sq	Pachinko (Japoni)	
+fan_tan	sq	Fan-Tan (Kinë)	
+hanoi	sq	Kulla e Hanoit	
+pingpong	sq	Tenis tavoline (Ping-pong)	
+hounds	sq	Qentë dhe Çakejtë (58 Vrima)	
+ataxx	sq	Ataxx (7×7)	
+shatranj	sq	Shatranj (Persi)	
+shashki	sq	Damë ruse (Shashki)	
+o_an_quan	sq	Ô ăn quan (Vietnam)	
+hypergammon	sq	Hypergammon	
+jacquet	sq	Jacquet (Francë)	
+moultezim	sq	Moultezim (Greqi / Turqi)	
+chu_shogi	sq	Chu Shogi (12×12)	
+chowka_bara	sq	Chowka Bara	
+uckers	sq	Uckers	
+mau_mau	sq	Mau-Mau	
+muggins	sq	Muggins (All Fives)	
+schafkopf	sq	Schafkopf (2 lojtarë)	
+preferans	sq	Preferans (2 lojtarë)	
+ulti	sq	Ulti (2 lojtarë)	
+brag	sq	Three Card Brag	
+crossword	sq	Fjalëkryq	
+perquackey	sq	Perquackey	
+ligretto	sq	Ligretto	
+truth_dare	sq	E vërteta ose sfida	
+sticla	sq	Rrotullo shishen	
+sardines	sq	Sardelet	
+scaune_muzicale	sq	Karriget muzikore	
+mikado	sq	Mikado (Pick-up Sticks)	
+kick_can	sq	Kick the Can	
+mingea	sq	Dodgeball	
+kalah	sq	Kalah	
+foxgeese	sq	Dhelpra dhe Patat	
+alquerque	sq	Alquerque	
+jungle	sq	Xhungla (Dou Shou Qi)	
+chaturanga	sq	Chaturanga (Indi)	
+camelot	sq	Camelot	
+fotbalmasa	sq	Futboll tavoline me radhë	
+tiddlywinks	sq	Tiddlywinks (me radhë)	
+joc15	sq	Loja 15 (garë)	
+sudoku	sq	Duel Sudoku	
+biliard	sq	Bilardo francez (karambol)	
+tavli	sq	Tavli (Portes, Plakoto, Fevga)	
+gulbara	sq	Gul bara (Gjiri Persik)	
+chinchirorin	sq	Chinchirorin (zare në enë)	
+shipcrew	sq	Anija, Kapiteni dhe Ekuipazhi	
+beetle	sq	Beetle	
+kismet	sq	Kismet (zare me ngjyra)	
+deadmansdice	sq	Zaret e Njeriut të Vdekur	
+snap	sq	Snap	
+simon	sq	Simoni thotë	
+settemezzo	sq	Sette e mezzo (shtatë e gjysmë)	
+baccarat	sq	Bakara (Punto Banco)	
+hangman	sq	Gjuajtja e Fjalës (Hangman)	
+douazeci	sq	Njëzet Pyetje	
+ispy	sq	Unë shoh (I Spy)	
+comori	sq	Gjuetia e thesarit	
+mima	sq	Mimika (Charades)	
+crima	sq	Vrasësi me Shenjë (Wink Murder)	
+sheepshead	sq	Sheepshead	
+tysiac	sq	Tysiac (Mijëshi)	
+mariash	sq	Marias (çeke)	
+texas42	sq	Texas 42	
+pit	sq	Pit	
+mahjong_am	sq	Mahjong amerikan	
+damas	sq	Damë braziliane (Damas)	
+renju	sq	Renju	
+tablut	sq	Tablut	
+lasca	sq	Lasca	
+ruleta	sq	Ruleta	
+marbles	sq	Gur (çift apo tek)	
+mahjong_tw	sq	Mahjong tajvanez	
+matador	sq	Matador (domino)	
+bagatelle	sq	Bagatelle	
+salta	sq	Salta	
+chaturaji	sq	Chaturaji	
+sjoelen	sq	Sjoelen	
+nonogram	sq	Duel Nonogram (Picross)	
+snooker	sq	Snooker	
+scattergories	sq	Scattergories	
+nhie	sq	Kurrë nuk e kam bërë (Never Have I Ever)	
+spoons	sq	Lugët (Spoons)	
+parcel	sq	Pakoja që kalon (Pass the Parcel)	
+klondike	sq	Duel Solitaire (Klondike)	
+jass	sq	Jass (Schieber)	
+manille	sq	Manille	
+klaverjas	sq	Klaverjas	
+sueca	sq	Sueca	
+coarda	sq	Kërcimi me litar	
+capra	sq	Kërcimi i bretkosës (Leapfrog)	
+kim	sq	Loja e Kimit	
+slapjack	sq	Slapjack	
+chohan	sq	Cho-han	
+balut	sq	Balut	
+tali	sq	Kockat e kyçit (Tali)	
+crag	sq	Crag	
+bobing	sq	Bo Bing (Pua Tiong Chiu)	
+rps	sq	Gur, Letër, Gërshërë	
+latrunculi	sq	Latrunculi	
+hnefatafl	sq	Hnefatafl	
+brandubh	sq	Brandubh	
+pente	sq	Pente	
+havannah	sq	Havannah	
+chinese_checkers	sq	Damë kineze (Sternhalma)	
+goose	sq	Loja e Patës	
+keno	sq	Keno	
+sichuan_mahjong	sq	Mahjong i Sichuanit	
+long_nard	sq	Nardi i gjatë (Narde)	
+shove_ha_penny	sq	Shove ha'penny	
+rithmomachia	sq	Rithmomachia	
+pong_hau_kiki	sq	Pong hau k'i	
+patolli	sq	Patolli	
+duodecim_scripta	sq	Duodecim scripta	
+jigsaw	sq	Enigmë me copëza (Puzzle)	
+guobiao	sq	Mahjong zyrtar kinez (Guobiao)	
+boggle	sq	Boggle	
+kings	sq	Mbretërit (Ring of Fire)	
+celebrity	sq	Të famshmit (Fishbowl)	
+pin_the_tail	sq	Ngjit bishtin gomarit	
+war	sq	Lufta	
+tressette	sq	Tressette	
+piquet	sq	Piquet	
+batak	sq	Batak	
+yaniv	sq	Yaniv	
+ascunselea	sq	Fshehurazi	
+de_a_prinselea	sq	Kapëse (Tag)	
+elasticul	sq	Litari kinez	
+oina	sq	Oină	
+loto_imagini	sq	Lotoja me figura	
+bau_cua	sq	Bầu cua cá cọp	
+yacht	sq	Yacht	
+chicago	sq	Chicago (zare)	
+zara	sq	Zara (lojë)	
+daldos	sq	Daldøs	
+ambuteiaj	sq	Duel Bllokimi (duel makinash rrëshqitëse në tabelë 6x6)	
+banchiza	sq	Pllaka e Akullit (pinguinë që mbledhin peshq mbi akull heksagonal)	
+balans	sq	Ekuilibri i Gurëve (pesha mbi një trarë)	
+pietre_puzzle	sq	Copëzat e Mozaikut (enigmë formash për dy lojtarë)	
+firul	sq	Fija e Dritës (pllaka rrugësh në tabelë 6x6)	
+genial	sq	Mozaiku i Zgjuar (domino heksagonale me gjashtë ngjyra)	
+pelerin	sq	Rruga e Pelegrinit (udhëtim me ndalesa përgjatë shtegut)	
+morcovi	sq	Gara e Karotave (garë me burim energjie)	
+rapide	sq	Kaskadat (kanoe që garojnë drejt ujëvarës)	
+vapor	sq	Vaporri i Lumit (garë me shpejtësi dhe qymyr)	
+lumina	sq	Drita e Pyllit (pemë që hedhin hije në tabelë heksagonale)	
+zgarie_nori	sq	Lagjja e Lartë (shumicë qiellgërvishtësish)	
+turnuri_piatra	sq	Kullat e Gurit (kalorës që ngjiten mbi kështjella në rritje)	
+templele	sq	Tempujt e Xhunglës (eksplorim dhe tempuj në rrjetë 5x5)	
+caravana	sq	Karvani i Erëzave (tregti mallrash mes dy tregtarësh)	
+poteca	sq	Shtegu i Gurit (pesë shtigje ngjitëse me ngjyra)	
+evadare	sq	Arratisja nga Birucat (piratë që ikin përmes një tuneli)	
+cetate_intrigi	sq	Intrigat e Kalasë (zgjedhje rolesh dhe ndërtim lagjesh)	
+menajerie	sq	Kopshti Zoologjik (karroca kafshësh dhe vathë)	
+tinut_zane	sq	Toka e Zanave (udhëtim me letra transporti)	
+postalioni	sq	Karrocat Postare (ndërtim itineraresh dorëzimi)	
+cazanul	sq	Kazani i Magjepsur (rrezik-fitim me thasë përbërësish)	
+santier	sq	Punishtet e Piramidës (gurë në anije drejt pesë kantiereve)	
+marele_bazar	sq	Pazari i Madh (tregtarë në rrjetë vendesh)	
+curierii_vraji	sq	Korrierët e Shtrigave (letra rolesh guximtare ose frikacake)	
+vamesul	sq	Doganieri i Portës (bllof me çantën e tregtarit)	
+agenti	sq	Agjentët e Heshtur (agjentë në rrugë me vlera të fshehta)	
+tablou	sq	Skica e Fshehur (shenja nga një pikturë)	
+detectiv	sq	Qyteti i Detektivëve (ndjekja e të dyshuarve në hartë)	
+tinuturi_negociate	sq	Tokat e Negociuara (çmimi im, zgjedhja jote)	
+peisaj	sq	Peizazhi i Qetë (pllaka heksagonale me skaje terreni)	
+cariera	sq	Karriera e Ëndërruar (formula e suksesit dhe zari)	
+salariu	sq	Dita e Rrogës (garë buxheti mbi tre muaj)	
+plapuma	sq	Jorgani (arna, kohë dhe butona)	
+pisici	sq	Macet në Barkë (poliomino macesh të paketuara në barkë)	
+triunghiuri	sq	Trekëndëshat e Numëruar (domino trekëndore)	
+banane	sq	Bananet e Fjalëve (garë fjalësh me shkronjat e tua)	
+turnuri_litere	sq	Kullat e Shkronjave (fjalëkryqe me shkronja të grumbulluara)	
+lanturi	sq	Zinxhirët e Hoteleve (bashkime dhe aksione në tabelë të vogël)	
+bambuzeria	sq	Kopshti i Bambusë (kopshtari, pandi dhe objektivat e bambusë)	
+colturi	sq	Qoshet (duel poliominosh, 10×10)	
+sah960	sq	Shah me nisje të përzier (pa rokadë)	
+impingere	sq	Shtyrje katrore (7×7)	
+roiul	sq	Tufa (pllaka insektesh)	
+terase	sq	Tarracat (ndërtim 5×5)	
+cartimut	sq	Lëvizje me letra (5×5)	
+sferturi	sq	Kuadrantet (rrotullim 6×6)	
+inele	sq	Unaza dhe shënues (heks)	
+sase	sq	Gjashtë në rresht (13×13)	
+morpiuri9	sq	Kryq e rreth me nëntë tabela (9×9)	
+drumul_stivelor	sq	Rruga e grumbujve (5×5)	
+margine	sq	Nga skaji (heks me 37 qeliza)	
+izvoare	sq	Burimet (grumbuj të lidhur 7×7)	
+trei_tipuri	sq	Tri lloje (grumbuj 6×6)	
+bilinele	sq	Gurë dhe unaza (heks me 37 unaza)	
+animale	sq	Kafshët (mini-shah 3×4)	
+iepuri	sq	Lepujt dhe Elefanti (8×8)	
+asalt	sq	Sulmi (gurë 7×7)	
+dar4	sq	Figura e dhuruar (4×4)	
+piramida	sq	Piramida (topa në 4 nivele)	
+cuburi	sq	Kubet rrëshqitëse (5×5)	
+culori_pas	sq	Zinxhiri i ngjyrave (kulla 8×8)	
+hochei_masa	sq	Hokej tavoline (me radhë)	
+trenuri	sq	Trenat e dominos (2 lojtarë)	
+marmure	sq	Gurë (garë me shkurtore)	
+blocaje	sq	Bllokuesit (garë me blloqe)	
+zbor	sq	Fluturimi (garë me kërcime)	
+perechi_duel	sq	Çifte në piramidë (duel)	
+discuri	sq	Disqet (futboll me radhë)	
+armonia	sq	Harmonia e luleve (7×7)	
+cai_de_curse	sq	Gara e kuajve (pistë 40 katrorësh)	
+cub2	sq	Kubi 2×2: duel	
+flipper_duel	sq	Flipper (duel pikësh)	
+scuze	sq	Falje (garë me letra)	
+forme6	sq	Forma dhe ngjyra (pllaka)	
+palate	sq	Pallatet (qyteti i monedhave)	
+sir5	sq	Rreshti i pesë (letra dhe zhetona)	
+kilometri	sq	Kilometrat (garë me letra)	
+camile	sq	Gara e devesë (basteve)	
+tren_jaf	sq	Grabitja e trenit (programe)	
+vorbe_scurte	sq	Përshkrim me Tre Fjalë	
+semne_icoane	sq	Gjuha e Ikonave	
+grunturi	sq	Të Ngrohta të Zgjedhura	
+gesturi_mute	sq	Mimika e Heshtur	
+trei_runde	sq	Të Njëjtat Letra, Tre Raunde	
+schite_rapide	sq	Skica të Nxituara	
+crima_din_port	sq	Hetimi i Krimit në Port	
+primarul_si_lupul	sq	Kryetari dhe Ujku	
+intrusul_tacut	sq	Ndërhyrësi i Qetë	
+bentita	sq	Gjëegjëza e Shiritit	
+povesti_negre	sq	Çështje të Errëta	
+indicii_cascada	sq	Shenja në Kaskadë	
+zece_usi	sq	Dhjetë Dyer	
+valul_ideilor	sq	Vala e Ideve	
+categoria_indrazneata	sq	Kategoria e Guximshme	
+totem_grabit	sq	Totemi i Nxituar	
+palmuta_pe_cuvant	sq	Goditja mbi Fjalën	
+duel_categorii	sq	Duel Kategorish	
+duelul_argumentelor	sq	Duel Argumentesh	
+legenda_potrivita	sq	Titulli i Përshtatshëm	
+banda_nebuna	sq	Komiks i Çmendur	
+favoritul_judecatorului	sq	I Preferuari i Gjyqtarit	
+ganduri_impartasite	sq	Mendime të Përbashkëta	
+obiect_fulger	sq	Objekti i Vetëtimës	
+fitilul_cuvintelor	sq	Fitili i Fjalës	
+pariu_pe_cifre	sq	Bast mbi Numrat	
+provocari_trasnite	sq	Sfida të Çuditshme	
+provocarea_mintii	sq	Sfida e Mendjes	
+zaruri_povestit	sq	Zaret e Tregimtarit	
+definitii_false	sq	Përkufizime të Rreme	
+ciocnirea_literelor	sq	Përplasja e Shkronjave	
+nuanta_ghicita	sq	Nuanca e Përputhur	
+camere_fitil	sq	Dy Dhoma, Një Fitil	
+aruncari_cupe	sq	Hedhja e Kupës	
+duel_gloante	sq	Duel me Plumba të Fshehur	
+vama_bacsis	sq	Dogana me Ryshfete	
+gandaci_blufati	sq	Insektet e Bllofuara	
+bal_masti	sq	Balli i Maskave të Këmbyera	
+reguli_schimbatoare	sq	Rregulla që Ndryshojnë	
+palat_intrigi	sq	Intrigat e Pallatit	
+plapuma_cal	sq	Jorgan me Arna (enigmë vendosjeje pllakash)	
+poteci_munte	sq	Shtigjet e Malit (enigmë vendosjeje pllakash)	
+poiana_ursului	sq	Livadhi i Ariut (enigmë vendosjeje pllakash)	
+strada_case	sq	Rruga e Shtëpive të Reja (enigmë vendosjeje pllakash)	
+exploratori	sq	Eksploruesit e Tempujve (enigmë vendosjeje pllakash)	
+orasul_comun	sq	Qyteti i Përbashkët (enigmë vendosjeje pllakash)	
+atlas_pierdut	sq	Atlasi i Humbur (enigmë vendosjeje pllakash)	
+parc_dino	sq	Parku i Dinosaurëve (enigmë vendosjeje pllakash)	
+asezari_noi	sq	Vendbanimet e Reja (enigmë vendosjeje pllakash)	
+curtea_reginei	sq	Oborri i Mbretëreshës (enigmë vendosjeje pllakash)	
+sat_mic	sq	Fshati i Vogël (enigmë vendosjeje pllakash)	
+turnul_cifrelor	sq	Kulla e Numrave (enigmë vendosjeje pllakash)	
+pavilion_vesel	sq	Pavijoni i Gëzuar (enigmë vendosjeje pllakash)	
+oras_straturi	sq	Qyteti në Shtresa (enigmë vendosjeje pllakash)	
+padurea_spiridusilor	sq	Pylli i Shpirtrave (enigmë vendosjeje pllakash)	
+pictura_manastire	sq	Afresku i Manastirit (enigmë vendosjeje pllakash)	
+vanatorii_campie	sq	Gjahtarët e Rrafshnaltës (enigmë vendosjeje pllakash)	
+gradina_corali	sq	Kopshti i Koraleve (enigmë vendosjeje pllakash)	
+duel_giuvaeruri	sq	Duel Xhevahirësh (motor burimesh)	
+atelier_mecanisme	sq	Punishtja e Pajisjeve (motor burimesh)	
+caravana_aromelor	sq	Karvani i Aromave (motor burimesh)	
+golemii_atelier	sq	Golemët e Punishtes (motor burimesh)	
+lampioane_lac	sq	Fenerët mbi Liqen (motor burimesh)	
+rivalii_colonizarii	sq	Rivalët e Vendbanimit (motor burimesh)	
+ferma_animalelor	sq	Ferma e Kafshëve (motor burimesh)	
+linii_urbane	sq	Linjat e Qytetit (itinerare hekurudhore)	
+cai_continentale	sq	Hekurudhat Kontinentale (itinerare hekurudhore)	
+peloton	sq	Peloni (garë me letra)	
+cursa_motoare	sq	Gara e Motorëve (garë me letra)	
+fronturi_mari	sq	Frontet e Mëdha (luftë në hartë)	
+tratat_fragil	sq	Traktati i Brishtë (luftë në hartë)	
+darurile_serii	sq	Dhuratat e Mbrëmjes (duel me letra të fshehura)	
+insule_punti	sq	Ishujt e Urave (ura mes ishujve)	
+pasari_sarma	sq	Zogjtë në Tel (mbledhje ngjyrash)	
+carti_cascada	sq	Letrat në Kaskadë (garë me letra)	
+debarcader	sq	Skela me Fat (port rrezik-fitim)	
+reteaua_luminii	sq	Rrjeti i Dritës (ekonomi e rrjetit elektrik)	
+poteca_turmelor	sq	Rruga e Tufës (shtegu i bagëtive)	
+planete_verzi	sq	Planetët e Gjelbër (terraformim)	
+targul_marii	sq	Panairi i Detit (tregti detare)	
+insule_zeii	sq	Ishujt e Perëndive (pushtim arkipelagu)	
+lant_dominatie	sq	Zinxhiri i Dominimit (specie në një unazë tokash)	
+elefanti_alpi	sq	Elefantët mbi Alpe (marshim asimetrik drejt kryeqytetit)	
+reteaua_umbrelor	sq	Rrjeti i Hijeve (kontroll nyjesh me qendër dhe rreze)	
+pacea_caravane	sq	Paqja e Karvanit (besnikëri të blera me ar)	
+epoca_coloniilor	sq	Epoka e Kolonive (eksplorim dhe vendosje në ishuj)	
+imperii_lupta	sq	Përplasja e Perandorive (regjimente në hartë 4x4)	
+senior_cetati	sq	Zoti i Kalave (kalorës dhe fortesa)	
+castel_rasarit	sq	Kështjella Lindore (sulm mbi kryeqytet)	
+campia_cetei	sq	Rrafshi i Mjegullës (dy kampe, një kështjellë)	
+marea_disputa	sq	Mosmarrëveshja e Madhe (ndjekës dhe pika kyçe)	
+cetati_ascensiune	sq	Qytetet në Rritje (kolonitë në rrjetë)	
+carari_civilizatie	sq	Shtigjet e Përparimit (fise nëpër ishuj)	
+calatoria_oracolului	sq	Udhëtimi i Orakullit (dhurata, rrugë dhe konvertime)	
+forum_imperial	sq	Forumi Perandorak (rondel veprimesh)	
+manastirea_harnica	sq	Manastiri i Zënë (zinxhirë prodhimi)	
+cartierele_catedralei	sq	Lagjet e Katedrales (mirëmbajtje dhe ndikim)	
+tesatura_epocilor	sq	Pëlhura e Epokave (përparim në pesë epoka)	
+cronica_natiunilor	sq	Kronika e Popujve (letra përparimi dhe ushqim)	
+esente_arcane	sq	Esencat Arkane (artefakte dhe transmutime)	
+orasul_fabricilor	sq	Qyteti i Fabrikave (industri dhe mallra)	
+companii_coasta	sq	Kompanitë e Bregdetit (rondel tregtie)	
+schimb_stelar	sq	Bursa e Yjeve (tregti mes qytetërimeve)	
+magnificul_mecena	sq	Mbrojtësi i Madhërishëm (letra mbrojtjeje)	
+paradox_temporal	sq	Paradoksi i Kohës (rondel me mirëmbajtje)	
+portul_reconstruit	sq	Porti i Rindërtuar (ndërtesa dhe anije)	
+soarele_licitat	sq	Dielli në Ankand (ankande me paketa)	
+mecenatul_mesterilor	sq	Mbrojtja e Mjeshtrave (ankande me larmi)	
+palatul_majoritati	sq	Pallati i Shumicave (ankande për rajone)	
+castelul_capricios	sq	Kështjella Kapriçioze (ndërtuesi vendos çmimet)	
+duelul_cartilor	sq	Duel Letrash (një pako që rritet)	
+pestera_monstrilor	sq	Shpella e Përbindëshave (fshati, drita dhe errësira)	
+cvartet_istet	sq	Katërshja e Zgjuar (katër lloje sfidash)	
+potrivirea_cuvintelor	sq	Çifti i Fjalëve (një gjyqtar me shije të fshehura)	
+telefon_desenat	sq	Telefoni i Skicave (skica të pjesshme dhe joshje)	
+trei_runde5	sq	Fjalë në Tre Raunde (të njëjtat letra, shenja më të varfra)	
+cadranul_ascuns	sq	Shkalla e Fshehur (një shkallë, perceptime të ndryshme)	
+cod_indicii	sq	Kodi i Shenjave (mesazhe të fshehta dhe përgjim)	
+noaptea_lupilor	sq	Nata e Ujqërve (role të fshehura në një natë)	
+misterul_locatiei	sq	Misteri i Vendit (kush nuk e di ku jemi?)	
+negustori_port	sq	Tregtarët e Portit	
+podgoria	sq	Pasuria e Vreshtit	
+roata_zilelor	sq	Rrota e Ditëve	
+vanatorii_mamut	sq	Gjahtarët e Mamuthit	
+pestera_livezilor	sq	Shpella e Pemishtes	
+ospatul_fiordului	sq	Banketi i Fiordit	
+corabii_nord	sq	Anijet e Gjata drejt Veriut	
+mesterii_catedralei	sq	Ndërtuesit e Katedrales	
+cavalerii_hotarului	sq	Kalorësit e Kufirit	
+drumul_matasii	sq	Karvani i Mëndafshit	
+orasul_piramidelor	sq	Qyteti i Piramidave	
+cupolele_abisului	sq	Kupolat e Humnerës	
+barajele	sq	Rivalët e Digës	
+expeditia_ruinelor	sq	Ekspedita e Rrënojave	
+cetatea_mirodeniilor	sq	Kalaja e Erëzave	
+colonii_stelare	sq	Kolonitë Yjore	
+treptele_civilizatiei	sq	Hapat e Qytetërimit	
+asezarile_imperiului	sq	Vendbanimet e Perandorisë	
+portul_vechi	sq	Porti i Vjetër	
+targul_mestesugarilor	sq	Panairi i Zejtarëve	
+castele_pe_rau	sq	Kështjellat mbi Lumë	
+tara_dintre_fluvii	sq	Toka mes Lumenjve	
+tara_faraonilor	sq	Toka e Faraonëve	
+imperii_stelare	sq	Perandoritë Yjore	
+marsul_umbrelor	sq	Marshimi i Hijeve	
+linia_frontului	sq	Vija e Frontit	
+cronicile_popoarelor	sq	Kronikat e Popujve	
+cortina_influentei	sq	Perdja e Ndikimit	
+marile_puteri	sq	Fuqitë e Mëdha	
+calea_ferata_preriei	sq	Hekurudha e Prerisë	
+fabrici_si_canale	sq	Mullinjtë dhe Kanalet	
+liga_orasului	sq	Lidhja e Qyteteve	
+navigatorii	sq	Pilotët e Oqeanit	
+cap_de_pod	sq	Përleshja në Bregdet	
+legiuni_si_falange	sq	Legjionet dhe Falangat	
+flotele_cosmice	sq	Flotat Kozmike	
+drumul_comorii	sq	Shtegu i Thesarit	
+hoinarii_pesterii	sq	Enden të Shpellave	
+lantul_bufetelor	sq	Zinxhiri i Restoranteve	
+frontiera_stelara	sq	Kufiri Yjor	
+epoci_sub_lupa	sq	Epokat nën Lupë (trek: rrënoja)	
+faclia_din_hornuri	sq	Pishtari në Oxhaqe (trek: shpellë)	
+cununa_veacurilor	sq	Kurora e Epokave (duel: qytet)	
+genezele_prafului	sq	Zanafilla e Pluhurit (trek: shkretëtirë)	
+luna_in_cioburi	sq	Hëna e Thyer (duel: natë)	
+tinutul_zimtat	sq	Toka e Dhëmbëzuar (duel: mal)	
+cenusa_neuronilor	sq	Hiri i Neuroneve (trek: hi)	
+turneul_celor_trei	sq	Turneu i të Tre (duel: qytet)	
+zmeul_de_cremene	sq	Dragoi i Strallit (duel: shpellë)	
+umbre_pe_lande	sq	Hijet mbi Kënetat (trek: mjegull)	
+somnorosii_din_vale	sq	Të Fjeturit e Luginës (duel: natë)	
+prinsi_intre_ceruri	sq	Mes Qiejve (trek: tempull)	
+sabatul_de_pe_deal	sq	Sabati në Kodër (duel: pyll)	
+vizuina_cu_comori	sq	Strofka e Thesarit (trek: shpellë)	
+cimitirul_de_papusi	sq	Varrezat e Kukullave (duel: varre)	
+umbre_cu_lame	sq	Hije me Shpata (duel: natë)	
+calatorii_cu_ceai	sq	Udhëtarët me Çaj (trek: rrafsh)	
+pustiul_mutantilor	sq	Shkretëtira e Mutantëve (trek: shkretëtirë)	
+ucenicii_de_otel	sq	Nxënësit e Çelikut (duel: hekur)	
+turnul_razvratitilor	sq	Kulla e Rebelëve (trek: kullë)	
+coborarea_fara_lumina	sq	Zbritja pa Dritë (trek: minierë)	
+stele_fara_catastif	sq	Yje pa Regjistër (trek: yje)	
+zarul_taios	sq	Zari i Mprehtë (duel: hekur)	
+sania_cu_clopote	sq	Sajë me Zile (trek: akull)	
+urme_in_ceata_adanca	sq	Gjurmë në Mjegull të Dendur (trek: mjegull)	
+corbul_de_furtuna	sq	Sorra e Stuhisë (duel: erë)	
+pastorii_viei	sq	Barinjtë e Hardhisë (duel: fshat)	
+seniorul_hatisurilor	sq	Zoti i Shkurreve (trek: pyll)	
+otel_si_soapte	sq	Çeliku dhe Pëshpërimat (duel: kullë)	
+bocetul_vapaii	sq	Vajtimi i Flakës (duel: hi)	
+mana_stanga_cu_pumnal	sq	Dora e Majtë me Kamë (duel: qytet)	
+movila_de_piatra	sq	Kodra e Gurëve të Grumbulluar (trek: mal)	
+hornul_cu_masinarii	sq	Oxhaku i Makinave (trek: qytet)	
+povesti_din_han	sq	Rrëfime nga Hani (duel: fshat)	
+agentia_tacuta	sq	Agjencia e Heshtur (trek: natë)	
+epoca_cenusie	sq	Epoka e Hirtë (duel: rrënoja)	
+orizont_de_astrolabe	sq	Horizonti i Astrolabëve (trek: yje)	
+faptura_din_fag	sq	Krijesa e Ahut (trek: pyll)	
+regimente_pe_cimpie	sq	Regjimentet në Rrafsh (betejë: rrafsh)	
+tancuri_in_lan	sq	Tanket në Misër (betejë: fshat)	
+veacul_regimentelor	sq	Epoka e Regjimenteve (betejë: urë)	
+trupe_sub_trei_sori	sq	Trupat nën Tri Diej (betejë: yje)	
+bande_in_hrube	sq	Bandat në Bodrum (betejë: qytet)	
+zidul_de_scuturi	sq	Muri i Mburojave (betejë: rrafsh)	
+straja_pe_culme	sq	Roja në Kreshtë (betejë: mal)	
+fratii_dezbinati	sq	Vëllezërit e Ndarë (betejë: fortesë)	
+insula_scufundata	sq	Ishulli që Fundoset	
+furtuna_de_nisip	sq	Stuhia e Rërës	
+focare_si_leacuri	sq	Shpërthimet dhe Ilaçet	
+ceasul_apocalipsei	sq	Ora e Fatkeqësisë	
+soarecii_din_castel	sq	Minjtë e Kështjellës	
+monstrii_din_sat	sq	Përbindëshat e Fshatit	
+labirint_fara_cuvinte	sq	Labirinti pa Fjalë	
+naufragiati_pe_insula	sq	Të Mbijetuarit e Ishullit	
+focul_in_bloc	sq	Zjarr në Pallat	
+asediul_turnului	sq	Rrethimi i Kullës	
+jaf_in_zgarie_nori	sq	Vjedhja e Qiellgërvishtësit	
+aparatorii_orasului	sq	Mbrojtësit e Qytetit	
+vrajitorii_din_ruine	sq	Magjistarët e Rrënojave	
+gardienii_multiversului	sq	Rojet e Multiversit	
+drumul_prin_mlastini	sq	Rruga e Kënetës	
+anchetatori_in_ceata	sq	Hetuesit në Mjegull	
+lamele_in_pivnita	sq	Tehe në Bodrum	
+ger_peste_avanpost	sq	Të Ftohtët mbi Postën	
+conacul_cu_ghicitori	sq	Rezidenca e Gjëegjëzave	
+camera_cu_cifru	sq	Dhoma e Shifrës	
+evadare_cu_cartele	sq	Arratisja me Letra	
+dosarul_cu_trei_fire	sq	Çështja me Tre Fije	
+scene_din_patru_anotimpuri	sq	Skena të Katër Stinëve	
+sincron_numerelor	sq	Numra në Sinkron	
+cabina_dubla	sq	Kabina e Dyfishtë	
+expeditia_levatelor	sq	Ekspedita e Mashtrimeve	
+tema_in_doi	sq	Temë për Dy	
+transee_tacute	sq	Llogoret e Heshtura	
+sala_de_comanda_stelara	sq	Dhoma e Komandës Yjore	
+lupii_din_ceata	sq	Ujqit e Mjegullës	
+vampirii_din_ceata	sq	Vampirët e Mjegullës	
+axa_inventiilor	sq	Vija Kohore e Shpikjeve	
+modelaj_in_tacere	sq	Skulpturë në Heshtje	
+pictorul_pretins	sq	Piktori Shtirës	
+placinta_in_obraz	sq	Torta në Fytyrë	
+minciuna_savoroasa	sq	Gënjeshtra e Shijshme	
+sala_cu_mini_jocuri	sq	Salla e Mini-Lojërave	
+cina_cu_suspecti	sq	Darkë me të Dyshuarit	
+rebus_in_cadre	sq	Rebus në Kuadro	
+ritualul_adancului	sq	Rituali i Humnerës	
+sigiliul_batran	sq	Vula e të Lashtit	
+ceata_tenebrelor	sq	Çeta e Errët	
+galeria_prabusita	sq	Galeria e Shembur	
+ceasul_templului	sq	Ora e Tempullit	
+scrisori_amestecate	sq	Shkronja të Përziera	
+urcus_coboras	sq	Ngjitu dhe Zbrit	
+paleta_evadarii	sq	Paleta e Arratisjes	
+ancheta_nocturna	sq	Hetim Nate	
+tunelul_blocat	sq	Tuneli i Bllokuar	
+cripta_eroilor	sq	Kripta e Heronjve	
+pachetul_aventurierilor	sq	Pakoja e Aventurierëve	
+orasul_asediat	sq	Qyteti i Rrethuar	
+fisuri_temporale	sq	Çarjet e Kohës	
+camera_cu_ghicitori	sq	Dhoma e Gjëegjëzave	
+zborul_bufnitelor	sq	Fluturimi i Buhave	
+ogrul_pe_urme	sq	Ogri në Shteg	
+cetele_pustiei	sq	Bandat e Shkretëtirës	
+tinutul_ceturilor	sq	Toka e Mjegullave	
+garnizoana_cuibului	sq	Garnizoni i Folesë	
+calatoria_cetei	sq	Udhëtimi i Shoqërisë	
+vanatorii_de_umbre	sq	Gjuetarët e Hijeve	
+focar_zero	sq	Shpërthimi Zero	
+calea_cavalerului	sq	Rruga e Kalorësit	
+hotarul_cazut	sq	Kufiri i Rënë	
+padurea_juramintelor	sq	Pylli i Betimeve	
+atu_si_perechi	sq	Atu dhe Çifte	
+randurile_cu_boi	sq	Rreshtat e Qetë	
+mana_sigura	sq	Dora e Qëndrueshme	
+hipopotamii_lacomi	sq	Hipopotamët e Babëzitur	
+pioni_prinsi	sq	Kunjat e Kapura	
+cursa_cascavalului	sq	Gara e Djathit	
+bilele_in_tub	sq	Gurë në Tub	
+livada_cu_cirese	sq	Pemishtja me Qershi	
+gheata_subtire	sq	Akulli i Hollë	
+avionul_hapsan	sq	Aeroplani i Babëzitur	
+livada_si_corbul	sq	Pemishtja dhe Sorra	
+gainile_pe_cerc	sq	Pulat në Rreth	
+clopotelul_fructelor	sq	Zilja e Frutave	
+trezirea_reginelor	sq	Zgjimi i Mbretëreshave	
+gheata_alunecoasa	sq	Kotelja mbi Akull	
+turnul_rinocerului	sq	Qiellgërvishtësi prej Kartoni	
+turnul_fermei	sq	Kulla e Kafshëve	
+oua_din_cuib	sq	Vezët nga Foleja	
+vulpea_dibace	sq	Dhelpra e Zgjuar	
+plansa_cu_poze	sq	Letra me Figurë	
+memoria_luminilor	sq	Kujtesa e Dritave	
+catarul_incarcat	sq	Gomari i Ngarkuar	
+butoiasul_corsar	sq	Fuçia e Korsarit	
+piesa_la_timp	sq	Enigma e Orës me Rërë	
+iepuras_galop	sq	Lepurushi dhe Vrimat	
+balansul_cerdacului	sq	Ekuilibri i Verandës	
+gandacelul_adunat	sq	Insekti prej Pjesësh	
+camara_adormita	sq	Dhoma e Përgjumur	
+piratii_din_golf	sq	Piratët e Gjirit	
+cetatea_si_drumul	sq	Rruga drejt Kështjellës	
+insula_dragonilor	sq	Ishulli i Dragonjve të Vegjël	
+copii_contra_stafiilor	sq	Fëmijët Mbrojnë Kasollen	
+labirint_nevazut	sq	Labirint me Mure të Padukshme	
+fantoma_de_pe_turn	sq	Fantazma në Kullë	
+trepte_soaptelor	sq	Shkallët e Pëshpërimave	
+stafia_din_castel	sq	Fantazma e Kështjellës	
+soricei_pe_branza	sq	Minjtë mbi Djathë	
+stafii_comoara	sq	Fantazmat dhe Thesari	
+viermi_in_mar	sq	Krimbi në Mollë	
+fantoma_fugara	sq	Fantazma Arratisur	
+paianjen_pe_fir	sq	Merimanga në Fije	
+satul_din_piatra	sq	Fshati prej Guri dhe Druri	
+zaruri_grabite	sq	Zare të Nxituara	
+pietre_sclipitoare	sq	Gurët e Shkëlqyer	
+corabii_din_vale	sq	Anijet e Luginës	
+piramida_bolovani	sq	Piramida e Gurëve	
+fantoma_blanda	sq	Fantazma e Butë	
+chei_si_usi	sq	Çelësat dhe Dyert	
+tort_pe_tort	sq	Torta me Shtresa	
+insula_cu_furtuni	sq	Ishulli i Stuhive	
+parcul_perechilor	sq	Parku i Çifteve	
+purcei_cursa_mare	sq	Gara e Madhe e Gjelave	
+bolizi_oval	sq	Garuesit në Ovale	
+pirat_cernit	sq	Piratët e Blozës	
+tapul_sprinten	sq	Cjapi i Shkathët	
+balaur_dinti	sq	Dragoi me Dhëmbë Qumështi	
+corsari_larg	sq	Korsarët në Det	
+parame_largate	sq	Litarët e Lëshuar	
+caiace_nord	sq	Kajakët e Veriut	
+cursa_testoase	sq	Gara e Breshkave	
+gandaci_mascati	sq	Brumbujt me Maska	
+soricei_cascaval	sq	Minjtë dhe Djathi	
+vanatori_imagini	sq	Gjuetarët e Figurave	
+ricosetul_bilelor	sq	Kthimi i Gurëve	
+catapulta_nucilor	sq	Katapulta e Arrave	
+furnici_zburdalnice	sq	Milingonat e Gjalla	
+fluturi_prinsi	sq	Fluturat për t'u Kapur	
+leul_frizerie	sq	Luani te Berberi	
+vinovat_tainuit	sq	Fajtori i Fshehur	
+prieteni_la_ghicit	sq	Miqtë që Hamendësojnë	
+dinti_crocodil	sq	Dhëmbët e Krokodilit	
+arbori_poiana	sq	Pemët e Çeltinës	
+porcusorul_lacom	sq	Gjeli i Babëzitur	
+hoti_fructe	sq	Hajdutët e Frutave	
+jetoane_cerc	sq	Zhetonat në Rreth	
+catarare_coloane	sq	Ngjitja e Kolonës	
+viermisori_gratar	sq	Krimbat në Skarë	
+randuri_colorate	sq	Rreshtat me Ngjyra	
+trei_randuri_zar	sq	Tri Rreshta Zaresh	
+ager_zaruri	sq	I Mprehtë me Zare	
+dublu_istet	sq	Dyfish i Zgjuar	
+istet_la_cub	sq	I Zgjuar në Kub	
+monstrii_orasului	sq	Përbindëshat e Qytetit	
+duel_prerie	sq	Dueli i Prerisë	
+eroi_arena	sq	Heronjtë e Arenës	
+fauri_zaruri	sq	Farkëtarët e Zareve	
+cariere_zaruri	sq	Gurorët e Zareve	
+maestri_zar	sq	Mjeshtrat e Zarit	
+sfetnici_cetate	sq	Këshilltarët e Kalasë	
+zaruri_cosmice	sq	Zare Kozmike	
+zaruri_asezari	sq	Zare Vendbanimi	
+satul_stafiilor	sq	Fshati i Fantazmave	
+paznicii_padurii	sq	Rojet e Pyllit	
+scutierii_pasului	sq	Skutërët e Kalimit	
+alarma_nava	sq	Alarmi në Anije	
+automate_contra_roiului	sq	Automatët kundër Tufës	
+temnita_clepsidrei	sq	Birucat e Orës me Rërë	
+campionii_urbei	sq	Kampionët e Qytetit	
+academia_vrajilor	sq	Akademia e Magjive	
+apararea_planetei	sq	Mbrojtja e Planetit	
+bastionul_cenusiu	sq	Bastioni i Hirit	
+umbre_peste_cetate	sq	Hije mbi Kala	
+calea_flacarii	sq	Shtegu i Flakës	
+temnita_unui_pachet	sq	Birucë në një Pako Letrash	
+hoinarii_cu_zaruri	sq	Enden të Zareve	
+eroi_cu_fise	sq	Heronjtë e Fletës	
+tinutul_cetelor	sq	Toka e Bandave	
+jucariile_curajoase	sq	Lodrat e Guximshme	
+conacul_infectat	sq	Rezidenca e Infektuar	
+ultima_supravietuitoare	sq	I Mbijetuari i Fundit	
+cripta_corbilor	sq	Kripta e Sorrave	
+continentul_necunoscut	sq	Kontinenti i Panjohur	
+zeii_adormiti	sq	Perënditë e Fjetura	
+apele_uitate	sq	Detet e Harruara	
+cantecul_hoinar	sq	Kënga e Endacakut	
+orasul_cu_ceata	sq	Qyteti i Mjegullës	
+detectivii_magiei	sq	Detektivët Magjikë	
+vasul_pustiit	sq	Anija e Shkatërruar	
+iarna_taberei	sq	Kampi i Dimrit	
+neamul_pietrei	sq	Klani i Gurit	
+insula_apelor_urcate	sq	Ishulli i Ujërave në Rritje	
+nava_fara_capitan	sq	Anija pa Kapiten	
+ultimele_animale	sq	Kafshët e Fundit	
+zorii_climei	sq	Agimi i Klimës	
+calea_ascunsa	sq	Shtegu i Fshehur	
+focare_dupa_catastrofa	sq	Shpërthimet Pas Rënies	
+furtuna_interzisa	sq	Stuhia e Ndaluar	
+conacul_tradarii	sq	Rezidenca e Tradhtisë	
+flota_infiltrata	sq	Flota e Infiltruar	
+complotul_din_umbra	sq	Komploti nga Hijet	
+farfurii_zburatoare	sq	Disqet e Fluturuar	
+verde_galben_rosu	sq	Jeshile, E Verdhë, E Kuqe	
+pofta_zarurilor	sq	Uria e Zareve	
+purcei_pe_masa	sq	Derrat mbi Tavolinë	
+zarul_nebuniei	sq	Zari i Çmendurisë	
+peritorii_coroanei	sq	Kërkuesit e Kurorës	
+cifra_cea_mare	sq	Numri i Madh	
+zece_la_fel	sq	Dhjetë të Njëjtë	
+vartej_de_zaruri	sq	Vorbulla e Zareve	
+petale_si_spini	sq	Petalet dhe Gjembat	
+zaruri_in_duel	sq	Zare në Duel	
+zar_peste_masa	sq	Zari përtej Tavolinës	
+coridorul_incercarilor	sq	Korridori i Provave	
+bancnote_si_zaruri	sq	Kartëmonedha dhe Zare	
+satul_de_la_rascruce	sq	Fshati i Udhëkryqit	
+soarta_e_aruncata	sq	Zari është Hedhur	
+bazarul_persan	sq	Pazari Persian	
+cetatea_breslelor	sq	Qyteti i Esnafeve	
+santierul_orbital	sq	Kantieri Orbital	
+schite_de_constructie	sq	Skica Ndërtimi	
+tinta_fixata	sq	Objektivi i Fiksuar	
+popoarele_si_epocile	sq	Popujt dhe Epokat	
+baza_stelara	sq	Postblloku Yjor	
+orasul_in_crestere	sq	Qyteti në Rritje	
+infirmeria_de_noapte	sq	Infermieria e Natës	
+descalecatorii	sq	Zbarkimi i Kolonëve	
+colorat_si_barat	sq	Ngjyra dhe Kryqi	
+harta_cu_cifre	sq	Harta e Numrave	
+vitraliul_zarurilor	sq	Vitraj me Zare	
+drumuri_si_sine	sq	Rrugë dhe Shina	
+eroul_din_zaruri	sq	Heroi i Zareve	
+regele_metropolei	sq	Mbreti i Metropolit	
+ere_si_monumente	sq	Epokat dhe Monumentet	
+echipa_de_aventurieri	sq	Çeta e Aventurierëve	
+oastea_de_zaruri	sq	Ushtria e Zareve	
+leacul_molimei	sq	Ilaçi për Murtajën	
+scufundarea_adanca	sq	Zhytja e Thellë	
+cursa_cuburilor	sq	Gara e Kubeve	
+fitilul_aprins	sq	Fitili i Ndezur	
+curierii_stelelor	sq	Korrierët Yjorë	
+fisa_fara_clase	sq	Fleta pa Klasa	
+runa_si_lama	sq	Runa dhe Teh	
+saga_in_graba	sq	Saga e Nxituar	
+aspectul_destinului	sq	Aspekti i Fatit	
+pustiul_cenusiu	sq	Shkretëtira e Hirtë	
+hrube_cu_comori	sq	Strofkat e Thesarit	
+pivnita_strabuna	sq	Bodrumi i Stërgjyshërve	
+palnia_mortilor	sq	Hinka e të Vdekurve	
+nava_fara_raspuns	sq	Anija e Heshtur	
+faclia_stinsa	sq	Pishtari i Shuar	
+mutantii_zonei	sq	Mutantët e Zonës	
+ceremonia_sabiei	sq	Ceremonia e Shpatës	
+paradoxul_trezit	sq	Paradoksi i Zgjuar	
+furia_haitei	sq	Tërbimi i Tufës	
+ordinul_luminii	sq	Urdhri i Dritës	
+pragul_dificultatii	sq	Pragu i Vështirësisë	
+ruinele_eonilor	sq	Rrënojat e Eoneve	
+vara_masinilor	sq	Vera e Makinave	
+padurea_coruptiei	sq	Pylli i Korrupsionit	
+iluzia_cenusie	sq	Iluzioni i Hirtë	
+tinutul_uitat	sq	Toka e Harruar	
+cargoul_din_abis	sq	Ngarkesa nga Humnera	
+carti_si_gloante	sq	Letra dhe Plumba	
+trepte_de_destin	sq	Hapat e Fatit	
+clona_credincioasa	sq	Klonimi Besnik	
+planul_scapat	sq	Plani i Humbur	
+jurament_si_obstacol	sq	Betimi dhe Pengesa	
+galerii_cu_dubluri	sq	Galeritë e Dyfishave	
+cavaler_si_magician	sq	Kalorësi dhe Magjistari	
+tabele_fara_sfarsit	sq	Tryezat e Pafundme	
+puncte_nu_clase	sq	Pikë, Jo Klasa	
+lupta_cu_pelerine	sq	Përplasja me Pelerinë	
+tabara_regelui	sq	Kampi i Mbretit	
+spadasinii_marilor	sq	Shpatarët e Deteve	
+aurul_solar	sq	Ari Diellor	
+echipajul_exploratorilor	sq	Ekuipazhi i Eksploruesve	
+inchizitorul_umbrei	sq	Inkuizitori i Hijes	
+contrabandistii_cetii	sq	Kontrabandistët e Mjegullës	
+legiunea_in_retragere	sq	Legjioni që Tërhiqet	
+inimi_din_umbra	sq	Zemra në Hije	
+tineri_cu_pelerine	sq	Heronjtë e Rinj me Pelerinë	
+biciclete_si_taine	sq	Biçikletat dhe Sekretet	
+juramant_de_otel	sq	Betimi i Çelikut	
+lumina_care_scade	sq	Drita që Venitet	
+turnul_clatinat	sq	Kulla që Lëkundet	
+eroi_pe_acoperis	sq	Heronjtë mbi Çati	
+razboinici_de_fiord	sq	Çetat e Fiordit	
+osti_pe_o_fila	sq	Ushtritë në Një Fletë	
+bande_in_ruine	sq	Bandat në Rrënoja	
+masinarii_de_abur	sq	Pajisjet me Avull	
+strigoi_de_targ	sq	Fantazmat e Panairit	
+giganti_de_otel	sq	Gjigantët e Çelikut	
+salve_si_baionete	sq	Breshëri dhe Bajoneta	
+arena_pietrelor	sq	Arena e Gurëve	
+chemarea_hoardelor	sq	Thirrja e Hordhive	
+escadre_in_nebuloasa	sq	Skuadriljet në Mjegullnajë	
+blindate_pe_sosea	sq	Blindatat në Autostradë	
+patrule_in_lan	sq	Patrulla në Fushën e Grurit	
+vrajitori_in_ger	sq	Magjistarët në Acar	
+bolizi_de_pustiu	sq	Garuesit e Shkretëtirës	
+legiuni_si_cohorte	sq	Legjionet dhe Kohortet	
+falange_si_calarime	sq	Falanga dhe Kalorësia	
+gardieni_si_corsari	sq	Rojet dhe Korsarët	
+carosate_de_fier	sq	Karrocat e Hekurta	
+titani_de_ceata	sq	Titanët e Mjegullës	
+nave_in_deriva	sq	Anijet Rrjedhëse	
+balada_vitejilor	sq	Balada e të Guximshmëve	
+echipaj_de_epava	sq	Ekuipazhi i Mbetjeve	
+armate_de_buzunar	sq	Ushtritë e Xhepit	
+roata_puterilor	sq	Rrota e Fuqive	
+escadrile_de_hartie	sq	Skuadriljet prej Letre	
+mersatori_si_pusasi	sq	Ecësit dhe Pushkatarët	
+aterizare_peste_oras	sq	Zbarkimi mbi Qytet	
+case_si_ierni	sq	Shtëpitë dhe Dimrat	
+osti_de_hotar	sq	Hordhitë e Kufirit	
+pusasi_pe_planeta_rosie	sq	Pushkatarët në Planetin e Kuq	
+coridorul_ruinat	sq	Korridori i Shkatërruar	
+ringul_cu_bila	sq	Unaza e Topit	
+domni_si_arcasi	sq	Zotërinjtë dhe Harkëtarët	
+basm_cu_balauri	sq	Përralla e Dragoit	
+avioane_in_amurg	sq	Avionët në Muzg	
+torpiloare_in_noapte	sq	Varkat Torpedo gjatë Natës	
+corabii_cu_tunuri	sq	Anijet me Topa	
+panze_si_ghiulele	sq	Velat dhe Gjyletë	
+pe_valuri_de_otel	sq	Mbi Valët e Çelikut	
+flote_cu_aburi	sq	Flotat me Avull	
+flote_in_inel	sq	Flotat në Unazë	
+fregate_in_vid	sq	Fregatat në Zbraztësi	
+scuturi_si_raze	sq	Mburojat dhe Rrezet	
+orbita_in_flacari	sq	Orbita në Flakë	
+nave_de_expeditie	sq	Anijet e Ekspeditës	
+ulita_neagra	sq	Rruga e Zezë	
+mingea_de_piele	sq	Topi prej Lëkure	
+regate_de_cenusa	sq	Mbretëritë e Hirit	
+fiare_si_vrajitori	sq	Bishat dhe Magjistarët	
+cadranul_ostasului	sq	Cifferblati i Ushtarit	
+trupe_de_plumb	sq	Trupat prej Plumbi	
+hrube_si_comori	sq	Strofkat dhe Thesari	
+inaltimi_cu_eroi	sq	Heronjtë mbi Lartësi	
+lame_si_ghiare	sq	Tehe dhe Kthetra	
+strajeri_de_umbra	sq	Rojet e Territ	
+padure_cu_muschete	sq	Pyjet e Musketave	
+catuse_si_baionete	sq	Fishekët dhe Bajonetat	
+armata_de_cimpie	sq	Ushtria e Rrafshit	
+sulite_si_archebuze	sq	Heshta dhe Arkebuza	
+patrula_linia_rosie	sq	Patrulla e Vijës së Kuqe	
+pistoale_in_praf	sq	Pistoleta në Pluhur	
+carti_prafuite	sq	Letra të Pluhurosura	
+aventurieri_de_foileton	sq	Aventurierët në Seri	
+clanuri_de_orhidee	sq	Klanet e Orkideve	
+spada_fara_stapan	sq	Tehu pa Zot	
+legamant_de_piatra	sq	Betimi i Gurit	
+armuri_de_abur	sq	Armatura me Avull	
+zbor_de_lancii	sq	Fluturimi i Heshtave	
+douasprezece_elemente	sq	Dymbëdhjetë Elementet	
+oastea_cea_mare	sq	Ushtria e Madhe	
+mestesugul_razboiului	sq	Arti i Luftës	
+ordine_pe_caroiaj	sq	Urdhra në Rrjetë	
+cavaleri_si_pavaze	sq	Kalorësit dhe Mburojat	
+maresali_de_fier	sq	Marshallët e Hekurt	
+salve_pe_front	sq	Breshëri në Front	
+foc_si_pulbere	sq	Zjarri dhe Baruti	
+pasi_de_otel	sq	Hapat e Çelikut	
+escadrila_cerului_rosu	sq	Skuadrilja e Qiellit të Kuq	
+lupta_in_nori	sq	Luftë ajrore në Re	
+echipajul_ratacit	sq	Ekuipazhi i Humbur	
+planeta_cu_spini	sq	Planeti i Gjembave	
+zeii_de_lut	sq	Perënditë e Argjilës	
+asalt_pe_statia_veche	sq	Sulm mbi Stacionin e Vjetër	
+culoare_de_otel	sq	Korridoret e Çelikut	
+pirati_de_hartie	sq	Piratët prej Letre	
+evolutia_circuitelor	sq	Evolucioni i Qarkut	
+energia_luptatorilor	sq	Energjia e Luftëtarëve	
+ceasul_alb_negru	sq	Ora e Bardhë e Zezë	
+trepte_de_avangarda	sq	Hapat e Avangardës	
+doua_arene_o_baza	sq	Dy Arena, Një Bazë	
+scuturi_si_mana	sq	Mburojat dhe Mana	
+cristale_chemari	sq	Kristalet dhe Thirrjet	
+duhuri_pirjol	sq	Shpirtrat e Flakës	
+cursa_prin_retea	sq	Gara nëpër Rrjet	
+chei_chihlimbar	sq	Tri Çelësat e Qelibarit	
+provincii_de_jad	sq	Krahinat e Jadës	
+mercenari_stelari	sq	Mercenarët Yjorë	
+pecetea_magilor	sq	Vula e Magjistarëve	
+biblioteca_umbrelor	sq	Biblioteka e Hijeve	
+tinutul_cenusiu	sq	Toka e Hirit	
+cavaleri_mecanici	sq	Kalorësit Mekanikë	
+arena_aliatilor	sq	Arena e Aleatëve	
+creaturi_necunoscute	sq	Krijesat e Panjohura	
+sangele_noptii	sq	Gjaku i Natës	
+misiuni_dincolo_de_stele	sq	Misione përtej Yjeve	
+lumea_dintre_lumini	sq	Bota mes Dritave	
+drum_peste_munti	sq	Rruga e Malit	
+pumnul_din_umbra	sq	Grushti nga Hijet	
+tinuturi_si_vraji	sq	Mbretëritë dhe Magjitë	
+papusarii_umbrei	sq	Kukullbërësit e Hijeve	
+povesti_din_ceata	sq	Përralla nga Mjegulla	
+scaunul_cu_colti	sq	Froni me Gjemba	
+trei_cetati	sq	Tri Kalatë	
+sase_lumi_in_flacari	sq	Gjashtë Botë në Flakë	
+magii_mici	sq	Magjistarët e Vegjël	
+luptatori_cu_aura	sq	Luftëtarët e Aurës	
+ucenicii_vantului	sq	Nxënësit e Erës	
+cosasii_de_suflete	sq	Korrësit e Shpirtrave	
+tovarasul_din_gong	sq	Shoku i Gongut	
+zero_contra_infinit	sq	Zero kundër Pafundësisë	
+duel_fulger	sq	Duel Vetëtime	
+domeniul_monstrilor	sq	Mbretëria e Përbindëshave	
+taramuri_paralele	sq	Mbretëritë Paralele	
+cristale_de_aura	sq	Kristalet e Aurës	
+lupta_pe_etape	sq	Luftë me Faza	
+eroi_contra_raufacatori	sq	Heronjtë kundër Keqbërësve	
+roata_anotimpurilor	sq	Rrota e Stinëve	
+roboti_de_lupta	sq	Robotët e Betejës	
+statia_dintre_stele	sq	Stacioni mes Yjeve	
+scoala_de_vraji	sq	Shkolla e Magjive	
+varful_fumegand	sq	Maja e Tymosur	
+cetatile_din_furtuna	sq	Kalatë në Stuhi	
+dragoni_la_hotar	sq	Dragonjtë në Kufi	
+ucenicii_cenusii	sq	Nxënësit e Hirit	
+eroi_de_targ	sq	Heronjtë e Panairit	
+spartura_dintre_lumi	sq	Çarja mes Botëve	
+orasul_prafuit	sq	Qyteti i Pluhurosur	
+spargatori_retea	sq	Thyesit e Rrjetit	
+duelul_puterilor	sq	Duel Fuqish	
+altarul_sutelor	sq	Altari i të Njëqindtëve	
+straji_ceruri	sq	Rojet e Qiejve	
+haita_furioasa	sq	Tufa e Tërbuar	
+caravane_nisip	sq	Karvanet e Rërës	
+legiuni_frante	sq	Legjionet e Thyera	
+marginea_nevazuta	sq	Tehu i Padukshëm	
+imperii_de_stele	sq	Perandoritë Yjore	
+dosare_sub_sigiliu	sq	Dosje të Vulosura	
+umbre_de_neon	sq	Hije Neoni	
+roiul_si_vanatorii	sq	Tufa dhe Gjuetarët	
+corsari_si_amirali	sq	Korsarët dhe Admiralët	
+soapte_din_abis	sq	Pëshpërima nga Humnera	
+clanuri_de_oaza	sq	Klanet e Oazit	
+cautatorii_de_cripte	sq	Kërkuesit e Kriptave	
+razboinica_de_bronz	sq	Luftëtari i Bronztë	
+muncile_semizeului	sq	Mundimet e Gjysmëperëndisë	
+ucenicii_luminii	sq	Nxënësit e Dritës	
+gardiene_de_cristal	sq	Rojet e Kristaleve	
+masini_ceas_zero	sq	Makinat e Orës Zero	
+creaturi_de_pixeli	sq	Krijesat e Pikselëve	
+scoala_darurilor	sq	Shkolla e Dhuntive	
+vanatoarea_de_noapte	sq	Gjuetia e Natës	
+cavalerii_stelelor	sq	Kalorësit e Yjeve	
+flotele_in_duel	sq	Flotat në Duel	
+cruciada_de_otel	sq	Kryqëzata e Çelikut	
+orasel_caraghios	sq	Qyteza e Çuditshme	
+recif_zburdalnic	sq	Shkëmbi i Lojës	
+turnirul_animalutelor	sq	Turneu i Kafshëve të Shtëpisë	
+comando_de_elita	sq	Komandoja Elitare	
+fratii_de_carapace	sq	Vëllezërit në Guaska	
+raid_in_tinuturi_vechi	sq	Bastisja në Tokat e Vjetra	
+detectivii_spiritelor	sq	Detektivët e Shpirtrave	
+stapanii_elementelor	sq	Mjeshtrat e Elementeve	
+cercurile_noptii	sq	Rrathët e Natës	
+pasi_de_evolutie	sq	Hapat e Evolucionit	
+scena_virtuala	sq	Skena Virtuale	
+papusile_dorintei	sq	Kukullat e Dëshirave	
+eroi_intre_lumi	sq	Heronjtë mes Botëve	
+mituri_si_zei	sq	Mitet dhe Perënditë	
+lupta_fuziunii	sq	Beteja e Shkrirjes	
+ur_scurt	sq	Ur, Pesë Gurë (gara e shkurtër)	
+latrunculi_mic	sq	Latrunculi i Vogël (6×6)	
+rps_scurt	sq	Gur, Letër, Gërshërë — ndeshje e shkurtër	
+tarimuri_in_furtuna	sq	Mbretëritë në Stuhi	

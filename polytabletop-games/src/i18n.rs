@@ -9,7 +9,7 @@ use std::collections::HashMap;
 use std::sync::OnceLock;
 
 /// Embedded files, in override order (later files override earlier ones).
-const FILES: [&str; 37] = [
+const FILES: [&str; 45] = [
     include_str!("../data/i18n/titles_00.tsv"),
     include_str!("../data/i18n/titles_01.tsv"),
     include_str!("../data/i18n/titles_02.tsv"),
@@ -43,10 +43,18 @@ const FILES: [&str; 37] = [
     include_str!("../data/i18n/titles_T5.tsv"),
     include_str!("../data/i18n/titles_T6.tsv"), // T6
     include_str!("../data/i18n/titles_D1.tsv"),
+    include_str!("../data/i18n/titles_sk.tsv"),
+    include_str!("../data/i18n/titles_tt.tsv"),
+    include_str!("../data/i18n/titles_tr.tsv"),
+    include_str!("../data/i18n/titles_uk.tsv"),
     include_str!("../data/i18n/titles_X_mk.tsv"),
     include_str!("../data/i18n/titles_X_pl.tsv"),
     include_str!("../data/i18n/titles_X_rmy.tsv"),
     include_str!("../data/i18n/titles_X_sr.tsv"),
+    include_str!("../data/i18n/titles_sq.tsv"),
+    include_str!("../data/i18n/titles_hy.tsv"),
+    include_str!("../data/i18n/titles_bg.tsv"),
+    include_str!("../data/i18n/titles_hr.tsv"),
 ];
 
 type Entry = (&'static str, &'static str);
@@ -115,6 +123,7 @@ mod tests {
     fn chess_sample_all_languages() {
         let want = [
             "Chess", "Șah", "Échecs", "Scacchi", "Ajedrez", "Xadrez", "Schach", "Sakk",
+            "Šach", "Шахмат", "Satranç", "Шахи", "Shahu", "Շախմատ", "Шах", "Šah",
         ];
         for (l, w) in Lang::ALL.into_iter().zip(want) {
             assert_eq!(title("chess", l), Some(w));

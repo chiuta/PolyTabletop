@@ -1,0 +1,1202 @@
+# hy: titluri localizate pentru toate cele 1200 de jocuri (id<TAB>lang<TAB>titlu<TAB>reguli).
+# Regulile rămase goale revin automat la română (fallback din i18n.rs) până la traducere.
+chess	hy	Շախմատ	
+draughts	hy	Շաշկի (8×8)	
+reversi	hy	Ռևերսի	
+connect4	hy	Չորսը մեկ շարքում	
+gomoku	hy	Գոմոկու (15×15)	
+hex	hy	Հեքս (11×11)	
+amazoane	hy	Ամազոնուհիներ (10×10)	
+linii	hy	Գործողության գծեր (8×8)	
+nim	hy	Նիմ կույտերով	
+morris	hy	Ջրաղաց (Ինը զինվոր)	
+mancala	hy	Մանկալա (Կալահ)	
+go	hy	Գո (9×9)	
+xiangqi	hy	Սյանցի (չինական շախմատ)	
+shogi	hy	Շոգի (ճապոնական շախմատ)	
+dara	hy	Դարա (Նիգերիա)	
+morabaraba	hy	Մորաբարաբա (Հարավային Աֆրիկա)	
+sungka	hy	Սունգկա (Ֆիլիպիններ)	
+makruk	hy	Մակրուկ (թայլանդական շախմատ)	
+janggi	hy	Ջանգի (կորեական շախմատ)	
+popa	hy	Սև Պետրոս (Popa prostul)	
+pescuit	hy	Ձկնորսություն (Go Fish)	
+treizeci1	hy	Երեսունմեկ (31)	
+casino	hy	Կազինո (խաղաթղթերի վերցում)	
+zarpoker	hy	Պոկեր զառերով	
+septica	hy	Սեպտիկա	
+macao	hy	Մակաո	
+domino	hy	Դոմինո (կրկնակի վեցնյակ)	
+backgammon	hy	Նարդի (Backgammon)	
+ludo	hy	Մի՛ բարկացիր (Լուդո)	
+snakes	hy	Օձեր և սանդուղքներ	
+barbut	hy	Բարբուտ (պարզեցված մենամարտ)	
+66	hy	Վաթսունվեց (Սանտասե)	
+blackjack	hy	Բլեքջեք (21)	
+rummy	hy	Ռամի (Rummy, 13 խաղաթուղթ)	
+poker	hy	Պոկեր (Տեխասյան հոլդեմ, մեկը մեկի դեմ)	
+tcg	hy	Հավաքածուային խաղաթղթեր (Մոխրագույն երկիր)	
+miniaturi	hy	Վեցանկյուն մանրակերտեր (Մոխրագույն լեռնանցք)	
+mahjong	hy	Մաջոնգ (Հոնկոնգ, 2 խաղացող)	
+hanafuda	hy	Հանաֆուդա (Կոյ-Կոյ)	
+hwatu	hy	Հվատու (Գո-Ստոպ)	
+karuta	hy	Կարուտա (ասմունք արհեստական բանականության դեմ, առածներ)	
+doudizhu	hy	Դոու դիժու (2 խաղացող)	
+paigow	hy	Պայ Գոու (չինական դոմինո)	
+teenpatti	hy	Թին Պատի (մեկը մեկի դեմ)	
+ganjifa	hy	Գանջիֆա (հարվածային խաղ)	
+yut	hy	Յութ (Յունոռի)	
+sugoroku	hy	Սուգորոկու (մրցավազք վանդակներով)	
+chaupar	hy	Չաուպար (խեցիներ, 2 խաղացող)	
+culori	hy	Գույներ (գունավոր խաղաթղթերի համադրում)	
+mosii	hy	Կալվածքներ (անշարժ գույքի առևտուր զառերով)	
+magistrale	hy	Մայրուղիներ (երթուղիներ վագոնի խաղաթղթերով)	
+conac	hy	Առեղծված ապարանքում (դեդուկցիա)	
+insula	hy	Կղզին (գաղութացում ռեսուրսներով)	
+mozaic	hy	Խճանկար (սալիկներ ճանապարհներով, ամրոցներով, վանքերով)	
+litere	hy	Տառեր (բառեր տախտակի վրա)	
+faianta	hy	Սալիկագործություն (բնօրինակ տարբերակ)	
+bresla	hy	Արհեստավորական համքարություն (բնօրինակ տարբերակ)	
+cristale	hy	Բյուրեղներ (բնօրինակ տարբերակ)	
+curieri	hy	Սուրհանդակներ (բնօրինակ տարբերակ)	
+fitil	hy	Պատրույգ (բնօրինակ տարբերակ)	
+bufet	hy	Բուֆետ (բնօրինակ տարբերակ)	
+expeditii	hy	Արշավախմբեր	
+artificii	hy	Հրավառություն (համագործակցային, արհեստական բանականության գործընկեր)	
+orasel	hy	Փոքրիկ քաղաք (բնօրինակ տարբերակ)	
+capcana	hy	Թակարդը (բնօրինակ տարբերակ)	
+congkak	hy	Կոնգկակ (Մալայզիա)	
+pallanguzhi	hy	Պալանգուժի (Թամիլ Նադու)	
+ayo	hy	Այո (Այոայո, յորուբա)	
+battleship	hy	Ծովամարտ (10×10)	
+mastermind	hy	Ծածկագրի ճեղքող (դերերի փոխանակմամբ)	
+memory	hy	Զույգեր (հիշողության խաղ)	
+bingo	hy	Բինգո (75 գնդիկ)	
+loteria	hy	Լոտերիա (պատկերներ)	
+pachisi	hy	Պաչիսի (մրցավազք խեցիներով)	
+carrom	hy	Կարրոմ (դիսկրետ, առանց ֆիզիկայի)	
+arhipelag	hy	Կրակի մեջ արշիպելագը (նվաճում զառերով)	
+roata	hy	Ճակատագրի անիվ (կյանքի ուղի)	
+zaruri5	hy	Հինգ զառ (13 կարգ)	
+placute	hy	Սալիկներ (հավաքածուներ և շարքեր)	
+turnul	hy	Ճոճվող աշտարակ (բլոկներից աշտարակ)	
+cunoastere	hy	Գիտելիքի գավաթ (հարցեր, 6 հատված)	
+ceata	hy	Մառախուղի դաշտ (թաքնված խաղաքարեր, 10×10)	
+umbra	hy	Քաղաքի ստվերը (հետապնդում տոմսերով)	
+zidurile	hy	Շարժվող պատեր (լաբիրինթոս սահող սալիկներով)	
+prajituri	hy	Թխվածքաբլիթների ճանապարհ (գույների մրցավազք)	
+portret	hy	Խորհրդավոր դիմանկար (գուշակիր հերոսին)	
+briscola	hy	Բրիսկոլա (Իտալիա)	
+scopa	hy	Սկոպա (Իտալիա)	
+durak	hy	Դուրակ (Ռուսաստան)	
+belote	hy	Բելոտ (Ֆրանսիա, 2 խաղացող)	
+skat	hy	Սկատ (2 խաղացող)	
+tarot	hy	Ֆրանսիական տարո (78 խաղաթուղթ, 2 խաղացող)	
+cribbage	hy	Կրիբիջ	
+euchre	hy	Յուկր (2 խաղացող)	
+inimi	hy	Սրտեր (միավորներից խուսափում, 2 խաղացող)	
+pica	hy	Պիկա (պիկայով հաղթաթուղթով առաջարկ, 2 խաղացող)	
+prinde	hy	Բռնիր (ճշգրիտ առաջարկ, 2 խաղացող)	
+whist	hy	Վիստ (2 խաղացող)	
+tarneeb	hy	Տարնիբ (2 խաղացող)	
+baloot	hy	Բալութ (2 խաղացող)	
+tablanet	hy	Տաբլանետ	
+truco	hy	Տրուկո (Արգենտինա)	
+trix	hy	Տրիքս (2 խաղացող)	
+bridge	hy	Դուպլիկատ բրիջ (2 խաղացող)	
+canasta	hy	Կանաստա (2 խաղացող, մեկ խաղակարգ)	
+nave	hy	Ճեղքվածքի էսկադրիլիաներ (գաղտնի մանևրներ)	
+patrula	hy	Պարեկը (փոքր խմբի փոխհրաձգություն)	
+reactii	hy	Հրամաններ և արձագանքներ (փոխհրաձգություն արձագանքներով)	
+ordine	hy	Մարտական կարգ (հետևակ, հրամանի զառեր)	
+gridiron	hy	Գրիդայրոն (ֆանտաստիկ սպորտ քայլերով)	
+focare	hy	Բռնկումներ (համագործակցային, հիվանդություններ քարտեզի վրա, արհեստական բանականության գործընկեր)	
+strajile	hy	Կանաչ անտառի պահապաններ (համագործակցային պաշտպանություն, ուժի խաղաթղթեր)	
+farul	hy	Ուրվական փարոս (համագործակցային դեդուկցիա տեսողական հուշումներով)	
+cenusii	hy	Մոխրագույն գիշեր (համագործակցային գոյատևում ցանցի վրա)	
+cripta	hy	Զանգերի դամբարան (մարտավարական արկած գործողության խաղաթղթերով)	
+lupii	hy	Հըրտոպի գայլերը (թաքնված դերեր, սեղան = բոտեր)	
+santinela	hy	Փարոսի պահակներ (թիմային առաքելություններ, թաքնված դերեր)	
+consiliul	hy	Առևտրականների խորհուրդ (ընտրություններ և օրենքներ, թաքնված դերեր)	
+valea	hy	Չոր հովիտ (վեսթերն մենամարտ, թաքնված դերեր)	
+hruba	hy	Զնդանի թափառականներ (հրեշներ և գանձեր, սեղան = բոտեր)	
+apus	hy	Մայրամուտի կայսրություններ (նվաճում անկում ապրող ժողովուրդներով)	
+fulger	hy	Կայծակ (ընդհանուր նշանը, մոդելավորված ժամաչափ)	
+roade	hy	Աշնանային բերքահավաք (բանջարեղեն և փոխանակումներ, սեղան = բոտեր)	
+tcg_evo	hy	Հավաքածուային խաղաթղթեր՝ էվոլյուցիա և էներգիա (Դաշտի արարածներ)	
+tcg_zone	hy	Հավաքածուային խաղաթղթեր՝ հրեշներ գոտիներում և թակարդներ (Մառախուղի սահմաններ)	
+tcg_lant	hy	Հավաքածուային խաղաթղթեր՝ փիչ, շղթա և սարքավորում (Պողպատե շղթաներ)	
+tcg_cerneala	hy	Հավաքածուային խաղաթղթեր՝ թանաք, առաքելություններ և մարտահրավերներ (Թանաքով պատմվածքներ)	
+spionii	hy	Բառերի լրտեսներ (5×5 ցանց)	
+povestitor	hy	Պատմողը (խորհրդանշական խաղաթղթեր, 2 խաղացող)	
+gura	hy	Գյուղի բամբասանք (լրացրու նախադասությունը)	
+treicai	hy	Երեք ճանապարհ (ասա, ցույց տուր, նկարիր)	
+oprite	hy	Արգելված բառեր (նկարագրիր առանց արգելված բառերի)	
+schita	hy	Էսքիզ (խորհրդանշական նկար)	
+dictionar	hy	Կենդանի բառարան (բացատրիր շտապ)	
+impostor	hy	Խաբեբան ցանցում (4 տեղ)	
+cuvantunic	hy	Մեկ բառ (իրար չեղարկող հուշումներ)	
+mosia	hy	Կալվածք (դերեր, տնկարկներ և շենքեր)	
+gospodaria	hy	Տնտեսություն (բանվորների տեղադրում և ֆերմա)	
+cetatuia	hy	Փոքր միջնաբերդ (բանվորներ շենքերի ճանապարհին, ամրոց)	
+taramuri	hy	Թագավորություններ (տեղանքի վերափոխում և ծիսական ուղիներ)	
+furnale	hy	Վառարաններ (կապերի և արդյունաբերության ցանց)	
+reverdire	hy	Կանաչապատում (բնօրինակ տարբերակ)	
+salina	hy	Աղահանք (բնօրինակ տարբերակ)	
+catun	hy	Գյուղակ (բնօրինակ տարբերակ)	
+solzi	hy	Թեփուկներ (բնօրինակ տարբերակ)	
+poieni	hy	Բացատներ (բնօրինակ տարբերակ)	
+epoci	hy	Դարաշրջաններ (բնօրինակ տարբերակ)	
+tinuturi	hy	Երկրներ (բնօրինակ տարբերակ)	
+rezervatia	hy	Արգելոց (բնօրինակ տարբերակ)	
+hotar	hy	Սահման (բնօրինակ տարբերակ)	
+codru	hy	Անընտել անտառ (ասիմետրիկ պատերազմ, բնօրինակ տարբերակ)	
+sideral	hy	Աստղային թագ (կոմպակտ 4X, բնօրինակ տարբերակ)	
+ceasornic	hy	Մառախուղի հովտի ժամացույցը (դեդուկցիա պատմողով, սեղան = ռոբոտներ)	
+coroana	hy	Ճանապարհ դեպի թագը (արկած օղակների վրա, մարդ ռոբոտների դեմ)	
+coridor	hy	Միջանցք (զինվորների մրցավազք պատերով)	
+drum	hy	Քարե ճանապարհ (5×5, դարսեր)	
+tripierd	hy	Երեքը պարտվում է (վեցանկյուն)	
+konane	hy	Կոնանե (հավայան շաշկի)	
+fanorona	hy	Ֆանորոնա (Մադագասկար)	
+tigri	hy	Վագրեր և այծեր (Նեպալ)	
+surakarta	hy	Սուրակարտա (Ճավա)	
+hasami	hy	Հասամի Շոգի (Ճապոնիա)	
+puncte	hy	Կետեր և վանդակներ (5×5)	
+strapungere	hy	Ճեղքում (8×8)	
+izolare	hy	Մեկուսացում (7×7)	
+rotire	hy	Հինգ պտույտով (6×6)	
+coloane	hy	Սյուներ (շաշկի աշտարակներում)	
+bile	hy	Գնդիկներ վեցանկյուններով (5 յուրաքանչյուր կողմում)	
+patru	hy	Չորս հատկանիշ (տրված խաղաքարը)	
+cupe	hy	Ներդրված բաժակներ (4×4)	
+poliedre	hy	Բազմանիստեր (դուո, 14×14)	
+impletitura	hy	Հյուսվածք (հավասարակշռություն գունավոր շրջանակներով գորգի վրա)	
+cursa_probelor	hy	Փորձությունների ուղի (ընտանեկան խաղ մինի-փորձություններով, 2–4 խաղացող)	
+itinerar	hy	Մեծ երթուղի (զբոսաշրջային սեղանի խաղ)	
+turnul_zorilor	hy	Կոտրված արշալույսների աշտարակ (համագործակցային արկած, հերոսական ֆենթեզի)	
+arhiva_abisala	hy	Անդունդի արխիվ (համագործակցային արկած, հետաքննողների տիեզերական սարսափ)	
+ruinele_cartografilor	hy	Քարտեզագիրների ավերակներ (համագործակցային արկած, արշավ ջունգլիներում)	
+noapte_de_catifea	hy	Թավշյա գիշեր (համագործակցային արկած, քաղաքային ֆենթեզի վամպիրներով)	
+padurea_sticlei	hy	Ապակե աչքերի անտառ (համագործակցային արկած, մութ հեքիաթային ֆենթեզի)	
+neon_si_rune	hy	Նեոն և ռունաներ (համագործակցային արկած, քաղաքային կիբեր մոգությամբ)	
+targul_ciumat	hy	Ժանտախտի տոնավաճառ (համագործակցային արկած, մռայլ ֆենթեզի)	
+insula_celor_doua_luni	hy	Երկու լուսնի կղզի (համագործակցային արկած, դասական ֆենթեզի)	
+hotii_din_ceata	hy	Գողերը մառախուղում (համագործակցային արկած, թալան մառախլապատ քաղաքում)	
+crucea_de_cenusa	hy	Մոխրե խաչ (համագործակցային արկած, մռայլ ապոկալիպսիս)	
+strada_de_otel	hy	Պողպատե փողոց (համագործակցային արկած, թաղամասային կիբերփանկ)	
+tinutul_furtunilor	hy	Կենդանի փոթորիկների երկիր (համագործակցային արկած, գունագեղ ֆենթեզի)	
+epava_din_inelul_sapte	hy	Յոթերորդ օղակի բեկորները (համագործակցային արկած, տիեզերական օպերա)	
+fiordul_gheatii_negre	hy	Սև սառույցի ֆյորդ (համագործակցային արկած, հյուսիսային ֆենթեզի)	
+mlastina_strigoilor	hy	Ստրիգոյների ճահիճ (համագործակցային արկած, հրեշների որս)	
+satul_lanternelor	hy	Հանգած լապտերների գյուղ (համագործակցային արկած, գյուղական սարսափ ոգիներով)	
+oware	hy	Օվարե (Գանա)	
+bao	hy	Բաո (Բաո լա Կիսուահիլի)	
+seega	hy	Սիգա	
+yote	hy	Յոտե	
+hus	hy	Հուս (Նամիբիա)	
+tab	hy	Թաբ (Եգիպտոս)	
+senet	hy	Սենեթ	
+whot	hy	Վոթ (նիգերիական խաղաթղթեր)	
+chkobba	hy	Չկոբա (Թունիս)	
+ronda	hy	Ռոնդա (Մարոկկո / Իսպանիա)	
+shologuti	hy	Շոլո Գուտի (Տասնվեց զինվոր)	
+aadupuli	hy	Աադու Պուլի Աթամ (Գառներ և վագրեր)	
+mangala	hy	Մանգալա (թուրքական մանկալա)	
+dama	hy	Դամա (թուրքական շաշկի)	
+okey	hy	Օկեյ (2 խաղացող)	
+riichi	hy	Ռիիչի մաջոնգ (2 խաղացող)	
+sicbo	hy	Սիկ Բո	
+ashtachamma	hy	Աշտա Չամա	
+daifugo	hy	Դայֆուգո (Դայհինմին)	
+tienlen	hy	Տիեն լեն	
+bigtwo	hy	Բիգ Թու (Պուսոյ դոս)	
+tongits	hy	Տոնգ-իթս	
+pasur	hy	Պասուր	
+hokm	hy	Հոկմ	
+pisti	hy	Փիշթի	
+courtpiece	hy	Քորթ Փիս (Ռանգ, Մենդիկոտ)	
+callbreak	hy	Քոլ Բրեյք	
+pinochle	hy	Պինոքլ	
+gin_rummy	hy	Ջին ռամի	
+crazy_eights	hy	Խելագար ութնյակներ (Crazy Eights)	
+pitch	hy	Փիչ (Սեթբեք)	
+bid_whist	hy	Բիդ Վիստ (2 խաղացող)	
+all_fours	hy	Օլ Ֆորս	
+conquian	hy	Կոնկիան	
+chicken_foot	hy	Հավի ոտք (դոմինո)	
+bunco	hy	Վեց թիրախ (զառեր)	
+farkle	hy	Տասը հազար միավոր (զառեր)	
+liars_dice	hy	Ստախոսի զառեր	
+crokinole	hy	Կրոկինոլե	
+chinchon	hy	Չինչոն (իսպանական ռամի)	
+burako	hy	Բուրակո (Buraco)	
+escoba	hy	Էսկոբա (Escoba de 15)	
+cuarenta	hy	Կուարենտա (Էկվադոր)	
+generala	hy	Հեներալա (զառեր)	
+parques	hy	Պարկես (Կոլումբիա)	
+fivehundred	hy	Ֆայվ Հանդրեդ (500, երկու խաղացող)	
+pontoon	hy	Պոնտուն	
+twoup	hy	Թու-ափ (Ավստրալիա)	
+ancora	hy	Խարիսխ և թագ	
+mutorere	hy	Մու թորերե (Նոր Զելանդիա)	
+tictactoe	hy	Խաչ-զրո (Tic-tac-toe)	
+ur	hy	Ուրի արքայական խաղը	
+crazyhouse	hy	Քրեյզիհաուս	
+omweso	hy	Օմվեսո	
+twixt	hy	ԹվիքսԹ	
+halma	hy	Հալմա	
+mahjong_hk	hy	Հոնկոնգյան մաջոնգ (նվազագույնը 3 ֆան)	
+fia	hy	Ֆիա Քնուֆով	
+tiengow	hy	Տիեն Գոու (Երկինք և ինը)	
+aceydeucey	hy	Էյսի-դյուսի	
+barbilliards	hy	Բար բիլիարդ	
+tabula	hy	Տաբուլա	
+petitschevaux	hy	Փոքրիկ ձիեր (Petits chevaux)	
+coganh	hy	Կո գանհ (Cờ gánh)	
+petteia	hy	Պետտեյա	
+morra	hy	Մորա	
+sanma	hy	Սանմա (ռիիչի երեք խաղացողի համար, հարմարեցում երկուսի համար)	
+flipcup	hy	Ֆլիփ Քափ	
+madgab	hy	Մեդ Գաբ	
+pubquiz	hy	Փաբի վիկտորինա	
+oldmaid	hy	Ծեր աղջիկ (Old Maid)	
+mus	hy	Մուս	
+bezique	hy	Բեզիկ	
+twentynine	hy	Քսանինը (29)	
+tute	hy	Տուտե	
+sotron	hy	Դասեր (Hopscotch)	
+duckduckgoose	hy	Բադ, բադ, սագ	
+statuile	hy	Արձաններ	
+conkers	hy	Քոնքերս	
+craps	hy	Կրեպս	
+mexico	hy	Մեքսիկա (Մեքսխեն)	
+schocken	hy	Շոկեն	
+passedix	hy	Պաս-դիս	
+dicebaseball	hy	Բեյսբոլ զառերով	
+dropdead	hy	Դրոպ Դեդ	
+dame10	hy	Միջազգային շաշկի (10×10)	
+toguz	hy	Տոգուզ Կումալակ (Ղազախստան)	
+sittuyin	hy	Սիտույին (բիրմայական շախմատ)	
+gebeta	hy	Գեբետա (Եթովպիա)	
+sprouts	hy	Սփրաութս (Քոնուեյ–Փեթերսոն)	
+pegsol	hy	Փեգ սոլիտեր (մենամարտ)	
+shuffleboard	hy	Սեղանի շաֆլբորդ	
+yatzy	hy	Յացի (Սկանդինավիա)	
+ceelo	hy	Սի-լո (փողոցային զառեր)	
+oversevens	hy	Յոթից վեր և ցած	
+skunk	hy	Սքանք	
+hazard	hy	Հազարդ (կրեպսի նախահայրը)	
+howzat	hy	Կրիկետ զառերով (Howzat!)	
+dreidel	hy	Դրեյդել	
+parimpar	hy	Զույգ թե կենտ	
+mehen	hy	Մեհեն (հին Եգիպտոս)	
+cinci_pietricele	hy	Հինգ քար (Jacks)	
+jocuri_ata	hy	Խաղեր թելով (կատվի օրորոց)	
+skittles	hy	Սեղանի կեգլեր (Table Skittles)	
+doppelkopf	hy	Դոպելկոպֆ (2 խաղացող)	
+tarock	hy	Տարոկ (2 խաղացող)	
+sevens	hy	Յոթնյակներ (Ֆան Թան)	
+skitgubbe	hy	Սկիտգուբբե	
+ombre	hy	Օմբր (Լ'Օմբր)	
+domino9	hy	Կուբայական դոմինո (կրկնակի իններորդ)	
+narde	hy	Կարճ նարդի	
+dog	hy	Դոգ (խաղաթղթերի մրցավազք)	
+toc	hy	Թոք (խաղաթղթերի մրցավազք)	
+trictrac	hy	Տրիկտրակ (պարզեցված)	
+tangram	hy	Տանգրամ (մենամարտ ցանցի վրա)	
+zipzapzop	hy	Զիփ Զափ Զոփ	
+wouldyourather	hy	Ինչն ես նախընտրում	
+chinesewhispers	hy	Փչացած հեռախոս	
+namethattune	hy	Գուշակիր մեղեդին	
+babaoarba	hy	Կույր կրիա	
+capturetheflag	hy	Վերցրու դրոշը	
+shut_box	hy	Փակիր տուփը	
+chuck	hy	Չակ-ա-լակ	
+bar_dice	hy	Բար զառեր	
+cosmic	hy	Տիեզերական զառեր (ըստ Cosmic Wimpout-ի)	
+tombola	hy	Տոմբոլա (Իտալիա)	
+pachinko	hy	Պաչինկո (Ճապոնիա)	
+fan_tan	hy	Ֆան-Թան (Չինաստան)	
+hanoi	hy	Հանոյի աշտարակ	
+pingpong	hy	Սեղանի թենիս (պինգ-պոնգ)	
+hounds	hy	Շներ և շնագայլեր (58 անցք)	
+ataxx	hy	Աթաքս (7×7)	
+shatranj	hy	Շատրանջ (Պարսկաստան)	
+shashki	hy	Ռուսական շաշկի (Շաշկի)	
+o_an_quan	hy	Օ ան քուան (Վիետնամ)	
+hypergammon	hy	Հիպերգամոն	
+jacquet	hy	Ժակե (Ֆրանսիա)	
+moultezim	hy	Մուլթեզիմ (Հունաստան / Թուրքիա)	
+chu_shogi	hy	Չու Շոգի (12×12)	
+chowka_bara	hy	Չոուկա Բարա	
+uckers	hy	Ակերս	
+mau_mau	hy	Մաու-Մաու	
+muggins	hy	Մագինս (All Fives)	
+schafkopf	hy	Շաֆկոպֆ (2 խաղացող)	
+preferans	hy	Պրեֆերանս (2 խաղացող)	
+ulti	hy	Ուլտի (2 խաղացող)	
+brag	hy	Երեք խաղաթղթով պարծենկոտություն	
+crossword	hy	Խաչբառ	
+perquackey	hy	Պերկուակի	
+ligretto	hy	Լիգրետո	
+truth_dare	hy	Ճշմարտություն կամ գործողություն	
+sticla	hy	Պտտիր շիշը	
+sardines	hy	Սարդինաներ	
+scaune_muzicale	hy	Երաժշտական աթոռներ	
+mikado	hy	Միկադո (Pick-up Sticks)	
+kick_can	hy	Հարվածիր տուփին	
+mingea	hy	Դոջբոլ	
+kalah	hy	Կալահ	
+foxgeese	hy	Աղվեսն ու սագերը	
+alquerque	hy	Ալկերկ	
+jungle	hy	Ջունգլիներ (Դոու Շոու Ցի)	
+chaturanga	hy	Չատուրանգա (Հնդկաստան)	
+camelot	hy	Քեմելոթ	
+fotbalmasa	hy	Սեղանի ֆուտբոլ քայլերով	
+tiddlywinks	hy	Թիդլիվինքս (քայլերով)	
+joc15	hy	15-ի խաղ (մրցավազք)	
+sudoku	hy	Սուդոկուի մենամարտ	
+biliard	hy	Ֆրանսիական բիլիարդ (կարամբոլ)	
+tavli	hy	Թավլի (Պորտես, Պլակոտո, Ֆևգա)	
+gulbara	hy	Գուլ բարա (Պարսից ծոց)	
+chinchirorin	hy	Չինչիրորին (զառեր սկուտեղում)	
+shipcrew	hy	Նավը, կապիտանը և անձնակազմը	
+beetle	hy	Բիթլ	
+kismet	hy	Կիսմեթ (գունավոր զառեր)	
+deadmansdice	hy	Մեռյալի զառեր	
+snap	hy	Սնափ	
+simon	hy	Սայմոնն ասում է	
+settemezzo	hy	Սեթե ե մեցա (յոթ ու կես)	
+baccarat	hy	Բակարա (Պունտո Բանկո)	
+hangman	hy	Կախաղան	
+douazeci	hy	Քսան հարց	
+ispy	hy	Ես տեսնում եմ (I Spy)	
+comori	hy	Գանձի որոնում	
+mima	hy	Շարադ (Charades)	
+crima	hy	Աչքով սպանող (Wink Murder)	
+sheepshead	hy	Շիփսհեդ	
+tysiac	hy	Տիսյաչ (Հազար)	
+mariash	hy	Մարիաշ (չեխական)	
+texas42	hy	Տեխաս 42	
+pit	hy	Փիթ	
+mahjong_am	hy	Ամերիկյան մաջոնգ	
+damas	hy	Բրազիլական շաշկի (Դամաս)	
+renju	hy	Ռենջու	
+tablut	hy	Թաբլուտ	
+lasca	hy	Լասկա	
+ruleta	hy	Ռուլետկա	
+marbles	hy	Գնդիկներ (զույգ թե կենտ)	
+mahjong_tw	hy	Թայվանական մաջոնգ	
+matador	hy	Մատադոր (դոմինո)	
+bagatelle	hy	Բագատել	
+salta	hy	Սալտա	
+chaturaji	hy	Չատուրաջի	
+sjoelen	hy	Սյուլեն	
+nonogram	hy	Նոնոգրամի (Picross) մենամարտ	
+snooker	hy	Սնուկեր	
+scattergories	hy	Սքաթերգորիս	
+nhie	hy	Ես երբեք չեմ արել (Never Have I Ever)	
+spoons	hy	Գդալներ (Spoons)	
+parcel	hy	Ճամփորդող ծրարը (Pass the Parcel)	
+klondike	hy	Սոլիտերի (Քլոնդայք) մենամարտ	
+jass	hy	Յասս (Շիբեր)	
+manille	hy	Մանիլ	
+klaverjas	hy	Կլավերյասս	
+sueca	hy	Սուեկա	
+coarda	hy	Պարանով ցատկ	
+capra	hy	Գոմ ցատկ (Leapfrog)	
+kim	hy	Քիմի խաղը	
+slapjack	hy	Սլեփջեք	
+chohan	hy	Չո-հան	
+balut	hy	Բալուտ	
+tali	hy	Կոճեր (Թալի)	
+crag	hy	Կրագ	
+bobing	hy	Բո Բինգ (Պուա Տիոնգ Չիու)	
+rps	hy	Քար, մկրատ, թուղթ	
+latrunculi	hy	Լատրունկուլի	
+hnefatafl	hy	Հնեֆաթաֆլ	
+brandubh	hy	Բրանդուբ	
+pente	hy	Պենտե	
+havannah	hy	Հավաննա	
+chinese_checkers	hy	Չինական շաշկի (Շտերնհալմա)	
+goose	hy	Սագի խաղը	
+keno	hy	Կենո	
+sichuan_mahjong	hy	Սիչուանյան մաջոնգ	
+long_nard	hy	Երկար նարդի (Նարդե)	
+shove_ha_penny	hy	Շով հա'փենի	
+rithmomachia	hy	Ռիթմոմախիա	
+pong_hau_kiki	hy	Պոնգ հաու կի	
+patolli	hy	Պատոլի	
+duodecim_scripta	hy	Դուոդեցիմ սկրիպտա	
+jigsaw	hy	Փազլ	
+guobiao	hy	Չինական պաշտոնական մաջոնգ (Գուոբյաո)	
+boggle	hy	Բոգլ	
+kings	hy	Արքաներ (Ring of Fire)	
+celebrity	hy	Հայտնիներ (Fishbowl)	
+pin_the_tail	hy	Կպցրու պոչը ավանակին	
+war	hy	Պատերազմ	
+tressette	hy	Տրեսետտե	
+piquet	hy	Պիկե	
+batak	hy	Բատակ	
+yaniv	hy	Յանիվ	
+ascunselea	hy	Թաքստոց	
+de_a_prinselea	hy	Բռնոցի (Tag)	
+elasticul	hy	Չինական պարան	
+oina	hy	Օինե	
+loto_imagini	hy	Պատկերներով լոտո	
+bau_cua	hy	Բաու կուա կա կոպ (Bầu cua cá cọp)	
+yacht	hy	Յախտ	
+chicago	hy	Չիկագո (զառեր)	
+zara	hy	Զարա (խաղ)	
+daldos	hy	Դալդյոս	
+ambuteiaj	hy	Խցանում (սահող մեքենաների մենամարտ 6x6 տախտակի վրա)	
+banchiza	hy	Սառցաբեկոր (պինգվիններ ձուկ են հավաքում վեցանկյուն սառույցի վրա)	
+balans	hy	Քարերի հավասարակշռություն (կշռաքարեր գերանի վրա)	
+pietre_puzzle	hy	Խճանկարի կտորներ (ձևերի հանելուկ երկու խաղացողի համար)	
+firul	hy	Լույսի թել (ճանապարհի սալիկներ 6x6 տախտակի վրա)	
+genial	hy	Խելացի խճանկար (վեցանկյուն դոմինո վեց գույնով)	
+pelerin	hy	Ուխտավորի ճանապարհ (ճամփորդություն կանգառներով ուղու երկայնքով)	
+morcovi	hy	Գազարի մրցավազք (մրցավազք էներգիայի ռեսուրսով)	
+rapide	hy	Արագընթացներ (նավակներ, որոնք մրցում են դեպի ջրվեժը)	
+vapor	hy	Գետային շոգենավ (մրցավազք արագությամբ և ածխով)	
+lumina	hy	Անտառի լույս (ծառերը ստվեր են գցում վեցանկյուն տախտակին)	
+zgarie_nori	hy	Բարձր թաղամաս (երկնաքերերի մեծամասնություններ)	
+turnuri_piatra	hy	Քարե աշտարակներ (ասպետներ բարձրանում են աճող ամրոցներ)	
+templele	hy	Ջունգլիների տաճարներ (հետազոտություն և տաճարներ 5x5 ցանցի վրա)	
+caravana	hy	Համեմունքների քարավան (ապրանքների առևտուր երկու վաճառականի միջև)	
+poteca	hy	Քարե արահետ (հինգ գունավոր վերընթաց ուղի)	
+evadare	hy	Փախուստ զնդանից (ծովահենները փախչում են թունելով)	
+cetate_intrigi	hy	Միջնաբերդի ինտրիգներ (դերերի ընտրություն և թաղամասերի կառուցում)	
+menajerie	hy	Կենդանաբանական այգի (կենդանիների սայլեր և փակ տարածքներ)	
+tinut_zane	hy	Փերիների երկիր (ճանապարհորդություն փոխադրամիջոցի խաղաթղթերով)	
+postalioni	hy	Փոստային կառքեր (առաքման երթուղիների կառուցում)	
+cazanul	hy	Կախարդված կաթսա (ռիսկի խաղ բաղադրիչների պարկերով)	
+santier	hy	Բուրգի արհեստանոցներ (քարեր նավերով դեպի հինգ շինհրապարակ)	
+marele_bazar	hy	Մեծ շուկա (վաճառականներ վայրերի ցանցի վրա)	
+curierii_vraji	hy	Վհուկ սուրհանդակներ (խիզախ կամ վախկոտ դերերի խաղաթղթեր)	
+vamesul	hy	Դարպասի մաքսավորը (բլեֆ վաճառականի պայուսակով)	
+agenti	hy	Լուռ գործակալներ (գործակալներ փողոցում գաղտնի արժեքներով)	
+tablou	hy	Թաքնված էսքիզ (հուշումներ նկարից)	
+detectiv	hy	Խուզարկուների քաղաք (կասկածյալների հետապնդում քարտեզի վրա)	
+tinuturi_negociate	hy	Բանակցված հողեր (իմ գինը, քո ընտրությունը)	
+peisaj	hy	Հանգիստ բնապատկեր (վեցանկյուն սալիկներ տեղանքի եզրերով)	
+cariera	hy	Երազանքի կարիերա (հաջողության բանաձև և զառը)	
+salariu	hy	Աշխատավարձի օր (բյուջետային մրցավազք երեք ամսվա ընթացքում)	
+plapuma	hy	Վերմակ (կտորներ, ժամանակ և կոճակներ)	
+pisici	hy	Կատուները նավակում (կատուների պոլիոմինոներ նավակում)	
+triunghiuri	hy	Համարակալված եռանկյուններ (եռանկյուն դոմինո)	
+banane	hy	Բառային բանաններ (բառերի մրցավազք սեփական տառերից)	
+turnuri_litere	hy	Տառերի աշտարակներ (խաչբառեր կուտակված տառերով)	
+lanturi	hy	Հյուրանոցային ցանցեր (միաձուլումներ և բաժնետոմսեր փոքր տախտակի վրա)	
+bambuzeria	hy	Բամբուկի այգի (այգեպան, պանդա և բամբուկի նպատակներ)	
+colturi	hy	Անկյուններ (պոլիոմինոյի մենամարտ, 10×10)	
+sah960	hy	Խառը մեկնարկով շախմատ (առանց ռոքիրովկայի)	
+impingere	hy	Քառակուսի հրում (7×7)	
+roiul	hy	Երամ (միջատների սալիկներ)	
+terase	hy	Տեռասներ (կառուցում 5×5)	
+cartimut	hy	Խաղաթղթերով քայլեր (5×5)	
+sferturi	hy	Քառորդներ (պտույտ 6×6)	
+inele	hy	Օղակներ և նշիչներ (հեքս)	
+sase	hy	Վեցը շարքով (13×13)	
+morpiuri9	hy	Ինը տախտակով խաչ-զրո (9×9)	
+drumul_stivelor	hy	Դարսերի ճանապարհ (5×5)	
+margine	hy	Եզրից (հեքս 37 վանդակով)	
+izvoare	hy	Աղբյուրներ (կապված դարսեր 7×7)	
+trei_tipuri	hy	Երեք տեսակ (դարսեր 6×6)	
+bilinele	hy	Գնդիկներ և օղակներ (հեքս 37 օղակով)	
+animale	hy	Կենդանիներ (մինի-շախմատ 3×4)	
+iepuri	hy	Նապաստակները և փիղը (8×8)	
+asalt	hy	Գրոհ (զինվորներ 7×7)	
+dar4	hy	Նվիրված խաղաքարը (4×4)	
+piramida	hy	Բուրգ (գնդեր 4 մակարդակի վրա)	
+cuburi	hy	Սահող խորանարդներ (5×5)	
+culori_pas	hy	Գույների շղթա (աշտարակներ 8×8)	
+hochei_masa	hy	Սեղանի հոկեյ (քայլերով)	
+trenuri	hy	Դոմինոյի գնացքներ (2 խաղացող)	
+marmure	hy	Գնդիկներ (մրցավազք կարճուղիով)	
+blocaje	hy	Արգելափակողներ (մրցավազք բլոկներով)	
+zbor	hy	Թռիչք (մրցավազք ցատկերով)	
+perechi_duel	hy	Զույգեր բուրգում (մենամարտ)	
+discuri	hy	Սկավառակներ (ֆուտբոլ քայլերով)	
+armonia	hy	Ծաղիկների ներդաշնակություն (7×7)	
+cai_de_curse	hy	Ձիարշավ (40 վանդականի ուղի)	
+cub2	hy	2×2 խորանարդ՝ մենամարտ	
+flipper_duel	hy	Փինբոլ (միավորների մենամարտ)	
+scuze	hy	Ներողություն (խաղաթղթերի մրցավազք)	
+forme6	hy	Ձևեր և գույներ (սալիկներ)	
+palate	hy	Պալատներ (մետաղադրամների քաղաք)	
+sir5	hy	Հինգի շարք (խաղաթղթեր և ժետոններ)	
+kilometri	hy	Կիլոմետրեր (խաղաթղթերի մրցավազք)	
+camile	hy	Ուղտերի մրցավազք (խաղադրույք)	
+tren_jaf	hy	Գնացքի կողոպուտ (ծրագրեր)	
+vorbe_scurte	hy	Նկարագրություն երեք բառով	
+semne_icoane	hy	Պատկերանշանների լեզու	
+grunturi	hy	Ընտրված մռմռոցներ	
+gesturi_mute	hy	Լուռ մնջախաղ	
+trei_runde	hy	Նույն խաղաթղթերը, երեք փուլ	
+schite_rapide	hy	Շտապ էսքիզներ	
+crima_din_port	hy	Նավահանգստային հանցագործության քննություն	
+primarul_si_lupul	hy	Քաղաքապետն ու գայլը	
+intrusul_tacut	hy	Լուռ ներխուժողը	
+bentita	hy	Ճակատի ժապավենի հանելուկ	
+povesti_negre	hy	Մութ գործեր	
+indicii_cascada	hy	Հուշումների ջրվեժ	
+zece_usi	hy	Տասը դուռ	
+valul_ideilor	hy	Գաղափարների ալիք	
+categoria_indrazneata	hy	Համարձակ կարգ	
+totem_grabit	hy	Շտապ տոտեմ	
+palmuta_pe_cuvant	hy	Ծափ բառի վրա	
+duel_categorii	hy	Կարգերի մենամարտ	
+duelul_argumentelor	hy	Փաստարկների մենամարտ	
+legenda_potrivita	hy	Համապատասխան մակագրություն	
+banda_nebuna	hy	Խելագար կոմիքս	
+favoritul_judecatorului	hy	Դատավորի սիրելին	
+ganduri_impartasite	hy	Ընդհանուր մտքեր	
+obiect_fulger	hy	Կայծակնային առարկա	
+fitilul_cuvintelor	hy	Բառի պատրույգ	
+pariu_pe_cifre	hy	Խաղադրույք թվերի վրա	
+provocari_trasnite	hy	Տարօրինակ մարտահրավերներ	
+provocarea_mintii	hy	Մտքի մարտահրավեր	
+zaruri_povestit	hy	Պատմելու զառեր	
+definitii_false	hy	Կեղծ սահմանումներ	
+ciocnirea_literelor	hy	Տառերի բախում	
+nuanta_ghicita	hy	Համապատասխան երանգ	
+camere_fitil	hy	Երկու սենյակ, մեկ պատրույգ	
+aruncari_cupe	hy	Բաժակի նետում	
+duel_gloante	hy	Մենամարտ թաքնված գնդակներով	
+vama_bacsis	hy	Մաքսատուն կաշառքներով	
+gandaci_blufati	hy	Բլեֆային բզեզներ	
+bal_masti	hy	Փոխանակված դիմակների պարահանդես	
+reguli_schimbatoare	hy	Անընդհատ փոփոխվող կանոններ	
+palat_intrigi	hy	Պալատական ինտրիգներ	
+plapuma_cal	hy	Կտորների վերմակ (սալիկների տեղադրման հանելուկ)	
+poteci_munte	hy	Լեռնային արահետներ (սալիկների տեղադրման հանելուկ)	
+poiana_ursului	hy	Արջի մարգագետին (սալիկների տեղադրման հանելուկ)	
+strada_case	hy	Նոր տների փողոց (սալիկների տեղադրման հանելուկ)	
+exploratori	hy	Տաճարների հետազոտողներ (սալիկների տեղադրման հանելուկ)	
+orasul_comun	hy	Ընդհանուր քաղաք (սալիկների տեղադրման հանելուկ)	
+atlas_pierdut	hy	Կորած ատլասը (սալիկների տեղադրման հանելուկ)	
+parc_dino	hy	Դինոզավրերի այգի (սալիկների տեղադրման հանելուկ)	
+asezari_noi	hy	Նոր բնակավայրեր (սալիկների տեղադրման հանելուկ)	
+curtea_reginei	hy	Թագուհու արքունիք (սալիկների տեղադրման հանելուկ)	
+sat_mic	hy	Փոքր գյուղ (սալիկների տեղադրման հանելուկ)	
+turnul_cifrelor	hy	Թվերի աշտարակ (սալիկների տեղադրման հանելուկ)	
+pavilion_vesel	hy	Ուրախ տաղավար (սալիկների տեղադրման հանելուկ)	
+oras_straturi	hy	Շերտերով քաղաք (սալիկների տեղադրման հանելուկ)	
+padurea_spiridusilor	hy	Ոգիների անտառ (սալիկների տեղադրման հանելուկ)	
+pictura_manastire	hy	Վանքի որմնանկար (սալիկների տեղադրման հանելուկ)	
+vanatorii_campie	hy	Դաշտավայրի որսորդներ (սալիկների տեղադրման հանելուկ)	
+gradina_corali	hy	Կորալային այգի (սալիկների տեղադրման հանելուկ)	
+duel_giuvaeruri	hy	Գոհարների մենամարտ (ռեսուրսների շարժիչ)	
+atelier_mecanisme	hy	Սարքերի արհեստանոց (ռեսուրսների շարժիչ)	
+caravana_aromelor	hy	Բույրերի քարավան (ռեսուրսների շարժիչ)	
+golemii_atelier	hy	Արհեստանոցի գոլեմներ (ռեսուրսների շարժիչ)	
+lampioane_lac	hy	Լապտերներ լճի վրա (ռեսուրսների շարժիչ)	
+rivalii_colonizarii	hy	Բնակավայրի մրցակիցներ (ռեսուրսների շարժիչ)	
+ferma_animalelor	hy	Կենդանիների ֆերմա (ռեսուրսների շարժիչ)	
+linii_urbane	hy	Քաղաքային գծեր (երկաթուղային երթուղիներ)	
+cai_continentale	hy	Մայրցամաքային երկաթուղիներ (երկաթուղային երթուղիներ)	
+peloton	hy	Պելոտոն (խաղաթղթային մրցավազք)	
+cursa_motoare	hy	Շարժիչների մրցավազք (խաղաթղթային մրցավազք)	
+fronturi_mari	hy	Մեծ ճակատներ (պատերազմ քարտեզի վրա)	
+tratat_fragil	hy	Փխրուն պայմանագիր (պատերազմ քարտեզի վրա)	
+darurile_serii	hy	Երեկոյի նվերներ (մենամարտ թաքնված խաղաթղթերով)	
+insule_punti	hy	Կամուրջների կղզիներ (կամուրջներ կղզիների միջև)	
+pasari_sarma	hy	Թռչուններ լարի վրա (գույների հավաքում)	
+carti_cascada	hy	Խաղաթղթերի ջրվեժ (խաղաթղթային մրցավազք)	
+debarcader	hy	Երջանիկ նավահանգիստ (ռիսկի խաղով նավահանգիստ)	
+reteaua_luminii	hy	Լույսի ցանց (էլեկտրացանցի տնտեսություն)	
+poteca_turmelor	hy	Երամակի արահետ (անասունների ուղի)	
+planete_verzi	hy	Կանաչ մոլորակներ (տեռաֆորմինգ)	
+targul_marii	hy	Ծովային տոնավաճառ (ծովային առևտուր)	
+insule_zeii	hy	Աստվածների կղզիներ (արշիպելագի նվաճում)	
+lant_dominatie	hy	Գերիշխանության շղթա (տեսակներ հողերի օղակի վրա)	
+elefanti_alpi	hy	Փղերը Ալպերի վրայով (ասիմետրիկ արշավ դեպի մայրաքաղաք)	
+reteaua_umbrelor	hy	Ստվերների ցանց (հանգույցների վերահսկում կենտրոնով և ճառագայթներով)	
+pacea_caravane	hy	Քարավանի խաղաղություն (հավատարմություն, գնված ոսկով)	
+epoca_coloniilor	hy	Գաղութների դարաշրջան (կղզիների հետազոտում և բնակեցում)	
+imperii_lupta	hy	Կայսրությունների բախում (գնդեր 4x4 քարտեզի վրա)	
+senior_cetati	hy	Ամրոցների տիրակալ (ասպետներ և բերդեր)	
+castel_rasarit	hy	Արևելյան ամրոց (գրոհ մայրաքաղաքի վրա)	
+campia_cetei	hy	Մառախուղի դաշտավայր (երկու ճամբար, մեկ ամրոց)	
+marea_disputa	hy	Մեծ վեճ (հետևորդներ և հիմնական կետեր)	
+cetati_ascensiune	hy	Աճող քաղաքներ (գաղութներ ցանցի վրա)	
+carari_civilizatie	hy	Առաջընթացի արահետներ (ցեղեր կղզիներով)	
+calatoria_oracolului	hy	Օրակլի ճանապարհորդությունը (նվերներ, ճանապարհներ և դարձեր)	
+forum_imperial	hy	Կայսերական ֆորում (գործողությունների ռոնդել)	
+manastirea_harnica	hy	Զբաղված վանք (արտադրության շղթաներ)	
+cartierele_catedralei	hy	Տաճարային թաղամասեր (պահպանում և ազդեցություն)	
+tesatura_epocilor	hy	Դարաշրջանների կտավ (առաջընթաց հինգ դարաշրջանում)	
+cronica_natiunilor	hy	Ժողովուրդների տարեգրություն (առաջընթացի խաղաթղթեր և սնունդ)	
+esente_arcane	hy	Խորհրդավոր էություններ (արտեֆակտներ և փոխակերպումներ)	
+orasul_fabricilor	hy	Գործարանային քաղաք (արդյունաբերություն և ապրանքներ)	
+companii_coasta	hy	Ափամերձ ընկերություններ (առևտրային ռոնդել)	
+schimb_stelar	hy	Աստղային բորսա (առևտուր քաղաքակրթությունների միջև)	
+magnificul_mecena	hy	Շքեղ հովանավոր (հովանավորության խաղաթղթեր)	
+paradox_temporal	hy	Ժամանակի պարադոքս (ռոնդել պահպանմամբ)	
+portul_reconstruit	hy	Վերակառուցված նավահանգիստ (շենքեր և նավեր)	
+soarele_licitat	hy	Աճուրդի արև (փաթեթների աճուրդներ)	
+mecenatul_mesterilor	hy	Վարպետների հովանավորություն (բազմազանության աճուրդներ)	
+palatul_majoritati	hy	Մեծամասնությունների պալատ (աճուրդներ շրջանների համար)	
+castelul_capricios	hy	Քմահաճ ամրոց (կառուցողը որոշում է գները)	
+duelul_cartilor	hy	Խաղաթղթերի մենամարտ (աճող կապուկ)	
+pestera_monstrilor	hy	Հրեշների քարանձավ (գյուղ, լույս և խավար)	
+cvartet_istet	hy	Խելացի քառյակ (չորս տեսակի մարտահրավեր)	
+potrivirea_cuvintelor	hy	Բառերի զույգ (դատավոր թաքնված ճաշակով)	
+telefon_desenat	hy	Էսքիզների հեռախոս (մասնակի էսքիզներ և խայծեր)	
+trei_runde5	hy	Բառեր երեք փուլով (նույն խաղաթղթերը, աղքատ հուշումներ)	
+cadranul_ascuns	hy	Թաքնված սանդղակ (մեկ սանդղակ, տարբեր ընկալումներ)	
+cod_indicii	hy	Հուշումների ծածկագիր (գաղտնի հաղորդագրություններ և գաղտնալսում)	
+noaptea_lupilor	hy	Գայլերի գիշեր (թաքնված դերեր մեկ գիշերում)	
+misterul_locatiei	hy	Վայրի առեղծված (ո՞վ չգիտի, թե որտեղ ենք)	
+negustori_port	hy	Նավահանգստի վաճառականներ	
+podgoria	hy	Խաղողի այգու կալվածք	
+roata_zilelor	hy	Օրերի անիվ	
+vanatorii_mamut	hy	Մամոնտների որսորդներ	
+pestera_livezilor	hy	Պտղատու այգու քարանձավ	
+ospatul_fiordului	hy	Ֆյորդի խնջույք	
+corabii_nord	hy	Երկար նավեր դեպի հյուսիս	
+mesterii_catedralei	hy	Տաճարի շինարարներ	
+cavalerii_hotarului	hy	Սահմանի ասպետներ	
+drumul_matasii	hy	Մետաքսի քարավան	
+orasul_piramidelor	hy	Բուրգերի քաղաք	
+cupolele_abisului	hy	Անդունդի գմբեթներ	
+barajele	hy	Ամբարտակի մրցակիցներ	
+expeditia_ruinelor	hy	Արշավ դեպի ավերակներ	
+cetatea_mirodeniilor	hy	Համեմունքների բերդ	
+colonii_stelare	hy	Աստղային գաղութներ	
+treptele_civilizatiei	hy	Քաղաքակրթության քայլեր	
+asezarile_imperiului	hy	Կայսրության բնակավայրեր	
+portul_vechi	hy	Հին նավահանգիստ	
+targul_mestesugarilor	hy	Արհեստավորների տոնավաճառ	
+castele_pe_rau	hy	Ամրոցներ գետի վրա	
+tara_dintre_fluvii	hy	Երկիր գետերի միջև	
+tara_faraonilor	hy	Փարավոնների երկիր	
+imperii_stelare	hy	Աստղային կայսրություններ	
+marsul_umbrelor	hy	Ստվերների երթ	
+linia_frontului	hy	Ճակատային գիծ	
+cronicile_popoarelor	hy	Ժողովուրդների տարեգրություններ	
+cortina_influentei	hy	Ազդեցության վարագույր	
+marile_puteri	hy	Մեծ տերություններ	
+calea_ferata_preriei	hy	Տափաստանային երկաթուղի	
+fabrici_si_canale	hy	Ջրաղացներ և ջրանցքներ	
+liga_orasului	hy	Քաղաքների միություն	
+navigatorii	hy	Օվկիանոսի օդաչուներ	
+cap_de_pod	hy	Փոխհրաձգություն ափին	
+legiuni_si_falange	hy	Լեգեոններ և ֆալանգներ	
+flotele_cosmice	hy	Տիեզերական նավատորմեր	
+drumul_comorii	hy	Գանձի արահետ	
+hoinarii_pesterii	hy	Քարանձավների թափառականներ	
+lantul_bufetelor	hy	Ճաշարանների ցանց	
+frontiera_stelara	hy	Աստղային սահման	
+epoci_sub_lupa	hy	Դարաշրջաններ խոշորացույցի տակ (արշավ՝ ավերակներ)	
+faclia_din_hornuri	hy	Ջահը ծխնելույզներում (արշավ՝ քարանձավ)	
+cununa_veacurilor	hy	Դարաշրջանների թագը (մենամարտ՝ քաղաք)	
+genezele_prafului	hy	Փոշու ծնունդ (արշավ՝ անապատ)	
+luna_in_cioburi	hy	Կոտրված լուսինը (մենամարտ՝ գիշեր)	
+tinutul_zimtat	hy	Ատամնավոր երկիր (մենամարտ՝ լեռ)	
+cenusa_neuronilor	hy	Նեյրոնների մոխիրը (արշավ՝ մոխիր)	
+turneul_celor_trei	hy	Երեքի մրցաշարը (մենամարտ՝ քաղաք)	
+zmeul_de_cremene	hy	Կայծքարե վիշապը (մենամարտ՝ քարանձավ)	
+umbre_pe_lande	hy	Ստվերներ ճահիճների վրա (արշավ՝ մառախուղ)	
+somnorosii_din_vale	hy	Հովտի քնածները (մենամարտ՝ գիշեր)	
+prinsi_intre_ceruri	hy	Երկնքների միջև բռնվածները (արշավ՝ տաճար)	
+sabatul_de_pe_deal	hy	Սաբաթը բլրի վրա (մենամարտ՝ անտառ)	
+vizuina_cu_comori	hy	Գանձի որջ (արշավ՝ քարանձավ)	
+cimitirul_de_papusi	hy	Տիկնիկների գերեզմանոց (մենամարտ՝ գերեզմաններ)	
+umbre_cu_lame	hy	Սայրերով ստվերներ (մենամարտ՝ գիշեր)	
+calatorii_cu_ceai	hy	Թեյով ճամփորդներ (արշավ՝ դաշտավայր)	
+pustiul_mutantilor	hy	Մուտանտների ամայություն (արշավ՝ անապատ)	
+ucenicii_de_otel	hy	Պողպատի աշակերտներ (մենամարտ՝ երկաթ)	
+turnul_razvratitilor	hy	Ըմբոստների աշտարակ (արշավ՝ աշտարակ)	
+coborarea_fara_lumina	hy	Վայրէջք առանց լույսի (արշավ՝ հանք)	
+stele_fara_catastif	hy	Աստղեր առանց մատյանի (արշավ՝ աստղեր)	
+zarul_taios	hy	Սուր զառը (մենամարտ՝ երկաթ)	
+sania_cu_clopote	hy	Սահնակ զանգակներով (արշավ՝ սառույց)	
+urme_in_ceata_adanca	hy	Հետքեր թանձր մառախուղում (արշավ՝ մառախուղ)	
+corbul_de_furtuna	hy	Փոթորկի ագռավը (մենամարտ՝ քամի)	
+pastorii_viei	hy	Որթի հովիվներ (մենամարտ՝ գյուղ)	
+seniorul_hatisurilor	hy	Մացառների տիրակալ (արշավ՝ անտառ)	
+otel_si_soapte	hy	Պողպատ և շշուկներ (մենամարտ՝ աշտարակ)	
+bocetul_vapaii	hy	Բոցի ողբը (մենամարտ՝ մոխիր)	
+mana_stanga_cu_pumnal	hy	Ձախ ձեռքը դաշույնով (մենամարտ՝ քաղաք)	
+movila_de_piatra	hy	Քարակույտերի բլուր (արշավ՝ լեռ)	
+hornul_cu_masinarii	hy	Մեքենաների ծխնելույզ (արշավ՝ քաղաք)	
+povesti_din_han	hy	Պատմություններ իջևանատնից (մենամարտ՝ գյուղ)	
+agentia_tacuta	hy	Լուռ գործակալություն (արշավ՝ գիշեր)	
+epoca_cenusie	hy	Մոխրագույն դարաշրջան (մենամարտ՝ ավերակներ)	
+orizont_de_astrolabe	hy	Աստղագուշակների հորիզոն (արշավ՝ աստղեր)	
+faptura_din_fag	hy	Հաճարենու արարածը (արշավ՝ անտառ)	
+regimente_pe_cimpie	hy	Գնդեր դաշտավայրում (ճակատամարտ՝ դաշտավայր)	
+tancuri_in_lan	hy	Տանկեր եգիպտացորենի դաշտում (ճակատամարտ՝ գյուղ)	
+veacul_regimentelor	hy	Գնդերի դարաշրջան (ճակատամարտ՝ կամուրջ)	
+trupe_sub_trei_sori	hy	Զորքեր երեք արևի տակ (ճակատամարտ՝ աստղեր)	
+bande_in_hrube	hy	Բանդաներ նկուղում (ճակատամարտ՝ քաղաք)	
+zidul_de_scuturi	hy	Վահանների պատ (ճակատամարտ՝ դաշտավայր)	
+straja_pe_culme	hy	Պահակախումբ լեռնաշղթայի վրա (ճակատամարտ՝ լեռ)	
+fratii_dezbinati	hy	Բաժանված եղբայրներ (ճակատամարտ՝ ամրոց)	
+insula_scufundata	hy	Խորտակվող կղզի	
+furtuna_de_nisip	hy	Ավազի փոթորիկ	
+focare_si_leacuri	hy	Բռնկումներ և դեղամիջոցներ	
+ceasul_apocalipsei	hy	Կործանման ժամացույց	
+soarecii_din_castel	hy	Բերդի մկները	
+monstrii_din_sat	hy	Գյուղի հրեշները	
+labirint_fara_cuvinte	hy	Լաբիրինթոս առանց բառերի	
+naufragiati_pe_insula	hy	Կղզու նավաբեկյալներ	
+focul_in_bloc	hy	Հրդեհ շենքում	
+asediul_turnului	hy	Աշտարակի պաշարում	
+jaf_in_zgarie_nori	hy	Երկնաքերի կողոպուտ	
+aparatorii_orasului	hy	Քաղաքի պաշտպաններ	
+vrajitorii_din_ruine	hy	Ավերակների կախարդներ	
+gardienii_multiversului	hy	Բազմաբնույթ տիեզերքի պահապաններ	
+drumul_prin_mlastini	hy	Ճահճուտի ճանապարհ	
+anchetatori_in_ceata	hy	Հետաքննողներ մառախուղում	
+lamele_in_pivnita	hy	Սայրեր նկուղում	
+ger_peste_avanpost	hy	Սառնամանիք ավամուտի վրա	
+conacul_cu_ghicitori	hy	Հանելուկների ապարանք	
+camera_cu_cifru	hy	Ծածկագրի սենյակ	
+evadare_cu_cartele	hy	Փախուստ խաղաթղթերով	
+dosarul_cu_trei_fire	hy	Երեք թելի գործը	
+scene_din_patru_anotimpuri	hy	Չորս եղանակների տեսարաններ	
+sincron_numerelor	hy	Թվեր համաժամանակ	
+cabina_dubla	hy	Կրկնակի օդաչուական խցիկ	
+expeditia_levatelor	hy	Հնարների արշավախումբ	
+tema_in_doi	hy	Թեմա երկուսի համար	
+transee_tacute	hy	Լուռ խրամատներ	
+sala_de_comanda_stelara	hy	Աստղային հրամանատարական սենյակ	
+lupii_din_ceata	hy	Մառախուղի գայլեր	
+vampirii_din_ceata	hy	Մառախուղի վամպիրներ	
+axa_inventiilor	hy	Գյուտերի ժամանակագրություն	
+modelaj_in_tacere	hy	Լուռ քանդակագործություն	
+pictorul_pretins	hy	Կեղծ նկարիչ	
+placinta_in_obraz	hy	Տորթ դեմքին	
+minciuna_savoroasa	hy	Համեղ ստախոսություն	
+sala_cu_mini_jocuri	hy	Մինի-խաղերի սրահ	
+cina_cu_suspecti	hy	Ընթրիք կասկածյալների հետ	
+rebus_in_cadre	hy	Ռեբուս կադրերում	
+ritualul_adancului	hy	Խորքի ծես	
+sigiliul_batran	hy	Հինի կնիքը	
+ceata_tenebrelor	hy	Մութ ռազմախումբ	
+galeria_prabusita	hy	Փլված պատկերասրահ	
+ceasul_templului	hy	Տաճարի ժամացույց	
+scrisori_amestecate	hy	Խառնված տառեր	
+urcus_coboras	hy	Բարձրացիր և իջիր	
+paleta_evadarii	hy	Փախուստի գունապնակ	
+ancheta_nocturna	hy	Գիշերային քննություն	
+tunelul_blocat	hy	Փակված թունել	
+cripta_eroilor	hy	Հերոսների դամբարան	
+pachetul_aventurierilor	hy	Արկածախնդիրների կապուկ	
+orasul_asediat	hy	Պաշարված քաղաք	
+fisuri_temporale	hy	Ժամանակի ճեղքեր	
+camera_cu_ghicitori	hy	Հանելուկների սենյակ	
+zborul_bufnitelor	hy	Բվերի թռիչք	
+ogrul_pe_urme	hy	Մարդակերը արահետին	
+cetele_pustiei	hy	Ամայության բանդաներ	
+tinutul_ceturilor	hy	Մառախուղների երկիր	
+garnizoana_cuibului	hy	Բնի կայազոր	
+calatoria_cetei	hy	Ընկերության ճանապարհորդություն	
+vanatorii_de_umbre	hy	Ստվերների որսորդներ	
+focar_zero	hy	Զրոյական բռնկում	
+calea_cavalerului	hy	Ասպետի ճանապարհ	
+hotarul_cazut	hy	Ընկած սահման	
+padurea_juramintelor	hy	Երդումների անտառ	
+atu_si_perechi	hy	Հաղթաթղթեր և զույգեր	
+randurile_cu_boi	hy	Եզների շարքեր	
+mana_sigura	hy	Հաստատուն ձեռք	
+hipopotamii_lacomi	hy	Ագահ գետաձիեր	
+pioni_prinsi	hy	Գրավված ցցեր	
+cursa_cascavalului	hy	Մրցավազք պանրի համար	
+bilele_in_tub	hy	Գնդիկներ խողովակում	
+livada_cu_cirese	hy	Բալի այգի	
+gheata_subtire	hy	Բարակ սառույց	
+avionul_hapsan	hy	Ագահ ինքնաթիռ	
+livada_si_corbul	hy	Պտղատու այգին և ագռավը	
+gainile_pe_cerc	hy	Հավեր շրջանաձև	
+clopotelul_fructelor	hy	Մրգային զանգ	
+trezirea_reginelor	hy	Թագուհիների արթնացում	
+gheata_alunecoasa	hy	Կատվիկ սառույցի վրա	
+turnul_rinocerului	hy	Ստվարաթղթե երկնաքեր	
+turnul_fermei	hy	Կենդանիների աշտարակ	
+oua_din_cuib	hy	Ձվեր բնից	
+vulpea_dibace	hy	Խորամանկ աղվես	
+plansa_cu_poze	hy	Պատկերով խաղաթուղթ	
+memoria_luminilor	hy	Լույսերի հիշողություն	
+catarul_incarcat	hy	Բեռնված ավանակ	
+butoiasul_corsar	hy	Ծովահենի տակառ	
+piesa_la_timp	hy	Ավազե ժամացույցի հանելուկ	
+iepuras_galop	hy	Նապաստակն ու անցքերը	
+balansul_cerdacului	hy	Պատշգամբի հավասարակշռություն	
+gandacelul_adunat	hy	Մասերից բզեզ	
+camara_adormita	hy	Քնկոտ սենյակ	
+piratii_din_golf	hy	Ծոցի ծովահեններ	
+cetatea_si_drumul	hy	Ճանապարհ դեպի ամրոց	
+insula_dragonilor	hy	Փոքր վիշապների կղզի	
+copii_contra_stafiilor	hy	Երեխաները պաշտպանում են խրճիթը	
+labirint_nevazut	hy	Լաբիրինթոս անտեսանելի պատերով	
+fantoma_de_pe_turn	hy	Ուրվականը աշտարակում	
+trepte_soaptelor	hy	Շշուկների աստիճաններ	
+stafia_din_castel	hy	Ամրոցի ուրվականը	
+soricei_pe_branza	hy	Մկներ պանրի վրա	
+stafii_comoara	hy	Ուրվականներ և գանձ	
+viermi_in_mar	hy	Որդը խնձորում	
+fantoma_fugara	hy	Փախած ուրվական	
+paianjen_pe_fir	hy	Սարդը թելի վրա	
+satul_din_piatra	hy	Քարից և փայտից գյուղ	
+zaruri_grabite	hy	Շտապ զառեր	
+pietre_sclipitoare	hy	Փայլուն քարեր	
+corabii_din_vale	hy	Հովտի նավեր	
+piramida_bolovani	hy	Ժայռաբեկորների բուրգ	
+fantoma_blanda	hy	Մեղմ ուրվական	
+chei_si_usi	hy	Բանալիներ և դռներ	
+tort_pe_tort	hy	Շերտավոր տորթ	
+insula_cu_furtuni	hy	Փոթորիկների կղզի	
+parcul_perechilor	hy	Զույգերի այգի	
+purcei_cursa_mare	hy	Խոճկորների մեծ մրցավազք	
+bolizi_oval	hy	Մրցորդներ օվալի վրա	
+pirat_cernit	hy	Մուրով ծովահեն	
+tapul_sprinten	hy	Ճարպիկ նոխազ	
+balaur_dinti	hy	Կաթնատամ վիշապ	
+corsari_larg	hy	Ծովահեններ ծովում	
+parame_largate	hy	Արձակված պարաններ	
+caiace_nord	hy	Հյուսիսային կայակներ	
+cursa_testoase	hy	Կրիաների մրցավազք	
+gandaci_mascati	hy	Դիմակավոր բզեզներ	
+soricei_cascaval	hy	Մկներ և պանիր	
+vanatori_imagini	hy	Պատկերների որսորդներ	
+ricosetul_bilelor	hy	Գնդիկների ետադարձ	
+catapulta_nucilor	hy	Ընկույզների կատապուլտ	
+furnici_zburdalnice	hy	Աշխույժ մրջյուններ	
+fluturi_prinsi	hy	Թիթեռներ բռնելու համար	
+leul_frizerie	hy	Առյուծը վարսավիրի մոտ	
+vinovat_tainuit	hy	Թաքնված մեղավորը	
+prieteni_la_ghicit	hy	Ընկերներ, որոնք գուշակում են	
+dinti_crocodil	hy	Կոկորդիլոսի ատամները	
+arbori_poiana	hy	Բացատի ծառեր	
+porcusorul_lacom	hy	Ագահ խոճկոր	
+hoti_fructe	hy	Մրգագողեր	
+jetoane_cerc	hy	Ժետոններ շրջանաձև	
+catarare_coloane	hy	Վերելք սյունով	
+viermisori_gratar	hy	Որդեր խորովածի վրա	
+randuri_colorate	hy	Գունավոր շարքեր	
+trei_randuri_zar	hy	Զառերի երեք շարք	
+ager_zaruri	hy	Սուր զառերով	
+dublu_istet	hy	Կրկնակի խելացի	
+istet_la_cub	hy	Խորանարդ խելացի	
+monstrii_orasului	hy	Քաղաքի հրեշներ	
+duel_prerie	hy	Տափաստանային մենամարտ	
+eroi_arena	hy	Արենայի հերոսներ	
+fauri_zaruri	hy	Զառերի դարբիններ	
+cariere_zaruri	hy	Զառերի քարհանքեր	
+maestri_zar	hy	Զառի վարպետներ	
+sfetnici_cetate	hy	Միջնաբերդի խորհրդականներ	
+zaruri_cosmice	hy	Տիեզերական զառեր	
+zaruri_asezari	hy	Բնակավայրի զառեր	
+satul_stafiilor	hy	Ուրվականների գյուղ	
+paznicii_padurii	hy	Անտառի պահապաններ	
+scutierii_pasului	hy	Լեռնանցքի սպառազեններ	
+alarma_nava	hy	Տագնապ նավի վրա	
+automate_contra_roiului	hy	Ավտոմատներն ընդդեմ երամի	
+temnita_clepsidrei	hy	Ավազե ժամացույցի զնդան	
+campionii_urbei	hy	Քաղաքի չեմպիոններ	
+academia_vrajilor	hy	Հմայությունների ակադեմիա	
+apararea_planetei	hy	Մոլորակի պաշտպանություն	
+bastionul_cenusiu	hy	Մոխրագույն բաստիոն	
+umbre_peste_cetate	hy	Ստվերներ միջնաբերդի վրա	
+calea_flacarii	hy	Բոցի ուղի	
+temnita_unui_pachet	hy	Զնդան կապուկում	
+hoinarii_cu_zaruri	hy	Զառերով թափառականներ	
+eroi_cu_fise	hy	Թերթի հերոսներ	
+tinutul_cetelor	hy	Բանդաների երկիր	
+jucariile_curajoase	hy	Խիզախ խաղալիքներ	
+conacul_infectat	hy	Վարակված ապարանք	
+ultima_supravietuitoare	hy	Վերջին վերապրողը	
+cripta_corbilor	hy	Ագռավների դամբարան	
+continentul_necunoscut	hy	Անհայտ մայրցամաք	
+zeii_adormiti	hy	Քնած աստվածներ	
+apele_uitate	hy	Մոռացված ծովեր	
+cantecul_hoinar	hy	Թափառականի երգ	
+orasul_cu_ceata	hy	Մառախուղի քաղաք	
+detectivii_magiei	hy	Կախարդական խուզարկուներ	
+vasul_pustiit	hy	Ավերված նավ	
+iarna_taberei	hy	Ձմեռային ճամբար	
+neamul_pietrei	hy	Քարի տոհմ	
+insula_apelor_urcate	hy	Բարձրացող ջրերի կղզի	
+nava_fara_capitan	hy	Նավ առանց կապիտանի	
+ultimele_animale	hy	Վերջին կենդանիները	
+zorii_climei	hy	Կլիմայի արշալույս	
+calea_ascunsa	hy	Թաքնված ուղի	
+focare_dupa_catastrofa	hy	Բռնկումներ անկումից հետո	
+furtuna_interzisa	hy	Արգելված փոթորիկ	
+conacul_tradarii	hy	Դավաճանության ապարանք	
+flota_infiltrata	hy	Ներթափանցած նավատորմ	
+complotul_din_umbra	hy	Դավադրություն ստվերներից	
+farfurii_zburatoare	hy	Թռչող ափսեներ	
+verde_galben_rosu	hy	Կանաչ, դեղին, կարմիր	
+pofta_zarurilor	hy	Զառերի քաղց	
+purcei_pe_masa	hy	Խոզեր սեղանի վրա	
+zarul_nebuniei	hy	Խելագարության զառ	
+peritorii_coroanei	hy	Թագի հայցորդներ	
+cifra_cea_mare	hy	Մեծ թիվը	
+zece_la_fel	hy	Տասը նույնը	
+vartej_de_zaruri	hy	Զառերի հողմապտույտ	
+petale_si_spini	hy	Թերթիկներ և փշեր	
+zaruri_in_duel	hy	Զառեր մենամարտում	
+zar_peste_masa	hy	Զառ սեղանի վրայով	
+coridorul_incercarilor	hy	Փորձությունների միջանցք	
+bancnote_si_zaruri	hy	Թղթադրամներ և զառեր	
+satul_de_la_rascruce	hy	Խաչմերուկի գյուղ	
+soarta_e_aruncata	hy	Զառը նետված է	
+bazarul_persan	hy	Պարսկական շուկա	
+cetatea_breslelor	hy	Համքարությունների քաղաք	
+santierul_orbital	hy	Ուղեծրային նավաշինարան	
+schite_de_constructie	hy	Շինարարական էսքիզներ	
+tinta_fixata	hy	Ֆիքսված թիրախ	
+popoarele_si_epocile	hy	Ժողովուրդներ և դարաշրջաններ	
+baza_stelara	hy	Աստղային ավամուտ	
+orasul_in_crestere	hy	Աճող քաղաք	
+infirmeria_de_noapte	hy	Գիշերային բուժարան	
+descalecatorii	hy	Վերաբնակիչների իջեցում	
+colorat_si_barat	hy	Գույն և խաչ	
+harta_cu_cifre	hy	Թվերի քարտեզ	
+vitraliul_zarurilor	hy	Զառերից վիտրաժ	
+drumuri_si_sine	hy	Ճանապարհներ և ռելսեր	
+eroul_din_zaruri	hy	Զառերի հերոս	
+regele_metropolei	hy	Մետրոպոլիսի արքա	
+ere_si_monumente	hy	Դարաշրջաններ և հուշարձաններ	
+echipa_de_aventurieri	hy	Արկածախնդիրների խումբ	
+oastea_de_zaruri	hy	Զառերի բանակ	
+leacul_molimei	hy	Դեղամիջոց ժանտախտի դեմ	
+scufundarea_adanca	hy	Խորը սուզում	
+cursa_cuburilor	hy	Խորանարդների մրցավազք	
+fitilul_aprins	hy	Վառված պատրույգ	
+curierii_stelelor	hy	Աստղային սուրհանդակներ	
+fisa_fara_clase	hy	Թերթ առանց դասերի	
+runa_si_lama	hy	Ռունա և սայր	
+saga_in_graba	hy	Շտապ սագա	
+aspectul_destinului	hy	Ճակատագրի կողմը	
+pustiul_cenusiu	hy	Մոխրագույն ամայություն	
+hrube_cu_comori	hy	Գանձերի որջեր	
+pivnita_strabuna	hy	Նախնիների նկուղ	
+palnia_mortilor	hy	Մեռյալների ձագար	
+nava_fara_raspuns	hy	Լուռ նավը	
+faclia_stinsa	hy	Հանգած ջահ	
+mutantii_zonei	hy	Գոտու մուտանտներ	
+ceremonia_sabiei	hy	Սրի արարողություն	
+paradoxul_trezit	hy	Արթնացած պարադոքս	
+furia_haitei	hy	Երամի կատաղություն	
+ordinul_luminii	hy	Լույսի օրդեն	
+pragul_dificultatii	hy	Դժվարության շեմ	
+ruinele_eonilor	hy	Դարաշրջանների ավերակներ	
+vara_masinilor	hy	Մեքենաների ամառ	
+padurea_coruptiei	hy	Փչացման անտառ	
+iluzia_cenusie	hy	Մոխրագույն պատրանք	
+tinutul_uitat	hy	Մոռացված երկիր	
+cargoul_din_abis	hy	Բեռ անդունդից	
+carti_si_gloante	hy	Խաղաթղթեր և գնդակներ	
+trepte_de_destin	hy	Ճակատագրի քայլեր	
+clona_credincioasa	hy	Հավատարիմ կլոն	
+planul_scapat	hy	Ճանապարհից շեղված ծրագիր	
+jurament_si_obstacol	hy	Երդում և խոչընդոտ	
+galerii_cu_dubluri	hy	Կրկնակիների սրահներ	
+cavaler_si_magician	hy	Ասպետ և կախարդ	
+tabele_fara_sfarsit	hy	Անվերջ սեղաններ	
+puncte_nu_clase	hy	Միավորներ, ոչ թե դասեր	
+lupta_cu_pelerine	hy	Թիկնոցներով բախում	
+tabara_regelui	hy	Արքայի ճամբար	
+spadasinii_marilor	hy	Ծովերի սուսերամարտիկներ	
+aurul_solar	hy	Արևային ոսկի	
+echipajul_exploratorilor	hy	Հետազոտողների անձնակազմ	
+inchizitorul_umbrei	hy	Ստվերի ինկվիզիտոր	
+contrabandistii_cetii	hy	Մառախուղի մաքսանենգներ	
+legiunea_in_retragere	hy	Նահանջող լեգեոն	
+inimi_din_umbra	hy	Սրտեր ստվերում	
+tineri_cu_pelerine	hy	Երիտասարդ հերոսներ թիկնոցներով	
+biciclete_si_taine	hy	Հեծանիվներ և գաղտնիքներ	
+juramant_de_otel	hy	Պողպատե երդում	
+lumina_care_scade	hy	Մարող լույս	
+turnul_clatinat	hy	Օրորվող աշտարակ	
+eroi_pe_acoperis	hy	Հերոսներ տանիքներին	
+razboinici_de_fiord	hy	Ֆյորդի ռազմախմբեր	
+osti_pe_o_fila	hy	Բանակներ մեկ թերթի վրա	
+bande_in_ruine	hy	Բանդաներ ավերակներում	
+masinarii_de_abur	hy	Շոգեշարժ սարքեր	
+strigoi_de_targ	hy	Տոնավաճառի ուրվականներ	
+giganti_de_otel	hy	Պողպատե հսկաներ	
+salve_si_baionete	hy	Համազարկեր և սվիններ	
+arena_pietrelor	hy	Քարերի ասպարեզ	
+chemarea_hoardelor	hy	Հորդաների կանչը	
+escadre_in_nebuloasa	hy	Էսկադրիլիաներ միգամածության մեջ	
+blindate_pe_sosea	hy	Զրահատեխնիկա մայրուղու վրա	
+patrule_in_lan	hy	Պարեկներ ցորենի արտում	
+vrajitori_in_ger	hy	Կախարդներ սառնամանիքում	
+bolizi_de_pustiu	hy	Ամայության մրցորդներ	
+legiuni_si_cohorte	hy	Լեգեոններ և կոհորտաներ	
+falange_si_calarime	hy	Ֆալանգ և հեծելազոր	
+gardieni_si_corsari	hy	Պահակներ և ծովահեններ	
+carosate_de_fier	hy	Երկաթե կառքեր	
+titani_de_ceata	hy	Մառախուղի տիտաններ	
+nave_in_deriva	hy	Լողացող նավեր	
+balada_vitejilor	hy	Խիզախների բալլադ	
+echipaj_de_epava	hy	Խորտակվածի անձնակազմ	
+armate_de_buzunar	hy	Գրպանի բանակներ	
+roata_puterilor	hy	Ուժերի անիվ	
+escadrile_de_hartie	hy	Թղթե էսկադրիլիաներ	
+mersatori_si_pusasi	hy	Քայլողներ և հրաձիգներ	
+aterizare_peste_oras	hy	Վայրէջք քաղաքի վրա	
+case_si_ierni	hy	Տներ և ձմեռներ	
+osti_de_hotar	hy	Սահմանային հորդաներ	
+pusasi_pe_planeta_rosie	hy	Հրաձիգներ կարմիր մոլորակի վրա	
+coridorul_ruinat	hy	Ավերված միջանցք	
+ringul_cu_bila	hy	Գնդակի օղակ	
+domni_si_arcasi	hy	Տերեր և նետաձիգներ	
+basm_cu_balauri	hy	Վիշապի հեքիաթ	
+avioane_in_amurg	hy	Օդանավեր մթնշաղին	
+torpiloare_in_noapte	hy	Տորպեդային նավակներ գիշերը	
+corabii_cu_tunuri	hy	Նավեր թնդանոթներով	
+panze_si_ghiulele	hy	Առագաստներ և թնդանոթի գնդակներ	
+pe_valuri_de_otel	hy	Պողպատի ալիքների վրա	
+flote_cu_aburi	hy	Շոգենավային նավատորմեր	
+flote_in_inel	hy	Նավատորմեր օղակում	
+fregate_in_vid	hy	Ֆրեգատներ դատարկության մեջ	
+scuturi_si_raze	hy	Վահաններ և ճառագայթներ	
+orbita_in_flacari	hy	Ուղեծիր կրակի մեջ	
+nave_de_expeditie	hy	Արշավային նավեր	
+ulita_neagra	hy	Սև նրբանցք	
+mingea_de_piele	hy	Կաշվե գնդակ	
+regate_de_cenusa	hy	Մոխրի թագավորություններ	
+fiare_si_vrajitori	hy	Գազաններ և կախարդներ	
+cadranul_ostasului	hy	Զինվորի թվատախտակ	
+trupe_de_plumb	hy	Կապարե զորքեր	
+hrube_si_comori	hy	Որջեր և գանձ	
+inaltimi_cu_eroi	hy	Հերոսներ բարձունքների վրա	
+lame_si_ghiare	hy	Սայրեր և ճանկեր	
+strajeri_de_umbra	hy	Մթնշաղի պահապաններ	
+padure_cu_muschete	hy	Հրացանների անտառներ	
+catuse_si_baionete	hy	Փամփուշտներ և սվիններ	
+armata_de_cimpie	hy	Դաշտավայրի բանակ	
+sulite_si_archebuze	hy	Տիգեր և արկեբուզներ	
+patrula_linia_rosie	hy	Կարմիր գծի պարեկ	
+pistoale_in_praf	hy	Ատրճանակներ փոշու մեջ	
+carti_prafuite	hy	Փոշոտ խաղաթղթեր	
+aventurieri_de_foileton	hy	Արկածախնդիրներ շարքով	
+clanuri_de_orhidee	hy	Խոլորձների տոհմեր	
+spada_fara_stapan	hy	Տիրոջ չունեցող սայր	
+legamant_de_piatra	hy	Քարե երդում	
+armuri_de_abur	hy	Շոգեշարժ զրահ	
+zbor_de_lancii	hy	Տեգերի թռիչք	
+douasprezece_elemente	hy	Տասներկու տարր	
+oastea_cea_mare	hy	Մեծ բանակ	
+mestesugul_razboiului	hy	Պատերազմի արվեստ	
+ordine_pe_caroiaj	hy	Հրամաններ ցանցի վրա	
+cavaleri_si_pavaze	hy	Ասպետներ և վահաններ	
+maresali_de_fier	hy	Երկաթե մարշալներ	
+salve_pe_front	hy	Համազարկեր ճակատում	
+foc_si_pulbere	hy	Կրակ և վառոդ	
+pasi_de_otel	hy	Պողպատե քայլեր	
+escadrila_cerului_rosu	hy	Կարմիր երկնքի էսկադրիլիա	
+lupta_in_nori	hy	Օդային մարտ ամպերում	
+echipajul_ratacit	hy	Կորած անձնակազմ	
+planeta_cu_spini	hy	Փշերի մոլորակ	
+zeii_de_lut	hy	Կավե աստվածներ	
+asalt_pe_statia_veche	hy	Գրոհ հին կայանի վրա	
+culoare_de_otel	hy	Պողպատե միջանցքներ	
+pirati_de_hartie	hy	Թղթե ծովահեններ	
+evolutia_circuitelor	hy	Սխեմայի էվոլյուցիա	
+energia_luptatorilor	hy	Մարտիկների էներգիա	
+ceasul_alb_negru	hy	Սև-սպիտակ ժամացույց	
+trepte_de_avangarda	hy	Ավանգարդի քայլեր	
+doua_arene_o_baza	hy	Երկու ասպարեզ, մեկ բազա	
+scuturi_si_mana	hy	Վահաններ և մանա	
+cristale_chemari	hy	Բյուրեղներ և կանչեր	
+duhuri_pirjol	hy	Բոցի ոգիներ	
+cursa_prin_retea	hy	Մրցավազք ցանցի միջով	
+chei_chihlimbar	hy	Երեք սաթե բանալի	
+provincii_de_jad	hy	Նեֆրիտի նահանգներ	
+mercenari_stelari	hy	Աստղային վարձկաններ	
+pecetea_magilor	hy	Կախարդների կնիքը	
+biblioteca_umbrelor	hy	Ստվերների գրադարան	
+tinutul_cenusiu	hy	Մոխրագույն երկիր	
+cavaleri_mecanici	hy	Մեխանիկական ասպետներ	
+arena_aliatilor	hy	Դաշնակիցների ասպարեզ	
+creaturi_necunoscute	hy	Անհայտ արարածներ	
+sangele_noptii	hy	Գիշերվա արյուն	
+misiuni_dincolo_de_stele	hy	Առաքելություններ աստղերից այն կողմ	
+lumea_dintre_lumini	hy	Աշխարհ լույսերի միջև	
+drum_peste_munti	hy	Լեռնային ճանապարհ	
+pumnul_din_umbra	hy	Բռունցք ստվերներից	
+tinuturi_si_vraji	hy	Թագավորություններ և հմայքներ	
+papusarii_umbrei	hy	Ստվերների տիկնիկավարներ	
+povesti_din_ceata	hy	Պատմություններ մառախուղից	
+scaunul_cu_colti	hy	Փշերով նստարան	
+trei_cetati	hy	Երեք միջնաբերդ	
+sase_lumi_in_flacari	hy	Վեց աշխարհ կրակի մեջ	
+magii_mici	hy	Փոքր կախարդներ	
+luptatori_cu_aura	hy	Աուրայի մարտիկներ	
+ucenicii_vantului	hy	Քամու աշակերտներ	
+cosasii_de_suflete	hy	Հոգիների հնձվորներ	
+tovarasul_din_gong	hy	Գոնգի ուղեկիցը	
+zero_contra_infinit	hy	Զրո ընդդեմ անսահմանության	
+duel_fulger	hy	Կայծակնային մենամարտ	
+domeniul_monstrilor	hy	Հրեշների թագավորություն	
+taramuri_paralele	hy	Զուգահեռ թագավորություններ	
+cristale_de_aura	hy	Աուրայի բյուրեղներ	
+lupta_pe_etape	hy	Մարտ փուլերով	
+eroi_contra_raufacatori	hy	Հերոսներն ընդդեմ չարագործների	
+roata_anotimpurilor	hy	Եղանակների անիվ	
+roboti_de_lupta	hy	Մարտական ռոբոտներ	
+statia_dintre_stele	hy	Կայան աստղերի միջև	
+scoala_de_vraji	hy	Հմայությունների դպրոց	
+varful_fumegand	hy	Ծխացող գագաթ	
+cetatile_din_furtuna	hy	Միջնաբերդեր փոթորկում	
+dragoni_la_hotar	hy	Վիշապներ սահմանին	
+ucenicii_cenusii	hy	Մոխրի աշակերտներ	
+eroi_de_targ	hy	Տոնավաճառի հերոսներ	
+spartura_dintre_lumi	hy	Ճեղք աշխարհների միջև	
+orasul_prafuit	hy	Փոշոտ քաղաքը	
+spargatori_retea	hy	Ցանցի կոտրողներ	
+duelul_puterilor	hy	Ուժերի մենամարտ	
+altarul_sutelor	hy	Հարյուրի զոհասեղան	
+straji_ceruri	hy	Երկնքի պահապաններ	
+haita_furioasa	hy	Կատաղած երամ	
+caravane_nisip	hy	Ավազի քարավաններ	
+legiuni_frante	hy	Կոտրված լեգեոններ	
+marginea_nevazuta	hy	Անտեսանելի սայր	
+imperii_de_stele	hy	Աստղային կայսրություններ	
+dosare_sub_sigiliu	hy	Կնքված գործեր	
+umbre_de_neon	hy	Նեոնային ստվերներ	
+roiul_si_vanatorii	hy	Երամը և որսորդները	
+corsari_si_amirali	hy	Ծովահեններ և ծովակալներ	
+soapte_din_abis	hy	Շշուկներ անդունդից	
+clanuri_de_oaza	hy	Օազիսի տոհմեր	
+cautatorii_de_cripte	hy	Դամբարանների որոնողներ	
+razboinica_de_bronz	hy	Բրոնզե մարտիկ	
+muncile_semizeului	hy	Կիսաստծու սխրանքներ	
+ucenicii_luminii	hy	Լույսի աշակերտներ	
+gardiene_de_cristal	hy	Բյուրեղների պահապաններ	
+masini_ceas_zero	hy	Զրոյական ժամի մեքենաներ	
+creaturi_de_pixeli	hy	Պիքսելային արարածներ	
+scoala_darurilor	hy	Շնորհների դպրոց	
+vanatoarea_de_noapte	hy	Գիշերային որս	
+cavalerii_stelelor	hy	Աստղերի ասպետներ	
+flotele_in_duel	hy	Նավատորմեր մենամարտում	
+cruciada_de_otel	hy	Պողպատե խաչակրաց արշավանք	
+orasel_caraghios	hy	Ծիծաղելի փոքրիկ քաղաք	
+recif_zburdalnic	hy	Խաղասեր խութ	
+turnirul_animalutelor	hy	Տնային կենդանիների մրցաշար	
+comando_de_elita	hy	Էլիտար կոմանդոս	
+fratii_de_carapace	hy	Եղբայրներ կճեպներում	
+raid_in_tinuturi_vechi	hy	Արշավանք հին երկրներ	
+detectivii_spiritelor	hy	Ոգիների խուզարկուներ	
+stapanii_elementelor	hy	Տարրերի վարպետներ	
+cercurile_noptii	hy	Գիշերվա շրջաններ	
+pasi_de_evolutie	hy	Էվոլյուցիայի քայլեր	
+scena_virtuala	hy	Վիրտուալ բեմ	
+papusile_dorintei	hy	Ցանկությունների տիկնիկներ	
+eroi_intre_lumi	hy	Հերոսներ աշխարհների միջև	
+mituri_si_zei	hy	Առասպելներ և աստվածներ	
+lupta_fuziunii	hy	Միաձուլման ճակատամարտ	
+ur_scurt	hy	Ուր, հինգ խաղաքար (կարճ մրցավազք)	
+latrunculi_mic	hy	Փոքր Լատրունկուլի (6×6)	
+rps_scurt	hy	Քար, մկրատ, թուղթ — կարճ մրցախաղ	
+tarimuri_in_furtuna	hy	Թագավորություններ փոթորկում	

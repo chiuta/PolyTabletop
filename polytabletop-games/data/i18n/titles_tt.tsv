@@ -1,0 +1,1201 @@
+# tt: titluri localizate; regulile lipsesc deocamdata (revin la fallback-ul românesc)
+chess	tt	Шахмат	
+draughts	tt	Шашка (8×8)	
+reversi	tt	Реверси	
+connect4	tt	Дүрт рәттән	
+gomoku	tt	Гомоку (15×15)	
+hex	tt	Хекс (11×11)	
+amazoane	tt	Амазонкалар (10×10)	
+linii	tt	Хәрәкәт сызыклары (8×8)	
+nim	tt	Өемнәр белән Ним	
+morris	tt	Тегермән (Тугыз ир-ат уены)	
+mancala	tt	Мәнкәлә (Калах)	
+go	tt	Го (9×9)	
+xiangqi	tt	Сянцы (кытай шахматы)	
+shogi	tt	Шоги (япон шахматы)	
+dara	tt	Дара (Нигерия)	
+morabaraba	tt	Морабараба (Көньяк Африка)	
+sungka	tt	Сунгка (Филиппин)	
+makruk	tt	Макрук (тай шахматы)	
+janggi	tt	Чангги (корея шахматы)	
+popa	tt	Кара Петр	
+pescuit	tt	Балык тоту (Go Fish)	
+treizeci1	tt	Утыз бер (31)	
+casino	tt	Кассино (карталар җыю)	
+zarpoker	tt	Сөяк покеры	
+septica	tt	Септика	
+macao	tt	Макао	
+domino	tt	Домино (икеләтә алты)	
+backgammon	tt	Нард (Backgammon)	
+ludo	tt	Ачуланма (Лудо)	
+snakes	tt	Еланнар һәм баскычлар	
+barbut	tt	Барбут (гадиләштерелгән дуэль)	
+66	tt	Алтмыш алты (Сантасе)	
+blackjack	tt	Блэкджек (21)	
+rummy	tt	Рамми (13 карта)	
+poker	tt	Покер (Texas hold'em, икәүләп)	
+tcg	tt	Җыела торган карта уены (Көл җире)	
+miniaturi	tt	Алты почмаклы миниатюралар (Көл үтеше)	
+mahjong	tt	Маджонг (Гонконг, 2 уенчы)	
+hanafuda	tt	Ханафуда (Кой-Кой)	
+hwatu	tt	Хвату (Го-Стоп)	
+karuta	tt	Карута (AI белән кабатлау, мәкальләр)	
+doudizhu	tt	Доу дичжу (2 уенчы)	
+paigow	tt	Пай гоу (кытай доминосы)	
+teenpatti	tt	Тин патти (икәүләп)	
+ganjifa	tt	Ганджифа (взяткалы)	
+yut	tt	Ют (Юннори)	
+sugoroku	tt	Сугороку (шакмаклы ярыш)	
+chaupar	tt	Чаупар (каури, 2 уенчы)	
+culori	tt	Төсләр (төсле карталарны туры китерү)	
+mosii	tt	Мөлкәтләр (сөяк белән күчемсез милек сәүдәсе)	
+magistrale	tt	Магистральләр (вагон карталары белән маршрутлар)	
+conac	tt	Сарайдагы серле хәл (дедукция)	
+insula	tt	Утрау (ресурслар белән колонизация)	
+mozaic	tt	Мозаика (юллар, крепостьлар һәм монастырьлар белән плиталар)	
+litere	tt	Хәрефләр (такта өстендә сүзләр)	
+faianta	tt	Кафель (үз вариант)	
+bresla	tt	Цех (үз вариант)	
+cristale	tt	Кристаллар (үз вариант)	
+curieri	tt	Курьерлар (үз вариант)	
+fitil	tt	Фитиль (үз вариант)	
+bufet	tt	Буфет (үз вариант)	
+expeditii	tt	Экспедицияләр	
+artificii	tt	Салютлар (кооператив, AI партнёр)	
+orasel	tt	Кечкенә шәһәр (үз вариант)	
+capcana	tt	Тозак (үз вариант)	
+congkak	tt	Чонгкак (Малайзия)	
+pallanguzhi	tt	Паллангужи (Тамилнад)	
+ayo	tt	Айо (Айоайо, йоруба)	
+battleship	tt	Диңгез сугышы (10×10)	
+mastermind	tt	Кодны ватучы (рольләр алыштыру белән)	
+memory	tt	Парлар (хәтер уены)	
+bingo	tt	Бинго (75 шар)	
+loteria	tt	Лотерия (рәсемнәр)	
+pachisi	tt	Пачиси (каури белән ярыш)	
+carrom	tt	Кэрром (дискрет, физикасыз)	
+arhipelag	tt	Ялкында архипелаг (сөяк белән яулап алу)	
+roata	tt	Тәкъдир тәгәрмәче (гомер юлы)	
+zaruri5	tt	Биш сөяк (13 категория)	
+placute	tt	Плиталар (комплектлар һәм рәтләр)	
+turnul	tt	Селкенүче манара (блоклардан манара)	
+cunoastere	tt	Белем касасы (сораулар, 6 өлеш)	
+ceata	tt	Томан кыры (яшерен фигуралар, 10×10)	
+umbra	tt	Шәһәр күләгәсе (билетлар белән куып җитү)	
+zidurile	tt	Хәрәкәтләнүче диварлар (шуышучы плиталар белән лабиринт)	
+prajituri	tt	Пирожныйлар юлы (төсле ярыш)	
+portret	tt	Серле портрет (персонажны тап)	
+briscola	tt	Брискола (Италия)	
+scopa	tt	Скопа (Италия)	
+durak	tt	Дурак (Россия)	
+belote	tt	Белот (Франция, 2 уенчы)	
+skat	tt	Скат (2 уенчы)	
+tarot	tt	Француз тароты (78 карта, 2 уенчы)	
+cribbage	tt	Криббедж	
+euchre	tt	Юкер (2 уенчы)	
+inimi	tt	Йөрәкләр (очколардан качу, 2 уенчы)	
+pica	tt	Скрипкалар (скрипка козырь белән торг, 2 уенчы)	
+prinde	tt	Тоту (төгәл торг, 2 уенчы)	
+whist	tt	Вист (2 уенчы)	
+tarneeb	tt	Тарниб (2 уенчы)	
+baloot	tt	Балут (2 уенчы)	
+tablanet	tt	Табланет	
+truco	tt	Труко (Аргентина)	
+trix	tt	Трикс (2 уенчы)	
+bridge	tt	Дубликат бридж (2 уенчы)	
+canasta	tt	Канаста (2 уенчы, бер кул)	
+nave	tt	Рифт эскадрильяләре (яшерен маневрлар)	
+patrula	tt	Патруль (кечкенә отряд бәрелеше)	
+reactii	tt	Боерыклар һәм реакцияләр (реакцияле бәрелеш)	
+ordine	tt	Сугыш тәртибе (пехота, боерык сөякләре)	
+gridiron	tt	Гридирон (фантастик адымлап спорт)	
+focare	tt	Учаклар (кооператив, картада авырулар, AI партнёр)	
+strajile	tt	Яшел урман сакчылары (кооператив оборона, көч карталары)	
+farul	tt	Хыялый маяк (визуаль эз калдыклары белән кооператив дедукция)	
+cenusii	tt	Соры төн (кооператив челтәрдә исән калу)	
+cripta	tt	Кыңгыраулар крипта (гамәл карталары белән тактик маҗара)	
+lupii	tt	Хыртоп бүреләре (яшерен рольләр, өстәл = ботлар)	
+santinela	tt	Маяк сакчылары (команда миссияләре, яшерен рольләр)	
+consiliul	tt	Сәүдәгәрләр шурасы (сайлаулар һәм законнар, яшерен рольләр)	
+valea	tt	Коры үзән (вестерн дуэле, яшерен рольләр)	
+hruba	tt	Зинданда йөрүчеләр (хайваннар һәм хәзинә, өстәл = ботлар)	
+apus	tt	Баеш империяләре (какшаучы халыклар белән яулап алу)	
+fulger	tt	Яшен (уртак символ, имитацияләнгән таймер)	
+roade	tt	Көзге уңыш (яшелчәләр һәм һөнәрләр, өстәл = ботлар)	
+tcg_evo	tt	Җыела торган карталар: эволюция һәм энергия (Кыр җанварлары)	
+tcg_zone	tt	Җыела торган карталар: зоналарда мәхлуклар һәм тозаклар (Томан чикләре)	
+tcg_lant	tt	Җыела торган карталар: ташлау, чылбыр һәм җиһазлар (Корыч чылбырлар)	
+tcg_cerneala	tt	Җыела торган карталар: сыя, бурычлар һәм чакырулар (Сыя хикәяләре)	
+spionii	tt	Сүз шпионнары (5×5 челтәр)	
+povestitor	tt	Хикәяче (символ карталары, 2 уенчы)	
+gura	tt	Авыл сөйләшүе (җөмләне тутыр)	
+treicai	tt	Өч юл (әйт, күрсәт, ясый)	
+oprite	tt	Тыелган сүзләр (тыелган сүзләрсез тасвирла)	
+schita	tt	Эскиз (символик рәсем)	
+dictionar	tt	Тере сүзлек (тиз-тиз аңлат)	
+impostor	tt	Челтәрдәге алдакчы (4 урын)	
+cuvantunic	tt	Бер сүз (бер-берсен бетерүче ишарәләр)	
+mosia	tt	Мөлкәт (рольләр, плантацияләр һәм биналар)	
+gospodaria	tt	Хуҗалык (эшчеләрне урнаштыру һәм ферма)	
+cetatuia	tt	Кечкенә цитадель (биналар юлында эшчеләр, замок)	
+taramuri	tt	Илләр (җирне үзгәртү һәм ритуал юллар)	
+furnale	tt	Мичләр (бәйләнешләр һәм тармаклар челтәре)	
+reverdire	tt	Яңадан яшәрү (үз вариант)	
+salina	tt	Тозлык (үз вариант)	
+catun	tt	Авыл (үз вариант)	
+solzi	tt	Тәңкәләр (үз вариант)	
+poieni	tt	Аланнар (үз вариант)	
+epoci	tt	Чорлар (үз вариант)	
+tinuturi	tt	Җирләр (үз вариант)	
+rezervatia	tt	Тыюлык (үз вариант)	
+hotar	tt	Чик (үз вариант)	
+codru	tt	Буйсынмас урман (асимметрик сугыш, үз вариант)	
+sideral	tt	Йолдыз таҗы (ихчам 4X, үз вариант)	
+ceasornic	tt	Томанлы үзән сәгате (хикәяче белән дедукция, өстәл = роботлар)	
+coroana	tt	Таҗга юл (түгәрәкләрдә маҗара, кеше роботларга каршы)	
+coridor	tt	Коридор (диварлы пешкалар ярышы)	
+drum	tt	Таш юл (5×5, өемнәр)	
+tripierd	tt	Өч-җиңелү (алты почмаклы)	
+konane	tt	Конане (гавай шашкасы)	
+fanorona	tt	Фанорона (Мадагаскар)	
+tigri	tt	Юлбарыслар һәм кәҗәләр (Непал)	
+surakarta	tt	Суракарта (Ява)	
+hasami	tt	Хасами шоги (Япония)	
+puncte	tt	Нокталар һәм катлар (5×5)	
+strapungere	tt	Өзелеп чыгу (8×8)	
+izolare	tt	Изоляция (7×7)	
+rotire	tt	Әйләндереп биш (6×6)	
+coloane	tt	Баганалар (манараларда шашка)	
+bile	tt	Алты почмакларда шарлар (ягына 5)	
+patru	tt	Дүрт атрибут (бирелгән фигура)	
+cupe	tt	Керәшкән касәләр (4×4)	
+poliedre	tt	Күпъяклар (дуо, 14×14)	
+impletitura	tt	Үрелеш (төсле түгәрәкле келәмдә тигезлек)	
+cursa_probelor	tt	Сынаулар ярышы (мини-сынаулы гаилә уены, 2–4 уенчы)	
+itinerar	tt	Зур маршрут (туризм тактасы)	
+turnul_zorilor	tt	Өзелгән таңнар манарасы (кооператив маҗара, геройлы фэнтези)	
+arhiva_abisala	tt	Упкын архивы (кооператив маҗара, тикшерүчеләрнең космик куркынычы)	
+ruinele_cartografilor	tt	Картографлар туфракылары (кооператив маҗара, җәнлек экспедициясе)	
+noapte_de_catifea	tt	Бәрхет төн (кооператив маҗара, вампирлы шәһәр фэнтезие)	
+padurea_sticlei	tt	Пыяла күзләр урманы (кооператив маҗара, караңгы әкият фэнтезие)	
+neon_si_rune	tt	Неон һәм рунлар (кооператив маҗара, сихерле шәһәр кибері)	
+targul_ciumat	tt	Чума базары (кооператив маҗара, моңсыз фэнтези)	
+insula_celor_doua_luni	tt	Ике ай утравы (кооператив маҗара, классик фэнтези)	
+hotii_din_ceata	tt	Томандагы караклар (кооператив маҗара, томанлы шәһәрдә уры)	
+crucea_de_cenusa	tt	Көл тәре (кооператив маҗара, авыр апокалипсис)	
+strada_de_otel	tt	Корыч урам (кооператив маҗара, урам киберпанкы)	
+tinutul_furtunilor	tt	Тере давыллар иле (кооператив маҗара, төсле фэнтези)	
+epava_din_inelul_sapte	tt	Җиденче боҗра чүплеге (кооператив маҗара, космик опера)	
+fiordul_gheatii_negre	tt	Кара боз фьорды (кооператив маҗара, төньяк фэнтезие)	
+mlastina_strigoilor	tt	Стригой сазлыгы (кооператив маҗара, мәхлукларга аучылык)	
+satul_lanternelor	tt	Сүнгән фонарьләр авылы (кооператив маҗара, авыл куркынычы)	
+colturi	tt	Почмаклар (полимино дуэле, 10×10)	
+sah960	tt	Аралаштырылган старт белән шахмат (рокировкасыз)	
+impingere	tt	Квадратларда этәрү (7×7)	
+roiul	tt	Көтү (бөҗәк плиталары)	
+terase	tt	Террасалар (5×5 төзү)	
+cartimut	tt	Карталардан атлаулар (5×5)	
+sferturi	tt	Чирекләр (6×6 әйләндерү)	
+inele	tt	Боҗралар һәм билгеләр (гекс)	
+sase	tt	Алты рәттән (13×13)	
+morpiuri9	tt	Тугыз тактада крестик-нолик (9×9)	
+drumul_stivelor	tt	Өемнәр юлы (5×5)	
+margine	tt	Чиктән башлап (37 күзәнәкле гекс)	
+izvoare	tt	Чишмәләр (тоташкан өемнәр 7×7)	
+trei_tipuri	tt	Өч төр (өемнәр 6×6)	
+bilinele	tt	Шарлар һәм боҗралар (37 боҗралы гекс)	
+animale	tt	Хайваннар (3×4 мини-шахмат)	
+iepuri	tt	Куяннар һәм фил (8×8)	
+asalt	tt	Һөҗүм (пешкалар 7×7)	
+dar4	tt	Бүләк ителгән фигура (4×4)	
+piramida	tt	Пирамида (4 дәрәҗәдә шарлар)	
+cuburi	tt	Шуышучы кубиклар (5×5)	
+culori_pas	tt	Төсләр чылбыры (манаралар 8×8)	
+hochei_masa	tt	Өстәл хоккеен (адымлап)	
+trenuri	tt	Домино поездлары (2 уенчы)	
+marmure	tt	Шарлар (кыска юллы ярыш)	
+blocaje	tt	Блокаторлар (блоклы ярыш)	
+zbor	tt	Очыш (сикерүле ярыш)	
+perechi_duel	tt	Пирамидада парлар (дуэль)	
+discuri	tt	Дисклар (адымлап футбол)	
+armonia	tt	Чәчәкләр гармониясе (7×7)	
+cai_de_curse	tt	Ат чабышлары (40 күзәнәкле юл)	
+cub2	tt	2×2 куб: дуэль	
+flipper_duel	tt	Флиппер (очко дуэле)	
+scuze	tt	Гафу итегез (карта ярышы)	
+forme6	tt	Формалар һәм төсләр (плиталар)	
+palate	tt	Сарайлар (тәңкәләрдән шәһәр)	
+sir5	tt	Биш рәт (карталар һәм фишкалар)	
+kilometri	tt	Километрлар (карта ярышы)	
+camile	tt	Дөя ярышы (ставкалар)	
+tren_jaf	tt	Поезд талау (программалар)	
+ambuteiaj	tt	Тыгыз юл дуэле (6×6 тактада шуышучы машиналар дуэле)	
+banchiza	tt	Боз өстәме (алты почмаклы бозда балык җыючы пингвиннар)	
+balans	tt	Ташлар тигезлеге (баганада авырлыклар)	
+pietre_puzzle	tt	Мозаика кисәкләре (ике уенчыга форма башваткычы)	
+firul	tt	Яктылык җебе (6×6 тактада юллы плиталар)	
+genial	tt	Остамозаика (алты төсле алты почмаклы домино)	
+pelerin	tt	Хаҗи юлы (юл буенча тукталышлы сәяхәт)	
+morcovi	tt	Кишер ярышы (энергия ресурслы ярыш)	
+rapide	tt	Тизагымнар (шарлавык алдында каноэлар)	
+vapor	tt	Елга пароходы (тизлек һәм күмер белән ярыш)	
+lumina	tt	Урман яктылыгы (гекс тактада күләгә төшерүче агачлар)	
+zgarie_nori	tt	Биек район (күкбиләр күпчелеге)	
+turnuri_piatra	tt	Таш манаралар (үсә барган крепостьларга менүче рыцарьлар)	
+templele	tt	Җәнлек гыйбадәтханәләре (5×5 челтәрдә тикшерү һәм гыйбадәтханәләр)	
+caravana	tt	Тәмләткеч караваны (ике сәүдәгәр товар сәүдәсе)	
+poteca	tt	Таш сукмак (биш төсле үрләүче сукмак)	
+evadare	tt	Зинданнан качу (тоннель аша качучы пиратлар)	
+cetate_intrigi	tt	Цитадель интригалары (рольләр сайлау һәм кварталлар төзү)	
+menajerie	tt	Зверинец (хайваннар арбалары һәм кәртәләр)	
+tinut_zane	tt	Пәриләр иле (транспорт карталары белән сәяхәт)	
+postalioni	tt	Почта кәрзинәләре (китерү маршрутлары төзү)	
+cazanul	tt	Сихерле казан (ингредиент капчыклары белән риск)	
+santier	tt	Пирамида төзелеше (биш төзелеш мәйданына көймәләрдә ташлар)	
+marele_bazar	tt	Бөек базар (урыннар челтәрендә сәүдәгәрләр)	
+curierii_vraji	tt	Бабайлар курьерлары (батыр яки куркак роль карталары)	
+vamesul	tt	Капкадагы таможня хезмәткәре (сәүдәгәр капчыгы белән блеф)	
+agenti	tt	Тавышсыз агентлар (урамда яшерен кыйммәтле агентлар)	
+tablou	tt	Яшерен эскиз (картинадан ишарәләр)	
+detectiv	tt	Детективлар шәһәре (картада шикләнелүчеләрне эзәрлекләү)	
+tinuturi_negociate	tt	Килешелгән җирләр (минем бәя, синең сайлау)	
+peisaj	tt	Тын пейзаж (җир читләре белән алты почмаклы плиталар)	
+cariera	tt	Хыялдагы карьера (уңыш формуласы һәм сөяк)	
+salariu	tt	Хезмәт хакы көне (өч айга бюджет ярышы)	
+plapuma	tt	Юрган (ямаулар, вакыт һәм төймәләр)	
+pisici	tt	Көймәдәге мәчеләр (көймәгә тезелгән полимино мәчеләр)	
+triunghiuri	tt	Номерланган өчпочмаклар (өчпочмаклы домино)	
+banane	tt	Сүз бананнары (үз хәрефләреңнән сүз ярышы)	
+turnuri_litere	tt	Хәреф манаралары (өелгән хәрефләр белән кроссвордлар)	
+lanturi	tt	Кунакханә чылбырлары (кечкенә тактада кушылулар һәм акцияләр)	
+bambuzeria	tt	Бамбук бакчасы (бакчачы, панда һәм бамбук максатлары)	
+plapuma_cal	tt	Ямаулы юрган (плиталар урнаштыру башваткычы)	
+poteci_munte	tt	Тау сукмаклары (плиталар урнаштыру башваткычы)	
+poiana_ursului	tt	Аю аланы (плиталар урнаштыру башваткычы)	
+strada_case	tt	Яңа йортлар урамы (плиталар урнаштыру башваткычы)	
+exploratori	tt	Гыйбадәтханә тикшерүчеләре (плиталар урнаштыру башваткычы)	
+orasul_comun	tt	Уртак шәһәр (плиталар урнаштыру башваткычы)	
+atlas_pierdut	tt	Югалган атлас (плиталар урнаштыру башваткычы)	
+parc_dino	tt	Дино-парк (плиталар урнаштыру башваткычы)	
+asezari_noi	tt	Яңа торак пунктлар (плиталар урнаштыру башваткычы)	
+curtea_reginei	tt	Патшабикә сарае (плиталар урнаштыру башваткычы)	
+sat_mic	tt	Кечкенә авыл (плиталар урнаштыру башваткычы)	
+turnul_cifrelor	tt	Саннар манарасы (плиталар урнаштыру башваткычы)	
+pavilion_vesel	tt	Шат павильон (плиталар урнаштыру башваткычы)	
+oras_straturi	tt	Катламнарда шәһәр (плиталар урнаштыру башваткычы)	
+padurea_spiridusilor	tt	Гномнар урманы (плиталар урнаштыру башваткычы)	
+pictura_manastire	tt	Монастырь рәсеме (плиталар урнаштыру башваткычы)	
+vanatorii_campie	tt	Яланлык аучылары (плиталар урнаштыру башваткычы)	
+gradina_corali	tt	Корал бакчасы (плиталар урнаштыру башваткычы)	
+duel_giuvaeruri	tt	Асылташлар дуэле (ресурс двигателе)	
+atelier_mecanisme	tt	Механизмнар остаханәсе (ресурс двигателе)	
+caravana_aromelor	tt	Хуш исләр караваны (ресурс двигателе)	
+golemii_atelier	tt	Остаханә големнары (ресурс двигателе)	
+lampioane_lac	tt	Күл өстендә фонарьләр (ресурс двигателе)	
+rivalii_colonizarii	tt	Колонизация көндәшләре (ресурс двигателе)	
+ferma_animalelor	tt	Хайваннар фермасы (ресурс двигателе)	
+linii_urbane	tt	Шәһәр линияләре (тимер юл маршрутлары)	
+cai_continentale	tt	Континенталь тимер юллар (тимер юл маршрутлары)	
+peloton	tt	Пелотон (карта ярышы)	
+cursa_motoare	tt	Моторлар ярышы (карта ярышы)	
+fronturi_mari	tt	Зур фронтлар (картада сугыш)	
+tratat_fragil	tt	Нәзек килешү (картада сугыш)	
+darurile_serii	tt	Кичке бүләкләр (яшерен карталар дуэле)	
+insule_punti	tt	Күперләр утраулары (утраулар арасында күперләр)	
+pasari_sarma	tt	Чыбыктагы кошлар (төсләр җыю)	
+carti_cascada	tt	Каскад карталар (карта ярышы)	
+debarcader	tt	Бәхетле пристань (портта риск)	
+reteaua_luminii	tt	Яктылык челтәре (энергия челтәре икътисады)	
+poteca_turmelor	tt	Көтү сукмагы (мал юлы)	
+planete_verzi	tt	Яшел планеталар (терраформинг)	
+targul_marii	tt	Диңгез ярминкәсе (диңгез сәүдәсе)	
+negustori_port	tt	Порт сәүдәгәрләре	
+podgoria	tt	Йөзем бакчасы мөлкәте	
+roata_zilelor	tt	Көннәр тәгәрмәче	
+vanatorii_mamut	tt	Мамонт аучылары	
+pestera_livezilor	tt	Бакчалар мәгарәсе	
+ospatul_fiordului	tt	Фьорд бәйрәме	
+corabii_nord	tt	Төньякка карай көймәләр	
+mesterii_catedralei	tt	Собор осталары	
+cavalerii_hotarului	tt	Чик рыцарьлары	
+drumul_matasii	tt	Ефәк каравае	
+orasul_piramidelor	tt	Пирамидалар шәһәре	
+cupolele_abisului	tt	Упкын гөмбәзләре	
+barajele	tt	Дамба көндәшләре	
+expeditia_ruinelor	tt	Туфракларга экспедиция	
+cetatea_mirodeniilor	tt	Тәмләткечләр крепосте	
+colonii_stelare	tt	Йолдыз колонияләре	
+treptele_civilizatiei	tt	Цивилизация баскычлары	
+asezarile_imperiului	tt	Империя торак пунктлары	
+portul_vechi	tt	Борыңгы порт	
+targul_mestesugarilor	tt	Һөнәрчеләр ярминкәсе	
+castele_pe_rau	tt	Елга буендагы крепостьлар	
+tara_dintre_fluvii	tt	Елгалар арасы иле	
+tara_faraonilor	tt	Фиргавеннәр иле	
+imperii_stelare	tt	Йолдыз империяләре	
+marsul_umbrelor	tt	Күләгәләр маршы	
+linia_frontului	tt	Фронт сызыгы	
+cronicile_popoarelor	tt	Халыклар елъязмалары	
+cortina_influentei	tt	Йогынты пәрдәсе	
+marile_puteri	tt	Бөек державалар	
+calea_ferata_preriei	tt	Прерия тимер юлы	
+fabrici_si_canale	tt	Фабрикалар һәм каналлар	
+liga_orasului	tt	Шәһәрләр лигасы	
+navigatorii	tt	Океан штурманнары	
+cap_de_pod	tt	Плацдарм бәрелеше	
+legiuni_si_falange	tt	Легионнар һәм фалангалар	
+flotele_cosmice	tt	Космик флотлар	
+drumul_comorii	tt	Хәзинә юлы	
+hoinarii_pesterii	tt	Мәгарә йөрүчеләре	
+lantul_bufetelor	tt	Буфетлар чылбыры	
+frontiera_stelara	tt	Йолдызлы чик	
+insule_zeii	tt	Илаһлар утраулары (архипелагны яулап алу)	
+lant_dominatie	tt	Хакимлек чылбыры (җирләр боҗрасында төрләр)	
+elefanti_alpi	tt	Альп аша филлар (башкалага асимметрик поход)	
+reteaua_umbrelor	tt	Күләгәләр челтәре (төеннәрне контрольдә тоту)	
+pacea_caravane	tt	Караван тынычлыгы (алтын белән сатып алынган тугрылык)	
+epoca_coloniilor	tt	Колонияләр чоры (утраулар ачу һәм урнашу)	
+imperii_lupta	tt	Империяләр бәрелеше (4×4 картада полклар)	
+senior_cetati	tt	Крепостьлар хуҗасы (рыцарьлар һәм ныгытмалар)	
+castel_rasarit	tt	Көнчыгыш крепосте (башкалага һөҗүм)	
+campia_cetei	tt	Томан ялан (ике лагерь, бер крепость)	
+marea_disputa	tt	Бөек бәхәс (тарафдарлар һәм төп пунктлар)	
+cetati_ascensiune	tt	Күтәрелүче шәһәрләр (челтәрдә колонияләр)	
+carari_civilizatie	tt	Алгарыш сукмаклары (утраулар аша кабиләләр)	
+calatoria_oracolului	tt	Оракул сәяхәте (бүләкләр, юллар һәм динне кабул итү)	
+forum_imperial	tt	Император форумы (гамәл ронделе)	
+manastirea_harnica	tt	Тырыш монастырь (җитештерү чылбырлары)	
+cartierele_catedralei	tt	Собор кварталлары (тоту һәм йогынты)	
+tesatura_epocilor	tt	Чорлар тукымасы (биш чорда алгарыш)	
+cronica_natiunilor	tt	Милләтләр елъязмасы (алгарыш карталары һәм ризык)	
+esente_arcane	tt	Серле эссенцияләр (артефактлар һәм трансмутацияләр)	
+orasul_fabricilor	tt	Фабрикалар шәһәре (сәнәгать һәм товарлар)	
+companii_coasta	tt	Яр буе компанияләре (сәүдә ронделе)	
+schimb_stelar	tt	Йолдыз алмашы (цивилизацияләр арасында сәүдә)	
+magnificul_mecena	tt	Бөек меценат (меценатлык карталары)	
+paradox_temporal	tt	Вакыт парадоксы (тоту белән рондель)	
+portul_reconstruit	tt	Яңартылган порт (биналар һәм көймәләр)	
+soarele_licitat	tt	Аукционга куелган кояш (өем аукционнары)	
+mecenatul_mesterilor	tt	Осталарның меценатлыгы (төрлелек аукционнары)	
+palatul_majoritati	tt	Күпчелек сарае (төбәкләр өчен аукционнар)	
+castelul_capricios	tt	Үзсүзле крепость (төзүче бәяләрне билгели)	
+duelul_cartilor	tt	Карталар дуэле (үсә барган колода)	
+pestera_monstrilor	tt	Мәхлуклар мәгарәсе (авыл, яктылык һәм караңгылык)	
+cvartet_istet	tt	Остамозаика квартеты (дүрт төрле сынау)	
+potrivirea_cuvintelor	tt	Сүзләр туры килүе (яшерен тәмле судья)	
+telefon_desenat	tt	Ясалган телефон (өлешчә эскизлар һәм алдау)	
+trei_runde5	tt	Өч раундта сүзләр (шул ук карталар, ярлырак ишарәләр)	
+cadranul_ascuns	tt	Яшерен циферблат (бер шкала, төрле кабул итү)	
+cod_indicii	tt	Ишарә коды (яшерен хәбәрләр һәм тыңлау)	
+noaptea_lupilor	tt	Бүреләр төне (бер төндә яшерен рольләр)	
+misterul_locatiei	tt	Урын серлелеге (кем без кайда икәнен белми?)	
+vorbe_scurte	tt	Өч сүз белән тасвирлау	
+semne_icoane	tt	Иконалар теле	
+grunturi	tt	Сайланган кыңкылдау	
+gesturi_mute	tt	Тавышсыз пантомима	
+trei_runde	tt	Шул ук карталар, өч раунд	
+schite_rapide	tt	Ашыгыч эскизлар	
+crima_din_port	tt	Портта җинаятьне тикшерү	
+primarul_si_lupul	tt	Мэр һәм бүре	
+intrusul_tacut	tt	Тавышсыз бозучы	
+bentita	tt	Баш тактасы табышмагы	
+povesti_negre	tt	Кара эшләр	
+indicii_cascada	tt	Каскад ишарәләр	
+zece_usi	tt	Ун ишек	
+valul_ideilor	tt	Идеяләр дулкыны	
+categoria_indrazneata	tt	Кыю категория	
+totem_grabit	tt	Ашыгыч тотем	
+palmuta_pe_cuvant	tt	Сүзгә шапылдату	
+duel_categorii	tt	Категорияләр дуэле	
+duelul_argumentelor	tt	Дәлилләр дуэле	
+legenda_potrivita	tt	Туры килгән язма	
+banda_nebuna	tt	Акылсыз комикс	
+favoritul_judecatorului	tt	Судья яраткан	
+ganduri_impartasite	tt	Уртак фикерләр	
+obiect_fulger	tt	Яшен предмет	
+fitilul_cuvintelor	tt	Сүзләр фитиле	
+pariu_pe_cifre	tt	Саннарга ставка	
+provocari_trasnite	tt	Акылсыз чакырулар	
+provocarea_mintii	tt	Акыл чакыруы	
+zaruri_povestit	tt	Хикәя сөякләре	
+definitii_false	tt	Ялган билгеләмәләр	
+ciocnirea_literelor	tt	Хәрефләр бәрелеше	
+nuanta_ghicita	tt	Табылган тон	
+camere_fitil	tt	Ике бүлмә, бер фитиль	
+aruncari_cupe	tt	Касәләргә ташлау	
+duel_gloante	tt	Яшерен пуляләр белән дуэль	
+vama_bacsis	tt	Ришвәтле таможня	
+gandaci_blufati	tt	Блефлы коңгызлар	
+bal_masti	tt	Алмашынган маскалар балы	
+reguli_schimbatoare	tt	Даими үзгәрүче кагыйдәләр	
+palat_intrigi	tt	Сарай интригалары	
+insula_scufundata	tt	Баткан утрау	
+furtuna_de_nisip	tt	Ком давылы	
+focare_si_leacuri	tt	Учаклар һәм даулар	
+ceasul_apocalipsei	tt	Кыямәт сәгате	
+soarecii_din_castel	tt	Крепость тычканнары	
+monstrii_din_sat	tt	Авыл мәхлуклары	
+labirint_fara_cuvinte	tt	Сүзсез лабиринт	
+naufragiati_pe_insula	tt	Утрауда корабль һәлакәтенә очраганнар	
+focul_in_bloc	tt	Күпкатлы йортта янгын	
+asediul_turnului	tt	Манараны камау	
+jaf_in_zgarie_nori	tt	Күкбиләдә талау	
+aparatorii_orasului	tt	Шәһәр сакчылары	
+vrajitorii_din_ruine	tt	Туфраклардагы сихерчеләр	
+gardienii_multiversului	tt	Мультикосмос сакчылары	
+drumul_prin_mlastini	tt	Сазлыклар аша юл	
+anchetatori_in_ceata	tt	Томандагы тикшерүчеләр	
+lamele_in_pivnita	tt	Подвалдагы пычаклар	
+ger_peste_avanpost	tt	Форпост өстендә суык	
+conacul_cu_ghicitori	tt	Табышмаклы сарай	
+camera_cu_cifru	tt	Шифрлы бүлмә	
+evadare_cu_cartele	tt	Карталар белән качу	
+dosarul_cu_trei_fire	tt	Өч җеп эше	
+scene_din_patru_anotimpuri	tt	Дүрт фасыл күренешләре	
+sincron_numerelor	tt	Саннар синхроны	
+cabina_dubla	tt	Икеләтә кабина	
+expeditia_levatelor	tt	Взяткалар экспедициясе	
+tema_in_doi	tt	Икәү өчен тема	
+transee_tacute	tt	Тавышсыз окоплар	
+sala_de_comanda_stelara	tt	Йолдыз командалау бүлмәсе	
+lupii_din_ceata	tt	Томан бүреләре	
+vampirii_din_ceata	tt	Томан вампирлары	
+axa_inventiilor	tt	Уйлап табулар күчәре	
+modelaj_in_tacere	tt	Тавышсыз модельләү	
+pictorul_pretins	tt	Уйдырма рәссам	
+placinta_in_obraz	tt	Йөзгә пирог	
+minciuna_savoroasa	tt	Тәмле ялган	
+sala_cu_mini_jocuri	tt	Мини-уеннар залы	
+cina_cu_suspecti	tt	Шикләнүчеләр белән кичке аш	
+rebus_in_cadre	tt	Рамнарда ребус	
+satul_stafiilor	tt	Шәүләләр авылы	
+paznicii_padurii	tt	Урман сакчылары	
+scutierii_pasului	tt	Үтеш оруженосецлары	
+alarma_nava	tt	Корабль тревогасы	
+automate_contra_roiului	tt	Автоматлар көтүгә каршы	
+temnita_clepsidrei	tt	Комсаг сәгате зинданы	
+campionii_urbei	tt	Шәһәр чемпионнары	
+academia_vrajilor	tt	Сихерләр академиясе	
+apararea_planetei	tt	Планета оборонасы	
+bastionul_cenusiu	tt	Көл бастионы	
+umbre_peste_cetate	tt	Цитадель өстендә күләгәләр	
+calea_flacarii	tt	Ялкын юлы	
+temnita_unui_pachet	tt	Колодадагы зиндан	
+hoinarii_cu_zaruri	tt	Сөяклеләр йөрүчеләре	
+eroi_cu_fise	tt	Кәгазь геройлар	
+tinutul_cetelor	tt	Төркемнәр иле	
+jucariile_curajoase	tt	Кыю уенчыклар	
+conacul_infectat	tt	Йоккан сарай	
+ultima_supravietuitoare	tt	Соңгы исән калган	
+cripta_corbilor	tt	Козгыннар крипта	
+continentul_necunoscut	tt	Билгесез кыйтга	
+zeii_adormiti	tt	Йоклаучы илаһлар	
+apele_uitate	tt	Онытылган диңгезләр	
+cantecul_hoinar	tt	Йөрүче җыры	
+orasul_cu_ceata	tt	Томан шәһәре	
+detectivii_magiei	tt	Сихер детективлары	
+vasul_pustiit	tt	Җимерелгән корабль	
+iarna_taberei	tt	Лагерьда кыш	
+neamul_pietrei	tt	Таш нәсел	
+insula_apelor_urcate	tt	Күтәрелүче сулар утравы	
+nava_fara_capitan	tt	Капитансыз корабль	
+ultimele_animale	tt	Соңгы хайваннар	
+zorii_climei	tt	Климат таңы	
+calea_ascunsa	tt	Яшерен юл	
+focare_dupa_catastrofa	tt	Фаҗигадән соң учаклар	
+furtuna_interzisa	tt	Тыелган давыл	
+conacul_tradarii	tt	Хыянәт сарае	
+flota_infiltrata	tt	Үтеп кергән флот	
+complotul_din_umbra	tt	Күләгәдән заговор	
+ritualul_adancului	tt	Тирәнлек ритуалы	
+sigiliul_batran	tt	Борыңгы мөһер	
+ceata_tenebrelor	tt	Караңгылык төркеме	
+galeria_prabusita	tt	Ишелгән галерея	
+ceasul_templului	tt	Гыйбадәтханә сәгате	
+scrisori_amestecate	tt	Аралашкан хәрефләр	
+urcus_coboras	tt	Күтәрелү һәм төшү	
+paleta_evadarii	tt	Качу палитрасы	
+ancheta_nocturna	tt	Төнге тикшерү	
+tunelul_blocat	tt	Томаланган тоннель	
+cripta_eroilor	tt	Геройлар крипта	
+pachetul_aventurierilor	tt	Маҗарачылар колодасы	
+orasul_asediat	tt	Камалган шәһәр	
+fisuri_temporale	tt	Вакыт ярыклары	
+camera_cu_ghicitori	tt	Табышмаклар бүлмәсе	
+zborul_bufnitelor	tt	Ябалаклар очышы	
+ogrul_pe_urme	tt	Эздә огр	
+cetele_pustiei	tt	Чүл төркемнәре	
+tinutul_ceturilor	tt	Томаннар иле	
+garnizoana_cuibului	tt	Оя гарнизоны	
+calatoria_cetei	tt	Төркем сәяхәте	
+vanatorii_de_umbre	tt	Күләгә аучылары	
+focar_zero	tt	Нуль учагы	
+calea_cavalerului	tt	Рыцарь юлы	
+hotarul_cazut	tt	Җимерелгән чик	
+padurea_juramintelor	tt	Ант урманы	
+atu_si_perechi	tt	Козырьлар һәм парлар	
+randurile_cu_boi	tt	Үгез рәтләре	
+mana_sigura	tt	Ышанычлы кул	
+hipopotamii_lacomi	tt	Ач күзле бегемотлар	
+pioni_prinsi	tt	Тотылган колышлар	
+cursa_cascavalului	tt	Сыр өчен ярыш	
+bilele_in_tub	tt	Торбадагы шарлар	
+livada_cu_cirese	tt	Чия бакчасы	
+gheata_subtire	tt	Нечкә боз	
+avionul_hapsan	tt	Комсыз самолёт	
+livada_si_corbul	tt	Бакча һәм козгын	
+gainile_pe_cerc	tt	Түгәрәктә тавыклар	
+clopotelul_fructelor	tt	Җимеш кыңгыравы	
+trezirea_reginelor	tt	Патшабикәләр уяну	
+gheata_alunecoasa	tt	Бозда мәче баласы	
+turnul_rinocerului	tt	Картон күкбилә	
+turnul_fermei	tt	Хайваннар манарасы	
+oua_din_cuib	tt	Оядан йомыркалар	
+vulpea_dibace	tt	Остамозаика төлке	
+plansa_cu_poze	tt	Рәсемле карта	
+memoria_luminilor	tt	Яктылыклар хәтере	
+catarul_incarcat	tt	Йөкләнгән ишәк	
+butoiasul_corsar	tt	Корсар бочкасы	
+piesa_la_timp	tt	Комсаг сәгате табышмагы	
+iepuras_galop	tt	Куян һәм упкыннар	
+balansul_cerdacului	tt	Верандада тигезлек	
+gandacelul_adunat	tt	Өлешләрдән җыелган коңгыз	
+camara_adormita	tt	Йоклаучы бүлмә	
+piratii_din_golf	tt	Култыктагы пиратлар	
+cetatea_si_drumul	tt	Крепостькә юл	
+insula_dragonilor	tt	Аждаһа балалары утравы	
+copii_contra_stafiilor	tt	Балалар шәүләләргә каршы	
+labirint_nevazut	tt	Күренми торган диварлы лабиринт	
+fantoma_de_pe_turn	tt	Манарадагы хыял	
+trepte_soaptelor	tt	Пышылдау баскычлары	
+stafia_din_castel	tt	Крепость шәүләсе	
+soricei_pe_branza	tt	Сырда тычканнар	
+stafii_comoara	tt	Шәүләләр һәм хәзинә	
+viermi_in_mar	tt	Алмадагы корт	
+fantoma_fugara	tt	Качкын хыял	
+paianjen_pe_fir	tt	Җептә үрмәкүч	
+satul_din_piatra	tt	Таш һәм агачтан авыл	
+zaruri_grabite	tt	Ашыгыч сөяк	
+pietre_sclipitoare	tt	Ялтырау ташлар	
+corabii_din_vale	tt	Үзән көймәләре	
+piramida_bolovani	tt	Валунлар пирамидасы	
+fantoma_blanda	tt	Йомшак хыял	
+chei_si_usi	tt	Ачкычлар һәм ишекләр	
+tort_pe_tort	tt	Торт өстендә торт	
+insula_cu_furtuni	tt	Давыллар утравы	
+parcul_perechilor	tt	Парлар паркы	
+purcei_cursa_mare	tt	Дуңгыз бәбкәләренең зур ярышы	
+bolizi_oval	tt	Овалда ярышчылар	
+pirat_cernit	tt	Күмерле пират	
+tapul_sprinten	tt	Җитез тәкә	
+balaur_dinti	tt	Сөт тешле аждаһа	
+corsari_larg	tt	Диңгездә корсарлар	
+parame_largate	tt	Җибәрелгән арканнар	
+caiace_nord	tt	Төньяк байдаркалар	
+cursa_testoase	tt	Ташбака ярышы	
+gandaci_mascati	tt	Маскалы коңгызлар	
+soricei_cascaval	tt	Тычканнар һәм сыр	
+vanatori_imagini	tt	Рәсем аучылары	
+ricosetul_bilelor	tt	Шарларның кире кагылуы	
+catapulta_nucilor	tt	Чикләвек катапультасы	
+furnici_zburdalnice	tt	Шук кырмыскалар	
+fluturi_prinsi	tt	Тотарга күбәләкләр	
+leul_frizerie	tt	Чәч алучыда арыслан	
+vinovat_tainuit	tt	Яшерен гаепле	
+prieteni_la_ghicit	tt	Дуслар табышмак тапкан	
+dinti_crocodil	tt	Крокодил тешләре	
+arbori_poiana	tt	Аланлыктагы агачлар	
+porcusorul_lacom	tt	Ач күзле дуңгыз баласы	
+hoti_fructe	tt	Җимеш караклары	
+jetoane_cerc	tt	Түгәрәктә фишкалар	
+catarare_coloane	tt	Баганалар буйлап үрмәләү	
+viermisori_gratar	tt	Мангалда суалчаннар	
+randuri_colorate	tt	Төсле рәтләр	
+trei_randuri_zar	tt	Өч рәт сөяк	
+ager_zaruri	tt	Сөяктә үткен	
+dublu_istet	tt	Икеләтә остамозаика	
+istet_la_cub	tt	Куб белән остамозаика	
+monstrii_orasului	tt	Шәһәр мәхлуклары	
+duel_prerie	tt	Прерия дуэле	
+eroi_arena	tt	Арена геройлары	
+fauri_zaruri	tt	Сөяк тимерчеләре	
+cariere_zaruri	tt	Сөяк карьерлары	
+maestri_zar	tt	Сөяк остазлары	
+sfetnici_cetate	tt	Цитадель киңәшчеләре	
+zaruri_cosmice	tt	Космик сөяк	
+zaruri_asezari	tt	Торак пунктлар сөяге	
+farfurii_zburatoare	tt	Очучы тәлинкәләр	
+verde_galben_rosu	tt	Яшел, сары, кызыл	
+pofta_zarurilor	tt	Сөяк ашавы	
+purcei_pe_masa	tt	Өстәлдә дуңгыз бәбкәләре	
+zarul_nebuniei	tt	Акылсызлык сөяге	
+peritorii_coroanei	tt	Таҗ дәгъвәчеләре	
+cifra_cea_mare	tt	Зур сан	
+zece_la_fel	tt	Уны бер төрле	
+vartej_de_zaruri	tt	Сөяк бөтерчеге	
+petale_si_spini	tt	Таҗ яфраклары һәм тәреләр	
+zaruri_in_duel	tt	Сөяк дуэле	
+zar_peste_masa	tt	Өстәл аша сөяк	
+coridorul_incercarilor	tt	Сынаулар коридоры	
+bancnote_si_zaruri	tt	Банкнотлар һәм сөяк	
+satul_de_la_rascruce	tt	Чатта авыл	
+soarta_e_aruncata	tt	Сөяк ташланды	
+bazarul_persan	tt	Фарсы базары	
+cetatea_breslelor	tt	Цехлар шәһәре	
+santierul_orbital	tt	Орбиталь верфь	
+schite_de_constructie	tt	Төзелеш эскизлары	
+tinta_fixata	tt	Билгеләнгән максат	
+popoarele_si_epocile	tt	Халыклар һәм чорлар	
+baza_stelara	tt	Йолдыз базасы	
+orasul_in_crestere	tt	Үсә барган шәһәр	
+infirmeria_de_noapte	tt	Төнге амбулатория	
+descalecatorii	tt	Күчеп килүчеләр төшүе	
+colorat_si_barat	tt	Буя һәм сызып куй	
+harta_cu_cifre	tt	Саннар картасы	
+vitraliul_zarurilor	tt	Сөяк витражы	
+drumuri_si_sine	tt	Юллар һәм рельслар	
+eroul_din_zaruri	tt	Сөяк герое	
+regele_metropolei	tt	Мегаполис патшасы	
+ere_si_monumente	tt	Чорлар һәм һәйкәлләр	
+echipa_de_aventurieri	tt	Маҗарачылар төркеме	
+oastea_de_zaruri	tt	Сөяк гаскәре	
+leacul_molimei	tt	Чума даруы	
+scufundarea_adanca	tt	Тирән чумү	
+cursa_cuburilor	tt	Кубиклар ярышы	
+fitilul_aprins	tt	Яндырылган фитиль	
+ur_scurt	tt	Ур, биш фигура (кыска ярыш)	
+latrunculi_mic	tt	Кечкенә латрункули (6×6)	
+rps_scurt	tt	Таш, кәгазь, кайчы — кыска матч	
+tarimuri_in_furtuna	tt	Давылдагы илләр	
+oware	tt	Оваре (Гана)	
+bao	tt	Бао (Бао ла Кисвахили)	
+seega	tt	Сига	
+yote	tt	Йоте	
+hus	tt	Хус (Намибия)	
+tab	tt	Таб (Мисыр)	
+senet	tt	Сенет	
+whot	tt	Вот (Нигерия карталары)	
+chkobba	tt	Чкобба (Тунис)	
+ronda	tt	Ронда (Марокко / Испания)	
+shologuti	tt	Шоло гути (Уналты солдат)	
+aadupuli	tt	Аду пули аттам (Бәрәннәр һәм юлбарыслар)	
+mangala	tt	Мангала (төрек мәнкәләсе)	
+dama	tt	Дама (төрек шашкасы)	
+okey	tt	Окей (2 уенчы)	
+riichi	tt	Риичи маджонг (2 уенчы)	
+sicbo	tt	Сик бо	
+ashtachamma	tt	Аштачамма	
+daifugo	tt	Дайфуго (Дайхинмин)	
+tienlen	tt	Тьен лен	
+bigtwo	tt	Биг ту (Пусой дос)	
+tongits	tt	Тонг-итс	
+pasur	tt	Пасур	
+hokm	tt	Хокм	
+pisti	tt	Пишти	
+courtpiece	tt	Корт пис (Ранг, Мендикот)	
+callbreak	tt	Кол брейк	
+pinochle	tt	Пинокль	
+gin_rummy	tt	Джин рамми	
+crazy_eights	tt	Акылсыз сигезләр	
+pitch	tt	Питч (Сетбэк)	
+bid_whist	tt	Бид вист (2 уенчы)	
+all_fours	tt	Ол форс	
+conquian	tt	Конкиан	
+chicken_foot	tt	Тавык аягы (домино)	
+bunco	tt	Алты максат (сөяк)	
+farkle	tt	Ун мең очко (сөяк)	
+liars_dice	tt	Ялганчы сөяге	
+crokinole	tt	Крокиноль	
+chinchon	tt	Чинчон (испан рамми)	
+burako	tt	Бураку (Буракко)	
+escoba	tt	Эскоба (Эскоба 15)	
+cuarenta	tt	Куарента (Эквадор)	
+generala	tt	Генерала (сөяк)	
+parques	tt	Паркес (Колумбия)	
+fivehundred	tt	Биш йөз (500, ике уенчы)	
+pontoon	tt	Понтун	
+twoup	tt	Ту-ап (Австралия)	
+ancora	tt	Якорь һәм таҗ	
+mutorere	tt	Му торере (Яңа Зеландия)	
+tictactoe	tt	Крестик-нолик	
+ur	tt	Ур патша уены	
+crazyhouse	tt	Крейзихаус	
+omweso	tt	Омвесо	
+twixt	tt	Твикст	
+halma	tt	Халма	
+mahjong_hk	tt	Гонконг маджонгы (иң az 3 фань)	
+fia	tt	Фиа Кнуфф белән	
+tiengow	tt	Тьен гоу (Күк һәм тугыз)	
+aceydeucey	tt	Эйси-дьюси	
+barbilliards	tt	Бар биллиарды	
+tabula	tt	Табула	
+petitschevaux	tt	Кечкенә атлар	
+coganh	tt	Ко ганх	
+petteia	tt	Петтея	
+morra	tt	Морра	
+sanma	tt	Санма (өчәү өчен риичи, икәүгә җайлаштыру)	
+flipcup	tt	Флип кап	
+madgab	tt	Мэд габ	
+pubquiz	tt	Кабак викторинасы	
+oldmaid	tt	Карт кыз (Old Maid)	
+mus	tt	Мус	
+bezique	tt	Безик	
+twentynine	tt	Егерме тугыз (29)	
+tute	tt	Туте	
+sotron	tt	Класслар (Hopscotch)	
+duckduckgoose	tt	Үрдәк, үрдәк, каз	
+statuile	tt	Статуялар	
+conkers	tt	Каштаннар	
+craps	tt	Крэпс	
+mexico	tt	Мексика (Мэхен)	
+schocken	tt	Шоккен	
+passedix	tt	Пас-дис	
+dicebaseball	tt	Сөяк бейсболы	
+dropdead	tt	Дроп дэд	
+dame10	tt	Халыкара шашка (10×10)	
+toguz	tt	Тогыз кумалак (Казакъстан)	
+sittuyin	tt	Ситтуйин (бирма шахматы)	
+gebeta	tt	Гебета (Эфиопия)	
+sprouts	tt	Спраутс (Конвей–Патерсон)	
+pegsol	tt	Колышлы солитер (дуэль)	
+shuffleboard	tt	Өстәл шаффлборды	
+yatzy	tt	Яцы (Скандинавия)	
+ceelo	tt	Си-ло (урам сөяге)	
+oversevens	tt	Җидедән өстен һәм аскы	
+skunk	tt	Скунс	
+hazard	tt	Хазард (крэпс бабасы)	
+howzat	tt	Сөяк крикеты (Howzat!)	
+dreidel	tt	Дрейдел	
+parimpar	tt	Пар һәм таҗ	
+mehen	tt	Мехен (борыңгы Мисыр)	
+cinci_pietricele	tt	Биш ташчык (Jacks)	
+jocuri_ata	tt	Җеп уены (җеп фигуралары)	
+skittles	tt	Өстәл кәгәле	
+doppelkopf	tt	Допелькопф (2 уенчы)	
+tarock	tt	Тарок (2 уенчы)	
+sevens	tt	Җиделәр (Fan Tan)	
+skitgubbe	tt	Скитгуббе	
+ombre	tt	Омбр (Л'Омбр)	
+domino9	tt	Куба домино (икеләтә тугыз)	
+narde	tt	Кыска нард	
+dog	tt	Дог (карта ярышы)	
+toc	tt	Ток (карта ярышы)	
+trictrac	tt	Триктрак (гадиләштерелгән)	
+tangram	tt	Танграм (челтәрдә дуэль)	
+zipzapzop	tt	Зип зап зоп	
+wouldyourather	tt	Кайсын өстенрәк күрер идең	
+chinesewhispers	tt	Бозылган телефон	
+namethattune	tt	Көйне тап	
+babaoarba	tt	Сукыр бабай	
+capturetheflag	tt	Байракны ал	
+shut_box	tt	Йомык тартма	
+chuck	tt	Чак-э-лак	
+bar_dice	tt	Бар сөяге	
+cosmic	tt	Космик сөяк (Cosmic Wimpout буенча)	
+tombola	tt	Томбола (Италия)	
+pachinko	tt	Пачинко (Япония)	
+fan_tan	tt	Фан-тан (Кытай)	
+hanoi	tt	Ханой манаралары	
+pingpong	tt	Өстәл теннисы (пинг-понг)	
+hounds	tt	Этләр һәм чәүкәләр (58 тишек)	
+ataxx	tt	Атакс (7×7)	
+shatranj	tt	Шатрандж (Фарсы)	
+shashki	tt	Рус шашкасы	
+o_an_quan	tt	О ан куан (Вьетнам)	
+hypergammon	tt	Гипергаммон	
+jacquet	tt	Жакет (Франция)	
+moultezim	tt	Мултезим (Греция / Төркия)	
+chu_shogi	tt	Чу сёги (12×12)	
+chowka_bara	tt	Чоука бара	
+uckers	tt	Аккерс	
+mau_mau	tt	Мау-Мау	
+muggins	tt	Магинс (Бөтен бишләр)	
+schafkopf	tt	Шафкопф (2 уенчы)	
+preferans	tt	Преферанс (2 уенчы)	
+ulti	tt	Ульти (2 уенчы)	
+brag	tt	Өч карта белән Браг	
+crossword	tt	Кроссворд	
+perquackey	tt	Перквэки	
+ligretto	tt	Лигретто	
+truth_dare	tt	Хакыйкать яки сынау	
+sticla	tt	Шешә әйләндерү	
+sardines	tt	Сардиналар	
+scaune_muzicale	tt	Музыкаль урындыклар	
+mikado	tt	Микадо (таякчыклар җыю)	
+kick_can	tt	Банканы тип	
+mingea	tt	Туп белән чыгару	
+kalah	tt	Калах	
+foxgeese	tt	Төлке һәм казлар	
+alquerque	tt	Алькерк	
+jungle	tt	Җәнлек (Доу шоу ци)	
+chaturanga	tt	Чатуранга (Һиндстан)	
+camelot	tt	Камелот	
+fotbalmasa	tt	Адымлап өстәл футболы	
+tiddlywinks	tt	Тидливинкс (адымлап)	
+joc15	tt	Унбиш башваткычы (ярыш)	
+sudoku	tt	Судоку дуэле	
+biliard	tt	Француз биллиарды (карамболь)	
+tavli	tt	Тавли (Портес, Плакото, Февга)	
+gulbara	tt	Гул бара (Фарсы култыгы)	
+chinchirorin	tt	Чинчирорин (касәдә сөяк)	
+shipcrew	tt	Көймә, капитан һәм экипаж	
+beetle	tt	Коңгыз	
+kismet	tt	Кисмет (төсле сөяк)	
+deadmansdice	tt	Үлек кеше сөяге	
+snap	tt	Снэп	
+simon	tt	Саймон әйтә	
+settemezzo	tt	Сетте э меццо (җиде ярым)	
+baccarat	tt	Баккара (Пунто банко)	
+hangman	tt	Асылган кеше	
+douazeci	tt	Егерме сорау	
+ispy	tt	Мин күрәм	
+comori	tt	Хәзинә эзләү	
+mima	tt	Шарада	
+crima	tt	Күз кысу белән үтерү	
+sheepshead	tt	Шипсхед	
+tysiac	tt	Тысяча (Мең)	
+mariash	tt	Мариаш (Чехия)	
+texas42	tt	Техас 42	
+pit	tt	Пит	
+mahjong_am	tt	Америка маджонгы	
+damas	tt	Бразилия шашкасы (Damas)	
+renju	tt	Ренджу	
+tablut	tt	Таблут	
+lasca	tt	Ласка	
+ruleta	tt	Рулетка	
+marbles	tt	Шарлар (пар яки таҗ)	
+mahjong_tw	tt	Тайвань маджонгы	
+matador	tt	Матадор (домино)	
+bagatelle	tt	Багатель	
+salta	tt	Салта	
+chaturaji	tt	Чатураджи	
+sjoelen	tt	Сьюлен	
+nonogram	tt	Нонограмма (Picross) дуэле	
+snooker	tt	Снукер	
+scattergories	tt	Скэттергорис	
+nhie	tt	Мин беркайчан да	
+spoons	tt	Кашыклар	
+parcel	tt	Посылка тапшыру	
+klondike	tt	Солитер (Klondike) дуэле	
+jass	tt	Яс (Шибер)	
+manille	tt	Манил	
+klaverjas	tt	Клавьяс	
+sueca	tt	Суека	
+coarda	tt	Бәйләм сикерү	
+capra	tt	Кәҗә сикерү	
+kim	tt	Ким уены	
+slapjack	tt	Слэпджек	
+chohan	tt	Чо-хан	
+balut	tt	Балут	
+tali	tt	Сөякләр (Tali)	
+crag	tt	Краг	
+bobing	tt	Бо бин (Пуа тьонг чиу)	
+rps	tt	Таш, кәгазь, кайчы	
+latrunculi	tt	Латрункули	
+hnefatafl	tt	Хнефатафл	
+brandubh	tt	Бранду	
+pente	tt	Пенте	
+havannah	tt	Гавана	
+chinese_checkers	tt	Кытай шашкасы (Sternhalma)	
+goose	tt	Каз уены	
+keno	tt	Кено	
+sichuan_mahjong	tt	Сычуань маджонгы	
+long_nard	tt	Озын нард	
+shove_ha_penny	tt	Шов хапенни	
+rithmomachia	tt	Ритмомахия	
+pong_hau_kiki	tt	Понг хау ки	
+patolli	tt	Патолли	
+duodecim_scripta	tt	Дуодецим скрипта	
+jigsaw	tt	Пазл	
+guobiao	tt	Кытай рәсми маджонгы (Гобяо)	
+boggle	tt	Богл	
+kings	tt	Патшалар (Ring of Fire)	
+celebrity	tt	Танылган кеше (Fishbowl)	
+pin_the_tail	tt	Ишәккә койрык кадау	
+war	tt	Сугыш	
+tressette	tt	Трессетте	
+piquet	tt	Пике	
+batak	tt	Батак	
+yaniv	tt	Яниев	
+ascunselea	tt	Качыш уены	
+de_a_prinselea	tt	Куышу уены	
+elasticul	tt	Кытай резинкасы	
+oina	tt	Ойна	
+loto_imagini	tt	Рәсемле лото	
+bau_cua	tt	Бау куа ка коп	
+yacht	tt	Яхта	
+chicago	tt	Чикаго (сөяк)	
+zara	tt	Зара (уен)	
+daldos	tt	Далдёс	
+curierii_stelelor	tt	Йолдыз курьерлары	
+fisa_fara_clase	tt	Класссыз кәгазь	
+runa_si_lama	tt	Рун һәм пычак	
+saga_in_graba	tt	Ашыгыч сага	
+aspectul_destinului	tt	Тәкъдир аспекты	
+pustiul_cenusiu	tt	Көл чүле	
+hrube_cu_comori	tt	Хәзинәле тишекләр	
+pivnita_strabuna	tt	Бабалар подвалы	
+palnia_mortilor	tt	Үлеләр воронкасы	
+nava_fara_raspuns	tt	Җавапсыз корабль	
+faclia_stinsa	tt	Сүнгән факел	
+mutantii_zonei	tt	Зона мутантлары	
+ceremonia_sabiei	tt	Кылыч йоласы	
+paradoxul_trezit	tt	Уяткан парадокс	
+furia_haitei	tt	Төркем ярсуы	
+ordinul_luminii	tt	Яктылык ордены	
+pragul_dificultatii	tt	Авырлык чиге	
+ruinele_eonilor	tt	Эоннар туфраклары	
+vara_masinilor	tt	Машиналар җәе	
+padurea_coruptiei	tt	Бозылу урманы	
+iluzia_cenusie	tt	Соры иллюзия	
+tinutul_uitat	tt	Онытылган җир	
+cargoul_din_abis	tt	Упкыннан йөк	
+carti_si_gloante	tt	Карталар һәм пуляләр	
+trepte_de_destin	tt	Тәкъдир баскычлары	
+clona_credincioasa	tt	Тугры клон	
+planul_scapat	tt	Югалган план	
+jurament_si_obstacol	tt	Ант һәм киртә	
+galerii_cu_dubluri	tt	Икеләтә галереялар	
+cavaler_si_magician	tt	Рыцарь һәм сихерче	
+tabele_fara_sfarsit	tt	Чиксез таблицалар	
+puncte_nu_clase	tt	Очколар, класслар түгел	
+lupta_cu_pelerine	tt	Плащлы бәрелеш	
+tabara_regelui	tt	Патша лагере	
+spadasinii_marilor	tt	Диңгезләр кылыччылары	
+aurul_solar	tt	Кояш алтыны	
+echipajul_exploratorilor	tt	Тикшерүчеләр экипажы	
+inchizitorul_umbrei	tt	Күләгә инквизиторы	
+contrabandistii_cetii	tt	Томан контрабандистлары	
+legiunea_in_retragere	tt	Чигенүче легион	
+inimi_din_umbra	tt	Күләгәдәге йөрәкләр	
+tineri_cu_pelerine	tt	Плащлы яшь геройлар	
+biciclete_si_taine	tt	Велосипедлар һәм серләр	
+juramant_de_otel	tt	Корыч ант	
+lumina_care_scade	tt	Кими барган яктылык	
+turnul_clatinat	tt	Селкенүче манара	
+epoci_sub_lupa	tt	Лупа астында чорлар (поход: туфраклар)	
+faclia_din_hornuri	tt	Морҗалардагы факел (поход: мәгарә)	
+cununa_veacurilor	tt	Гасырлар таҗы (дуэль: шәһәр)	
+genezele_prafului	tt	Тузан башлануы (поход: чүл)	
+luna_in_cioburi	tt	Челпәрәмә ай (дуэль: төн)	
+tinutul_zimtat	tt	Тешле җир (дуэль: тау)	
+cenusa_neuronilor	tt	Нейроннар көле (поход: көл)	
+turneul_celor_trei	tt	Өчәү турниры (дуэль: шәһәр)	
+zmeul_de_cremene	tt	Кремень аждаһасы (дуэль: мәгарә)	
+umbre_pe_lande	tt	Тигезлектә күләгәләр (поход: томан)	
+somnorosii_din_vale	tt	Үзән йокымсырагыннар (дуэль: төн)	
+prinsi_intre_ceruri	tt	Күкләр арасында тотылганнар (поход: гыйбадәтханә)	
+sabatul_de_pe_deal	tt	Тау түбәсендә шабаш (дуэль: урман)	
+vizuina_cu_comori	tt	Хәзинәле тишек (поход: мәгарә)	
+cimitirul_de_papusi	tt	Курчаклар зираты (дуэль: кабер)	
+umbre_cu_lame	tt	Пычаклы күләгәләр (дуэль: төн)	
+calatorii_cu_ceai	tt	Чәйле сәяхәтчеләр (поход: тигезлек)	
+pustiul_mutantilor	tt	Мутантлар чүле (поход: чүл)	
+ucenicii_de_otel	tt	Корыч шәкертләр (дуэль: тимер)	
+turnul_razvratitilor	tt	Фетнәчеләр манарасы (поход: манара)	
+coborarea_fara_lumina	tt	Яктылыксыз төшү (поход: шахта)	
+stele_fara_catastif	tt	Дәфтәрсез йолдызлар (поход: йолдызлар)	
+zarul_taios	tt	Үткен сөяк (дуэль: тимер)	
+sania_cu_clopote	tt	Кыңгырауле чана (поход: боз)	
+urme_in_ceata_adanca	tt	Тирән томанда эзләр (поход: томан)	
+corbul_de_furtuna	tt	Давыл козгыны (дуэль: җил)	
+pastorii_viei	tt	Йөзем көтүчеләре (дуэль: авыл)	
+seniorul_hatisurilor	tt	Куаклык хуҗасы (поход: урман)	
+otel_si_soapte	tt	Корыч һәм пышылдау (дуэль: манара)	
+bocetul_vapaii	tt	Ялкын елавы (дуэль: көл)	
+mana_stanga_cu_pumnal	tt	Кулдагы хәнҗәр белән сул кул (дуэль: шәһәр)	
+movila_de_piatra	tt	Таш курган (поход: тау)	
+hornul_cu_masinarii	tt	Машиналар морҗасы (поход: шәһәр)	
+povesti_din_han	tt	Кунакханә хикәяләре (дуэль: авыл)	
+agentia_tacuta	tt	Тавышсыз агентлык (поход: төн)	
+epoca_cenusie	tt	Соры чор (дуэль: туфраклар)	
+orizont_de_astrolabe	tt	Астролябияләр офыгы (поход: йолдызлар)	
+faptura_din_fag	tt	Имән тереклеге (поход: урман)	
+regimente_pe_cimpie	tt	Тигезлектә полклар (сугыш: тигезлек)	
+tancuri_in_lan	tt	Басуда танклар (сугыш: авыл)	
+veacul_regimentelor	tt	Полклар гасыры (сугыш: күпер)	
+trupe_sub_trei_sori	tt	Өч кояш астында гаскәр (сугыш: йолдызлар)	
+bande_in_hrube	tt	Подвалдагы бандалар (сугыш: шәһәр)	
+zidul_de_scuturi	tt	Калкан дивары (сугыш: тигезлек)	
+straja_pe_culme	tt	Тау түбәсендә сакчылар (сугыш: тау)	
+fratii_dezbinati	tt	Бүленгән ага-энеләр (сугыш: крепость)	
+eroi_pe_acoperis	tt	Түбәдәге геройлар	
+razboinici_de_fiord	tt	Фьорд сугышчылары	
+osti_pe_o_fila	tt	Бер битта гаскәрләр	
+bande_in_ruine	tt	Туфракларда бандалар	
+masinarii_de_abur	tt	Пар машиналары	
+strigoi_de_targ	tt	Ярминкә шәүләләре	
+giganti_de_otel	tt	Корыч гигантлар	
+salve_si_baionete	tt	Залплар һәм штыклар	
+arena_pietrelor	tt	Ташлар ареналары	
+chemarea_hoardelor	tt	Ордалар чакыруы	
+escadre_in_nebuloasa	tt	Тумансылыкта эскадралар	
+blindate_pe_sosea	tt	Шосседа броньлылар	
+patrule_in_lan	tt	Бодай басуында патрульләр	
+vrajitori_in_ger	tt	Суыкта сихерчеләр	
+bolizi_de_pustiu	tt	Чүл ярышчылары	
+legiuni_si_cohorte	tt	Легионнар һәм когортлар	
+falange_si_calarime	tt	Фаланга һәм атлылар	
+gardieni_si_corsari	tt	Сакчылар һәм корсарлар	
+carosate_de_fier	tt	Тимер арбалар	
+titani_de_ceata	tt	Томан титаннары	
+nave_in_deriva	tt	Агып йөрүче көймәләр	
+balada_vitejilor	tt	Кыюлар балладасы	
+echipaj_de_epava	tt	Җимерелгән корабль экипажы	
+armate_de_buzunar	tt	Кесә гаскәрләре	
+roata_puterilor	tt	Көчләр тәгәрмәче	
+escadrile_de_hartie	tt	Кәгазь эскадрильяләр	
+mersatori_si_pusasi	tt	Йөрүчеләр һәм атучылар	
+aterizare_peste_oras	tt	Шәһәр өстенә төшү	
+case_si_ierni	tt	Йортлар һәм кышлар	
+osti_de_hotar	tt	Чик гаскәрләре	
+pusasi_pe_planeta_rosie	tt	Кызыл планетада атучылар	
+coridorul_ruinat	tt	Җимерелгән коридор	
+ringul_cu_bila	tt	Шарлы ринг	
+domni_si_arcasi	tt	Хуҗалар һәм укчылар	
+basm_cu_balauri	tt	Аждаһалар әкияте	
+avioane_in_amurg	tt	Алагаранда самолётлар	
+torpiloare_in_noapte	tt	Төнлә торпеда көймәләре	
+corabii_cu_tunuri	tt	Туплы көймәләр	
+panze_si_ghiulele	tt	Елкәннәр һәм ядрәләр	
+pe_valuri_de_otel	tt	Корыч дулкыннарда	
+flote_cu_aburi	tt	Пар флотлары	
+flote_in_inel	tt	Боҗрада флотлар	
+fregate_in_vid	tt	Бушлыкта фрегатлар	
+scuturi_si_raze	tt	Калканнар һәм нурлар	
+orbita_in_flacari	tt	Ялкында орбита	
+nave_de_expeditie	tt	Экспедиция көймәләре	
+ulita_neagra	tt	Кара тыкрык	
+mingea_de_piele	tt	Күн тубы	
+regate_de_cenusa	tt	Көл патшалыклары	
+fiare_si_vrajitori	tt	Җанварлар һәм сихерчеләр	
+cadranul_ostasului	tt	Сугышчы циферблаты	
+trupe_de_plumb	tt	Кургаш гаскәрләре	
+hrube_si_comori	tt	Тишекләр һәм хәзинәләр	
+inaltimi_cu_eroi	tt	Биеклектә геройлар	
+lame_si_ghiare	tt	Пычаклар һәм тырнаклар	
+strajeri_de_umbra	tt	Күләгә сакчылары	
+padure_cu_muschete	tt	Мушкетлы урман	
+catuse_si_baionete	tt	Патроннар һәм штыклар	
+armata_de_cimpie	tt	Тигезлек гаскәре	
+sulite_si_archebuze	tt	Сөнгеләр һәм аркебузалар	
+patrula_linia_rosie	tt	Кызыл сызык патруле	
+pistoale_in_praf	tt	Тузанда пистолетлар	
+carti_prafuite	tt	Тузанлы карталар	
+aventurieri_de_foileton	tt	Фельетон маҗарачылары	
+clanuri_de_orhidee	tt	Орхидея кланнары	
+spada_fara_stapan	tt	Хуҗасыз кылыч	
+legamant_de_piatra	tt	Таш ант	
+armuri_de_abur	tt	Пар сугыш кораллары	
+zbor_de_lancii	tt	Сөнгеләр очышы	
+douasprezece_elemente	tt	Унике элемент	
+oastea_cea_mare	tt	Бөек гаскәр	
+mestesugul_razboiului	tt	Сугыш һөнәре	
+ordine_pe_caroiaj	tt	Челтәрдә боерыклар	
+cavaleri_si_pavaze	tt	Рыцарьлар һәм калканнар	
+maresali_de_fier	tt	Тимер маршаллар	
+salve_pe_front	tt	Фронтта залплар	
+foc_si_pulbere	tt	Ут һәм дару	
+pasi_de_otel	tt	Корыч адымнар	
+escadrila_cerului_rosu	tt	Кызыл күк эскадрильясе	
+lupta_in_nori	tt	Болытларда бәрелеш	
+echipajul_ratacit	tt	Адашкан экипаж	
+planeta_cu_spini	tt	Тәреле планета	
+zeii_de_lut	tt	Балчык илаһлары	
+asalt_pe_statia_veche	tt	Иске станциягә һөҗүм	
+culoare_de_otel	tt	Корыч коридорлар	
+pirati_de_hartie	tt	Кәгазь пиратлар	
+evolutia_circuitelor	tt	Схемалар эволюциясе	
+energia_luptatorilor	tt	Сугышчылар энергиясе	
+ceasul_alb_negru	tt	Ак-кара сәгать	
+trepte_de_avangarda	tt	Авангард баскычлары	
+doua_arene_o_baza	tt	Ике арена, бер база	
+scuturi_si_mana	tt	Калканнар һәм мана	
+cristale_chemari	tt	Кристаллар һәм чакырулар	
+duhuri_pirjol	tt	Ялкын рухлары	
+cursa_prin_retea	tt	Челтәр аша ярыш	
+chei_chihlimbar	tt	Өч янтарь ачкыч	
+provincii_de_jad	tt	Нефрит өлкәләр	
+mercenari_stelari	tt	Йолдыз ялланмалары	
+pecetea_magilor	tt	Сихерчеләр мөһере	
+biblioteca_umbrelor	tt	Күләгәләр китапханәсе	
+tinutul_cenusiu	tt	Көл иле	
+cavaleri_mecanici	tt	Механик рыцарьлар	
+arena_aliatilor	tt	Союздашлар аренасы	
+creaturi_necunoscute	tt	Билгесез җан ияләре	
+sangele_noptii	tt	Төн каны	
+misiuni_dincolo_de_stele	tt	Йолдызлар артында миссияләр	
+lumea_dintre_lumini	tt	Яктылыклар арасындагы дөнья	
+drum_peste_munti	tt	Таулар аша юл	
+pumnul_din_umbra	tt	Күләгәдән йодрык	
+tinuturi_si_vraji	tt	Җирләр һәм сихерләр	
+papusarii_umbrei	tt	Күләгә курчак уйнатучылары	
+povesti_din_ceata	tt	Томаннан хикәяләр	
+scaunul_cu_colti	tt	Тешле урындык	
+trei_cetati	tt	Өч цитадель	
+sase_lumi_in_flacari	tt	Ялкында алты дөнья	
+magii_mici	tt	Кечкенә сихерчеләр	
+luptatori_cu_aura	tt	Аура сугышчылары	
+ucenicii_vantului	tt	Җил шәкертләре	
+cosasii_de_suflete	tt	Җаннар уручылары	
+tovarasul_din_gong	tt	Гонг юлдашы	
+zero_contra_infinit	tt	Нуль чиксезлеккә каршы	
+duel_fulger	tt	Яшен дуэле	
+domeniul_monstrilor	tt	Мәхлуклар иле	
+taramuri_paralele	tt	Параллель илләр	
+cristale_de_aura	tt	Аура кристаллары	
+lupta_pe_etape	tt	Этаплап көрәш	
+eroi_contra_raufacatori	tt	Геройлар явызларга каршы	
+roata_anotimpurilor	tt	Фасыллар тәгәрмәче	
+roboti_de_lupta	tt	Сугыш роботлары	
+statia_dintre_stele	tt	Йолдызлар арасындагы станция	
+scoala_de_vraji	tt	Сихерләр мәктәбе	
+varful_fumegand	tt	Төтенләүче түбә	
+cetatile_din_furtuna	tt	Давылдагы цитадельләр	
+dragoni_la_hotar	tt	Чиктә аждаһалар	
+ucenicii_cenusii	tt	Көл шәкертләре	
+eroi_de_targ	tt	Ярминкә геройлары	
+spartura_dintre_lumi	tt	Дөньялар арасындагы ярык	
+orasul_prafuit	tt	Тузанлы шәһәр	
+spargatori_retea	tt	Челтәр бозучылар	
+duelul_puterilor	tt	Көчләр дуэле	
+altarul_sutelor	tt	Йөзләр мәзбәхе	
+straji_ceruri	tt	Күкләр сакчылары	
+haita_furioasa	tt	Ярсыган төркем	
+caravane_nisip	tt	Ком караваннары	
+legiuni_frante	tt	Сынган легионнар	
+marginea_nevazuta	tt	Күренми торган кырый	
+imperii_de_stele	tt	Йолдыз империяләре	
+dosare_sub_sigiliu	tt	Мөһерләнгән эшләр	
+umbre_de_neon	tt	Неон күләгәләр	
+roiul_si_vanatorii	tt	Көтү һәм аучылар	
+corsari_si_amirali	tt	Корсарлар һәм адмираллар	
+soapte_din_abis	tt	Упкыннан пышылдаулар	
+clanuri_de_oaza	tt	Оазис кланнары	
+cautatorii_de_cripte	tt	Крипта эзләүчеләр	
+razboinica_de_bronz	tt	Бронза сугышчы кыз	
+muncile_semizeului	tt	Ярымилаһ хезмәтләре	
+ucenicii_luminii	tt	Яктылык шәкертләре	
+gardiene_de_cristal	tt	Кристалл сакчылар	
+masini_ceas_zero	tt	Нуль сәгать машиналары	
+creaturi_de_pixeli	tt	Пиксель җан ияләре	
+scoala_darurilor	tt	Бүләкләр мәктәбе	
+vanatoarea_de_noapte	tt	Төнге аучылык	
+cavalerii_stelelor	tt	Йолдыз рыцарьлары	
+flotele_in_duel	tt	Дуэльдә флотлар	
+cruciada_de_otel	tt	Корыч хач походы	
+orasel_caraghios	tt	Көлкеле кечкенә шәһәр	
+recif_zburdalnic	tt	Шук риф	
+turnirul_animalutelor	tt	Хайваннар турниры	
+comando_de_elita	tt	Элита командосы	
+fratii_de_carapace	tt	Кабык ага-энеләр	
+raid_in_tinuturi_vechi	tt	Борыңгы җирләргә яу	
+detectivii_spiritelor	tt	Рух детективлары	
+stapanii_elementelor	tt	Элементлар хуҗалары	
+cercurile_noptii	tt	Төн түгәрәкләре	
+pasi_de_evolutie	tt	Эволюция адымнары	
+scena_virtuala	tt	Виртуаль сәхнә	
+papusile_dorintei	tt	Теләк курчаклары	
+eroi_intre_lumi	tt	Дөньялар арасында геройлар	
+mituri_si_zei	tt	Мифлар һәм илаһлар	
+lupta_fuziunii	tt	Кушылу көрәше	

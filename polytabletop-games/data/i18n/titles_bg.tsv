@@ -1,0 +1,1202 @@
+# bg: titluri localizate pentru toate cele 1200 de jocuri (id<TAB>lang<TAB>titlu<TAB>reguli).
+# Regulile rămase goale revin automat la română (fallback din i18n.rs) până la traducere.
+chess	bg	Шах	
+draughts	bg	Дама (8×8)	
+reversi	bg	Реверси	
+connect4	bg	Четири в редица	
+gomoku	bg	Гомоку (15×15)	
+hex	bg	Хекс (11×11)	
+amazoane	bg	Амазонки (10×10)	
+linii	bg	Линии на действието (8×8)	
+nim	bg	Ним с купчини	
+morris	bg	Мелница (Девет мъже)	
+mancala	bg	Манкала (Калах)	
+go	bg	Го (9×9)	
+xiangqi	bg	Сянци (китайски шах)	
+shogi	bg	Шоги (японски шах)	
+dara	bg	Дара (Нигерия)	
+morabaraba	bg	Морабараба (Южна Африка)	
+sungka	bg	Сунгка (Филипини)	
+makruk	bg	Макрук (тайландски шах)	
+janggi	bg	Джанги (корейски шах)	
+popa	bg	Черният Петър (Popa prostul)	
+pescuit	bg	Риболов (Go Fish)	
+treizeci1	bg	Тридесет и едно (31)	
+casino	bg	Казино (вземане на карти)	
+zarpoker	bg	Покер със зарове	
+septica	bg	Септика	
+macao	bg	Макао	
+domino	bg	Домино (двойна шестица)	
+backgammon	bg	Табла (Backgammon)	
+ludo	bg	Не се ядосвай, брат (Лудо)	
+snakes	bg	Змии и стълби	
+barbut	bg	Барбут (опростен дуел)	
+66	bg	Шейсет и шест (Сантасе)	
+blackjack	bg	Блекджек (21)	
+rummy	bg	Ръми (Rummy, 13 карти)	
+poker	bg	Покер (Тексас холдем, един срещу един)	
+tcg	bg	Колекционерски карти (Пепелявата земя)	
+miniaturi	bg	Шестоъгълни миниатюри (Пепелявият проход)	
+mahjong	bg	Маджонг (Хонконг, 2 играчи)	
+hanafuda	bg	Ханафуда (Кой-Кой)	
+hwatu	bg	Хвату (Го-Стоп)	
+karuta	bg	Карута (рецитиране срещу ИИ, пословици)	
+doudizhu	bg	Доу дижу (2 играчи)	
+paigow	bg	Пай гоу (китайско домино)	
+teenpatti	bg	Тийн Пати (един срещу един)	
+ganjifa	bg	Ганджифа (игра на взятки)	
+yut	bg	Ют (Юннори)	
+sugoroku	bg	Сугороку (състезание по полета)	
+chaupar	bg	Чаупар (раковини, 2 играчи)	
+culori	bg	Цветове (подреждане на цветни карти)	
+mosii	bg	Имоти (търговия с недвижими имоти със зарове)	
+magistrale	bg	Магистрали (маршрути с карти на вагони)	
+conac	bg	Загадката в имението (дедукция)	
+insula	bg	Островът (колонизация с ресурси)	
+mozaic	bg	Мозайка (плочки с пътища, крепости, манастири)	
+litere	bg	Букви (думи на дъска)	
+faianta	bg	Фаянс (оригинален вариант)	
+bresla	bg	Еснаф (оригинален вариант)	
+cristale	bg	Кристали (оригинален вариант)	
+curieri	bg	Куриери (оригинален вариант)	
+fitil	bg	Фитил (оригинален вариант)	
+bufet	bg	Бюфет (оригинален вариант)	
+expeditii	bg	Експедиции	
+artificii	bg	Фойерверки (кооперативна, партньор ИИ)	
+orasel	bg	Градчето (оригинален вариант)	
+capcana	bg	Капанът (оригинален вариант)	
+congkak	bg	Конгкак (Малайзия)	
+pallanguzhi	bg	Паланггужи (Тамил Наду)	
+ayo	bg	Айо (Айоайо, йоруба)	
+battleship	bg	Морски бой (10×10)	
+mastermind	bg	Разбивач на код (със смяна на ролите)	
+memory	bg	Двойки (игра на памет)	
+bingo	bg	Бинго (75 топки)	
+loteria	bg	Лотария (картинки)	
+pachisi	bg	Пачиси (състезание с раковини)	
+carrom	bg	Карром (дискретен, без физика)	
+arhipelag	bg	Архипелаг в пламъци (завоевание със зарове)	
+roata	bg	Колелото на съдбата (житейски път)	
+zaruri5	bg	Пет зара (13 категории)	
+placute	bg	Плочки (комплекти и редици)	
+turnul	bg	Клатушкащата се кула (кула от блокчета)	
+cunoastere	bg	Купа на знанието (въпроси, 6 сегмента)	
+ceata	bg	Полето на мъглата (скрити фигури, 10×10)	
+umbra	bg	Сянката на града (гонитба с билети)	
+zidurile	bg	Движещите се стени (лабиринт с плъзгащи се плочки)	
+prajituri	bg	Пътят на сладките (състезание по цветове)	
+portret	bg	Загадъчният портрет (познай героя)	
+briscola	bg	Бришкола (Италия)	
+scopa	bg	Скопа (Италия)	
+durak	bg	Дурак (Русия)	
+belote	bg	Белот (Франция, 2 играчи)	
+skat	bg	Скат (2 играчи)	
+tarot	bg	Френско таро (78 карти, 2 играчи)	
+cribbage	bg	Крибидж	
+euchre	bg	Юкър (2 играчи)	
+inimi	bg	Сърца (избягване на точки, 2 играчи)	
+pica	bg	Пика (наддаване с пика за коз, 2 играчи)	
+prinde	bg	Хвани (точно наддаване, 2 играчи)	
+whist	bg	Уист (2 играчи)	
+tarneeb	bg	Тарниб (2 играчи)	
+baloot	bg	Бакут (2 играчи)	
+tablanet	bg	Табланет	
+truco	bg	Труко (Аржентина)	
+trix	bg	Трикс (2 играчи)	
+bridge	bg	Дупликат бридж (2 играчи)	
+canasta	bg	Канаста (2 играчи, една ръка)	
+nave	bg	Ескадрилите на Разлома (тайни маневри)	
+patrula	bg	Патрулът (схватка на малки отряди)	
+reactii	bg	Заповеди и реакции (схватка с реакции)	
+ordine	bg	Боен ред (пехота, зарове за заповеди)	
+gridiron	bg	Гридайрън (фентъзи спорт на ходове)	
+focare	bg	Огнища (кооперативна, болести на картата, партньор ИИ)	
+strajile	bg	Стражите на Зелената гора (кооперативна отбрана, карти на силата)	
+farul	bg	Призрачният фар (кооперативна дедукция с визуални улики)	
+cenusii	bg	Сивата нощ (кооперативно оцеляване на мрежа)	
+cripta	bg	Крипта на камбаните (тактическо приключение с карти за действие)	
+lupii	bg	Вълците от Хъртоп (скрити роли, масата = ботове)	
+santinela	bg	Стражите на фара (отборни мисии, скрити роли)	
+consiliul	bg	Съветът на търговците (избори и закони, скрити роли)	
+valea	bg	Сухата долина (уестърн дуел, скрити роли)	
+hruba	bg	Скитниците из подземието (чудовища и съкровища, масата = ботове)	
+apus	bg	Империи в залеза (завоевание с залязващи народи)	
+fulger	bg	Мълния (общият символ, симулиран таймер)	
+roade	bg	Есенна реколта (зеленчуци и размени, масата = ботове)	
+tcg_evo	bg	Колекционерски карти: еволюция и енергия (Създания на полето)	
+tcg_zone	bg	Колекционерски карти: чудовища в зони и капани (Предели на мъглата)	
+tcg_lant	bg	Колекционерски карти: пич, верига и екипировка (Стоманени вериги)	
+tcg_cerneala	bg	Колекционерски карти: мастило, мисии и предизвикателства (Разкази с мастило)	
+spionii	bg	Шпиони на думите (мрежа 5×5)	
+povestitor	bg	Разказвачът (карти със символи, 2 играчи)	
+gura	bg	Селските клюки (допълни изречението)	
+treicai	bg	Три пътя (кажи, имитирай, нарисувай)	
+oprite	bg	Забранени думи (опиши без забранени думи)	
+schita	bg	Скица (символичен рисунък)	
+dictionar	bg	Жив речник (обясни набързо)	
+impostor	bg	Измамникът в мрежата (4 места)	
+cuvantunic	bg	Една дума (улики, които се унищожават)	
+mosia	bg	Имението (роли, плантации и сгради)	
+gospodaria	bg	Домакинството (поставяне на работници и ферма)	
+cetatuia	bg	Малката цитадела (работници по път от сгради, замък)	
+taramuri	bg	Царства (преобразяване на терена и ритуални пътеки)	
+furnale	bg	Пещи (мрежа от връзки и индустрии)	
+reverdire	bg	Позеленяване (оригинален вариант)	
+salina	bg	Солницата (оригинален вариант)	
+catun	bg	Махалата (оригинален вариант)	
+solzi	bg	Люспи (оригинален вариант)	
+poieni	bg	Поляни (оригинален вариант)	
+epoci	bg	Епохи (оригинален вариант)	
+tinuturi	bg	Земи (оригинален вариант)	
+rezervatia	bg	Резерватът (оригинален вариант)	
+hotar	bg	Границата (оригинален вариант)	
+codru	bg	Непокорната гора (асиметрична война, оригинален вариант)	
+sideral	bg	Звездната корона (компактна 4X, оригинален вариант)	
+ceasornic	bg	Часовникът от Долината на мъглата (дедукция с разказвач, масата = роботи)	
+coroana	bg	Пътят към короната (приключение по пръстени, човек срещу роботи)	
+coridor	bg	Коридор (състезание на пешки със стени)	
+drum	bg	Каменен път (5×5, купчини)	
+tripierd	bg	Три-губи (шестоъгълна)	
+konane	bg	Конане (хавайска дама)	
+fanorona	bg	Фанорона (Мадагаскар)	
+tigri	bg	Тигри и кози (Непал)	
+surakarta	bg	Суракарта (Ява)	
+hasami	bg	Хасами шоги (Япония)	
+puncte	bg	Точки и кутийки (5×5)	
+strapungere	bg	Пробив (8×8)	
+izolare	bg	Изолация (7×7)	
+rotire	bg	Пет с въртене (6×6)	
+coloane	bg	Колони (дама в кули)	
+bile	bg	Топчета на шестоъгълници (5 на страна)	
+patru	bg	Четири атрибута (подарената фигура)	
+cupe	bg	Вложени чаши (4×4)	
+poliedre	bg	Многостени (дуо, 14×14)	
+impletitura	bg	Преплитане (равновесие върху килим с цветни кръгове)	
+cursa_probelor	bg	Пистата на изпитанията (семейна игра с мини-изпитания, 2–4 играчи)	
+itinerar	bg	Големият маршрут (туристическа настолна игра)	
+turnul_zorilor	bg	Кулата на счупените зори (кооперативно приключение, героично фентъзи)	
+arhiva_abisala	bg	Бездненият архив (кооперативно приключение, космически ужас на разследващи)	
+ruinele_cartografilor	bg	Руините на картографите (кооперативно приключение, експедиция в джунглата)	
+noapte_de_catifea	bg	Кадифена нощ (кооперативно приключение, градско фентъзи с вампири)	
+padurea_sticlei	bg	Гората на стъклените очи (кооперативно приключение, мрачно приказно фентъзи)	
+neon_si_rune	bg	Неон и руни (кооперативно приключение, градски кибер с магия)	
+targul_ciumat	bg	Чумният панаир (кооперативно приключение, мрачно фентъзи)	
+insula_celor_doua_luni	bg	Островът на двете луни (кооперативно приключение, класическо фентъзи)	
+hotii_din_ceata	bg	Крадците в мъглата (кооперативно приключение, обир в град с мъгла)	
+crucea_de_cenusa	bg	Кръстът от пепел (кооперативно приключение, мрачен апокалипсис)	
+strada_de_otel	bg	Стоманената улица (кооперативно приключение, киберпънк от квартала)	
+tinutul_furtunilor	bg	Земята на живите бури (кооперативно приключение, цветно фентъзи)	
+epava_din_inelul_sapte	bg	Останките от Пръстен седем (кооперативно приключение, космическа опера)	
+fiordul_gheatii_negre	bg	Фиордът на черния лед (кооперативно приключение, нордическо фентъзи)	
+mlastina_strigoilor	bg	Блатото на стригоите (кооперативно приключение, лов на чудовища)	
+satul_lanternelor	bg	Селото на угасените фенери (кооперативно приключение, селски ужас с духове)	
+oware	bg	Оваре (Гана)	
+bao	bg	Бао (Бао ла Кисуахили)	
+seega	bg	Сига	
+yote	bg	Йоте	
+hus	bg	Хус (Намибия)	
+tab	bg	Таб (Египет)	
+senet	bg	Сенет	
+whot	bg	Уот (нигерийски карти)	
+chkobba	bg	Чкобба (Тунис)	
+ronda	bg	Ронда (Мароко / Испания)	
+shologuti	bg	Шоло гути (Шестнайсет войници)	
+aadupuli	bg	Аду пули атам (Агнета и тигри)	
+mangala	bg	Мангала (турска манкала)	
+dama	bg	Дама (турска дама)	
+okey	bg	Окей (2 играчи)	
+riichi	bg	Риичи маджонг (2 играчи)	
+sicbo	bg	Сик бо	
+ashtachamma	bg	Аща чама	
+daifugo	bg	Дайфуго (Дайхинмин)	
+tienlen	bg	Тиен лен	
+bigtwo	bg	Биг ту (Пусой дос)	
+tongits	bg	Тонг-итс	
+pasur	bg	Пасур	
+hokm	bg	Хокм	
+pisti	bg	Пищи	
+courtpiece	bg	Корт пийс (Ранг, Мендикот)	
+callbreak	bg	Кол брейк	
+pinochle	bg	Пинокъл	
+gin_rummy	bg	Джин руми	
+crazy_eights	bg	Побъркани осмици (Crazy Eights)	
+pitch	bg	Пич (Сетбек)	
+bid_whist	bg	Бид уист (2 играчи)	
+all_fours	bg	Ол фоурс	
+conquian	bg	Конкиан	
+chicken_foot	bg	Пилешки крак (домино)	
+bunco	bg	Шест мишени (зарове)	
+farkle	bg	Десет хиляди точки (зарове)	
+liars_dice	bg	Заровете на лъжеца	
+crokinole	bg	Крокиноле	
+chinchon	bg	Чинчон (испански ръми)	
+burako	bg	Бурако (Buraco)	
+escoba	bg	Ескоба (Ескоба де 15)	
+cuarenta	bg	Куарента (Еквадор)	
+generala	bg	Хенерала (зарове)	
+parques	bg	Паркес (Колумбия)	
+fivehundred	bg	Файв хъндред (500, двама играчи)	
+pontoon	bg	Понтон	
+twoup	bg	Ту-ъп (Австралия)	
+ancora	bg	Котва и корона	
+mutorere	bg	Му торере (Нова Зеландия)	
+tictactoe	bg	Морски шах (Tic-tac-toe)	
+ur	bg	Кралската игра на Ур	
+crazyhouse	bg	Крейзихаус	
+omweso	bg	Омвесо	
+twixt	bg	ТвиксТ	
+halma	bg	Халма	
+mahjong_hk	bg	Хонконгски маджонг (минимум 3 фан)	
+fia	bg	Фия с Кнуф	
+tiengow	bg	Тиен гоу (Небе и девет)	
+aceydeucey	bg	Ейси-дюси	
+barbilliards	bg	Бар билярд	
+tabula	bg	Табула	
+petitschevaux	bg	Малките кончета (Petits chevaux)	
+coganh	bg	Ко гань (Cờ gánh)	
+petteia	bg	Петея	
+morra	bg	Мора	
+sanma	bg	Санма (риичи за трима, адаптация за двама)	
+flipcup	bg	Флип къп	
+madgab	bg	Мед габ	
+pubquiz	bg	Пъб куиз	
+oldmaid	bg	Стара мома (Old Maid)	
+mus	bg	Мус	
+bezique	bg	Безик	
+twentynine	bg	Двайсет и девет (29)	
+tute	bg	Туте	
+sotron	bg	Класики (Hopscotch)	
+duckduckgoose	bg	Патица, патица, гъска	
+statuile	bg	Статуите	
+conkers	bg	Конкърс	
+craps	bg	Крапс	
+mexico	bg	Мексико (Мекшен)	
+schocken	bg	Шокен	
+passedix	bg	Пас-дис	
+dicebaseball	bg	Бейзбол със зарове	
+dropdead	bg	Дроп дед	
+dame10	bg	Международна дама (10×10)	
+toguz	bg	Тогуз кумалак (Казахстан)	
+sittuyin	bg	Ситуйин (бирмански шах)	
+gebeta	bg	Гебета (Етиопия)	
+sprouts	bg	Спраутс (Конуей–Патерсън)	
+pegsol	bg	Пег солитер (дуел)	
+shuffleboard	bg	Настолен шафълборд	
+yatzy	bg	Яци (Скандинавия)	
+ceelo	bg	Сий-ло (улични зарове)	
+oversevens	bg	Над и под седем	
+skunk	bg	Скънк	
+hazard	bg	Хазарт (прародител на крапса)	
+howzat	bg	Крикет със зарове (Howzat!)	
+dreidel	bg	Дрейдел	
+parimpar	bg	Чет или нечет	
+mehen	bg	Мехен (древен Египет)	
+cinci_pietricele	bg	Пет камъчета (Jacks)	
+jocuri_ata	bg	Игри с връв (котешка люлка)	
+skittles	bg	Настолен боулинг (Table Skittles)	
+doppelkopf	bg	Допелкопф (2 играчи)	
+tarock	bg	Тарок (2 играчи)	
+sevens	bg	Седмици (Фан тан)	
+skitgubbe	bg	Ситгуббе	
+ombre	bg	Омбр (Л'Омбр)	
+domino9	bg	Кубинско домино (двойна деветка)	
+narde	bg	Къси нарди	
+dog	bg	Дог (състезание с карти)	
+toc	bg	Ток (състезание с карти)	
+trictrac	bg	Трик-трак (опростен)	
+tangram	bg	Танграм (дуел на мрежа)	
+zipzapzop	bg	Зип Зап Зоп	
+wouldyourather	bg	Какво предпочиташ	
+chinesewhispers	bg	Развален телефон	
+namethattune	bg	Познай мелодията	
+babaoarba	bg	Сляпа баба	
+capturetheflag	bg	Вземи знамето	
+shut_box	bg	Затвори кутията	
+chuck	bg	Чък-а-лък	
+bar_dice	bg	Бар зарове	
+cosmic	bg	Космически зарове (по Cosmic Wimpout)	
+tombola	bg	Томбола (Италия)	
+pachinko	bg	Пачинко (Япония)	
+fan_tan	bg	Фан-тан (Китай)	
+hanoi	bg	Ханойската кула	
+pingpong	bg	Тенис на маса (пинг-понг)	
+hounds	bg	Кучета и чакали (58 дупки)	
+ataxx	bg	Атакс (7×7)	
+shatranj	bg	Шатрандж (Персия)	
+shashki	bg	Руска дама (Шашки)	
+o_an_quan	bg	О ан куан (Виетнам)	
+hypergammon	bg	Хипергамон	
+jacquet	bg	Жаке (Франция)	
+moultezim	bg	Мултезим (Гърция / Турция)	
+chu_shogi	bg	Чу шоги (12×12)	
+chowka_bara	bg	Човка бара	
+uckers	bg	Укърс	
+mau_mau	bg	Мау-мау	
+muggins	bg	Магинс (All Fives)	
+schafkopf	bg	Шафкопф (2 играчи)	
+preferans	bg	Преферанс (2 играчи)	
+ulti	bg	Улти (2 играчи)	
+brag	bg	Бряг с три карти	
+crossword	bg	Кръстословица	
+perquackey	bg	Перкуоки	
+ligretto	bg	Лигрето	
+truth_dare	bg	Истина или предизвикателство	
+sticla	bg	Завърти бутилката	
+sardines	bg	Сардини	
+scaune_muzicale	bg	Музикални столове	
+mikado	bg	Микадо (Pick-up Sticks)	
+kick_can	bg	Ритни кутията	
+mingea	bg	Народна топка	
+kalah	bg	Калах	
+foxgeese	bg	Лисицата и гъските	
+alquerque	bg	Алкерк	
+jungle	bg	Джунгла (Доу шоу чи)	
+chaturanga	bg	Чатуранга (Индия)	
+camelot	bg	Камелот	
+fotbalmasa	bg	Настолен футбол на ходове	
+tiddlywinks	bg	Тидливинкс (на ходове)	
+joc15	bg	Играта 15 (състезание)	
+sudoku	bg	Дуел по судоку	
+biliard	bg	Френски билярд (карамбол)	
+tavli	bg	Тавли (Портес, Плакото, Феврга)	
+gulbara	bg	Гул бара (Персийски залив)	
+chinchirorin	bg	Чинчирорин (зарове в купа)	
+shipcrew	bg	Корабът, капитанът и екипажът	
+beetle	bg	Бийтъл	
+kismet	bg	Кисмет (цветни зарове)	
+deadmansdice	bg	Заровете на мъртвеца	
+snap	bg	Снап	
+simon	bg	Саймън казва	
+settemezzo	bg	Сете е меца (седем и половина)	
+baccarat	bg	Баккара (Пунто банко)	
+hangman	bg	Бесеница	
+douazeci	bg	Двайсет въпроса	
+ispy	bg	Аз виждам (I Spy)	
+comori	bg	Лов на съкровище	
+mima	bg	Шарада (Charades)	
+crima	bg	Убиец с намигване (Wink Murder)	
+sheepshead	bg	Шийпсхед	
+tysiac	bg	Тисяч (Хиляда)	
+mariash	bg	Мариаш (чешки)	
+texas42	bg	Тексас 42	
+pit	bg	Пит	
+mahjong_am	bg	Американски маджонг	
+damas	bg	Бразилска дама (Дамас)	
+renju	bg	Ренджу	
+tablut	bg	Табло (Tablut)	
+lasca	bg	Ласка	
+ruleta	bg	Рулетка	
+marbles	bg	Топчета (чет или нечет)	
+mahjong_tw	bg	Тайвански маджонг	
+matador	bg	Матадор (домино)	
+bagatelle	bg	Багатела	
+salta	bg	Салта	
+chaturaji	bg	Чатураджи	
+sjoelen	bg	Сйулен	
+nonogram	bg	Дуел по нонограма (Picross)	
+snooker	bg	Снукър	
+scattergories	bg	Скатъргориз	
+nhie	bg	Никога не съм (Never Have I Ever)	
+spoons	bg	Лъжици (Spoons)	
+parcel	bg	Пакетът, който пътува (Pass the Parcel)	
+klondike	bg	Дуел по пасианс (Клондайк)	
+jass	bg	Яс (Шибер)	
+manille	bg	Манил	
+klaverjas	bg	Клаверясс	
+sueca	bg	Суека	
+coarda	bg	Скачане на въже	
+capra	bg	Магаренце (Leapfrog)	
+kim	bg	Играта на Ким	
+slapjack	bg	Слапджак	
+chohan	bg	Чо-хан	
+balut	bg	Балут	
+tali	bg	Кокалчета (Тали)	
+crag	bg	Краг	
+bobing	bg	Бо бин (Пуа Тионг Чиу)	
+rps	bg	Камък, ножица, хартия	
+latrunculi	bg	Латрункули	
+hnefatafl	bg	Хнефатафл	
+brandubh	bg	Брандуб	
+pente	bg	Пенте	
+havannah	bg	Хавана	
+chinese_checkers	bg	Китайска дама (Стернхалма)	
+goose	bg	Играта на гъската	
+keno	bg	Кено	
+sichuan_mahjong	bg	Съчуански маджонг	
+long_nard	bg	Дълги нарди (Нарде)	
+shove_ha_penny	bg	Шов ха'пени	
+rithmomachia	bg	Ритмомахия	
+pong_hau_kiki	bg	Понг хау к'и	
+patolli	bg	Патоли	
+duodecim_scripta	bg	Дуодецим скрипта	
+jigsaw	bg	Пъзел	
+guobiao	bg	Китайски официален маджонг (Гобяо)	
+boggle	bg	Бокъл	
+kings	bg	Крале (Ring of Fire)	
+celebrity	bg	Знаменитости (Fishbowl)	
+pin_the_tail	bg	Закачи опашката на магарето	
+war	bg	Война	
+tressette	bg	Трессете	
+piquet	bg	Пикет	
+batak	bg	Батак	
+yaniv	bg	Янив	
+ascunselea	bg	Криеница	
+de_a_prinselea	bg	Гоненица (Tag)	
+elasticul	bg	Китайско въже	
+oina	bg	Оина	
+loto_imagini	bg	Лото с картинки	
+bau_cua	bg	Бау куа ка коп (Bầu cua cá cọp)	
+yacht	bg	Яхта	
+chicago	bg	Чикаго (зарове)	
+zara	bg	Зара (игра)	
+daldos	bg	Далдьос	
+ambuteiaj	bg	Задръстване (дуел на плъзгащи се коли на дъска 6x6)	
+banchiza	bg	Ледената плоча (пингвини събират риба на шестоъгълен лед)	
+balans	bg	Равновесие на камъни (тежести върху греда)	
+pietre_puzzle	bg	Мозаечни парчета (пъзел с фигури за двама)	
+firul	bg	Нишка светлина (плочки с пътища на дъска 6x6)	
+genial	bg	Умна мозайка (шестоъгълно домино с шест цвята)	
+pelerin	bg	Поклонишкият път (пътуване със спирки по пътека)	
+morcovi	bg	Състезание с моркови (състезание с ресурс енергия)	
+rapide	bg	Бързеите (кану, състезаващи се към водопада)	
+vapor	bg	Речният параход (състезание със скорост и въглища)	
+lumina	bg	Светлина в гората (дървета хвърлят сенки на шестоъгълна дъска)	
+zgarie_nori	bg	Високият квартал (мнозинства от небостъргачи)	
+turnuri_piatra	bg	Каменните кули (рицари се изкачват по растящи замъци)	
+templele	bg	Храмовете в джунглата (изследване и храмове на мрежа 5x5)	
+caravana	bg	Керван с подправки (търговия със стоки между двама търговци)	
+poteca	bg	Каменната пътека (пет цветни възходящи пътеки)	
+evadare	bg	Бягство от подземието (пирати бягат през тунел)	
+cetate_intrigi	bg	Интриги в цитаделата (избор на роли и строеж на квартали)	
+menajerie	bg	Менажерията (каруци с животни и заграждения)	
+tinut_zane	bg	Земята на феите (пътуване с карти за транспорт)	
+postalioni	bg	Пощенските кочии (изграждане на маршрути за доставка)	
+cazanul	bg	Омагьосаният казан (рискувай-или-спри с торбички съставки)	
+santier	bg	Пирамидните работилници (камъни на кораби към пет строежа)	
+marele_bazar	bg	Големият пазар (търговци на мрежа от места)	
+curierii_vraji	bg	Куриерите на вещиците (карти на роли смели или страхливи)	
+vamesul	bg	Митничарят на портата (блъф с търговската чанта)	
+agenti	bg	Мълчаливите агенти (агенти по улица с тайни стойности)	
+tablou	bg	Скритата скица (улики от картина)	
+detectiv	bg	Градът на детективите (проследяване на заподозрени на картата)	
+tinuturi_negociate	bg	Договорени земи (моята цена, твоят избор)	
+peisaj	bg	Тих пейзаж (шестоъгълни плочки с краища на терен)	
+cariera	bg	Мечтаната кариера (формула за успех и зарът)	
+salariu	bg	Заплатата (бюджетно състезание за три месеца)	
+plapuma	bg	Юрганът (парченца, време и копчета)	
+pisici	bg	Котките в лодката (полиомина на котки, опаковани в лодка)	
+triunghiuri	bg	Номерирани триъгълници (триъгълно домино)	
+banane	bg	Словесни банани (състезание с думи от собствените букви)	
+turnuri_litere	bg	Кули от букви (кръстословици с натрупани букви)	
+lanturi	bg	Вериги от хотели (сливания и акции на малка дъска)	
+bambuzeria	bg	Бамбуковата градина (градинар, панда и цели с бамбук)	
+colturi	bg	Ъгли (дуел с полиомина, 10×10)	
+sah960	bg	Шах с разбъркано начало (без рокада)	
+impingere	bg	Квадратно бутане (7×7)	
+roiul	bg	Ройът (плочки с насекоми)	
+terase	bg	Тераси (строеж 5×5)	
+cartimut	bg	Ходове с карти (5×5)	
+sferturi	bg	Квадранти (въртене 6×6)	
+inele	bg	Пръстени и маркери (хекс)	
+sase	bg	Шест в редица (13×13)	
+morpiuri9	bg	Морски шах с девет дъски (9×9)	
+drumul_stivelor	bg	Пътят на купчините (5×5)	
+margine	bg	От ръба (хекс с 37 клетки)	
+izvoare	bg	Извори (свързани купчини 7×7)	
+trei_tipuri	bg	Три вида (купчини 6×6)	
+bilinele	bg	Топчета и пръстени (хекс с 37 пръстена)	
+animale	bg	Животните (мини-шах 3×4)	
+iepuri	bg	Зайците и слонът (8×8)	
+asalt	bg	Щурм (пешки 7×7)	
+dar4	bg	Подарената фигура (4×4)	
+piramida	bg	Пирамида (топки на 4 нива)	
+cuburi	bg	Плъзгащи се кубове (5×5)	
+culori_pas	bg	Верига от цветове (кули 8×8)	
+hochei_masa	bg	Настолен хокей (на ходове)	
+trenuri	bg	Влакове от домино (2 играчи)	
+marmure	bg	Топчета (състезание с пряк път)	
+blocaje	bg	Блокиращите (състезание с блокове)	
+zbor	bg	Полет (състезание със скокове)	
+perechi_duel	bg	Двойки в пирамида (дуел)	
+discuri	bg	Дискове (футбол на ходове)	
+armonia	bg	Хармония от цветя (7×7)	
+cai_de_curse	bg	Конно надбягване (писта от 40 полета)	
+cub2	bg	Куб 2×2: дуел	
+flipper_duel	bg	Флипер (дуел по точки)	
+scuze	bg	Прошка (състезание с карти)	
+forme6	bg	Форми и цветове (плочки)	
+palate	bg	Дворците (град от монети)	
+sir5	bg	Редица от пет (карти и жетони)	
+kilometri	bg	Километри (състезание с карти)	
+camile	bg	Камилско надбягване (залагане)	
+tren_jaf	bg	Обир на влак (програми)	
+vorbe_scurte	bg	Описание с три думи	
+semne_icoane	bg	Езикът на иконите	
+grunturi	bg	Избрани мърморения	
+gesturi_mute	bg	Тиха пантомима	
+trei_runde	bg	Същите карти, три рунда	
+schite_rapide	bg	Припрени скици	
+crima_din_port	bg	Разследване на престъпление в пристанището	
+primarul_si_lupul	bg	Кметът и вълкът	
+intrusul_tacut	bg	Тихият натрапник	
+bentita	bg	Загадка с лента на челото	
+povesti_negre	bg	Мрачни случаи	
+indicii_cascada	bg	Каскада от улики	
+zece_usi	bg	Десет врати	
+valul_ideilor	bg	Вълна от идеи	
+categoria_indrazneata	bg	Смела категория	
+totem_grabit	bg	Прибързаният тотем	
+palmuta_pe_cuvant	bg	Плясък върху думата	
+duel_categorii	bg	Дуел на категории	
+duelul_argumentelor	bg	Дуел на аргументи	
+legenda_potrivita	bg	Подходящият надпис	
+banda_nebuna	bg	Лудият комикс	
+favoritul_judecatorului	bg	Любимецът на съдията	
+ganduri_impartasite	bg	Споделени мисли	
+obiect_fulger	bg	Мълниеносен предмет	
+fitilul_cuvintelor	bg	Фитилът на думата	
+pariu_pe_cifre	bg	Залог върху числа	
+provocari_trasnite	bg	Налудничави предизвикателства	
+provocarea_mintii	bg	Предизвикателство за ума	
+zaruri_povestit	bg	Зарове за разказване	
+definitii_false	bg	Фалшиви определения	
+ciocnirea_literelor	bg	Сблъсък на букви	
+nuanta_ghicita	bg	Подходящият нюанс	
+camere_fitil	bg	Две стаи, един фитил	
+aruncari_cupe	bg	Хвърляне на чаша	
+duel_gloante	bg	Дуел със скрити куршуми	
+vama_bacsis	bg	Митница с подкупи	
+gandaci_blufati	bg	Блъфирани буболечки	
+bal_masti	bg	Балът на разменените маски	
+reguli_schimbatoare	bg	Правила, които се менят	
+palat_intrigi	bg	Дворцови интриги	
+plapuma_cal	bg	Юрган от парчета (пъзел с поставяне на плочки)	
+poteci_munte	bg	Планинските пътеки (пъзел с поставяне на плочки)	
+poiana_ursului	bg	Мечата поляна (пъзел с поставяне на плочки)	
+strada_case	bg	Улицата на новите къщи (пъзел с поставяне на плочки)	
+exploratori	bg	Изследователите на храмове (пъзел с поставяне на плочки)	
+orasul_comun	bg	Споделеният град (пъзел с поставяне на плочки)	
+atlas_pierdut	bg	Изгубеният атлас (пъзел с поставяне на плочки)	
+parc_dino	bg	Парк на динозаврите (пъзел с поставяне на плочки)	
+asezari_noi	bg	Новите селища (пъзел с поставяне на плочки)	
+curtea_reginei	bg	Дворът на кралицата (пъзел с поставяне на плочки)	
+sat_mic	bg	Малкото село (пъзел с поставяне на плочки)	
+turnul_cifrelor	bg	Кула от числа (пъзел с поставяне на плочки)	
+pavilion_vesel	bg	Веселият павилион (пъзел с поставяне на плочки)	
+oras_straturi	bg	Градът на пластове (пъзел с поставяне на плочки)	
+padurea_spiridusilor	bg	Гората на духовете (пъзел с поставяне на плочки)	
+pictura_manastire	bg	Фреската на манастира (пъзел с поставяне на плочки)	
+vanatorii_campie	bg	Ловците на равнината (пъзел с поставяне на плочки)	
+gradina_corali	bg	Коралова градина (пъзел с поставяне на плочки)	
+duel_giuvaeruri	bg	Дуел на скъпоценности (двигател на ресурси)	
+atelier_mecanisme	bg	Работилницата за джунджурии (двигател на ресурси)	
+caravana_aromelor	bg	Керванът на ароматите (двигател на ресурси)	
+golemii_atelier	bg	Големите на работилницата (двигател на ресурси)	
+lampioane_lac	bg	Фенери над езерото (двигател на ресурси)	
+rivalii_colonizarii	bg	Съперници на селището (двигател на ресурси)	
+ferma_animalelor	bg	Фермата с животни (двигател на ресурси)	
+linii_urbane	bg	Градски линии (железопътни маршрути)	
+cai_continentale	bg	Континентални железници (железопътни маршрути)	
+peloton	bg	Пелотонът (състезание с карти)	
+cursa_motoare	bg	Надпревара на двигатели (състезание с карти)	
+fronturi_mari	bg	Големите фронтове (война на карта)	
+tratat_fragil	bg	Крехкият договор (война на карта)	
+darurile_serii	bg	Дарове на вечерта (дуел със скрити карти)	
+insule_punti	bg	Островите на мостовете (мостове между острови)	
+pasari_sarma	bg	Птици на жицата (събиране на цветове)	
+carti_cascada	bg	Каскада от карти (състезание с карти)	
+debarcader	bg	Късметлийското пристанище (пристанище рискувай-или-спри)	
+reteaua_luminii	bg	Светлинната мрежа (икономика на електромрежа)	
+poteca_turmelor	bg	Пътеката на стадото (път на добитък)	
+planete_verzi	bg	Зелените планети (тераформинг)	
+targul_marii	bg	Морският панаир (морска търговия)	
+insule_zeii	bg	Островите на боговете (завоевание на архипелаг)	
+lant_dominatie	bg	Веригата на господство (видове върху пръстен от земи)	
+elefanti_alpi	bg	Слонове над Алпите (асиметричен поход към столицата)	
+reteaua_umbrelor	bg	Мрежа от сенки (контрол на възли с център и лъчи)	
+pacea_caravane	bg	Мирът на кервана (лоялности, купени със злато)	
+epoca_coloniilor	bg	Епоха на колониите (изследване и заселване на острови)	
+imperii_lupta	bg	Сблъсък на империи (полкове на карта 4x4)	
+senior_cetati	bg	Господарят на крепостите (рицари и твърдини)	
+castel_rasarit	bg	Източният замък (щурм на столицата)	
+campia_cetei	bg	Равнината на мъглата (два лагера, един замък)	
+marea_disputa	bg	Големият спор (последователи и ключови точки)	
+cetati_ascensiune	bg	Градове във възход (колонии на мрежа)	
+carari_civilizatie	bg	Пътеки на прогреса (племена по островите)	
+calatoria_oracolului	bg	Пътуването на оракула (дарове, пътища и покръствания)	
+forum_imperial	bg	Императорският форум (рондел от действия)	
+manastirea_harnica	bg	Заетият манастир (вериги на производство)	
+cartierele_catedralei	bg	Катедралните квартали (поддръжка и влияние)	
+tesatura_epocilor	bg	Тъкан на епохите (прогрес през пет ери)	
+cronica_natiunilor	bg	Хроника на народите (карти на прогреса и храна)	
+esente_arcane	bg	Тайнствени есенции (артефакти и трансмутации)	
+orasul_fabricilor	bg	Фабричният град (индустрия и стоки)	
+companii_coasta	bg	Крайбрежни компании (търговски рондел)	
+schimb_stelar	bg	Звездната борса (търговия между цивилизации)	
+magnificul_mecena	bg	Великолепният покровител (карти на покровителство)	
+paradox_temporal	bg	Парадоксът на времето (рондел с поддръжка)	
+portul_reconstruit	bg	Възстановеното пристанище (сгради и кораби)	
+soarele_licitat	bg	Слънце на търг (търгове за пакети)	
+mecenatul_mesterilor	bg	Покровителство на майсторите (търгове за разнообразие)	
+palatul_majoritati	bg	Дворецът на мнозинствата (търгове за региони)	
+castelul_capricios	bg	Капризният замък (строителят определя цените)	
+duelul_cartilor	bg	Картов дуел (растящо тесте)	
+pestera_monstrilor	bg	Пещерата на чудовищата (село, светлина и тъмнина)	
+cvartet_istet	bg	Умният квартет (четири вида предизвикателства)	
+potrivirea_cuvintelor	bg	Двойка думи (съдия със скрити вкусове)	
+telefon_desenat	bg	Телефон със скици (частични скици и примамки)	
+trei_runde5	bg	Думи в три рунда (същите карти, по-бедни улики)	
+cadranul_ascuns	bg	Скритата скала (една скала, различни възприятия)	
+cod_indicii	bg	Код на уликите (тайни съобщения и прихващане)	
+noaptea_lupilor	bg	Нощта на вълците (скрити роли в една нощ)	
+misterul_locatiei	bg	Загадка на мястото (кой не знае къде сме?)	
+negustori_port	bg	Пристанищните търговци	
+podgoria	bg	Лозарското имение	
+roata_zilelor	bg	Колелото на дните	
+vanatorii_mamut	bg	Ловците на мамути	
+pestera_livezilor	bg	Пещерата на овощната градина	
+ospatul_fiordului	bg	Пирът във фиорда	
+corabii_nord	bg	Дългите кораби на север	
+mesterii_catedralei	bg	Строителите на катедралата	
+cavalerii_hotarului	bg	Граничните рицари	
+drumul_matasii	bg	Коприненият керван	
+orasul_piramidelor	bg	Градът на пирамидите	
+cupolele_abisului	bg	Куполите на бездната	
+barajele	bg	Съперниците на язовира	
+expeditia_ruinelor	bg	Експедиция към руините	
+cetatea_mirodeniilor	bg	Крепостта на подправките	
+colonii_stelare	bg	Звездни колонии	
+treptele_civilizatiei	bg	Стъпките на цивилизацията	
+asezarile_imperiului	bg	Селищата на империята	
+portul_vechi	bg	Старото пристанище	
+targul_mestesugarilor	bg	Панаирът на занаятчиите	
+castele_pe_rau	bg	Замъци над реката	
+tara_dintre_fluvii	bg	Земята между реките	
+tara_faraonilor	bg	Земята на фараоните	
+imperii_stelare	bg	Звездни империи	
+marsul_umbrelor	bg	Маршът на сенките	
+linia_frontului	bg	Фронтовата линия	
+cronicile_popoarelor	bg	Хроники на народите	
+cortina_influentei	bg	Завесата на влиянието	
+marile_puteri	bg	Великите сили	
+calea_ferata_preriei	bg	Прерийната железница	
+fabrici_si_canale	bg	Мелници и канали	
+liga_orasului	bg	Съюзът на градовете	
+navigatorii	bg	Океански пилоти	
+cap_de_pod	bg	Схватка на плацдарма	
+legiuni_si_falange	bg	Легиони и фаланги	
+flotele_cosmice	bg	Космически флоти	
+drumul_comorii	bg	Пътеката на съкровището	
+hoinarii_pesterii	bg	Скитниците на пещерите	
+lantul_bufetelor	bg	Веригата на закусвални	
+frontiera_stelara	bg	Звездната граница	
+epoci_sub_lupa	bg	Епохи под лупа (трек: руини)	
+faclia_din_hornuri	bg	Факлата в комините (трек: пещера)	
+cununa_veacurilor	bg	Короната на епохите (дуел: град)	
+genezele_prafului	bg	Зараждането на праха (трек: пустиня)	
+luna_in_cioburi	bg	Счупената луна (дуел: нощ)	
+tinutul_zimtat	bg	Назъбената земя (дуел: планина)	
+cenusa_neuronilor	bg	Пепелта на невроните (трек: пепел)	
+turneul_celor_trei	bg	Турнирът на тримата (дуел: град)	
+zmeul_de_cremene	bg	Кремъченият дракон (дуел: пещера)	
+umbre_pe_lande	bg	Сенки над торфищата (трек: мъгла)	
+somnorosii_din_vale	bg	Спящите от долината (дуел: нощ)	
+prinsi_intre_ceruri	bg	Хванати между небесата (трек: храм)	
+sabatul_de_pe_deal	bg	Шабашът на хълма (дуел: гора)	
+vizuina_cu_comori	bg	Леговището на съкровищата (трек: пещера)	
+cimitirul_de_papusi	bg	Гробището на куклите (дуел: гробници)	
+umbre_cu_lame	bg	Сенки с остриета (дуел: нощ)	
+calatorii_cu_ceai	bg	Пътници с чай (трек: равнина)	
+pustiul_mutantilor	bg	Пустошта на мутантите (трек: пустиня)	
+ucenicii_de_otel	bg	Чираци на стоманата (дуел: желязо)	
+turnul_razvratitilor	bg	Кулата на бунтовниците (трек: кула)	
+coborarea_fara_lumina	bg	Спускане без светлина (трек: мина)	
+stele_fara_catastif	bg	Звезди без счетоводна книга (трек: звезди)	
+zarul_taios	bg	Острият зар (дуел: желязо)	
+sania_cu_clopote	bg	Шейната със звънчета (трек: лед)	
+urme_in_ceata_adanca	bg	Следи в гъстата мъгла (трек: мъгла)	
+corbul_de_furtuna	bg	Гарванът на бурята (дуел: вятър)	
+pastorii_viei	bg	Пастирите на лозата (дуел: село)	
+seniorul_hatisurilor	bg	Господарят на гъстаците (трек: гора)	
+otel_si_soapte	bg	Стомана и шепоти (дуел: кула)	
+bocetul_vapaii	bg	Плачът на пламъка (дуел: пепел)	
+mana_stanga_cu_pumnal	bg	Лявата ръка с кама (дуел: град)	
+movila_de_piatra	bg	Хълмът с каменните купчини (трек: планина)	
+hornul_cu_masinarii	bg	Комина на машините (трек: град)	
+povesti_din_han	bg	Разкази от хана (дуел: село)	
+agentia_tacuta	bg	Тихата агенция (трек: нощ)	
+epoca_cenusie	bg	Сивата епоха (дуел: руини)	
+orizont_de_astrolabe	bg	Хоризонт от астролабии (трек: звезди)	
+faptura_din_fag	bg	Създанието на бука (трек: гора)	
+regimente_pe_cimpie	bg	Полкове на равнината (битка: равнина)	
+tancuri_in_lan	bg	Танкове в царевицата (битка: село)	
+veacul_regimentelor	bg	Епохата на полковете (битка: мост)	
+trupe_sub_trei_sori	bg	Войски под три слънца (битка: звезди)	
+bande_in_hrube	bg	Банди в мазето (битка: град)	
+zidul_de_scuturi	bg	Стената от щитове (битка: равнина)	
+straja_pe_culme	bg	Стражата на хребета (битка: планина)	
+fratii_dezbinati	bg	Разделените братя (битка: крепост)	
+insula_scufundata	bg	Потъващият остров	
+furtuna_de_nisip	bg	Пясъчната буря	
+focare_si_leacuri	bg	Огнища и лекарства	
+ceasul_apocalipsei	bg	Часовникът на гибелта	
+soarecii_din_castel	bg	Мишките от крепостта	
+monstrii_din_sat	bg	Селските чудовища	
+labirint_fara_cuvinte	bg	Лабиринтът без думи	
+naufragiati_pe_insula	bg	Корабокрушенци на острова	
+focul_in_bloc	bg	Пожар в блока	
+asediul_turnului	bg	Обсада на кулата	
+jaf_in_zgarie_nori	bg	Обир на небостъргач	
+aparatorii_orasului	bg	Защитниците на града	
+vrajitorii_din_ruine	bg	Магьосниците на руините	
+gardienii_multiversului	bg	Пазителите на мултивселената	
+drumul_prin_mlastini	bg	Пътят през блатото	
+anchetatori_in_ceata	bg	Разследващите в мъглата	
+lamele_in_pivnita	bg	Остриета в мазето	
+ger_peste_avanpost	bg	Скреж над аванпоста	
+conacul_cu_ghicitori	bg	Имението на загадките	
+camera_cu_cifru	bg	Стаята на шифъра	
+evadare_cu_cartele	bg	Бягство с карти	
+dosarul_cu_trei_fire	bg	Случаят с трите нишки	
+scene_din_patru_anotimpuri	bg	Сцени от четирите сезона	
+sincron_numerelor	bg	Числа в синхрон	
+cabina_dubla	bg	Двойният пилотски кокпит	
+expeditia_levatelor	bg	Експедицията на хитростите	
+tema_in_doi	bg	Тема за двама	
+transee_tacute	bg	Тихите окопи	
+sala_de_comanda_stelara	bg	Командната стая на звездите	
+lupii_din_ceata	bg	Вълците на мъглата	
+vampirii_din_ceata	bg	Вампирите на мъглата	
+axa_inventiilor	bg	Хронологията на изобретенията	
+modelaj_in_tacere	bg	Мълчаливо ваяне	
+pictorul_pretins	bg	Преструващият се художник	
+placinta_in_obraz	bg	Торта в лицето	
+minciuna_savoroasa	bg	Вкусната лъжа	
+sala_cu_mini_jocuri	bg	Залата на мини-игрите	
+cina_cu_suspecti	bg	Вечеря със заподозрени	
+rebus_in_cadre	bg	Ребус в кадри	
+ritualul_adancului	bg	Ритуалът на дълбините	
+sigiliul_batran	bg	Печатът на древния	
+ceata_tenebrelor	bg	Мрачната бойна дружина	
+galeria_prabusita	bg	Срутената галерия	
+ceasul_templului	bg	Часовникът на храма	
+scrisori_amestecate	bg	Разбъркани букви	
+urcus_coboras	bg	Изкачвай и слизай	
+paleta_evadarii	bg	Палитрата на бягството	
+ancheta_nocturna	bg	Нощно разследване	
+tunelul_blocat	bg	Блокираният тунел	
+cripta_eroilor	bg	Криптата на героите	
+pachetul_aventurierilor	bg	Тестето на авантюристите	
+orasul_asediat	bg	Обсаденият град	
+fisuri_temporale	bg	Пукнатини във времето	
+camera_cu_ghicitori	bg	Стаята на загадките	
+zborul_bufnitelor	bg	Полетът на совите	
+ogrul_pe_urme	bg	Огърът на пътеката	
+cetele_pustiei	bg	Банди на пустошта	
+tinutul_ceturilor	bg	Земята на мъглите	
+garnizoana_cuibului	bg	Гарнизонът на гнездото	
+calatoria_cetei	bg	Пътешествието на дружината	
+vanatorii_de_umbre	bg	Ловци на сенки	
+focar_zero	bg	Нулево огнище	
+calea_cavalerului	bg	Пътят на рицаря	
+hotarul_cazut	bg	Паднала граница	
+padurea_juramintelor	bg	Гората на клетвите	
+atu_si_perechi	bg	Козове и двойки	
+randurile_cu_boi	bg	Редици от волове	
+mana_sigura	bg	Твърдата ръка	
+hipopotamii_lacomi	bg	Лакомите хипопотами	
+pioni_prinsi	bg	Заловени колчета	
+cursa_cascavalului	bg	Състезание за сиренето	
+bilele_in_tub	bg	Топчета в тръбата	
+livada_cu_cirese	bg	Черешовата градина	
+gheata_subtire	bg	Тънкият лед	
+avionul_hapsan	bg	Лакомият самолет	
+livada_si_corbul	bg	Градината и гарванът	
+gainile_pe_cerc	bg	Кокошки в кръг	
+clopotelul_fructelor	bg	Плодовата камбана	
+trezirea_reginelor	bg	Събуждането на кралиците	
+gheata_alunecoasa	bg	Коте върху леда	
+turnul_rinocerului	bg	Небостъргач от картон	
+turnul_fermei	bg	Кулата на животните	
+oua_din_cuib	bg	Яйца от гнездото	
+vulpea_dibace	bg	Хитрата лисица	
+plansa_cu_poze	bg	Карта с картинка	
+memoria_luminilor	bg	Памет на светлините	
+catarul_incarcat	bg	Натовареното магаре	
+butoiasul_corsar	bg	Бъчвата на корсара	
+piesa_la_timp	bg	Загадката на пясъчния часовник	
+iepuras_galop	bg	Зайчето и дупките	
+balansul_cerdacului	bg	Равновесие на верандата	
+gandacelul_adunat	bg	Буболечката от части	
+camara_adormita	bg	Сънливата стая	
+piratii_din_golf	bg	Пиратите от залива	
+cetatea_si_drumul	bg	Пътят към замъка	
+insula_dragonilor	bg	Островът на малките дракончета	
+copii_contra_stafiilor	bg	Децата пазят колибата	
+labirint_nevazut	bg	Лабиринт с невидими стени	
+fantoma_de_pe_turn	bg	Призракът на кулата	
+trepte_soaptelor	bg	Стълбите на шепотите	
+stafia_din_castel	bg	Привидението на замъка	
+soricei_pe_branza	bg	Мишки върху сирене	
+stafii_comoara	bg	Духове и съкровище	
+viermi_in_mar	bg	Червеят в ябълката	
+fantoma_fugara	bg	Избягалият дух	
+paianjen_pe_fir	bg	Паякът на нишката	
+satul_din_piatra	bg	Село от камък и дърво	
+zaruri_grabite	bg	Припрени зарове	
+pietre_sclipitoare	bg	Искрящите камъни	
+corabii_din_vale	bg	Корабите на долината	
+piramida_bolovani	bg	Пирамида от камънаци	
+fantoma_blanda	bg	Нежният дух	
+chei_si_usi	bg	Ключове и врати	
+tort_pe_tort	bg	Пластовата торта	
+insula_cu_furtuni	bg	Островът на бурите	
+parcul_perechilor	bg	Паркът на двойките	
+purcei_cursa_mare	bg	Голямото състезание на прасенцата	
+bolizi_oval	bg	Състезатели на овала	
+pirat_cernit	bg	Саждивият пират	
+tapul_sprinten	bg	Пъргавият козел	
+balaur_dinti	bg	Драконът с млечни зъби	
+corsari_larg	bg	Корсари в морето	
+parame_largate	bg	Отвързани въжета	
+caiace_nord	bg	Северни каяци	
+cursa_testoase	bg	Състезание на костенурки	
+gandaci_mascati	bg	Маскирани бръмбари	
+soricei_cascaval	bg	Мишки и сирене	
+vanatori_imagini	bg	Ловци на картинки	
+ricosetul_bilelor	bg	Отскок на топчета	
+catapulta_nucilor	bg	Катапултът за орехи	
+furnici_zburdalnice	bg	Палавите мравки	
+fluturi_prinsi	bg	Пеперуди за ловене	
+leul_frizerie	bg	Лъвът при бръснаря	
+vinovat_tainuit	bg	Скритият виновник	
+prieteni_la_ghicit	bg	Приятели, които отгатват	
+dinti_crocodil	bg	Зъбите на крокодила	
+arbori_poiana	bg	Дърветата на поляната	
+porcusorul_lacom	bg	Лакомото прасе	
+hoti_fructe	bg	Крадците на плодове	
+jetoane_cerc	bg	Жетони в кръг	
+catarare_coloane	bg	Катерене по колоната	
+viermisori_gratar	bg	Червеи на грила	
+randuri_colorate	bg	Цветни редици	
+trei_randuri_zar	bg	Три реда зарове	
+ager_zaruri	bg	Остър със зарове	
+dublu_istet	bg	Двойно умен	
+istet_la_cub	bg	Умен на куб	
+monstrii_orasului	bg	Градските чудовища	
+duel_prerie	bg	Прерийният дуел	
+eroi_arena	bg	Героите на арената	
+fauri_zaruri	bg	Ковачите на зарове	
+cariere_zaruri	bg	Кариерите на заровете	
+maestri_zar	bg	Майсторите на зара	
+sfetnici_cetate	bg	Съветниците на цитаделата	
+zaruri_cosmice	bg	Космически зарове	
+zaruri_asezari	bg	Зарове на селището	
+satul_stafiilor	bg	Селото на призраците	
+paznicii_padurii	bg	Пазителите на гората	
+scutierii_pasului	bg	Оръженосци на прохода	
+alarma_nava	bg	Тревога на кораба	
+automate_contra_roiului	bg	Автомати срещу роя	
+temnita_clepsidrei	bg	Подземие с пясъчен часовник	
+campionii_urbei	bg	Шампионите на града	
+academia_vrajilor	bg	Академията на заклинанията	
+apararea_planetei	bg	Защита на планетата	
+bastionul_cenusiu	bg	Пепелявият бастион	
+umbre_peste_cetate	bg	Сенки над цитаделата	
+calea_flacarii	bg	Пътят на пламъка	
+temnita_unui_pachet	bg	Подземие в тесте	
+hoinarii_cu_zaruri	bg	Скитници със зарове	
+eroi_cu_fise	bg	Герои от листа	
+tinutul_cetelor	bg	Земята на бандите	
+jucariile_curajoase	bg	Смелите играчки	
+conacul_infectat	bg	Заразеното имение	
+ultima_supravietuitoare	bg	Последният оцелял	
+cripta_corbilor	bg	Криптата на гарваните	
+continentul_necunoscut	bg	Непознатият континент	
+zeii_adormiti	bg	Спящите богове	
+apele_uitate	bg	Забравените морета	
+cantecul_hoinar	bg	Песента на скитника	
+orasul_cu_ceata	bg	Град на мъглата	
+detectivii_magiei	bg	Магическите детективи	
+vasul_pustiit	bg	Разрушеният кораб	
+iarna_taberei	bg	Зимният лагер	
+neamul_pietrei	bg	Каменният клан	
+insula_apelor_urcate	bg	Островът на издигащите се води	
+nava_fara_capitan	bg	Корабът без капитан	
+ultimele_animale	bg	Последните животни	
+zorii_climei	bg	Зората на климата	
+calea_ascunsa	bg	Скритата пътека	
+focare_dupa_catastrofa	bg	Огнища след падането	
+furtuna_interzisa	bg	Забранената буря	
+conacul_tradarii	bg	Имението на предателството	
+flota_infiltrata	bg	Проникналият флот	
+complotul_din_umbra	bg	Заговор от сенките	
+farfurii_zburatoare	bg	Летящи чинии	
+verde_galben_rosu	bg	Зелено, жълто, червено	
+pofta_zarurilor	bg	Гладът на заровете	
+purcei_pe_masa	bg	Прасета на масата	
+zarul_nebuniei	bg	Зарът на лудостта	
+peritorii_coroanei	bg	Ухажорите на короната	
+cifra_cea_mare	bg	Голямото число	
+zece_la_fel	bg	Десет еднакви	
+vartej_de_zaruri	bg	Вихър от зарове	
+petale_si_spini	bg	Листенца и тръни	
+zaruri_in_duel	bg	Зарове в дуел	
+zar_peste_masa	bg	Зар през масата	
+coridorul_incercarilor	bg	Коридорът на изпитанията	
+bancnote_si_zaruri	bg	Банкноти и зарове	
+satul_de_la_rascruce	bg	Селото на кръстопътя	
+soarta_e_aruncata	bg	Заровете са хвърлени	
+bazarul_persan	bg	Персийският пазар	
+cetatea_breslelor	bg	Градът на еснафите	
+santierul_orbital	bg	Орбитална корабостроителница	
+schite_de_constructie	bg	Строителни скици	
+tinta_fixata	bg	Фиксирана цел	
+popoarele_si_epocile	bg	Народи и епохи	
+baza_stelara	bg	Звезден аванпост	
+orasul_in_crestere	bg	Растящият град	
+infirmeria_de_noapte	bg	Нощната лазарета	
+descalecatorii	bg	Десантът на заселниците	
+colorat_si_barat	bg	Цвят и кръст	
+harta_cu_cifre	bg	Карта на числата	
+vitraliul_zarurilor	bg	Витраж от зарове	
+drumuri_si_sine	bg	Пътища и релси	
+eroul_din_zaruri	bg	Героят на заровете	
+regele_metropolei	bg	Кралят на метрополията	
+ere_si_monumente	bg	Епохи и паметници	
+echipa_de_aventurieri	bg	Дружината на авантюристите	
+oastea_de_zaruri	bg	Армия от зарове	
+leacul_molimei	bg	Лекарство за чумата	
+scufundarea_adanca	bg	Дълбокото гмуркане	
+cursa_cuburilor	bg	Състезание на кубовете	
+fitilul_aprins	bg	Запаленият фитил	
+curierii_stelelor	bg	Звездните куриери	
+fisa_fara_clase	bg	Листът без класове	
+runa_si_lama	bg	Руна и острие	
+saga_in_graba	bg	Прибързаната сага	
+aspectul_destinului	bg	Аспектът на съдбата	
+pustiul_cenusiu	bg	Пепелявата пустош	
+hrube_cu_comori	bg	Леговища на съкровища	
+pivnita_strabuna	bg	Изби на предците	
+palnia_mortilor	bg	Фунията на мъртвите	
+nava_fara_raspuns	bg	Мълчаливият кораб	
+faclia_stinsa	bg	Угасналата факла	
+mutantii_zonei	bg	Мутантите на зоната	
+ceremonia_sabiei	bg	Церемонията на меча	
+paradoxul_trezit	bg	Събудилият се парадокс	
+furia_haitei	bg	Яростта на глутницата	
+ordinul_luminii	bg	Орденът на светлината	
+pragul_dificultatii	bg	Прагът на трудността	
+ruinele_eonilor	bg	Руините на еоните	
+vara_masinilor	bg	Лятото на машините	
+padurea_coruptiei	bg	Гората на покварата	
+iluzia_cenusie	bg	Сивата илюзия	
+tinutul_uitat	bg	Забравената земя	
+cargoul_din_abis	bg	Товар от бездната	
+carti_si_gloante	bg	Карти и куршуми	
+trepte_de_destin	bg	Стъпките на съдбата	
+clona_credincioasa	bg	Верният клон	
+planul_scapat	bg	Объркалият се план	
+jurament_si_obstacol	bg	Клетва и препятствие	
+galerii_cu_dubluri	bg	Галерии на двойниците	
+cavaler_si_magician	bg	Рицарят и магьосникът	
+tabele_fara_sfarsit	bg	Безкрайни маси	
+puncte_nu_clase	bg	Точки, не класове	
+lupta_cu_pelerine	bg	Сблъсък с наметала	
+tabara_regelui	bg	Лагерът на краля	
+spadasinii_marilor	bg	Мечоносци на моретата	
+aurul_solar	bg	Слънчево злато	
+echipajul_exploratorilor	bg	Екипажът на изследователите	
+inchizitorul_umbrei	bg	Инквизиторът на сянката	
+contrabandistii_cetii	bg	Контрабандисти в мъглата	
+legiunea_in_retragere	bg	Отстъпващият легион	
+inimi_din_umbra	bg	Сърца в сянка	
+tineri_cu_pelerine	bg	Млади герои с наметала	
+biciclete_si_taine	bg	Колела и тайни	
+juramant_de_otel	bg	Стоманена клетва	
+lumina_care_scade	bg	Гаснещата светлина	
+turnul_clatinat	bg	Люлеещата се кула	
+eroi_pe_acoperis	bg	Герои по покривите	
+razboinici_de_fiord	bg	Бойните дружини на фиорда	
+osti_pe_o_fila	bg	Армии на един лист	
+bande_in_ruine	bg	Банди в развалините	
+masinarii_de_abur	bg	Парни съоръжения	
+strigoi_de_targ	bg	Духовете на панаира	
+giganti_de_otel	bg	Стоманени гиганти	
+salve_si_baionete	bg	Залпове и щикове	
+arena_pietrelor	bg	Арената на камъните	
+chemarea_hoardelor	bg	Зовът на ордите	
+escadre_in_nebuloasa	bg	Ескадрили в мъглявината	
+blindate_pe_sosea	bg	Бронирани машини на магистралата	
+patrule_in_lan	bg	Патрули в житното поле	
+vrajitori_in_ger	bg	Магьосници в студа	
+bolizi_de_pustiu	bg	Състезатели на пустошта	
+legiuni_si_cohorte	bg	Легиони и кохорти	
+falange_si_calarime	bg	Фаланга и конница	
+gardieni_si_corsari	bg	Стражи и корсари	
+carosate_de_fier	bg	Железните колесници	
+titani_de_ceata	bg	Титаните на мъглата	
+nave_in_deriva	bg	Носещи се кораби	
+balada_vitejilor	bg	Балада за смелите	
+echipaj_de_epava	bg	Екипажът на развалината	
+armate_de_buzunar	bg	Джобни армии	
+roata_puterilor	bg	Колелото на силите	
+escadrile_de_hartie	bg	Хартиени ескадрили	
+mersatori_si_pusasi	bg	Ходещи машини и стрелци	
+aterizare_peste_oras	bg	Десант над града	
+case_si_ierni	bg	Домове и зими	
+osti_de_hotar	bg	Гранични орди	
+pusasi_pe_planeta_rosie	bg	Стрелци на червената планета	
+coridorul_ruinat	bg	Разрушеният коридор	
+ringul_cu_bila	bg	Пръстенът на топката	
+domni_si_arcasi	bg	Лордове и стрелци	
+basm_cu_balauri	bg	Приказка за дракона	
+avioane_in_amurg	bg	Самолети в здрача	
+torpiloare_in_noapte	bg	Торпедни катери нощем	
+corabii_cu_tunuri	bg	Кораби с оръдия	
+panze_si_ghiulele	bg	Платна и гюллета	
+pe_valuri_de_otel	bg	По вълните на стоманата	
+flote_cu_aburi	bg	Парни флоти	
+flote_in_inel	bg	Флоти в пръстена	
+fregate_in_vid	bg	Фрегати в пустотата	
+scuturi_si_raze	bg	Щитове и лъчи	
+orbita_in_flacari	bg	Орбита в пламъци	
+nave_de_expeditie	bg	Експедиционни кораби	
+ulita_neagra	bg	Черната уличка	
+mingea_de_piele	bg	Кожената топка	
+regate_de_cenusa	bg	Кралства от пепел	
+fiare_si_vrajitori	bg	Зверове и магьосници	
+cadranul_ostasului	bg	Циферблатът на войника	
+trupe_de_plumb	bg	Оловни войски	
+hrube_si_comori	bg	Леговища и съкровище	
+inaltimi_cu_eroi	bg	Герои по върховете	
+lame_si_ghiare	bg	Остриета и нокти	
+strajeri_de_umbra	bg	Стражите на здрача	
+padure_cu_muschete	bg	Мускетни гори	
+catuse_si_baionete	bg	Патрони и щикове	
+armata_de_cimpie	bg	Армията на равнината	
+sulite_si_archebuze	bg	Пики и аркебузи	
+patrula_linia_rosie	bg	Патрул по червената линия	
+pistoale_in_praf	bg	Пистолети в праха	
+carti_prafuite	bg	Прашни карти	
+aventurieri_de_foileton	bg	Авантюристи в серии	
+clanuri_de_orhidee	bg	Кланове на орхидеите	
+spada_fara_stapan	bg	Острието без господар	
+legamant_de_piatra	bg	Каменна клетва	
+armuri_de_abur	bg	Парна броня	
+zbor_de_lancii	bg	Полет на копия	
+douasprezece_elemente	bg	Дванайсет елемента	
+oastea_cea_mare	bg	Голямата войска	
+mestesugul_razboiului	bg	Занаятът на войната	
+ordine_pe_caroiaj	bg	Заповеди на мрежа	
+cavaleri_si_pavaze	bg	Рицари и щитове	
+maresali_de_fier	bg	Железните маршали	
+salve_pe_front	bg	Залпове на фронта	
+foc_si_pulbere	bg	Огън и барут	
+pasi_de_otel	bg	Стоманени крачки	
+escadrila_cerului_rosu	bg	Ескадрилата на червеното небе	
+lupta_in_nori	bg	Въздушен бой в облаците	
+echipajul_ratacit	bg	Изгубеният екипаж	
+planeta_cu_spini	bg	Планетата на тръните	
+zeii_de_lut	bg	Глинените богове	
+asalt_pe_statia_veche	bg	Щурм на старата станция	
+culoare_de_otel	bg	Стоманени коридори	
+pirati_de_hartie	bg	Хартиени пирати	
+evolutia_circuitelor	bg	Еволюция на веригата	
+energia_luptatorilor	bg	Енергията на бойците	
+ceasul_alb_negru	bg	Черно-белият часовник	
+trepte_de_avangarda	bg	Стъпките на авангарда	
+doua_arene_o_baza	bg	Две арени, една база	
+scuturi_si_mana	bg	Щитове и мана	
+cristale_chemari	bg	Кристали и призовавания	
+duhuri_pirjol	bg	Духове на пламъка	
+cursa_prin_retea	bg	Състезание през мрежата	
+chei_chihlimbar	bg	Трите кехлибарени ключа	
+provincii_de_jad	bg	Нефритените провинции	
+mercenari_stelari	bg	Звездни наемници	
+pecetea_magilor	bg	Печатът на магьосниците	
+biblioteca_umbrelor	bg	Библиотеката на сенките	
+tinutul_cenusiu	bg	Пепелявата земя	
+cavaleri_mecanici	bg	Механични рицари	
+arena_aliatilor	bg	Арената на съюзниците	
+creaturi_necunoscute	bg	Непознатите създания	
+sangele_noptii	bg	Кръвта на нощта	
+misiuni_dincolo_de_stele	bg	Мисии отвъд звездите	
+lumea_dintre_lumini	bg	Светът между светлините	
+drum_peste_munti	bg	Планинският път	
+pumnul_din_umbra	bg	Юмрукът от сенките	
+tinuturi_si_vraji	bg	Царства и заклинания	
+papusarii_umbrei	bg	Кукловодите на сенките	
+povesti_din_ceata	bg	Разкази от мъглата	
+scaunul_cu_colti	bg	Седалището с шипове	
+trei_cetati	bg	Трите цитадели	
+sase_lumi_in_flacari	bg	Шест света в пламъци	
+magii_mici	bg	Малките магьосници	
+luptatori_cu_aura	bg	Бойци на аурата	
+ucenicii_vantului	bg	Чираците на вятъра	
+cosasii_de_suflete	bg	Жътвари на души	
+tovarasul_din_gong	bg	Спътникът на гонга	
+zero_contra_infinit	bg	Нула срещу безкрайност	
+duel_fulger	bg	Мълниеносен дуел	
+domeniul_monstrilor	bg	Царството на чудовищата	
+taramuri_paralele	bg	Паралелни царства	
+cristale_de_aura	bg	Кристали на аурата	
+lupta_pe_etape	bg	Битка на етапи	
+eroi_contra_raufacatori	bg	Героите срещу злодеите	
+roata_anotimpurilor	bg	Колелото на сезоните	
+roboti_de_lupta	bg	Бойните роботи	
+statia_dintre_stele	bg	Станцията между звездите	
+scoala_de_vraji	bg	Школата на заклинанията	
+varful_fumegand	bg	Димящият връх	
+cetatile_din_furtuna	bg	Цитадели в бурята	
+dragoni_la_hotar	bg	Дракони на границата	
+ucenicii_cenusii	bg	Чираците на пепелта	
+eroi_de_targ	bg	Героите на панаира	
+spartura_dintre_lumi	bg	Процепът между световете	
+orasul_prafuit	bg	Прашният град	
+spargatori_retea	bg	Разбивачи на мрежата	
+duelul_puterilor	bg	Дуел на сили	
+altarul_sutelor	bg	Олтарът на стоте	
+straji_ceruri	bg	Стражите на небесата	
+haita_furioasa	bg	Яростната глутница	
+caravane_nisip	bg	Пясъчни кервани	
+legiuni_frante	bg	Разбитите легиони	
+marginea_nevazuta	bg	Невидимото острие	
+imperii_de_stele	bg	Звездни империи	
+dosare_sub_sigiliu	bg	Запечатани досиета	
+umbre_de_neon	bg	Неонови сенки	
+roiul_si_vanatorii	bg	Роят и ловците	
+corsari_si_amirali	bg	Корсари и адмирали	
+soapte_din_abis	bg	Шепоти от бездната	
+clanuri_de_oaza	bg	Кланове на оазиса	
+cautatorii_de_cripte	bg	Търсачите на крипти	
+razboinica_de_bronz	bg	Бронзовият воин	
+muncile_semizeului	bg	Подвизите на полубога	
+ucenicii_luminii	bg	Чираците на светлината	
+gardiene_de_cristal	bg	Стражите на кристалите	
+masini_ceas_zero	bg	Машините на нулевия час	
+creaturi_de_pixeli	bg	Пикселни създания	
+scoala_darurilor	bg	Школата на дарбите	
+vanatoarea_de_noapte	bg	Нощният лов	
+cavalerii_stelelor	bg	Рицарите на звездите	
+flotele_in_duel	bg	Флоти в дуел	
+cruciada_de_otel	bg	Стоманеният кръстоносен поход	
+orasel_caraghios	bg	Смешното градче	
+recif_zburdalnic	bg	Игривият риф	
+turnirul_animalutelor	bg	Турнир на домашни любимци	
+comando_de_elita	bg	Елитни командоси	
+fratii_de_carapace	bg	Братя в черупки	
+raid_in_tinuturi_vechi	bg	Нападение в старите земи	
+detectivii_spiritelor	bg	Детективи на духове	
+stapanii_elementelor	bg	Майсторите на стихиите	
+cercurile_noptii	bg	Кръговете на нощта	
+pasi_de_evolutie	bg	Стъпките на еволюцията	
+scena_virtuala	bg	Виртуалната сцена	
+papusile_dorintei	bg	Куклите на желанията	
+eroi_intre_lumi	bg	Герои между световете	
+mituri_si_zei	bg	Митове и богове	
+lupta_fuziunii	bg	Битката на сливането	
+ur_scurt	bg	Ур, пет фигури (кратко състезание)	
+latrunculi_mic	bg	Малки латрункули (6×6)	
+rps_scurt	bg	Камък, ножица, хартия — кратък мач	
+tarimuri_in_furtuna	bg	Кралства в бурята	
