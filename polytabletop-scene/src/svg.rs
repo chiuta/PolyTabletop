@@ -274,13 +274,7 @@ fn star_d(cx: f32, cy: f32, r: f32, n: u32, inner: f32, _s: f32) -> String {
         let a = -std::f32::consts::FRAC_PI_2 + i as f32 * std::f32::consts::PI / n as f32;
         let rad = if i % 2 == 1 { r * inner } else { r };
         let (px, py) = (cx + a.cos() * rad, cy + a.sin() * rad);
-        let _ = write!(
-            d,
-            "{}{:.2} {:.2}",
-            if i == 0 { "M" } else { "L" },
-            px,
-            py
-        );
+        let _ = write!(d, "{}{:.2} {:.2}", if i == 0 { "M" } else { "L" }, px, py);
     }
     d.push('Z');
     d
@@ -343,7 +337,12 @@ fn poly_d(w: &W, pts: &[(f32, f32)]) -> String {
         keep[m] = true;
         dp(&p, eps, &mut keep, 0, m);
         dp(&p, eps, &mut keep, m, n - 1);
-        p = p.iter().zip(keep).filter(|(_, k)| *k).map(|(q, _)| *q).collect();
+        p = p
+            .iter()
+            .zip(keep)
+            .filter(|(_, k)| *k)
+            .map(|(q, _)| *q)
+            .collect();
     }
     let pr = if w.lv >= 3 { 1.0 } else { 10.0 };
     let q = |v: f32| (v * pr).round() as i64;
@@ -399,7 +398,10 @@ fn token_geom(w: &W, shape: TokenShape, x: f32, y: f32, r: f32) -> (String, bool
         TokenShape::Diamond => (
             format!(
                 "<path d=\"{}\"",
-                poly_d(w, &[(x, y - r), (x + r * 0.72, y), (x, y + r), (x - r * 0.72, y)])
+                poly_d(
+                    w,
+                    &[(x, y - r), (x + r * 0.72, y), (x, y + r), (x - r * 0.72, y)]
+                )
             ),
             true,
         ),
@@ -408,7 +410,11 @@ fn token_geom(w: &W, shape: TokenShape, x: f32, y: f32, r: f32) -> (String, bool
                 "<path d=\"{}\"",
                 poly_d(
                     w,
-                    &[(x, y - r), (x + r * 0.95, y + r * 0.8), (x - r * 0.95, y + r * 0.8)]
+                    &[
+                        (x, y - r),
+                        (x + r * 0.95, y + r * 0.8),
+                        (x - r * 0.95, y + r * 0.8)
+                    ]
                 )
             ),
             true,
@@ -442,7 +448,10 @@ fn token_geom(w: &W, shape: TokenShape, x: f32, y: f32, r: f32) -> (String, bool
         }
         TokenShape::Star(n) => {
             let n = (n as u32).max(3);
-            (format!("<path d=\"{}\"", star_d(x, y, r, n, 0.45, 1.0)), true)
+            (
+                format!("<path d=\"{}\"", star_d(x, y, r, n, 0.45, 1.0)),
+                true,
+            )
         }
         _ => (
             format!(
@@ -462,8 +471,21 @@ fn pips_d(w: &W, n: u8, x: f32, y: f32, s: f32, rad: f32) -> String {
         2 => &[(0.28, 0.28), (0.72, 0.72)],
         3 => &[(0.25, 0.25), (0.5, 0.5), (0.75, 0.75)],
         4 => &[(0.27, 0.27), (0.73, 0.27), (0.27, 0.73), (0.73, 0.73)],
-        5 => &[(0.27, 0.27), (0.73, 0.27), (0.5, 0.5), (0.27, 0.73), (0.73, 0.73)],
-        6 => &[(0.27, 0.25), (0.73, 0.25), (0.27, 0.5), (0.73, 0.5), (0.27, 0.75), (0.73, 0.75)],
+        5 => &[
+            (0.27, 0.27),
+            (0.73, 0.27),
+            (0.5, 0.5),
+            (0.27, 0.73),
+            (0.73, 0.73),
+        ],
+        6 => &[
+            (0.27, 0.25),
+            (0.73, 0.25),
+            (0.27, 0.5),
+            (0.73, 0.5),
+            (0.27, 0.75),
+            (0.73, 0.75),
+        ],
         _ => &[],
     };
     let mut d = String::new();
@@ -486,12 +508,63 @@ const PIPS10: [&[(f32, f32)]; 11] = [
     &[(0.5, 0.12), (0.5, 0.88)],
     &[(0.5, 0.12), (0.5, 0.5), (0.5, 0.88)],
     &[(0.25, 0.12), (0.75, 0.12), (0.25, 0.88), (0.75, 0.88)],
-    &[(0.25, 0.12), (0.75, 0.12), (0.5, 0.5), (0.25, 0.88), (0.75, 0.88)],
-    &[(0.25, 0.12), (0.75, 0.12), (0.25, 0.5), (0.75, 0.5), (0.25, 0.88), (0.75, 0.88)],
-    &[(0.25, 0.12), (0.75, 0.12), (0.5, 0.31), (0.25, 0.5), (0.75, 0.5), (0.25, 0.88), (0.75, 0.88)],
-    &[(0.25, 0.12), (0.75, 0.12), (0.5, 0.31), (0.25, 0.5), (0.75, 0.5), (0.5, 0.69), (0.25, 0.88), (0.75, 0.88)],
-    &[(0.25, 0.1), (0.75, 0.1), (0.25, 0.37), (0.75, 0.37), (0.5, 0.5), (0.25, 0.63), (0.75, 0.63), (0.25, 0.9), (0.75, 0.9)],
-    &[(0.25, 0.1), (0.75, 0.1), (0.5, 0.24), (0.25, 0.37), (0.75, 0.37), (0.25, 0.63), (0.75, 0.63), (0.5, 0.76), (0.25, 0.9), (0.75, 0.9)],
+    &[
+        (0.25, 0.12),
+        (0.75, 0.12),
+        (0.5, 0.5),
+        (0.25, 0.88),
+        (0.75, 0.88),
+    ],
+    &[
+        (0.25, 0.12),
+        (0.75, 0.12),
+        (0.25, 0.5),
+        (0.75, 0.5),
+        (0.25, 0.88),
+        (0.75, 0.88),
+    ],
+    &[
+        (0.25, 0.12),
+        (0.75, 0.12),
+        (0.5, 0.31),
+        (0.25, 0.5),
+        (0.75, 0.5),
+        (0.25, 0.88),
+        (0.75, 0.88),
+    ],
+    &[
+        (0.25, 0.12),
+        (0.75, 0.12),
+        (0.5, 0.31),
+        (0.25, 0.5),
+        (0.75, 0.5),
+        (0.5, 0.69),
+        (0.25, 0.88),
+        (0.75, 0.88),
+    ],
+    &[
+        (0.25, 0.1),
+        (0.75, 0.1),
+        (0.25, 0.37),
+        (0.75, 0.37),
+        (0.5, 0.5),
+        (0.25, 0.63),
+        (0.75, 0.63),
+        (0.25, 0.9),
+        (0.75, 0.9),
+    ],
+    &[
+        (0.25, 0.1),
+        (0.75, 0.1),
+        (0.5, 0.24),
+        (0.25, 0.37),
+        (0.75, 0.37),
+        (0.25, 0.63),
+        (0.75, 0.63),
+        (0.5, 0.76),
+        (0.25, 0.9),
+        (0.75, 0.9),
+    ],
 ];
 
 fn lum(c: Color) -> f32 {
@@ -689,7 +762,15 @@ impl W {
                 let lc = if rk == 'T' || rk == 'E' { purple } else { col };
                 let fs = (w * 0.25).max(9.0);
                 let corner = |s: &mut W| {
-                    s.text(x + w * 0.08, y + h * 0.04 + fs * 0.55, &lab, fs, lc, 'l', " s");
+                    s.text(
+                        x + w * 0.08,
+                        y + h * 0.04 + fs * 0.55,
+                        &lab,
+                        fs,
+                        lc,
+                        'l',
+                        " s",
+                    );
                     if !sk.is_empty() {
                         s.suit(sk, x + w * 0.17, y + h * 0.04 + fs * 1.55, w * 0.1);
                     }
@@ -751,7 +832,11 @@ impl W {
                         );
                     }
                 } else {
-                    let cc = if rk == 'X' { Color::hex(0xb3261e) } else { purple };
+                    let cc = if rk == 'X' {
+                        Color::hex(0xb3261e)
+                    } else {
+                        purple
+                    };
                     self.text(x + w / 2.0, y + h / 2.0, &lab, w * 0.4, cc, 'c', " s");
                     if self.lv < 2 {
                         let _ = write!(
@@ -770,7 +855,16 @@ impl W {
         self.ring(x, y, w, h, r, st);
     }
 
-    fn token(&mut self, x: f32, y: f32, r: f32, shape: TokenShape, color: Color, glyph: &str, st: State) {
+    fn token(
+        &mut self,
+        x: f32,
+        y: f32,
+        r: f32,
+        shape: TokenShape,
+        color: Color,
+        glyph: &str,
+        st: State,
+    ) {
         let (pre, _) = token_geom(self, shape, x, y, r);
         let dim = st == State::Dim;
         let sw = (r * 0.07).max(1.0);
@@ -813,7 +907,11 @@ impl W {
             } else {
                 Color::hex(0xfbf3e2)
             };
-            let fs = r * if glyph.chars().count() > 1 { 0.95 } else { 1.15 };
+            let fs = r * if glyph.chars().count() > 1 {
+                0.95
+            } else {
+                1.15
+            };
             self.text(x, y + r * 0.04, glyph, fs, tc, 'c', " s");
         }
         if grp {
@@ -864,14 +962,41 @@ pub fn to_svg(s: &Scene, o: &SvgOpts) -> String {
                 while matches!(items.get(j), Some(Prim::Line { .. })) {
                     j += 1;
                 }
-                let mut groups: Vec<(String, f32, bool, Color, String, Option<(f32, f32)>, (f32, f32))> = Vec::new();
+                let mut groups: Vec<(
+                    String,
+                    f32,
+                    bool,
+                    Color,
+                    String,
+                    Option<(f32, f32)>,
+                    (f32, f32),
+                )> = Vec::new();
                 for it in &items[i..j] {
-                    let Prim::Line { x1, y1, x2, y2, w: lw, color, dash } = it else { continue };
+                    let Prim::Line {
+                        x1,
+                        y1,
+                        x2,
+                        y2,
+                        w: lw,
+                        color,
+                        dash,
+                    } = it
+                    else {
+                        continue;
+                    };
                     let key = format!("{}{}{}", w.n(*lw), hexc(*color), color.3);
                     let gi = match groups.iter().position(|g| g.0 == key && g.2 == *dash) {
                         Some(k) => k,
                         None => {
-                            groups.push((key, *lw, *dash, *color, String::new(), None, (f32::MAX, 0.0)));
+                            groups.push((
+                                key,
+                                *lw,
+                                *dash,
+                                *color,
+                                String::new(),
+                                None,
+                                (f32::MAX, 0.0),
+                            ));
                             groups.len() - 1
                         }
                     };
@@ -904,16 +1029,32 @@ pub fn to_svg(s: &Scene, o: &SvgOpts) -> String {
                 i = j;
                 continue;
             }
-            Prim::Rect { r, fill: Paint::Solid(_), shadow, w: w0, h: h0, .. }
-                if *r < 0.05
-                    && *shadow == 0.0
-                    && matches!(items.get(i + 1), Some(Prim::Rect { r: r2, fill: Paint::Solid(_), shadow: sh2, w: w2, h: h2, .. })
+            Prim::Rect {
+                r,
+                fill: Paint::Solid(_),
+                shadow,
+                w: w0,
+                h: h0,
+                ..
+            } if *r < 0.05
+                && *shadow == 0.0
+                && matches!(items.get(i + 1), Some(Prim::Rect { r: r2, fill: Paint::Solid(_), shadow: sh2, w: w2, h: h2, .. })
                         if *r2 < 0.05 && *sh2 == 0.0 && w2 == w0 && h2 == h0) =>
             {
                 // serie de celule egale (damă, grile): grupate după stil, un path pe stil
                 let mut groups: Vec<(Color, Option<Stroke>, String)> = Vec::new();
                 let mut j = i;
-                while let Some(Prim::Rect { x, y, w: rw, h, r: r2, fill: Paint::Solid(f2), stroke: s2, shadow: sh2 }) = items.get(j) {
+                while let Some(Prim::Rect {
+                    x,
+                    y,
+                    w: rw,
+                    h,
+                    r: r2,
+                    fill: Paint::Solid(f2),
+                    stroke: s2,
+                    shadow: sh2,
+                }) = items.get(j)
+                {
                     if !(*r2 < 0.05 && *sh2 == 0.0 && rw == w0 && h == h0) {
                         break;
                     }
@@ -928,7 +1069,15 @@ pub fn to_svg(s: &Scene, o: &SvgOpts) -> String {
                             groups.len() - 1
                         }
                     };
-                    let _ = write!(groups[gi].2, "M{} {}h{}v{}h-{}z", w.n(*x), w.n(*y), w.n(*rw), w.n(*h), w.n(*rw));
+                    let _ = write!(
+                        groups[gi].2,
+                        "M{} {}h{}v{}h-{}z",
+                        w.n(*x),
+                        w.n(*y),
+                        w.n(*rw),
+                        w.n(*h),
+                        w.n(*rw)
+                    );
                 }
                 for (fc0, st0, d) in groups {
                     let f = w.fc(fc0);
@@ -1030,7 +1179,11 @@ pub fn to_svg(s: &Scene, o: &SvgOpts) -> String {
                     Align::Right => 'r',
                     Align::Center => 'c',
                 };
-                let cls = format!("{}{}", if *bold { " b" } else { "" }, if *mono { " m" } else { "" });
+                let cls = format!(
+                    "{}{}",
+                    if *bold { " b" } else { "" },
+                    if *mono { " m" } else { "" }
+                );
                 w.text(*x, *y, t, *size, *color, a, &cls);
             }
             Prim::Card {
@@ -1116,7 +1269,15 @@ pub fn to_svg(s: &Scene, o: &SvgOpts) -> String {
                             dw * 0.07,
                         ));
                     } else {
-                        w.text(x + dw / 2.0, hy + h * 0.25, &n.to_string(), dw * 0.5, Color::hex(0x231c12), 'c', " b");
+                        w.text(
+                            x + dw / 2.0,
+                            hy + h * 0.25,
+                            &n.to_string(),
+                            dw * 0.5,
+                            Color::hex(0x231c12),
+                            'c',
+                            " b",
+                        );
                     }
                 }
                 if !d.is_empty() {
@@ -1152,7 +1313,11 @@ pub fn to_svg(s: &Scene, o: &SvgOpts) -> String {
                     w.n(*h),
                     w.n(h / 2.0)
                 );
-                let f = if *max > 0.0 { (value / max).clamp(0.0, 1.0) } else { 0.0 };
+                let f = if *max > 0.0 {
+                    (value / max).clamp(0.0, 1.0)
+                } else {
+                    0.0
+                };
                 if f > 0.0 {
                     let fw = h.max(gw * f);
                     let _ = write!(
@@ -1178,7 +1343,15 @@ pub fn to_svg(s: &Scene, o: &SvgOpts) -> String {
                     }
                 }
                 let ink = w.marks[3];
-                w.text(x + 4.0, y + h / 2.0, label, (h * 0.9).max(9.0), ink, 'l', " s");
+                w.text(
+                    x + 4.0,
+                    y + h / 2.0,
+                    label,
+                    (h * 0.9).max(9.0),
+                    ink,
+                    'l',
+                    " s",
+                );
             }
             Prim::Panel {
                 x,
@@ -1224,7 +1397,11 @@ pub fn to_svg(s: &Scene, o: &SvgOpts) -> String {
         out,
         "<style>.t{{font-family:{SANS};text-anchor:middle;dominant-baseline:central}}.s{{font-family:{SERIF}}}.b{{font-weight:700}}.m{{font-family:{MONO}}}.l{{text-anchor:start}}.r{{text-anchor:end}}.k{{stroke-linecap:round}}</style>"
     );
-    let (body, css) = if lv >= 4 { classify(&w.body) } else { (w.body.clone(), String::new()) };
+    let (body, css) = if lv >= 4 {
+        classify(&w.body)
+    } else {
+        (w.body.clone(), String::new())
+    };
     if !css.is_empty() {
         out.truncate(out.len() - "</style>".len());
         out.push_str(&css);
@@ -1236,7 +1413,12 @@ pub fn to_svg(s: &Scene, o: &SvgOpts) -> String {
     }
     out.push_str(&w.defs);
     out.push_str("</defs>");
-    let _ = write!(out, "<rect width=\"{}\" height=\"{}\"{bg}/>", w.n(s.w), w.n(s.h));
+    let _ = write!(
+        out,
+        "<rect width=\"{}\" height=\"{}\"{bg}/>",
+        w.n(s.w),
+        w.n(s.h)
+    );
     out.push_str(&body);
     out.push_str("</svg>");
     out
@@ -1251,7 +1433,12 @@ fn parse_attrs(t: &str) -> Option<Vec<(&str, &str)>> {
         let key = &r[..eq];
         if !matches!(
             key,
-            "fill" | "fill-opacity" | "stroke" | "stroke-opacity" | "stroke-width" | "stroke-dasharray"
+            "fill"
+                | "fill-opacity"
+                | "stroke"
+                | "stroke-opacity"
+                | "stroke-width"
+                | "stroke-dasharray"
         ) {
             return None;
         }
@@ -1277,7 +1464,11 @@ fn classify(body: &str) -> (String, String) {
             .into_iter()
             .flatten()
             .min()?;
-        let b = if tag.ends_with('/') { tag.len() - 1 } else { tag.len() };
+        let b = if tag.ends_with('/') {
+            tag.len() - 1
+        } else {
+            tag.len()
+        };
         if tag[a..b].len() < 24 {
             return None;
         }
@@ -1288,7 +1479,10 @@ fn classify(body: &str) -> (String, String) {
     let mut tags: Vec<(usize, usize)> = Vec::new();
     while i < bytes.len() {
         if bytes[i] == b'<' {
-            let j = body[i..].find('>').map(|k| i + k).unwrap_or(bytes.len() - 1);
+            let j = body[i..]
+                .find('>')
+                .map(|k| i + k)
+                .unwrap_or(bytes.len() - 1);
             tags.push((i + 1, j));
             i = j + 1;
         } else {
@@ -1308,7 +1502,11 @@ fn classify(body: &str) -> (String, String) {
     }
     let mut ids: HashMap<String, usize> = HashMap::new();
     let mut css = String::new();
-    let mut keys: Vec<&String> = count.iter().filter(|(_, c)| **c >= 3).map(|(k, _)| k).collect();
+    let mut keys: Vec<&String> = count
+        .iter()
+        .filter(|(_, c)| **c >= 3)
+        .map(|(k, _)| k)
+        .collect();
     keys.sort();
     for k in keys {
         let id = ids.len();

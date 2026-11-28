@@ -42,7 +42,13 @@ fn snap(
     let sc = build(&inp);
     let mut best = (String::new(), 0u8);
     for level in 0..=6u8 {
-        let s = to_svg(&sc, &SvgOpts { width: 560.0, level });
+        let s = to_svg(
+            &sc,
+            &SvgOpts {
+                width: 560.0,
+                level,
+            },
+        );
         let ok = s.len() <= MAX_BYTES;
         best = (s, level);
         if ok {
@@ -63,7 +69,11 @@ fn main() {
             "--force" => force = true,
             "--ids-file" => {
                 let f = fs::read_to_string(a.next().unwrap()).unwrap();
-                ids.extend(f.lines().map(|l| l.trim().to_string()).filter(|l| !l.is_empty()));
+                ids.extend(
+                    f.lines()
+                        .map(|l| l.trim().to_string())
+                        .filter(|l| !l.is_empty()),
+                );
             }
             _ => ids.push(x),
         }
@@ -72,7 +82,8 @@ fn main() {
     if ids.is_empty() {
         ids = all.iter().map(|p| p.id.to_string()).collect();
     }
-    let (mut total, mut n, mut maxb, mut over, mut lv_hist) = (0usize, 0usize, 0usize, 0usize, [0usize; 7]);
+    let (mut total, mut n, mut maxb, mut over, mut lv_hist) =
+        (0usize, 0usize, 0usize, 0usize, [0usize; 7]);
     for id in &ids {
         let Some(p) = all.iter().find(|p| p.id == id) else {
             eprintln!("? {id}");
