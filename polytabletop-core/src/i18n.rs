@@ -26,10 +26,14 @@ pub enum Lang {
     Hy,
     Bg,
     Hr,
+    Mk,
+    Pl,
+    Rmy,
+    Sr,
 }
 
 impl Lang {
-    pub const ALL: [Lang; 16] = [
+    pub const ALL: [Lang; 20] = [
         Lang::En,
         Lang::Ro,
         Lang::Fr,
@@ -46,6 +50,10 @@ impl Lang {
         Lang::Hy,
         Lang::Bg,
         Lang::Hr,
+        Lang::Mk,
+        Lang::Pl,
+        Lang::Rmy,
+        Lang::Sr,
     ];
 
     pub fn code(self) -> &'static str {
@@ -66,6 +74,10 @@ impl Lang {
             Lang::Hy => "hy",
             Lang::Bg => "bg",
             Lang::Hr => "hr",
+            Lang::Mk => "mk",
+            Lang::Pl => "pl",
+            Lang::Rmy => "rmy",
+            Lang::Sr => "sr",
         }
     }
 
@@ -87,6 +99,10 @@ impl Lang {
             Lang::Hy => "Հայերեն",
             Lang::Bg => "Български",
             Lang::Hr => "Hrvatski",
+            Lang::Mk => "Македонски",
+            Lang::Pl => "Polski",
+            Lang::Rmy => "Romani čhib",
+            Lang::Sr => "Српски",
         }
     }
 
@@ -94,7 +110,7 @@ impl Lang {
     pub fn from_code(s: &str) -> Option<Lang> {
         let s = s.trim().to_ascii_lowercase();
         let prefix: String = s.chars().take_while(|c| c.is_ascii_alphabetic()).collect();
-        if prefix.len() != 2 {
+        if !(2..=3).contains(&prefix.len()) {
             return None;
         }
         Lang::ALL.into_iter().find(|l| l.code() == prefix)

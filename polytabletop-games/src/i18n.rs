@@ -9,7 +9,7 @@ use std::collections::HashMap;
 use std::sync::OnceLock;
 
 /// Embedded files, in override order (later files override earlier ones).
-const FILES: [&str; 33] = [
+const FILES: [&str; 37] = [
     include_str!("../data/i18n/titles_00.tsv"),
     include_str!("../data/i18n/titles_01.tsv"),
     include_str!("../data/i18n/titles_02.tsv"),
@@ -43,6 +43,10 @@ const FILES: [&str; 33] = [
     include_str!("../data/i18n/titles_T5.tsv"),
     include_str!("../data/i18n/titles_T6.tsv"), // T6
     include_str!("../data/i18n/titles_D1.tsv"),
+    include_str!("../data/i18n/titles_X_mk.tsv"),
+    include_str!("../data/i18n/titles_X_pl.tsv"),
+    include_str!("../data/i18n/titles_X_rmy.tsv"),
+    include_str!("../data/i18n/titles_X_sr.tsv"),
 ];
 
 type Entry = (&'static str, &'static str);
