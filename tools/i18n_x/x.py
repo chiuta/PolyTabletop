@@ -18,8 +18,8 @@ import sys,os,re,glob,collections,json
 W=os.environ.get('W','/tmp/i18n_x')
 REPO=os.path.abspath(os.path.join(os.path.dirname(__file__),'../..'))
 D=REPO+'/polytabletop-games/data/i18n/'
-MOVES={'mk':'Потези:','pl':'Posunięcia:','rmy':'Mutări:','sr':'Потези:','rue':'Ходы:','sk':'Ťahy:','tr':'Hamleler:','eo':'Movoj:'}
-def outf(lang): return D+(f'titles_{lang}.tsv' if lang in ('sk','tr') else f'titles_X_{lang}.tsv')
+MOVES={'mk':'Потези:','pl':'Posunięcia:','rmy':'Mutări:','sr':'Потези:','rue':'Ходы:','sk':'Ťahy:','tr':'Hamleler:','eo':'Movoj:','uk':'Ходи:','tt':'Ходлар:'}
+def outf(lang): return D+(f'titles_{lang}.tsv' if lang in ('sk','tr','uk','tt') else f'titles_X_{lang}.tsv')
 def load_src():
     en={};order=[]
     for f in sorted(glob.glob(D+'titles_[0-9A-Z]*.tsv')):
@@ -69,6 +69,11 @@ def readkv(pat):
 def build(lang):
     g=games();rep=dictionary(g);D_={s:k for k,s in enumerate(rep)}
     dd=readkv(f'{W}/d/*.{lang}');uu=readkv(f'{W}/u/*.{lang}')
+    old={}
+    if os.path.exists(f'{W}/titles_orig.{lang}'):
+        for l in open(f'{W}/titles_orig.{lang}',encoding='utf8'):
+            q=l.rstrip('\n').split('\t')
+            if len(q)>=3 and q[0] and q[0][0]!='#': old[q[0]]=q[2]
     full={}
     for f in sorted(glob.glob(f'{W}/c/*.{lang}')):
         for l in open(f,encoding='utf8'):
@@ -110,7 +115,7 @@ def validate(lang):
         e=en[i][1]
         if lang=='rue' and not p[3]: continue
         if p[3]==e or len(p[3])>1700 or len(p[3])<0.4*len(e)-10: print('LEN',i,len(p[3]),len(e));sus+=1
-        if lang in('mk','sr') and not re.search('[А-Яа-я]',p[3]): print('NOCYR',i);sus+=1
+        if lang in('mk','sr','uk','tt') and not re.search('[А-Яа-я]',p[3]): print('NOCYR',i);sus+=1
         for t in set(re.findall(r'\b[a-h][1-8][a-h][1-8]\b',e)):
             if t not in p[3]: print('TOK',i,t);sus+=1
     print(lang,'rows',len(rows),'missing',len(miss),'bad',bad,'suspicious',sus)
