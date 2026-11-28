@@ -38,7 +38,45 @@ pub fn save_lang_to(path: &Path, l: Lang) -> std::io::Result<()> {
     if let Some(d) = path.parent() {
         std::fs::create_dir_all(d)?;
     }
-    std::fs::write(path, format!("lang={}\n", l.code()))
+    set_key_in(path, "lang", l.code())
+}
+
+/// Scrie `cheie=valoare` păstrând celelalte linii.
+pub fn set_key_in(path: &Path, key: &str, val: &str) -> std::io::Result<()> {
+    if let Some(d) = path.parent() {
+        std::fs::create_dir_all(d)?;
+    }
+    let old = std::fs::read_to_string(path).unwrap_or_default();
+    let mut out: Vec<String> = old
+        .lines()
+        .filter(|l| l.split_once('=').map(|(k, _)| k.trim() != key).unwrap_or(false))
+        .map(|l| l.to_string())
+        .collect();
+    out.push(format!("{key}={val}"));
+    std::fs::write(path, out.join("\n") + "\n")
+}
+
+pub fn get_key_from(text: &str, key: &str) -> Option<String> {
+    text.lines().find_map(|l| {
+        let (k, v) = l.split_once('=')?;
+        (k.trim() == key).then(|| v.trim().to_string())
+    })
+}
+
+/// Indicator boolean salvat (`1`/`0`).
+pub fn load_flag(key: &str) -> Option<bool> {
+    let t = std::fs::read_to_string(conf_path()?).ok()?;
+    match get_key_from(&t, key)?.as_str() {
+        "1" | "true" => Some(true),
+        "0" | "false" => Some(false),
+        _ => None,
+    }
+}
+
+pub fn save_flag(key: &str, v: bool) {
+    if let Some(p) = conf_path() {
+        let _ = set_key_in(&p, key, if v { "1" } else { "0" });
+    }
 }
 
 /// Limba salvată (dacă există și e validă).
@@ -88,6 +126,12 @@ mod tests {
         let _ = std::fs::remove_dir_all(&d);
         // cale imposibilă: eroare, nu panică
         assert!(save_lang_to(Path::new("/proc/nu/exista/gui.conf"), Lang::Ro).is_err());
+        // celelalte chei se păstrează
+        set_key_in(&p, "anim", "0").unwrap();
+        save_lang_to(&p, Lang::Fr).unwrap();
+        let t = std::fs::read_to_string(&p).unwrap();
+        assert_eq!(get_key_from(&t, "anim").as_deref(), Some("0"));
+        assert_eq!(parse_lang(&t), Some(Lang::Fr));
         assert_eq!(load_lang_from(Path::new("/nu/exista")), None);
     }
 }

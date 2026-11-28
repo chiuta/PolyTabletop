@@ -14,6 +14,7 @@ mod capture;
 mod cards;
 mod cards_ui;
 mod compose;
+mod scene_fx;
 mod scene_ui;
 mod draw;
 mod gui_i18n;
@@ -357,6 +358,7 @@ impl App {
             ui.radio_value(&mut self.dark, false, tr("light"));
             ui.radio_value(&mut self.dark, true, tr("dark"));
         });
+        scene_fx::toggles(ui);
     }
 
     fn right_panel(&mut self, ui: &mut egui::Ui) {
@@ -510,7 +512,7 @@ impl App {
             let drawn = view.is_some();
             let handles = view.as_ref().is_some_and(|v| v.handles_actions());
             // scena 2D generică (polytabletop-scene) înlocuiește fallback-ul de text
-            let scene = if drawn {
+            let scene = if drawn || !scene_fx::graphics_on() {
                 None
             } else {
                 let sel = &self.games[self.sel];
