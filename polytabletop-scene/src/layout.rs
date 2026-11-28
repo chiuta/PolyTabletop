@@ -94,7 +94,7 @@ impl<'a> Cv<'a> {
             State::Selected
         } else if self.cx.last.contains(tok) {
             State::Last
-        } else if self.cx.next.contains(tok) && self.cx.union.contains(tok) {
+        } else if self.cx.next.len() <= 30 && self.cx.next.contains(tok) && self.cx.union.contains(tok) {
             State::Hint
         } else {
             State::Normal
@@ -124,7 +124,9 @@ impl<'a> Cv<'a> {
         self.sc.circle_s(x + 26.0, self.y + h / 2.0, 15.0, Paint::Solid(Color(255, 255, 255, 40)), Stroke { color: Color(255, 255, 255, 140), w: 1.5 }, 0.0);
         self.sc.text(x + 26.0, self.y + h / 2.0, &ch, 17.0, Color(255, 255, 255, 255), Align::Center, true);
         let size = if tw(t, 20.0) > w - 70.0 { 15.0 } else { 20.0 };
-        self.sc.text(x + 50.0, self.y + h / 2.0, t, size, Color(255, 255, 255, 255), Align::Left, true);
+        let maxc = ((w - 70.0) / (size * 0.56)) as usize;
+        let tt: String = if t.chars().count() > maxc { t.chars().take(maxc.saturating_sub(1)).chain("…".chars()).collect() } else { t.to_string() };
+        self.sc.text(x + 50.0, self.y + h / 2.0, &tt, size, Color(255, 255, 255, 255), Align::Left, true);
         self.y += h + 10.0;
     }
 
@@ -150,6 +152,34 @@ impl<'a> Cv<'a> {
         self.y += h;
     }
 
+    // ───────── jucătorul la mutare / sintaxă ─────────
+    pub fn turn(&mut self, who: Option<bool>, text: &str) {
+        let p = self.cx.pal.clone();
+        let th = self.cx.th;
+        let size = 13.0;
+        let label = format!("La mutare: {text}");
+        let w = (tw(&label, size) + 44.0).min(self.w - 2.0 * M);
+        let h = 30.0;
+        self.sc.rect_s(M, self.y, w, h, 15.0, Paint::VGrad(p.panel, p.panel.mix(p.accent, 0.16)), Stroke { color: p.accent.a(170), w: 1.3 }, 3.0);
+        let c = match who {
+            Some(true) => th.p1,
+            Some(false) => th.p2,
+            None => p.accent,
+        };
+        self.sc.circle_s(M + 17.0, self.y + h / 2.0, 7.0, Paint::Radial(c.lighten(0.3), c), Stroke { color: p.frame, w: 1.2 }, 0.0);
+        self.sc.text(M + 30.0, self.y + h / 2.0, &label, size, p.ink, Align::Left, true);
+        self.y += h + 8.0;
+    }
+
+    pub fn hint(&mut self, text: &str) {
+        let p = self.cx.pal.clone();
+        let lines = wrap(text, 11.0, self.w - 2.0 * M - 12.0);
+        for (i, l) in lines.iter().take(3).enumerate() {
+            self.sc.text(M + 6.0, self.y + 8.0 + i as f32 * 14.0, l, 11.0, p.dim, Align::Left, false);
+        }
+        self.y += lines.len().min(3) as f32 * 14.0 + 6.0;
+    }
+
     // ───────── statistici ─────────
     pub fn stats(&mut self, label: &str, items: &[(String, String)]) {
         let p = self.cx.pal.clone();
@@ -165,7 +195,7 @@ impl<'a> Cv<'a> {
             .map(|(k, v)| {
                 let base = tw(k, 11.0).max(tw(v, 17.0)) + 22.0;
                 if v.is_empty() {
-                    (tw(k, 13.0) + 24.0).clamp(60.0, w)
+                    (tw(k, 13.0) + 24.0).clamp(60.0, w - 20.0)
                 } else if v.contains('/') {
                     base.max(104.0)
                 } else {
@@ -207,7 +237,9 @@ impl<'a> Cv<'a> {
                 let col = stat_color(th, k);
                 self.sc.rect_s(x, y, cw, cell_h, 9.0, Paint::VGrad(p.panel.mix(col, 0.08), p.panel.mix(col, 0.2)), Stroke { color: col.a(150), w: 1.0 }, 0.0);
                 if v.is_empty() {
-                    self.sc.text(x + cw / 2.0, y + cell_h / 2.0, k, 13.0, p.ink, Align::Center, false);
+                    let maxc = ((cw - 14.0) / 7.3) as usize;
+                    let kk: String = if k.chars().count() > maxc { k.chars().take(maxc.saturating_sub(1)).chain("…".chars()).collect() } else { k.clone() };
+                    self.sc.text(x + cw / 2.0, y + cell_h / 2.0, &kk, 13.0, p.ink, Align::Center, false);
                 } else {
                     self.sc.text(x + 9.0, y + 12.0, k, 11.0, p.dim, Align::Left, false);
                     if let Some((a, b)) = v.split_once('/') {
@@ -454,7 +486,7 @@ impl<'a> Cv<'a> {
             self.sc.text(M + 4.0, self.y + 8.0, &r.label, 12.0, p.dim.mix(p.ink, 0.3), Align::Left, true);
             self.y += 18.0;
             let n = r.slots.len();
-            let cw = if hidden { 38.0 } else if n > 14 { 44.0 } else { 54.0 };
+            let cw = if hidden { 38.0 } else if n > 14 { 44.0 } else if n > 8 { 54.0 } else { 62.0 };
             let ch = cw * 1.42;
             let avail = self.w - 2.0 * M - 12.0 - cw;
             let step = if n > 1 { ((avail) / (n as f32 - 1.0)).min(cw * 1.12).max(cw * 0.42) } else { cw };

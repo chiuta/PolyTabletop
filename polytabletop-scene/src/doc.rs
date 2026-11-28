@@ -48,6 +48,10 @@ pub enum Block {
     /// desen ASCII (linii cu +--|)
     Art(Vec<String>),
     Note { label: String, text: String },
+    /// «La mutare: J1» — jucătorul la mutare (`Some(true)` = J1)
+    Turn { who: Option<bool>, text: String },
+    /// legendă de sintaxă a mutărilor (estompată)
+    Hint(String),
 }
 
 fn is_cell_tok(t: &str) -> bool {
@@ -275,7 +279,7 @@ fn grid_from(blk: &[&str], base: usize) -> Option<Grid> {
         }
         names.push(nr);
     }
-    let last_line = base + end - 1;
+    let last_line = if hdr_bot { base + toks.len() - 1 } else { base + end - 1 };
     let first_line = base + start - if hdr_top { 1 } else { 0 };
     Some(Grid { cells, names, col_labels, row_labels, ragged, first_line, last_line })
 }
@@ -356,8 +360,14 @@ fn parse_stats(rest: &str) -> Option<Vec<(String, String)>> {
     } else {
         rest.split(", ").collect()
     };
-    if segs.len() < 2 && !(segs.len() == 1 && stat_pair(segs[0]).is_some() && segs[0].chars().count() < 34) {
-        return None;
+    if segs.len() < 2 {
+        let only = segs.first().map(|x| x.trim()).unwrap_or("");
+        let numeric = only
+            .rsplit_once(' ')
+            .map_or(false, |(_, v)| !v.is_empty() && v.chars().all(|c| c.is_ascii_digit() || matches!(c, '/' | '-' | '+' | '.' | '%')) && v.chars().any(|c| c.is_ascii_digit()));
+        if !numeric || only.chars().count() > 34 {
+            return None;
+        }
     }
     let mut items = Vec::new();
     let mut matched = 0;
@@ -435,7 +445,16 @@ fn numbered_items(rest: &str) -> Option<Vec<Item>> {
 }
 
 /// Parsează întregul text.
-pub fn parse(render: &str) -> Vec<Block> {
+/// Parsează un text fără titlu (ex. subsolul unei table dedicate).
+pub fn parse_body(text: &str) -> Vec<Block> {
+    parse_inner(text, true, false)
+}
+
+pub fn parse(render: &str, has_title: bool) -> Vec<Block> {
+    parse_inner(render, has_title, true)
+}
+
+fn parse_inner(render: &str, has_title: bool, strip_first: bool) -> Vec<Block> {
     let lines: Vec<&str> = render.lines().collect();
     let grids = find_grids(&lines);
     let mut out: Vec<Block> = Vec::new();
@@ -450,7 +469,7 @@ pub fn parse(render: &str) -> Vec<Block> {
     // desen ASCII: ≥3 linii consecutive cu +--, |
     let is_art = |l: &str| l.contains("+--") || l.contains("--+") || (l.contains('|') && l.contains("  |")) || l.contains("+-----");
     let mut i = 0;
-    let mut first_text = true;
+    let mut first_text = strip_first;
     while i < lines.len() {
         if let Some(g) = grid_at.remove(&i) {
             let last = g.last_line;
@@ -481,6 +500,19 @@ pub fn parse(render: &str) -> Vec<Block> {
                 i = j;
                 continue;
             }
+        }
+        if first_text && has_title {
+            first_text = false;
+            // titlul vine din afară: păstrăm doar ce urmează după „Titlu — ”
+            let rest = match tl.split_once(" — ") {
+                Some((a, b)) if a.chars().count() <= 48 => Some(b.to_string()),
+                _ => Some(tl.to_string()),
+            };
+            if let Some(r) = rest {
+                classify(&r, &mut out);
+            }
+            i += 1;
+            continue;
         }
         if first_text {
             first_text = false;
@@ -543,6 +575,52 @@ fn merge_numbered(blocks: Vec<Block>) -> Vec<Block> {
 }
 
 fn classify(line: &str, out: &mut Vec<Block>) {
+    if let Some(r) = line.strip_prefix("=== ") {
+        if let Some((_, rest)) = r.split_once(" === ") {
+            return classify(rest.trim(), out);
+        }
+    }
+    if line.contains(" — ") && !line.contains('|') {
+        let segs: Vec<&str> = line.split(" — ").collect();
+        // segmentele care nu au conținut propriu rămân lipite (ex. proză cu cezură)
+        if segs.len() <= 4 && segs.iter().all(|s| s.chars().count() <= 70 || s.contains(": ")) {
+            for sg in segs {
+                if !sg.trim().is_empty() {
+                    classify_seg(sg.trim(), out);
+                }
+            }
+            return;
+        }
+    }
+    classify_seg(line, out);
+}
+
+fn classify_seg(line: &str, out: &mut Vec<Block>) {
+    let low = line.to_lowercase();
+    if let Some(r) = low.strip_prefix("la mutare:").or_else(|| low.strip_prefix("la rând:")) {
+        let full = line[line.len() - r.len()..].trim().to_string();
+        let (t, hint) = match full.split_once(" (") {
+            Some((a, b)) => (a.trim().to_string(), Some(format!("({b}"))),
+            None => (full.clone(), None),
+        };
+        let _ = &hint;
+        let who = if t.starts_with("J1") || t.contains("Jucătorul 1") || t.contains("Jucător 1") || t.starts_with("X") {
+            Some(true)
+        } else if t.starts_with("J2") || t.contains("Jucătorul 2") || t.contains("Jucător 2") || t.starts_with("O") {
+            Some(false)
+        } else {
+            None
+        };
+        out.push(Block::Turn { who, text: t });
+        if let Some(h) = hint {
+            out.push(Block::Hint(h));
+        }
+        return;
+    }
+    if low.starts_with("mutări:") || low.starts_with("mutare:") || low.starts_with("mutări posibile:") {
+        out.push(Block::Hint(line.to_string()));
+        return;
+    }
     let (label, rest) = split_label(line);
     // zaruri
     if let Some(v) = dice_list(rest) {
@@ -624,7 +702,7 @@ mod tests {
     #[test]
     fn grid_chess_like() {
         let r = "    a b c d\n 4  . . X .  4\n 3  . O . .  3\n 2  . . . .  2\n 1  . . . .  1\n    a b c d\nLa mutare: J1";
-        let b = parse(r);
+        let b = parse(r, false);
         let g = b.iter().find_map(|b| if let Block::Grid(g) = b { Some(g) } else { None }).unwrap();
         assert_eq!(g.rows(), 4);
         assert_eq!(g.cols(), 4);
@@ -635,14 +713,14 @@ mod tests {
     #[test]
     fn items_and_stats() {
         let r = "Joc — tura 1\nJ1 (Tribul): viață 20 | energie 1/1 | mână 5\nMâna ta (J1): 1) A (unitate cost 5, 6/5); 2) B (vrajă cost 2)";
-        let b = parse(r);
+        let b = parse(r, false);
         assert!(b.iter().any(|b| matches!(b, Block::Stats { .. })));
         assert!(b.iter().any(|b| matches!(b, Block::Items { items, .. } if items.len() == 2)));
     }
 
     #[test]
     fn dice_dom() {
-        let b = parse("T\nZaruri: [2, 3, 5]\nMâna: 3-4 0-3");
+        let b = parse("T\nZaruri: [2, 3, 5]\nMâna: 3-4 0-3", false);
         assert!(b.iter().any(|b| matches!(b, Block::Dice { values, .. } if values.len() == 3)));
         assert!(b.iter().any(|b| matches!(b, Block::Dominoes { pairs, .. } if pairs.len() == 2)));
     }

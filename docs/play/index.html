@@ -89,7 +89,7 @@ function log(s){$('log').innerHTML=esc(s)+'<br>'+$('log').innerHTML}
 let S=null,hov=-1,gfx=localStorage.getItem('ptt_gfx')!=='0';
 const dark=()=>matchMedia('(prefers-color-scheme: dark)').matches;
 function paintScene(){if(!M||!gfx){return}const cv=$('cv');const w=Math.max(300,Math.min(1100,Math.floor($('cvw').clientWidth||600)));
-try{S=JSON.parse(M.scene_json(w,dark()))}catch(e){console.error(e);S=null;setGfx(false);return}
+try{S=JSON.parse(M.scene_json(w,dark(),cur?cur.title:''))}catch(e){console.error(e);S=null;setGfx(false);return}
 const dpr=window.devicePixelRatio||1;cv.width=Math.round(S.w*dpr);cv.height=Math.round(S.h*dpr);cv.style.width=S.w+'px';cv.style.height=S.h+'px';
 cv.setAttribute('aria-label',tr().cvl+': '+M.render().split('\n')[0]);redrawScene()}
 function redrawScene(){if(!S)return;const cv=$('cv');drawScene(cv.getContext('2d'),S,{scale:(window.devicePixelRatio||1),hover:hov>=0?hov:null})}

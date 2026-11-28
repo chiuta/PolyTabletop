@@ -15,7 +15,9 @@ fn check(id: &str, cat: &str, g: &dyn GameObj, last: Option<&str>, dark: bool, w
     let render = g.render();
     let mut inp = Input::new(id, &render, &legal);
     inp.category = cat;
+    inp.title = "Titlu";
     inp.last_move = last;
+    inp.mover_one = g.to_move() == Player::One;
     inp.dark = dark;
     inp.width = width;
     let sc = build(&inp);

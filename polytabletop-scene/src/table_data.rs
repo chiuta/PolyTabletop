@@ -57,7 +57,7 @@ pub const TABLE: &[(&str, &str, &str)] = &[
     ("ayo", "board", "wood"),
     ("babaoarba", "kids", "candy"),
     ("baccarat", "cards", "felt"),
-    ("backgammon", "dice", "candy"),
+    ("backgammon", "board", "wood"),
     ("bagatelle", "board", "slate"),
     ("bal_masti", "party", "neon"),
     ("balada_vitejilor", "mini", "slate"),

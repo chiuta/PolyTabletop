@@ -517,6 +517,8 @@ impl App {
                 let shown: Vec<String> = if my_turn { legal.clone() } else { vec![] };
                 let mut inp = polytabletop_scene::Input::new(id, &render, &shown);
                 inp.category = sel.category;
+                inp.title = game_title(sel.id, sel.title);
+                inp.mover_one = mover == polytabletop_core::Player::One;
                 inp.last_move = self.moves.last().map(|m| m.as_str());
                 inp.pick = &self.pick;
                 inp.dark = self.dark;

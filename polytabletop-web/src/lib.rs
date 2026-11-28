@@ -173,8 +173,8 @@ impl Match {
     }
 
     /// Scena 2D a stării curente, ca JSON (primitive + zone clicabile).
-    /// `width` = lățimea logică disponibilă (px CSS), `dark` = temă întunecată.
-    pub fn scene_json(&mut self, width: f32, dark: bool) -> String {
+    /// `width` = lățimea logică disponibilă (px CSS), `dark` = temă întunecată, `title` = titlul localizat.
+    pub fn scene_json(&mut self, width: f32, dark: bool, title: &str) -> String {
         let legal = if self.ai_turn() || self.g.outcome().is_some() {
             Vec::new()
         } else {
@@ -183,6 +183,8 @@ impl Match {
         let render = self.g.render();
         let mut inp = sc::Input::new(&self.id, &render, &legal);
         inp.category = self.cat;
+        inp.title = title;
+        inp.mover_one = self.g.to_move() == Player::One;
         inp.last_move = self.last.as_deref();
         inp.pick = &self.pick;
         inp.dark = dark;

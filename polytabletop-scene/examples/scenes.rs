@@ -24,6 +24,8 @@ fn main() {
         let render = g.render();
         let mut inp = Input::new(id, &render, &legal);
         inp.category = p.category;
+        inp.title = p.title;
+        inp.mover_one = g.to_move() == Player::One;
         inp.last_move = last.as_deref();
         inp.dark = dark;
         inp.width = width;

@@ -8,6 +8,7 @@ pub mod cards;
 pub mod compose;
 pub mod doc;
 pub mod json;
+pub mod kinds;
 pub mod layout;
 pub mod markers;
 pub mod scene;
@@ -25,12 +26,16 @@ pub struct Input<'a> {
     pub id: &'a str,
     /// categoria jocului (`Playable::category`), folosită doar ca indiciu de rezervă
     pub category: &'a str,
+    /// titlul jocului (localizat) pentru banner; gol = se deduce din prima linie a textului
+    pub title: &'a str,
     pub render: &'a str,
     pub legal: &'a [String],
     /// ultima mutare jucată (evidențiată), dacă există
     pub last_move: Option<&'a str>,
     /// selecția curentă (jetoane deja apăsate)
     pub pick: &'a [String],
+    /// la mutare e J1 (necesar la Mancala etc.)
+    pub mover_one: bool,
     pub dark: bool,
     /// lățimea logică disponibilă (px); 320..=1100
     pub width: f32,
@@ -38,7 +43,7 @@ pub struct Input<'a> {
 
 impl<'a> Input<'a> {
     pub fn new(id: &'a str, render: &'a str, legal: &'a [String]) -> Input<'a> {
-        Input { id, category: "", render, legal, last_move: None, pick: &[], dark: false, width: 760.0 }
+        Input { id, category: "", title: "", render, legal, last_move: None, pick: &[], mover_one: true, dark: false, width: 760.0 }
     }
 }
 
@@ -75,49 +80,43 @@ pub fn build(inp: &Input) -> Scene {
     };
     let cx = Ctx { tk, union, next, pick: inp.pick.to_vec(), last, th: &th, pal, fam, skin, style };
     let mut cv = Cv::new(width, &cx);
-    let blocks = doc::parse(inp.render);
-    // rânduri de cărți recunoscute (jocuri cu specificație)
     let card_rows: Vec<cards::Row> = match tk.spec {
         Some(spec) => cards::rows(spec, inp.render),
         None => vec![],
     };
     let row_labels: HashSet<String> = card_rows.iter().map(|r| r.label.trim().to_string()).collect();
-    let mut cards_done = tk.spec.is_none();
-    for b in &blocks {
-        match b {
-            doc::Block::Title(t) => cv.title(t),
-            doc::Block::Grid(g) => cv.grid(g),
-            doc::Block::Strip { label, chars } => cv.strip(label, chars),
-            doc::Block::Tiles { label, toks } => {
-                if tk.spec.is_some() && (row_labels.contains(label.trim()) || label.is_empty()) {
-                    continue;
-                }
-                cv.tiles(label, toks)
-            }
-            doc::Block::Dominoes { label, pairs } => {
-                if tk.spec.is_some() && row_labels.contains(label.trim()) {
-                    continue;
-                }
-                cv.dominoes(label, pairs)
-            }
-            doc::Block::Dice { label, values } => cv.dice(label, values),
-            doc::Block::Stats { label, items } => cv.stats(label, items),
-            doc::Block::Items { label, items } => cv.items(label, items),
-            doc::Block::Art(lines) => cv.art(lines),
-            doc::Block::Note { label, text } => {
-                if tk.spec.is_some() && row_labels.contains(label.trim()) {
-                    continue;
-                }
-                cv.note(label, text)
+    let has_title = !inp.title.is_empty();
+    // tablă dedicată (geometrie proprie)?
+    let special = tk.kind.filter(|k| kinds::handles(*k)).and_then(|k| board::parse(k, inp.render).map(|b| b.with_mover(inp.mover_one)));
+    if let Some(b) = special {
+        if has_title {
+            cv.title(inp.title);
+        }
+        kinds::draw(&mut cv, &b);
+        let foot = kinds::footer(b.kind, inp.render);
+        for blk in doc::parse_body(&foot) {
+            emit(&mut cv, &blk, &tk, &row_labels);
+        }
+    } else {
+        let blocks = doc::parse(inp.render, has_title);
+        let mut cards_done = tk.spec.is_none();
+        if has_title {
+            cv.title(inp.title);
+            if tk.spec.is_some() {
+                cv.card_rows(&card_rows);
+                cards_done = true;
             }
         }
-        if !cards_done && matches!(b, doc::Block::Title(_)) {
+        for b in &blocks {
+            emit(&mut cv, b, &tk, &row_labels);
+            if !cards_done && matches!(b, doc::Block::Title(_)) {
+                cv.card_rows(&card_rows);
+                cards_done = true;
+            }
+        }
+        if !cards_done {
             cv.card_rows(&card_rows);
-            cards_done = true;
         }
-    }
-    if !cards_done {
-        cv.card_rows(&card_rows);
     }
     // mutări neacoperite de zone de jeton
     let claimed = cv.claimed.clone();
@@ -139,4 +138,36 @@ pub fn build(inp: &Input) -> Scene {
     sc.legal = inp.legal.to_vec();
     sc.tk = tk;
     sc
+}
+
+fn emit(cv: &mut Cv, b: &doc::Block, tk: &tk::Tk, row_labels: &HashSet<String>) {
+    match b {
+        doc::Block::Title(t) => cv.title(t),
+        doc::Block::Grid(g) => cv.grid(g),
+        doc::Block::Strip { label, chars } => cv.strip(label, chars),
+        doc::Block::Tiles { label, toks } => {
+            if tk.spec.is_some() && (row_labels.contains(label.trim()) || label.is_empty()) {
+                return;
+            }
+            cv.tiles(label, toks)
+        }
+        doc::Block::Dominoes { label, pairs } => {
+            if tk.spec.is_some() && row_labels.contains(label.trim()) {
+                return;
+            }
+            cv.dominoes(label, pairs)
+        }
+        doc::Block::Dice { label, values } => cv.dice(label, values),
+        doc::Block::Stats { label, items } => cv.stats(label, items),
+        doc::Block::Items { label, items } => cv.items(label, items),
+        doc::Block::Art(lines) => cv.art(lines),
+        doc::Block::Turn { who, text } => cv.turn(*who, text),
+        doc::Block::Hint(t) => cv.hint(t),
+        doc::Block::Note { label, text } => {
+            if tk.spec.is_some() && row_labels.contains(label.trim()) {
+                return;
+            }
+            cv.note(label, text)
+        }
+    }
 }
