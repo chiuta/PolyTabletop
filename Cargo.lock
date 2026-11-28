@@ -1731,6 +1731,7 @@ dependencies = [
  "eframe",
  "polytabletop-core",
  "polytabletop-games",
+ "polytabletop-scene",
  "read-fonts",
 ]
 
@@ -1742,11 +1743,20 @@ dependencies = [
 ]
 
 [[package]]
+name = "polytabletop-scene"
+version = "0.1.0"
+dependencies = [
+ "polytabletop-core",
+ "polytabletop-games",
+]
+
+[[package]]
 name = "polytabletop-web"
 version = "0.1.0"
 dependencies = [
  "polytabletop-core",
  "polytabletop-games",
+ "polytabletop-scene",
  "wasm-bindgen",
 ]
 

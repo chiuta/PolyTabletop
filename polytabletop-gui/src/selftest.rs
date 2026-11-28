@@ -219,7 +219,7 @@ fn more_boards_checks(
     };
     let parse = |id: &str, g: &dyn polytabletop_core::GameObj| -> Result<board::Board, String> {
         board::parse(kind_of(id).ok_or("kind")?, &g.render())
-            .map(|b| b.with_mover(g.to_move()))
+            .map(|b| b.with_mover(g.to_move() == polytabletop_core::Player::One))
             .ok_or(format!("parsare {id}"))
     };
     // joacă mutările text date, fiecare prin click-uri pe coordonate
@@ -627,7 +627,7 @@ fn new_boards_checks(
     };
     let parse = |id: &str, g: &dyn polytabletop_core::GameObj| -> Result<board::Board, String> {
         board::parse(kind_of(id).ok_or("kind")?, &g.render())
-            .map(|b| b.with_mover(g.to_move()))
+            .map(|b| b.with_mover(g.to_move() == polytabletop_core::Player::One))
             .ok_or(format!("parsare {id}"))
     };
 
@@ -897,7 +897,7 @@ fn eight_boards_checks(
     };
     let parse = |id: &str, g: &dyn polytabletop_core::GameObj| -> Result<board::Board, String> {
         board::parse(kind_of(id).ok_or("kind")?, &g.render())
-            .map(|b| b.with_mover(g.to_move()))
+            .map(|b| b.with_mover(g.to_move() == polytabletop_core::Player::One))
             .ok_or(format!("parsare {id}"))
     };
 
@@ -1321,7 +1321,7 @@ pub fn run() -> Result<(), String> {
             while g.outcome().is_none() && plies < 160 {
                 let b = board::parse(kind, &g.render())
                     .ok_or("parsare eșuată")?
-                    .with_mover(g.to_move());
+                    .with_mover(g.to_move() == polytabletop_core::Player::One);
                 let legal = g.legal_moves();
                 let (clickable, special) = compose::split_special_k(Some(kind), &legal);
                 let pick = if (!special.is_empty() && rng.below(6) == 0) || clickable.is_empty() {

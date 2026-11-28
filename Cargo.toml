@@ -1,7 +1,7 @@
 [workspace]
 resolver = "2"
-members = ["polytabletop-core", "polytabletop-games", "polytabletop", "polytabletop-gui", "polytabletop-rpg", "polytabletop-web"]
-default-members = ["polytabletop-core", "polytabletop-games", "polytabletop", "polytabletop-rpg"]
+members = ["polytabletop-core", "polytabletop-games", "polytabletop", "polytabletop-gui", "polytabletop-rpg", "polytabletop-web", "polytabletop-scene"]
+default-members = ["polytabletop-core", "polytabletop-games", "polytabletop", "polytabletop-rpg", "polytabletop-scene"]
 
 [workspace.package]
 version = "0.1.0"

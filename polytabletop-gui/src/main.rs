@@ -14,6 +14,7 @@ mod capture;
 mod cards;
 mod cards_ui;
 mod compose;
+mod scene_ui;
 mod draw;
 mod gui_i18n;
 mod journal;
@@ -451,12 +452,13 @@ impl App {
         let mover = self.game.to_move();
         let parsed: Option<Board> = kind_of(id)
             .and_then(|k| board::parse(k, &render))
-            .map(|b| b.with_mover(mover));
+            .map(|b| b.with_mover(mover == polytabletop_core::Player::One));
         let my_turn = self.my_turn();
         let kind = parsed.as_ref().map(|b| b.kind);
 
         let mut chosen: Option<String> = None;
         let mut cards_handle = false;
+        let mut scene_handle = false;
         let mut undo = false;
         if let Some(b) = &parsed {
             let th = Theme { dark: self.dark };
@@ -507,6 +509,21 @@ impl App {
             let view = cards_ui::analyze(id, &render, &legal);
             let drawn = view.is_some();
             let handles = view.as_ref().is_some_and(|v| v.handles_actions());
+            // scena 2D generică (polytabletop-scene) înlocuiește fallback-ul de text
+            let scene = if drawn {
+                None
+            } else {
+                let sel = &self.games[self.sel];
+                let shown: Vec<String> = if my_turn { legal.clone() } else { vec![] };
+                let mut inp = polytabletop_scene::Input::new(id, &render, &shown);
+                inp.category = sel.category;
+                inp.last_move = self.moves.last().map(|m| m.as_str());
+                inp.pick = &self.pick;
+                inp.dark = self.dark;
+                inp.width = (ui.available_width() - 24.0).clamp(300.0, 1100.0);
+                Some(polytabletop_scene::build(&inp))
+            };
+            let mut clicked: Option<usize> = None;
             egui::ScrollArea::vertical()
                 .max_height(
                     (ui.available_height()
@@ -515,7 +532,7 @@ impl App {
                         } else if drawn {
                             200.0
                         } else {
-                            220.0
+                            150.0
                         })
                     .max(120.0),
                 )
@@ -525,12 +542,32 @@ impl App {
                             chosen = Some(m);
                         }
                     }
-                    ui.label(egui::RichText::new(&render).monospace().size(if drawn {
+                    if let Some(sc) = &scene {
+                        clicked = scene_ui::show(ui, sc);
+                    }
+                    ui.label(egui::RichText::new(&render).monospace().size(if drawn || scene.is_some() {
                         13.0
                     } else {
                         16.0
                     }));
                 });
+            if let (Some(sc), Some(i)) = (&scene, clicked) {
+                if my_turn {
+                    match sc.click(&self.pick, i) {
+                        polytabletop_scene::compose::Click::Play(m) => chosen = Some(m),
+                        polytabletop_scene::compose::Click::Choose(c) => {
+                            self.pick.push(sc.hits[i].tok.clone());
+                            self.choices = c;
+                        }
+                        polytabletop_scene::compose::Click::Pending { sel, .. } => {
+                            self.pick = sel;
+                            self.choices.clear();
+                        }
+                        polytabletop_scene::compose::Click::Reset => self.clear_selection(),
+                    }
+                }
+            }
+            scene_handle = scene.is_some();
             cards_handle = view.is_some_and(|v| v.handles_actions());
         }
 
@@ -544,7 +581,7 @@ impl App {
             None => {
                 ui.label(trf("to_move", &[who(self.game.to_move())]));
                 if my_turn {
-                    if parsed.is_some() {
+                    if parsed.is_some() || scene_handle {
                         if !self.choices.is_empty() {
                             let c = self.choices.clone();
                             if let Some(m) = Self::big_buttons(ui, &c, tr("choose_move")) {
@@ -552,7 +589,7 @@ impl App {
                             }
                         }
                         let (_, special) = compose::split_special_k(kind, &legal);
-                        if !special.is_empty() {
+                        if parsed.is_some() && !special.is_empty() {
                             if let Some(m) = Self::big_buttons(ui, &special, "") {
                                 chosen = Some(m);
                             }
@@ -596,7 +633,7 @@ impl App {
                         self.hint();
                     }
                 });
-                if parsed.is_none() && !cards_handle && legal.len() > 6 && legal.len() <= 60 {
+                if parsed.is_none() && !cards_handle && !scene_handle && legal.len() > 6 && legal.len() <= 60 {
                     ui.separator();
                     ui.label(tr("legal_moves"));
                     ui.horizontal_wrapped(|ui| {
