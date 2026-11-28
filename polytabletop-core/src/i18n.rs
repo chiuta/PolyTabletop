@@ -1,5 +1,5 @@
-//! Internationalisation: the eight UI languages, the process-global current
-//! language and the UI string table (`data/ui.tsv`).
+//! Internationalisation: the 27 UI languages, the process-global current
+//! language and the UI string table (`data/ui.tsv` + `data/ui_x.tsv`).
 //!
 //! Fallback chain for [`tr`]: current language -> English -> Romanian -> the key.
 
@@ -201,6 +201,7 @@ pub fn detect(flag: Option<&str>) -> Lang {
 pub const APP_NAME: &str = "PolyTabletop";
 
 const UI_TSV: &str = include_str!("../data/ui.tsv");
+const UI_X_TSV: &str = include_str!("../data/ui_x.tsv");
 
 pub fn unescape(s: &str) -> String {
     let mut o = String::with_capacity(s.len());
@@ -224,7 +225,11 @@ type Table = HashMap<(&'static str, Lang), &'static str>;
 
 fn table() -> &'static Table {
     static T: OnceLock<Table> = OnceLock::new();
-    T.get_or_init(|| parse_ui(UI_TSV))
+    T.get_or_init(|| {
+        let mut m = parse_ui(UI_TSV);
+        m.extend(parse_ui(UI_X_TSV));
+        m
+    })
 }
 
 fn parse_ui(src: &'static str) -> Table {

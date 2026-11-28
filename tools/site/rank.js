@@ -5,8 +5,8 @@ const GM={};GAMES.forEach(g=>GM[g.i]=g);
 let rkTab="world",rkCat="all",rkQ="";
 function badge(s,t){const b=document.createElement("span");b.className="bd bd-"+s;const i=document.createElement("span");i.setAttribute("aria-hidden","true");i.textContent=STI[s];b.append(i,document.createTextNode(t["st_"+s]));return b}
 function rkExtra(lid,x,li){
-  if(lid==="romania"){const o=OBS[x];return o?o[li]:x}
-  return x.split(" / ").map(a=>{const o=ORI[a];return o?o[li]:a}).join(" / ");
+  if(lid==="romania"){const o=OBS[x];return o?(o[li]||o[0]):x}
+  return x.split(" / ").map(a=>{const o=ORI[a];return o?(o[li]||o[0]):a}).join(" / ");
 }
 function rkRows(lid){
   const t=T[lang],li=LANGS.indexOf(lang),q=norm(rkQ.trim());

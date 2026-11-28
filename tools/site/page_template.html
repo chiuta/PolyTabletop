@@ -39,7 +39,7 @@
 <div class="tools">
 <label for="lang" class="mut" style="position:absolute;left:-9999px" data-i="pg_lang">Language</label>
 <select id="lang" aria-label="Language" data-ia="pg_lang">
-<option value="en">English</option><option value="ro">Română</option><option value="fr">Français</option><option value="it">Italiano</option><option value="es">Español</option><option value="pt">Português</option><option value="de">Deutsch</option><option value="hu">Magyar</option>
+<option value="en">English</option><option value="ro">Română</option><option value="fr">Français</option><option value="it">Italiano</option><option value="es">Español</option><option value="pt">Português</option><option value="de">Deutsch</option><option value="hu">Magyar</option><option value="sq">Shqip</option><option value="hy">Հայերեն</option><option value="bg">Български</option><option value="hr">Hrvatski</option><option value="cs">Čeština</option><option value="el">Ελληνικά</option><option value="yi">ייִדיש</option><option value="ru">Русский</option><option value="mk">Македонски</option><option value="pl">Polski</option><option value="rmy">Romani čhib</option><option value="sr">Српски</option><option value="sk">Slovenčina</option><option value="tt">Татарча</option><option value="tr">Türkçe</option><option value="uk">Українська</option><option value="rue">Русиньскый</option><option value="eo">Esperanto</option><option value="la">Latina</option>
 </select>
 <button type="button" id="theme" class="btn-icon" aria-label="Toggle light/dark theme" data-ia="pg_theme" title="Light / dark"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
 </div>
@@ -58,9 +58,9 @@
 </footer>
 <script>
 "use strict";
-const LANGS=["en","ro","fr","it","es","pt","de","hu"];
+const LANGS=["en","ro","fr","it","es","pt","de","hu","sq","hy","bg","hr","cs","el","yi","ru","mk","pl","rmy","sr","sk","tt","tr","uk","rue","eo","la"],INL=8,RTL=["yi"];
 const TT=@@T@@;
-const T={};LANGS.forEach((l,i)=>{T[l]={};for(const k in TT)T[l][k]=TT[k][i]});
+const T={};LANGS.slice(0,INL).forEach((l,i)=>{T[l]={};for(const k in TT)T[l][k]=TT[k][i]});
 const D=@@D@@;
 (function(){
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -72,7 +72,7 @@ function pick(){
   const q=new URLSearchParams(location.search).get("lang");
   if(q&&LANGS.includes(q.toLowerCase()))return q.toLowerCase();
   const s=store.get("pt-lang");if(s&&LANGS.includes(s))return s;
-  for(const n of (navigator.languages||[navigator.language||""])){const c=String(n).slice(0,2).toLowerCase();if(LANGS.includes(c))return c}
+  for(const n of (navigator.languages||[navigator.language||""])){const c=String(n).split(/[-_]/)[0].toLowerCase();if(LANGS.includes(c))return c}
   return "en";
 }
 const gt=id=>{const g=D.GT[id];return g?(g[lang]||g.en):id};
@@ -84,7 +84,7 @@ function args(e){
 }
 function apply(l,persist){
   lang=l;const t=T[l];
-  document.documentElement.lang=l;
+  document.documentElement.lang=l;document.documentElement.dir=RTL.includes(l)?"rtl":"ltr";
   $$("[data-i]").forEach(e=>{const v=t[e.dataset.i];if(v!=null)e.textContent=fmt(v,args(e))});
   $$("[data-ia]").forEach(e=>{const v=t[e.dataset.ia];if(v)e.setAttribute("aria-label",v)});
   $$("[data-ialt]").forEach(e=>{const v=t[e.dataset.ialt];if(v)e.setAttribute("alt",fmt(v,args(e)))});
@@ -95,7 +95,15 @@ function apply(l,persist){
   if(window.pageApply)window.pageApply(l,t,{$,$$,norm,fmt,gt});
   if(persist){store.set("pt-lang",l);const u=new URL(location.href);u.searchParams.set("lang",l);history.replaceState(null,"",u)}
 }
-$("#lang").addEventListener("change",e=>apply(e.target.value,true));
+// the 19 languages added later are loaded on demand from ../i18n/<code>.js (window.PT_I18N)
+function go(l,persist){
+  if(T[l]){apply(l,persist);return}
+  const sc=document.createElement("script");sc.src="../i18n/"+l+".js";
+  sc.onload=()=>{const d=window.PT_I18N&&PT_I18N[l];if(d){T[l]=Object.assign({},T.en,d.site);apply(l,persist)}else{$("#lang").value=lang}};
+  sc.onerror=()=>{$("#lang").value=lang};
+  document.head.appendChild(sc);
+}
+$("#lang").addEventListener("change",e=>go(e.target.value,true));
 const root=document.documentElement,tb=$("#theme");
 const st=store.get("pt-theme");if(st==="light"||st==="dark")root.dataset.theme=st;
 tb.addEventListener("click",()=>{
@@ -108,7 +116,7 @@ $$(".cp").forEach(b=>b.addEventListener("click",()=>{
   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(done,()=>{});
 }));
 @@PAGE_JS@@
-apply(pick(),false);
+go(pick(),false);
 if("serviceWorker" in navigator&&location.protocol.startsWith("http"))addEventListener("load",()=>navigator.serviceWorker.register("../sw.js").catch(()=>{}));
 })();
 </script>

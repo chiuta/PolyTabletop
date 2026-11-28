@@ -1,0 +1,1445 @@
+# GUI strings for the 19 additional languages: key<TAB>lang<TAB>text  (the first 8 languages are in gui.tsv)
+games	sq	Lojëra
+games	hy	Խաղեր
+games	bg	Игри
+games	hr	Igre
+games	cs	Hry
+games	el	Παιχνίδια
+games	yi	שפּילן
+games	ru	Игры
+games	mk	Игри
+games	pl	Gry
+games	rmy	Khelimata
+games	sr	Игре
+games	sk	Hry
+games	tt	Уеннар
+games	tr	Oyunlar
+games	uk	Ігри
+games	rue	Гры
+games	eo	Ludoj
+games	la	Ludi
+search_hint	sq	kërko… (p.sh. shah, letra)
+search_hint	hy	որոնել… (օր.՝ շախմատ, թղթեր)
+search_hint	bg	търсене… (напр. шах, карти)
+search_hint	hr	traži… (npr. šah, karte)
+search_hint	cs	hledat… (např. šachy, karty)
+search_hint	el	αναζήτηση… (π.χ. σκάκι, χαρτιά)
+search_hint	yi	זוכן… (למשל שאָך, קאָרטן)
+search_hint	ru	поиск… (напр. шахматы, карты)
+search_hint	mk	пребарај… (на пр. шах, карти)
+search_hint	pl	szukaj… (np. szachy, karty)
+search_hint	rmy	rod… (sar so: šaxo, karte)
+search_hint	sr	тражи… (нпр. шах, карте)
+search_hint	sk	hľadať… (napr. šach, karty)
+search_hint	tt	эзләү… (мәс., шахмат, карталар)
+search_hint	tr	ara… (ör. satranç, kartlar)
+search_hint	uk	пошук… (напр. шахи, карти)
+search_hint	rue	глядати… (напр. шахы, карты)
+search_hint	eo	serĉi… (ekz. ŝako, kartoj)
+search_hint	la	quaere… (e.g. latrunculi, chartae)
+no_games	sq	Nuk u gjet asnjë lojë.
+no_games	hy	Խաղեր չեն գտնվել։
+no_games	bg	Няма намерени игри.
+no_games	hr	Nema pronađenih igara.
+no_games	cs	Nebyly nalezeny žádné hry.
+no_games	el	Δεν βρέθηκαν παιχνίδια.
+no_games	yi	קיין שפּילן נישט געפֿונען.
+no_games	ru	Игры не найдены.
+no_games	mk	Не се пронајдени игри.
+no_games	pl	Nie znaleziono gier.
+no_games	rmy	Nane khelimata.
+no_games	sr	Нема пронађених игара.
+no_games	sk	Nenašli sa žiadne hry.
+no_games	tt	Уеннар табылмады.
+no_games	tr	Oyun bulunamadı.
+no_games	uk	Ігор не знайдено.
+no_games	rue	Гры не нашло.
+no_games	eo	Neniu ludo troviĝis.
+no_games	la	Nulli ludi inventi sunt.
+play_as	sq	Ti luan si:
+play_as	hy	Դուք խաղում եք որպես՝
+play_as	bg	Играете като:
+play_as	hr	Igrate kao:
+play_as	cs	Hrajete za:
+play_as	el	Παίζετε ως:
+play_as	yi	איר שפּילט װי:
+play_as	ru	Вы играете за:
+play_as	mk	Играте како:
+play_as	pl	Grasz jako:
+play_as	rmy	Kheles sar:
+play_as	sr	Играте као:
+play_as	sk	Hráte za:
+play_as	tt	Сез уйныйсыз:
+play_as	tr	Şu olarak oynuyorsunuz:
+play_as	uk	Ви граєте за:
+play_as	rue	Грате як:
+play_as	eo	Vi ludas kiel:
+play_as	la	Ludis ut:
+player1	sq	Lojtari 1
+player1	hy	Խաղացող 1
+player1	bg	Играч 1
+player1	hr	Igrač 1
+player1	cs	Hráč 1
+player1	el	Παίκτης 1
+player1	yi	שפּילער 1
+player1	ru	Игрок 1
+player1	mk	Играч 1
+player1	pl	Gracz 1
+player1	rmy	Khelutno 1
+player1	sr	Играч 1
+player1	sk	Hráč 1
+player1	tt	Уенчы 1
+player1	tr	Oyuncu 1
+player1	uk	Гравець 1
+player1	rue	Грач 1
+player1	eo	Ludanto 1
+player1	la	Lusor 1
+player2	sq	Lojtari 2
+player2	hy	Խաղացող 2
+player2	bg	Играч 2
+player2	hr	Igrač 2
+player2	cs	Hráč 2
+player2	el	Παίκτης 2
+player2	yi	שפּילער 2
+player2	ru	Игрок 2
+player2	mk	Играч 2
+player2	pl	Gracz 2
+player2	rmy	Khelutno 2
+player2	sr	Играч 2
+player2	sk	Hráč 2
+player2	tt	Уенчы 2
+player2	tr	Oyuncu 2
+player2	uk	Гравець 2
+player2	rue	Грач 2
+player2	eo	Ludanto 2
+player2	la	Lusor 2
+both_hotseat	sq	Të dy (në të njëjtën pajisje)
+both_hotseat	hy	Երկուսը (մեկ էկրանով)
+both_hotseat	bg	И двамата (на един екран)
+both_hotseat	hr	Oboje (na istom zaslonu)
+both_hotseat	cs	Oba (na jedné obrazovce)
+both_hotseat	el	Και οι δύο (στην ίδια οθόνη)
+both_hotseat	yi	ביידע (אױף איין עקראַן)
+both_hotseat	ru	Оба (на одном экране)
+both_hotseat	mk	Двајцата (на еден екран)
+both_hotseat	pl	Obaj (na jednym ekranie)
+both_hotseat	rmy	Duj (pe jek ekrano)
+both_hotseat	sr	Обоје (на истом екрану)
+both_hotseat	sk	Obaja (na jednej obrazovke)
+both_hotseat	tt	Икесе дә (бер экранда)
+both_hotseat	tr	İkisi de (aynı ekranda)
+both_hotseat	uk	Обидва (на одному екрані)
+both_hotseat	rue	Обидва (на єдным екрані)
+both_hotseat	eo	Ambaŭ (sur unu ekrano)
+both_hotseat	la	Ambo (in uno velo)
+new_game	sq	Lojë e re
+new_game	hy	Նոր խաղ
+new_game	bg	Нова игра
+new_game	hr	Nova igra
+new_game	cs	Nová hra
+new_game	el	Νέο παιχνίδι
+new_game	yi	נײַ שפּיל
+new_game	ru	Новая игра
+new_game	mk	Нова игра
+new_game	pl	Nowa gra
+new_game	rmy	Nevo khelipen
+new_game	sr	Нова игра
+new_game	sk	Nová hra
+new_game	tt	Яңа уен
+new_game	tr	Yeni oyun
+new_game	uk	Нова гра
+new_game	rue	Нова гра
+new_game	eo	Nova ludo
+new_game	la	Ludus novus
+theme	sq	Tema:
+theme	hy	Ոճ՝
+theme	bg	Тема:
+theme	hr	Tema:
+theme	cs	Motiv:
+theme	el	Θέμα:
+theme	yi	טעמע:
+theme	ru	Тема:
+theme	mk	Тема:
+theme	pl	Motyw:
+theme	rmy	Tema:
+theme	sr	Тема:
+theme	sk	Motív:
+theme	tt	Тема:
+theme	tr	Tema:
+theme	uk	Тема:
+theme	rue	Тема:
+theme	eo	Etoso:
+theme	la	Thema:
+light	sq	E çelët
+light	hy	Լուսավոր
+light	bg	Светла
+light	hr	Svijetla
+light	cs	Světlý
+light	el	Φωτεινό
+light	yi	העל
+light	ru	Светлая
+light	mk	Светла
+light	pl	Jasny
+light	rmy	Svetlo
+light	sr	Светла
+light	sk	Svetlý
+light	tt	Якты
+light	tr	Açık
+light	uk	Світла
+light	rue	Світла
+light	eo	Hela
+light	la	Clarum
+dark	sq	E errët
+dark	hy	Մութ
+dark	bg	Тъмна
+dark	hr	Tamna
+dark	cs	Tmavý
+dark	el	Σκούρο
+dark	yi	טונקל
+dark	ru	Тёмная
+dark	mk	Темна
+dark	pl	Ciemny
+dark	rmy	Kalo
+dark	sr	Тамна
+dark	sk	Tmavý
+dark	tt	Караңгы
+dark	tr	Koyu
+dark	uk	Темна
+dark	rue	Темна
+dark	eo	Malhela
+dark	la	Obscurum
+language	sq	Gjuha:
+language	hy	Լեզու՝
+language	bg	Език:
+language	hr	Jezik:
+language	cs	Jazyk:
+language	el	Γλώσσα:
+language	yi	שפּראַך:
+language	ru	Язык:
+language	mk	Јазик:
+language	pl	Język:
+language	rmy	Čhib:
+language	sr	Језик:
+language	sk	Jazyk:
+language	tt	Тел:
+language	tr	Dil:
+language	uk	Мова:
+language	rue	Язык:
+language	eo	Lingvo:
+language	la	Lingua:
+moves	sq	Lëvizjet
+moves	hy	Քայլեր
+moves	bg	Ходове
+moves	hr	Potezi
+moves	cs	Tahy
+moves	el	Κινήσεις
+moves	yi	צוּגן
+moves	ru	Ходы
+moves	mk	Потези
+moves	pl	Ruchy
+moves	rmy	Phirimata
+moves	sr	Потези
+moves	sk	Ťahy
+moves	tt	Атламнар
+moves	tr	Hamleler
+moves	uk	Ходи
+moves	rue	Ходы
+moves	eo	Movoj
+moves	la	Motus
+journal	sq	Ditari
+journal	hy	Մատյան
+journal	bg	Дневник
+journal	hr	Dnevnik
+journal	cs	Deník
+journal	el	Ημερολόγιο
+journal	yi	טאָגבוך
+journal	ru	Журнал
+journal	mk	Дневник
+journal	pl	Dziennik
+journal	rmy	Žurnalo
+journal	sr	Дневник
+journal	sk	Denník
+journal	tt	Журнал
+journal	tr	Günlük
+journal	uk	Журнал
+journal	rue	Журнал
+journal	eo	Taglibro
+journal	la	Ephemeris
+save	sq	Ruaj
+save	hy	Պահպանել
+save	bg	Запис
+save	hr	Spremi
+save	cs	Uložit
+save	el	Αποθήκευση
+save	yi	היט אײַן
+save	ru	Сохранить
+save	mk	Зачувај
+save	pl	Zapisz
+save	rmy	Arakh
+save	sr	Сачувај
+save	sk	Uložiť
+save	tt	Саклау
+save	tr	Kaydet
+save	uk	Зберегти
+save	rue	Зохранити
+save	eo	Konservi
+save	la	Serva
+load	sq	Hap
+load	hy	Բացել
+load	bg	Зареждане
+load	hr	Učitaj
+load	cs	Načíst
+load	el	Φόρτωση
+load	yi	לאָד
+load	ru	Загрузить
+load	mk	Вчитај
+load	pl	Wczytaj
+load	rmy	Ladin
+load	sr	Учитај
+load	sk	Načítať
+load	tt	Йөкләү
+load	tr	Yükle
+load	uk	Завантажити
+load	rue	Загрузити
+load	eo	Ŝargi
+load	la	Onera
+cpu_tag	sq	kompjuteri
+cpu_tag	hy	համակարգիչ
+cpu_tag	bg	компютър
+cpu_tag	hr	računalo
+cpu_tag	cs	počítač
+cpu_tag	el	υπολογιστής
+cpu_tag	yi	קאָמפּיוטער
+cpu_tag	ru	компьютер
+cpu_tag	mk	компјутер
+cpu_tag	pl	komputer
+cpu_tag	rmy	kompjuteri
+cpu_tag	sr	рачунар
+cpu_tag	sk	počítač
+cpu_tag	tt	компьютер
+cpu_tag	tr	bilgisayar
+cpu_tag	uk	комп’ютер
+cpu_tag	rue	компютер
+cpu_tag	eo	komputilo
+cpu_tag	la	computatrum
+undone	sq	Lëvizja u anulua
+undone	hy	Քայլը չեղարկվեց
+undone	bg	Ходът е отменен
+undone	hr	Potez je poništen
+undone	cs	Tah byl vrácen
+undone	el	Η κίνηση αναιρέθηκε
+undone	yi	דער צוג איז צוריקגענומען געװאָרן
+undone	ru	Ход отменён
+undone	mk	Потегот е поништен
+undone	pl	Ruch cofnięty
+undone	rmy	O phirimos si anulimo
+undone	sr	Потез је поништен
+undone	sk	Ťah bol vrátený
+undone	tt	Атлам кире алынды
+undone	tr	Hamle geri alındı
+undone	uk	Хід скасовано
+undone	rue	Хід быв зрушеный
+undone	eo	La movo estas malfarita
+undone	la	Motus revocatus est
+saved	sq	U ruajt te {0} ({1} lëvizje){2}
+saved	hy	Պահպանվեց՝ {0} ({1} քայլ){2}
+saved	bg	Записано в {0} ({1} хода){2}
+saved	hr	Spremljeno u {0} ({1} poteza){2}
+saved	cs	Uloženo do {0} ({1} tahů){2}
+saved	el	Αποθηκεύτηκε στο {0} ({1} κινήσεις){2}
+saved	yi	אײַנגעהיט אין {0} ({1} צוּגן){2}
+saved	ru	Сохранено в {0} ({1} ходов){2}
+saved	mk	Зачувано во {0} ({1} потези){2}
+saved	pl	Zapisano w {0} ({1} ruchów){2}
+saved	rmy	Arakhlo ando {0} ({1} phirimata){2}
+saved	sr	Сачувано у {0} ({1} потеза){2}
+saved	sk	Uložené do {0} ({1} ťahov){2}
+saved	tt	{0} файлына саклана ({1} атлам){2}
+saved	tr	{0} dosyasına kaydedildi ({1} hamle){2}
+saved	uk	Збережено в {0} ({1} ходів){2}
+saved	rue	Зохраненя до {0} ({1} ходів){2}
+saved	eo	Konservita en {0} ({1} movoj){2}
+saved	la	Servatum in {0} ({1} motus){2}
+saved_text_only	sq	 – vetëm eksport teksti (lojë jodeterministe)
+saved_text_only	hy	 – միայն տեքստային արտահանում (ոչ դետերմինիստական խաղ)
+saved_text_only	bg	 – само текстов износ (недетерминирана игра)
+saved_text_only	hr	 – samo tekstni izvoz (nedeterministička igra)
+saved_text_only	cs	 – pouze textový export (nedeterministická hra)
+saved_text_only	el	 – μόνο εξαγωγή κειμένου (μη ντετερμινιστικό παιχνίδι)
+saved_text_only	yi	 – בלױז טעקסט־עקספּאָרט (נישט־דעטערמיניסטיש שפּיל)
+saved_text_only	ru	 – только текстовый экспорт (недетерминированная игра)
+saved_text_only	mk	 – само текстуален извоз (недетерминистичка игра)
+saved_text_only	pl	 – tylko eksport tekstowy (gra niedeterministyczna)
+saved_text_only	rmy	 – numa teksto (o khelipen nane pervizutno)
+saved_text_only	sr	 – само текстуални извоз (недетерминистичка игра)
+saved_text_only	sk	 – iba textový export (nedeterministická hra)
+saved_text_only	tt	 – тик текст экспорты (детерминистик булмаган уен)
+saved_text_only	tr	 – yalnızca metin dışa aktarımı (belirlenimci olmayan oyun)
+saved_text_only	uk	 – лише текстовий експорт (недетермінована гра)
+saved_text_only	rue	 – лем текстовый експорт (недетермінована гра)
+saved_text_only	eo	 – nur teksta eksporto (nedeterminisma ludo)
+saved_text_only	la	 – tantum exportatio textus (ludus non deterministicus)
+err_write	sq	nuk shkruhet dot {0}: {1}
+err_write	hy	չի հաջողվում գրել {0}՝ {1}
+err_write	bg	не може да се запише {0}: {1}
+err_write	hr	nije moguće zapisati {0}: {1}
+err_write	cs	nelze zapsat {0}: {1}
+err_write	el	αδύνατη η εγγραφή του {0}: {1}
+err_write	yi	ס׳איז נישט מעגלעך צו שרײַבן {0}: {1}
+err_write	ru	не удаётся записать {0}: {1}
+err_write	mk	не може да се запише {0}: {1}
+err_write	pl	nie można zapisać {0}: {1}
+err_write	rmy	našti ramon {0}: {1}
+err_write	sr	није могуће записати {0}: {1}
+err_write	sk	nedá sa zapísať {0}: {1}
+err_write	tt	{0} язып булмый: {1}
+err_write	tr	{0} yazılamıyor: {1}
+err_write	uk	не вдалося записати {0}: {1}
+err_write	rue	не мож записати {0}: {1}
+err_write	eo	ne eblas skribi {0}: {1}
+err_write	la	{0} scribi non potest: {1}
+err_read	sq	nuk lexohet dot {0}: {1}
+err_read	hy	չի հաջողվում կարդալ {0}՝ {1}
+err_read	bg	не може да се прочете {0}: {1}
+err_read	hr	nije moguće pročitati {0}: {1}
+err_read	cs	nelze přečíst {0}: {1}
+err_read	el	αδύνατη η ανάγνωση του {0}: {1}
+err_read	yi	ס׳איז נישט מעגלעך צו לײענען {0}: {1}
+err_read	ru	не удаётся прочитать {0}: {1}
+err_read	mk	не може да се прочита {0}: {1}
+err_read	pl	nie można odczytać {0}: {1}
+err_read	rmy	našti genav {0}: {1}
+err_read	sr	није могуће прочитати {0}: {1}
+err_read	sk	nedá sa prečítať {0}: {1}
+err_read	tt	{0} укып булмый: {1}
+err_read	tr	{0} okunamıyor: {1}
+err_read	uk	не вдалося прочитати {0}: {1}
+err_read	rue	не мож прочітати {0}: {1}
+err_read	eo	ne eblas legi {0}: {1}
+err_read	la	{0} legi non potest: {1}
+loaded	sq	U hap: {0} lëvizje të riluajtura
+loaded	hy	Բացվեց՝ վերարտադրվեց {0} քայլ
+loaded	bg	Заредено: {0} хода възпроизведени
+loaded	hr	Učitano: ponovljeno {0} poteza
+loaded	cs	Načteno: přehráno {0} tahů
+loaded	el	Φορτώθηκε: επαναλήφθηκαν {0} κινήσεις
+loaded	yi	געלאָדן: {0} צוּגן װידער־געשפּילט
+loaded	ru	Загружено: воспроизведено ходов — {0}
+loaded	mk	Вчитано: повторени {0} потези
+loaded	pl	Wczytano: odtworzono {0} ruchów
+loaded	rmy	Ladino: {0} phirimata palpale kheldine
+loaded	sr	Учитано: поновљено {0} потеза
+loaded	sk	Načítané: prehraných {0} ťahov
+loaded	tt	Йөкләнде: {0} атлам кабатланды
+loaded	tr	Yüklendi: {0} hamle yeniden oynatıldı
+loaded	uk	Завантажено: відтворено ходів — {0}
+loaded	rue	Загрузене: повторено {0} ходів
+loaded	eo	Ŝargita: {0} movoj reludiĝis
+loaded	la	Onustum: {0} motus repetiti
+hint_locked	sq	Sugjerimi është i bllokuar derisa lojtari në radhë ta marrë ekranin.
+hint_locked	hy	Հուշումը արգելափակված է, մինչև քայլողը վերցնի էկրանը։
+hint_locked	bg	Подсказката е блокирана, докато играчът на ход не поеме екрана.
+hint_locked	hr	Savjet je blokiran dok igrač na potezu ne preuzme zaslon.
+hint_locked	cs	Nápověda je zablokovaná, dokud hráč na tahu nepřevezme obrazovku.
+hint_locked	el	Η υπόδειξη είναι κλειδωμένη μέχρι ο παίκτης που παίζει να πάρει την οθόνη.
+hint_locked	yi	דער עצה איז פֿאַרשלאָסן ביז דער שפּילער אין תּור נעמט דעם עקראַן.
+hint_locked	ru	Подсказка заблокирована, пока игрок, чей ход, не возьмёт экран.
+hint_locked	mk	Совет е блокиран додека играчот на потег не го преземе екранот.
+hint_locked	pl	Podpowiedź jest zablokowana, dopóki gracz na ruchu nie przejmie ekranu.
+hint_locked	rmy	O sfato si phandlo kaj o khelutno so si pe rindo na lela o ekrano.
+hint_locked	sr	Савет је блокиран док играч на потезу не преузме екран.
+hint_locked	sk	Nápoveda je zablokovaná, kým hráč na ťahu neprevezme obrazovku.
+hint_locked	tt	Киңәш, атлам ясаучы уенчы экранны алганчы, бикләнгән.
+hint_locked	tr	Sıradaki oyuncu ekranı alana kadar ipucu kilitli.
+hint_locked	uk	Підказка заблокована, доки гравець, чий хід, не візьме екран.
+hint_locked	rue	Порада є заблокована, докы грач на ходї не возме екран.
+hint_locked	eo	La konsilo estas blokita ĝis la ludanto, kiu havas la vicon, prenos la ekranon.
+hint_locked	la	Monitum clausum est donec lusor, cuius vicis est, velum capiat.
+hint_unavailable	sq	Sugjerimi nuk ofrohet kur luhet në një ekran: kjo lojë nuk fsheh informacion privat dhe sugjerimi do të përdorte gjendjen e plotë.
+hint_unavailable	hy	Հուշումը հասանելի չէ մեկ էկրանով խաղի ժամանակ. այս խաղը չի թաքցնում մասնավոր տեղեկությունը, և հուշումը կօգտագործեր լրիվ վիճակը։
+hint_unavailable	bg	Подсказката не е налична при игра на един екран: тази игра не скрива личната информация и подсказката би използвала пълното състояние.
+hint_unavailable	hr	Savjet nije dostupan pri igri na istom zaslonu: ova igra ne skriva privatne podatke, a savjet bi koristio puno stanje.
+hint_unavailable	cs	Nápověda není při hře na jedné obrazovce k dispozici: tato hra neskrývá soukromé informace a nápověda by použila úplný stav.
+hint_unavailable	el	Η υπόδειξη δεν είναι διαθέσιμη όταν παίζετε στην ίδια οθόνη: αυτό το παιχνίδι δεν κρύβει τα ιδιωτικά στοιχεία και η υπόδειξη θα χρησιμοποιούσε την πλήρη κατάσταση.
+hint_unavailable	yi	דער עצה איז נישט בנימצא בײַם שפּילן אױף איין עקראַן: דאָס שפּיל באַהאַלט נישט פּריװאַטע אינפֿאָרמאַציע, און דער עצה װאָלט גענוצט דעם גאַנצן מצבֿ.
+hint_unavailable	ru	Подсказка недоступна при игре на одном экране: эта игра не скрывает личные сведения, и подсказка использовала бы полное состояние.
+hint_unavailable	mk	Совет не е достапен при игра на еден екран: оваа игра не ги крие личните податоци, а советот би ја користел целосната состојба.
+hint_unavailable	pl	Podpowiedź jest niedostępna przy grze na jednym ekranie: ta gra nie ukrywa informacji prywatnych, a podpowiedź wykorzystałaby pełny stan.
+hint_unavailable	rmy	O sfato nane kana kheles pe jek ekrano: ada khelipen na garuvel e privatune informaciji, thaj o sfato ka xasnil e sasti pozicija.
+hint_unavailable	sr	Савет није доступан при игри на истом екрану: ова игра не крије приватне податке, а савет би користио пуно стање.
+hint_unavailable	sk	Nápoveda nie je pri hre na jednej obrazovke dostupná: táto hra neskrýva súkromné informácie a nápoveda by použila úplný stav.
+hint_unavailable	tt	Бер экранда уйнаганда киңәш мөмкин түгел: бу уен шәхси мәгълүматны яшермәй, һәм киңәш тулы хәлне кулланыр иде.
+hint_unavailable	tr	Aynı ekranda oynarken ipucu kullanılamaz: bu oyun özel bilgileri gizlemiyor ve ipucu tam durumu kullanırdı.
+hint_unavailable	uk	Підказка недоступна під час гри на одному екрані: ця гра не приховує особисті дані, і підказка використала б повний стан.
+hint_unavailable	rue	Порада не є доступна при грі на єдным екрані: тота гра не скрывать особны дакты, а порада бы вжила повный стан.
+hint_unavailable	eo	La konsilo ne disponeblas dum ludado sur unu ekrano: ĉi tiu ludo ne kaŝas privatajn informojn, kaj la konsilo uzus la plenan staton.
+hint_unavailable	la	Monitum non praesto est in uno velo ludenti: hic ludus notitias privatas non celat, et monitum statu pleno uteretur.
+handover_title	sq	Jepani ekranin lojtarit {0}
+handover_title	hy	Փոխանցեք էկրանը՝ {0}
+handover_title	bg	Подайте екрана на {0}
+handover_title	hr	Predajte zaslon igraču {0}
+handover_title	cs	Předejte obrazovku hráči {0}
+handover_title	el	Δώστε την οθόνη στον/στην {0}
+handover_title	yi	גיט דעם עקראַן צו {0}
+handover_title	ru	Передайте экран игроку {0}
+handover_title	mk	Предајте го екранот на {0}
+handover_title	pl	Przekaż ekran graczowi {0}
+handover_title	rmy	Del o ekrano le khelutnes {0}
+handover_title	sr	Предајте екран играчу {0}
+handover_title	sk	Odovzdajte obrazovku hráčovi {0}
+handover_title	tt	Экранны {0} уенчыга бирегез
+handover_title	tr	Ekranı {0} oyuncusuna verin
+handover_title	uk	Передайте екран гравцеві {0}
+handover_title	rue	Подайте екран грачу {0}
+handover_title	eo	Transdonu la ekranon al {0}
+handover_title	la	Velum lusori {0} trade
+handover_body	sq	Dora dhe informacioni privat mbeten të fshehura derisa lojtari në radhë të shtypë butonin.
+handover_body	hy	Ձեռքի թղթերն ու մասնավոր տեղեկությունը թաքնված են, մինչև քայլողը սեղմի կոճակը։
+handover_body	bg	Ръката и личната информация остават скрити, докато играчът на ход не натисне бутона.
+handover_body	hr	Ruka i privatni podaci ostaju skriveni dok igrač na potezu ne pritisne gumb.
+handover_body	cs	Karty v ruce a soukromé informace zůstávají skryté, dokud hráč na tahu nestiskne tlačítko.
+handover_body	el	Το χέρι και τα ιδιωτικά στοιχεία μένουν κρυφά μέχρι ο παίκτης που παίζει να πατήσει το κουμπί.
+handover_body	yi	די האַנט און פּריװאַטע אינפֿאָרמאַציע בלײַבן באַהאַלטן ביז דער שפּילער אין תּור דריקט דעם קנעפּל.
+handover_body	ru	Рука и личные сведения скрыты, пока игрок, чей ход, не нажмёт кнопку.
+handover_body	mk	Раката и личните податоци остануваат скриени додека играчот на потег не го притисне копчето.
+handover_body	pl	Karty na ręce i informacje prywatne pozostają ukryte, dopóki gracz na ruchu nie naciśnie przycisku.
+handover_body	rmy	O vast thaj e privatune informaciji garude ačhon kaj o khelutno pe rindo na ceril o buton.
+handover_body	sr	Рука и приватни подаци остају скривени док играч на потезу не притисне дугме.
+handover_body	sk	Karty v ruke a súkromné informácie zostávajú skryté, kým hráč na ťahu nestlačí tlačidlo.
+handover_body	tt	Кул һәм шәхси мәгълүмат, атлам ясаучы төймәгә баскан чаклы, яшерен кала.
+handover_body	tr	Sıradaki oyuncu düğmeye basana kadar el ve özel bilgiler gizli kalır.
+handover_body	uk	Рука й особисті дані залишаються прихованими, доки гравець, чий хід, не натисне кнопку.
+handover_body	rue	Рука і особны дакты ся тримають скрытыма, докы грач на ходї не натисне кнопку.
+handover_body	eo	La mano kaj la privataj informoj restas kaŝitaj ĝis la ludanto, kiu havas la vicon, premos la butonon.
+handover_body	la	Manus et notitiae privatae celatae manent donec lusor, cuius vicis est, bullam premat.
+handover_btn	sq	Jam {0} – trego dorën time
+handover_btn	hy	Ես {0}-ն եմ՝ ցույց տալ իմ ձեռքը
+handover_btn	bg	Аз съм {0} – покажи ръката ми
+handover_btn	hr	Ja sam {0} – prikaži moju ruku
+handover_btn	cs	Jsem {0} – ukaž moje karty
+handover_btn	el	Είμαι ο/η {0} – δείξε το χέρι μου
+handover_btn	yi	איך בין {0} – װײַז מײַן האַנט
+handover_btn	ru	Я {0} – показать мою руку
+handover_btn	mk	Јас сум {0} – покажи ја мојата рака
+handover_btn	pl	Jestem {0} – pokaż moją rękę
+handover_btn	rmy	Me som {0} – sikav miro vast
+handover_btn	sr	Ја сам {0} – прикажи моју руку
+handover_btn	sk	Som {0} – ukáž moje karty
+handover_btn	tt	Мин — {0}, кулымны күрсәт
+handover_btn	tr	Ben {0} – elimi göster
+handover_btn	uk	Я {0} – показати мою руку
+handover_btn	rue	Я єм {0} – указати мою руку
+handover_btn	eo	Mi estas {0} – montru mian manon
+handover_btn	la	Ego sum {0} – manum meam ostende
+warn_leak	sq	Kujdes: kjo lojë nuk fsheh informacionin privat kur luhet në një ekran; ekrani mund të tregojë dorën e Lojtarit 1. Sugjerimi është çaktivizuar.
+warn_leak	hy	Ուշադրություն. այս խաղը մեկ էկրանով խաղի ժամանակ չի թաքցնում մասնավոր տեղեկությունը. էկրանը կարող է ցույց տալ Խաղացող 1-ի ձեռքը։ Հուշումն անջատված է։
+warn_leak	bg	Внимание: тази игра не скрива личната информация при игра на един екран; екранът може да показва ръката на Играч 1. Подсказката е изключена.
+warn_leak	hr	Upozorenje: ova igra ne skriva privatne podatke pri igri na istom zaslonu; prikaz može pokazati ruku Igrača 1. Savjet je isključen.
+warn_leak	cs	Pozor: tato hra při hře na jedné obrazovce neskrývá soukromé informace; zobrazení může ukázat ruku Hráče 1. Nápověda je vypnutá.
+warn_leak	el	Προσοχή: αυτό το παιχνίδι δεν κρύβει τα ιδιωτικά στοιχεία όταν παίζετε στην ίδια οθόνη· η οθόνη μπορεί να δείξει το χέρι του Παίκτη 1. Η υπόδειξη είναι απενεργοποιημένη.
+warn_leak	yi	װאָרענונג: דאָס שפּיל באַהאַלט נישט פּריװאַטע אינפֿאָרמאַציע בײַם שפּילן אױף איין עקראַן; דער עקראַן קען װײַזן די האַנט פֿון שפּילער 1. דער עצה איז אױסגעשאַלטן.
+warn_leak	ru	Внимание: эта игра не скрывает личные сведения при игре на одном экране; на экране может быть видна рука Игрока 1. Подсказка отключена.
+warn_leak	mk	Внимание: оваа игра не ги крие личните податоци при игра на еден екран; екранот може да ја покаже раката на Играч 1. Советот е исклучен.
+warn_leak	pl	Uwaga: ta gra nie ukrywa informacji prywatnych przy grze na jednym ekranie; ekran może pokazać rękę Gracza 1. Podpowiedź jest wyłączona.
+warn_leak	rmy	Dikh: ada khelipen na garuvel e privatune informaciji kana kheles pe jek ekrano; o ekrano šaj sikavel o vast le Khelutnesko 1. O sfato si phandlo.
+warn_leak	sr	Упозорење: ова игра не крије приватне податке при игри на истом екрану; приказ може показати руку Играча 1. Савет је искључен.
+warn_leak	sk	Pozor: táto hra pri hre na jednej obrazovke neskrýva súkromné informácie; zobrazenie môže ukázať ruku Hráča 1. Nápoveda je vypnutá.
+warn_leak	tt	Игътибар: бу уен бер экранда уйнаганда шәхси мәгълүматны яшермәй; экран 1 нче уенчының кулын күрсәтергә мөмкин. Киңәш сүндерелгән.
+warn_leak	tr	Uyarı: bu oyun aynı ekranda oynarken özel bilgileri gizlemiyor; ekran Oyuncu 1'in elini gösterebilir. İpucu kapalı.
+warn_leak	uk	Увага: ця гра не приховує особисті дані під час гри на одному екрані; на екрані може бути видно руку Гравця 1. Підказку вимкнено.
+warn_leak	rue	Позор: тота гра не скрывать особны дакты при грі на єдным екрані; екран може указати руку Грача 1. Порада є выпнута.
+warn_leak	eo	Atentu: ĉi tiu ludo ne kaŝas privatajn informojn dum ludado sur unu ekrano; la ekrano povas montri la manon de Ludanto 1. La konsilo estas malŝaltita.
+warn_leak	la	Cave: hic ludus notitias privatas in uno velo ludenti non celat; velum manum Lusoris 1 ostendere potest. Monitum exstinctum est.
+wins	sq	Fiton {0}!
+wins	hy	Հաղթում է {0}-ը։
+wins	bg	{0} печели!
+wins	hr	Pobjeđuje {0}!
+wins	cs	Vyhrává {0}!
+wins	el	Κερδίζει ο/η {0}!
+wins	yi	{0} געװינט!
+wins	ru	Побеждает {0}!
+wins	mk	Победува {0}!
+wins	pl	Wygrywa {0}!
+wins	rmy	Pherdol {0}!
+wins	sr	Побеђује {0}!
+wins	sk	Vyhráva {0}!
+wins	tt	{0} җиңә!
+wins	tr	{0} kazandı!
+wins	uk	Перемагає {0}!
+wins	rue	Выграє {0}!
+wins	eo	{0} venkas!
+wins	la	{0} vincit!
+draw	sq	Barazim.
+draw	hy	Ոչ-ոքի։
+draw	bg	Равенство.
+draw	hr	Neriješeno.
+draw	cs	Remíza.
+draw	el	Ισοπαλία.
+draw	yi	גלײַכשפּיל.
+draw	ru	Ничья.
+draw	mk	Нерешено.
+draw	pl	Remis.
+draw	rmy	Egalo.
+draw	sr	Нерешено.
+draw	sk	Remíza.
+draw	tt	Тигез нәтиҗә.
+draw	tr	Berabere.
+draw	uk	Нічия.
+draw	rue	Ремиза.
+draw	eo	Remizo.
+draw	la	Par.
+to_move	sq	Në radhë: {0}
+to_move	hy	Քայլում է՝ {0}
+to_move	bg	На ход: {0}
+to_move	hr	Na potezu: {0}
+to_move	cs	Na tahu: {0}
+to_move	el	Σειρά του: {0}
+to_move	yi	אין תּור: {0}
+to_move	ru	Ходит: {0}
+to_move	mk	На потег: {0}
+to_move	pl	Na ruchu: {0}
+to_move	rmy	Pe rindo: {0}
+to_move	sr	На потезу: {0}
+to_move	sk	Na ťahu: {0}
+to_move	tt	Атлам кемдә: {0}
+to_move	tr	Sıra: {0}
+to_move	uk	Ходить: {0}
+to_move	rue	На ходї: {0}
+to_move	eo	Vico de: {0}
+to_move	la	Vicis est: {0}
+choose_move	sq	Zgjidh lëvizjen:
+choose_move	hy	Ընտրեք քայլը՝
+choose_move	bg	Изберете хода:
+choose_move	hr	Odaberite potez:
+choose_move	cs	Vyberte tah:
+choose_move	el	Επιλέξτε την κίνηση:
+choose_move	yi	קלײַבט אױס דעם צוג:
+choose_move	ru	Выберите ход:
+choose_move	mk	Изберете потег:
+choose_move	pl	Wybierz ruch:
+choose_move	rmy	Alos o phirimos:
+choose_move	sr	Изаберите потез:
+choose_move	sk	Vyberte ťah:
+choose_move	tt	Атламны сайлагыз:
+choose_move	tr	Hamleyi seçin:
+choose_move	uk	Виберіть хід:
+choose_move	rue	Выберьте хід:
+choose_move	eo	Elektu la movon:
+choose_move	la	Motum elige:
+selection	sq	Përzgjedhja: {0}
+selection	hy	Ընտրություն՝ {0}
+selection	bg	Избор: {0}
+selection	hr	Odabir: {0}
+selection	cs	Výběr: {0}
+selection	el	Επιλογή: {0}
+selection	yi	אױסגעקליבן: {0}
+selection	ru	Выбор: {0}
+selection	mk	Избор: {0}
+selection	pl	Wybór: {0}
+selection	rmy	Alosaripen: {0}
+selection	sr	Избор: {0}
+selection	sk	Výber: {0}
+selection	tt	Сайлау: {0}
+selection	tr	Seçim: {0}
+selection	uk	Вибір: {0}
+selection	rue	Выбер: {0}
+selection	eo	Elekto: {0}
+selection	la	Electio: {0}
+end_here	sq	Përfundo këtu ({0})
+end_here	hy	Ավարտել այստեղ ({0})
+end_here	bg	Приключи тук ({0})
+end_here	hr	Završi ovdje ({0})
+end_here	cs	Dokončit zde ({0})
+end_here	el	Τέλος εδώ ({0})
+end_here	yi	ענדיקט דאָ ({0})
+end_here	ru	Закончить здесь ({0})
+end_here	mk	Заврши тука ({0})
+end_here	pl	Zakończ tutaj ({0})
+end_here	rmy	Agorisar akaring ({0})
+end_here	sr	Заврши овде ({0})
+end_here	sk	Dokončiť tu ({0})
+end_here	tt	Монда тәмамлау ({0})
+end_here	tr	Burada bitir ({0})
+end_here	uk	Завершити тут ({0})
+end_here	rue	Закінчіти ту ({0})
+end_here	eo	Fini ĉi tie ({0})
+end_here	la	Hic finire ({0})
+cancel_sel	sq	Anulo përzgjedhjen
+cancel_sel	hy	Չեղարկել ընտրությունը
+cancel_sel	bg	Отмени избора
+cancel_sel	hr	Poništi odabir
+cancel_sel	cs	Zrušit výběr
+cancel_sel	el	Ακύρωση επιλογής
+cancel_sel	yi	באַטל מאַכן די אױסקלײַבונג
+cancel_sel	ru	Отменить выбор
+cancel_sel	mk	Откажи го изборот
+cancel_sel	pl	Anuluj wybór
+cancel_sel	rmy	Anulin o alosaripen
+cancel_sel	sr	Откажи избор
+cancel_sel	sk	Zrušiť výber
+cancel_sel	tt	Сайлауны кире кагу
+cancel_sel	tr	Seçimi iptal et
+cancel_sel	uk	Скасувати вибір
+cancel_sel	rue	Зрушити выбер
+cancel_sel	eo	Nuligi la elekton
+cancel_sel	la	Electionem remove
+forced	sq	Lëvizje e detyruar:
+forced	hy	Պարտադիր քայլ՝
+forced	bg	Принудителен ход:
+forced	hr	Obvezan potez:
+forced	cs	Povinný tah:
+forced	el	Υποχρεωτική κίνηση:
+forced	yi	געצװונגענער צוג:
+forced	ru	Вынужденный ход:
+forced	mk	Задолжителен потег:
+forced	pl	Ruch wymuszony:
+forced	rmy	Zorali phirimos:
+forced	sr	Обавезан потез:
+forced	sk	Povinný ťah:
+forced	tt	Мәҗбүри атлам:
+forced	tr	Zorunlu hamle:
+forced	uk	Вимушений хід:
+forced	rue	Нуценый хід:
+forced	eo	Deviga movo:
+forced	la	Motus coactus:
+choose	sq	Zgjidh:
+choose	hy	Ընտրեք՝
+choose	bg	Изберете:
+choose	hr	Odaberite:
+choose	cs	Vyberte:
+choose	el	Επιλέξτε:
+choose	yi	קלײַבט אױס:
+choose	ru	Выберите:
+choose	mk	Изберете:
+choose	pl	Wybierz:
+choose	rmy	Alos:
+choose	sr	Изаберите:
+choose	sk	Vyberte:
+choose	tt	Сайлагыз:
+choose	tr	Seçin:
+choose	uk	Виберіть:
+choose	rue	Выберьте:
+choose	eo	Elektu:
+choose	la	Elige:
+play	sq	Luaj
+play	hy	Խաղալ
+play	bg	Играй
+play	hr	Igraj
+play	cs	Hrát
+play	el	Παίξε
+play	yi	שפּילט
+play	ru	Играть
+play	mk	Играј
+play	pl	Graj
+play	rmy	Khel
+play	sr	Играј
+play	sk	Hrať
+play	tt	Уйнау
+play	tr	Oyna
+play	uk	Грати
+play	rue	Грати
+play	eo	Ludi
+play	la	Lude
+hint	sq	Sugjerim
+hint	hy	Հուշում
+hint	bg	Подсказка
+hint	hr	Savjet
+hint	cs	Nápověda
+hint	el	Υπόδειξη
+hint	yi	עצה
+hint	ru	Подсказка
+hint	mk	Совет
+hint	pl	Podpowiedź
+hint	rmy	Sfato
+hint	sr	Савет
+hint	sk	Nápoveda
+hint	tt	Киңәш
+hint	tr	İpucu
+hint	uk	Підказка
+hint	rue	Порада
+hint	eo	Konsilo
+hint	la	Monitum
+legal_moves	sq	Lëvizjet e lejuara (kliko):
+legal_moves	hy	Թույլատրելի քայլեր (սեղմեք)՝
+legal_moves	bg	Допустими ходове (щракнете):
+legal_moves	hr	Dopušteni potezi (kliknite):
+legal_moves	cs	Povolené tahy (klikněte):
+legal_moves	el	Επιτρεπτές κινήσεις (κλικ):
+legal_moves	yi	דערלױבטע צוּגן (דריקט):
+legal_moves	ru	Допустимые ходы (щёлкните):
+legal_moves	mk	Дозволени потези (кликнете):
+legal_moves	pl	Dozwolone ruchy (kliknij):
+legal_moves	rmy	Dindine phirimata (kliknin):
+legal_moves	sr	Дозвољени потези (кликните):
+legal_moves	sk	Povolené ťahy (kliknite):
+legal_moves	tt	Рөхсәт ителгән атламнар (төртегез):
+legal_moves	tr	Yasal hamleler (tıklayın):
+legal_moves	uk	Дозволені ходи (клацніть):
+legal_moves	rue	Позволены ходы (клякнте):
+legal_moves	eo	Permesitaj movoj (klaku):
+legal_moves	la	Motus licitos (preme):
+undo	sq	Anulo lëvizjen
+undo	hy	Չեղարկել քայլը
+undo	bg	Отмени хода
+undo	hr	Poništi potez
+undo	cs	Vrátit tah
+undo	el	Αναίρεση κίνησης
+undo	yi	צוריקנעמען דעם צוג
+undo	ru	Отменить ход
+undo	mk	Поништи потег
+undo	pl	Cofnij ruch
+undo	rmy	Anulin o phirimos
+undo	sr	Поништи потез
+undo	sk	Vrátiť ťah
+undo	tt	Атламны кире алу
+undo	tr	Hamleyi geri al
+undo	uk	Скасувати хід
+undo	rue	Зрушити хід
+undo	eo	Malfari movon
+undo	la	Motum revoca
+undo_tip	sq	Kthen gjendjen para lëvizjes së fundit
+undo_tip	hy	Վերադարձնում է ձեր վերջին քայլից առաջ վիճակը
+undo_tip	bg	Връща състоянието преди последния ви ход
+undo_tip	hr	Vraća stanje prije vašeg posljednjeg poteza
+undo_tip	cs	Vrátí stav před vaším posledním tahem
+undo_tip	el	Επιστρέφει στην κατάσταση πριν από την τελευταία σας κίνηση
+undo_tip	yi	ברענגט צוריק דעם מצבֿ פֿאַר אײַער לעצטן צוג
+undo_tip	ru	Возвращает состояние до вашего последнего хода
+undo_tip	mk	Ја враќа состојбата пред вашиот последен потег
+undo_tip	pl	Przywraca stan sprzed twojego ostatniego ruchu
+undo_tip	rmy	Boldel e pozicija angla ćiro palutno phirimos
+undo_tip	sr	Враћа стање пре вашег последњег потеза
+undo_tip	sk	Vráti stav spred vášho posledného ťahu
+undo_tip	tt	Соңгы атламыгыздан алдагы хәлне кире кайтара
+undo_tip	tr	Son hamlenizden önceki duruma döner
+undo_tip	uk	Повертає стан до вашого останнього ходу
+undo_tip	rue	Вертать стан перед вашым послідным ходом
+undo_tip	eo	Revenigas la staton antaŭ via lasta movo
+undo_tip	la	Statum ante ultimum motum tuum reddit
+seed_err	sq	--seed pret një numër të plotë pa shenjë.
+seed_err	hy	--seed-ը սպասում է ոչ բացասական ամբողջ թվի։
+seed_err	bg	--seed очаква неотрицателно цяло число.
+seed_err	hr	--seed očekuje nenegativan cijeli broj.
+seed_err	cs	--seed očekává nezáporné celé číslo.
+seed_err	el	Το --seed περιμένει έναν μη αρνητικό ακέραιο.
+seed_err	yi	--seed װאַרט אױף אַן ניט־נעגאַטיװער גאַנצער צאָל.
+seed_err	ru	--seed ожидает неотрицательное целое число.
+seed_err	mk	--seed очекува ненегативен цел број.
+seed_err	pl	--seed oczekuje nieujemnej liczby całkowitej.
+seed_err	rmy	--seed manglol jek cilo numero bi minusosko.
+seed_err	sr	--seed очекује ненегативан цео број.
+seed_err	sk	--seed očakáva nezáporné celé číslo.
+seed_err	tt	--seed тискәре булмаган бөтен сан көтә.
+seed_err	tr	--seed negatif olmayan bir tam sayı bekliyor.
+seed_err	uk	--seed очікує невід’ємне ціле число.
+seed_err	rue	--seed чекать неодмінне цілé чісло.
+seed_err	eo	--seed atendas nenegativan entjeron.
+seed_err	la	--seed numerum integrum non negativum exspectat.
+unknown_game	sq	lojë e panjohur: «{0}»
+unknown_game	hy	անհայտ խաղ՝ «{0}»
+unknown_game	bg	непозната игра: «{0}»
+unknown_game	hr	nepoznata igra: «{0}»
+unknown_game	cs	neznámá hra: «{0}»
+unknown_game	el	άγνωστο παιχνίδι: «{0}»
+unknown_game	yi	אומבאַקאַנט שפּיל: «{0}»
+unknown_game	ru	неизвестная игра: «{0}»
+unknown_game	mk	непозната игра: «{0}»
+unknown_game	pl	nieznana gra: «{0}»
+unknown_game	rmy	nanikhino khelipen: «{0}»
+unknown_game	sr	непозната игра: «{0}»
+unknown_game	sk	neznáma hra: «{0}»
+unknown_game	tt	билгесез уен: «{0}»
+unknown_game	tr	bilinmeyen oyun: «{0}»
+unknown_game	uk	невідома гра: «{0}»
+unknown_game	rue	незнама гра: «{0}»
+unknown_game	eo	nekonata ludo: «{0}»
+unknown_game	la	ludus ignotus: «{0}»
+not_det	sq	«{0}» nuk është deterministe (letra/zare të përziera): ditari është vetëm eksport teksti dhe nuk mund të riluhet
+not_det	hy	«{0}»-ը դետերմինիստական չէ (խառնված թղթեր/զառեր). մատյանը միայն տեքստային արտահանում է և չի կարող վերարտադրվել
+not_det	bg	«{0}» не е детерминирана (разбъркани карти/зарове): дневникът е само текстов износ и не може да се възпроизведе
+not_det	hr	«{0}» nije deterministička (promiješane karte/kocke): dnevnik je samo tekstni izvoz i ne može se ponoviti
+not_det	cs	«{0}» není deterministická (zamíchané karty/kostky): deník je jen textový export a nelze jej přehrát
+not_det	el	Το «{0}» δεν είναι ντετερμινιστικό (ανακατεμένα χαρτιά/ζάρια): το ημερολόγιο είναι μόνο εξαγωγή κειμένου και δεν μπορεί να επαναληφθεί
+not_det	yi	«{0}» איז נישט דעטערמיניסטיש (געמישטע קאָרטן/װערפֿלען): דאָס טאָגבוך איז בלױז טעקסט־עקספּאָרט און קען נישט װערן װידער־געשפּילט
+not_det	ru	«{0}» не детерминирована (перемешанные карты/кубики): журнал — только текстовый экспорт, воспроизвести его нельзя
+not_det	mk	«{0}» не е детерминистичка (измешани карти/коцки): дневникот е само текстуален извоз и не може да се повтори
+not_det	pl	«{0}» nie jest deterministyczna (potasowane karty/kości): dziennik to tylko eksport tekstowy i nie można go odtworzyć
+not_det	rmy	«{0}» nane pervizutno (miškime karte/zaruri): o žurnalo si numa teksto thaj našti kheldol palpale
+not_det	sr	«{0}» није детерминистичка (промешане карте/коцке): дневник је само текстуални извоз и не може се поновити
+not_det	sk	«{0}» nie je deterministická (zamiešané karty/kocky): denník je iba textový export a nedá sa prehrať
+not_det	tt	«{0}» детерминистик түгел (болгаткан карталар/зарлар): журнал тик текст экспорты һәм аны кабатлап булмый
+not_det	tr	«{0}» belirlenimci değil (karışık kartlar/zarlar): günlük yalnızca metin dışa aktarımıdır ve yeniden oynatılamaz
+not_det	uk	«{0}» не детермінована (перетасовані карти/кості): журнал — лише текстовий експорт, відтворити його не можна
+not_det	rue	«{0}» не є детермінована (змішаны карты/коцькы): журнал є лем текстовый експорт і не мож го повторити
+not_det	eo	«{0}» ne estas determinisma (miksitaj kartoj/ĵetkuboj): la taglibro estas nur teksta eksporto kaj ne povas reludiĝi
+not_det	la	«{0}» non est deterministicus (chartae/tesserae permixtae): ephemeris est tantum exportatio textus nec repeti potest
+replay_rejected	sq	lëvizja {0} («{1}») u refuzua gjatë riluajtjes: {2}
+replay_rejected	hy	{0}-րդ քայլը («{1}») մերժվեց վերարտադրման ժամանակ՝ {2}
+replay_rejected	bg	ходът {0} («{1}») е отхвърлен при възпроизвеждане: {2}
+replay_rejected	hr	potez {0} («{1}») odbijen pri ponavljanju: {2}
+replay_rejected	cs	tah {0} («{1}») byl při přehrávání odmítnut: {2}
+replay_rejected	el	η κίνηση {0} («{1}») απορρίφθηκε κατά την επανάληψη: {2}
+replay_rejected	yi	צוג {0} («{1}») איז אָפּגעװיזן געװאָרן בײַם װידער־שפּילן: {2}
+replay_rejected	ru	ход {0} («{1}») отклонён при воспроизведении: {2}
+replay_rejected	mk	потегот {0} («{1}») е одбиен при повторувањето: {2}
+replay_rejected	pl	ruch {0} («{1}») odrzucony podczas odtwarzania: {2}
+replay_rejected	rmy	o phirimos {0} («{1}») si čhivdo avri kana kheldol palpale: {2}
+replay_rejected	sr	потез {0} («{1}») одбијен при понављању: {2}
+replay_rejected	sk	ťah {0} («{1}») bol pri prehrávaní odmietnutý: {2}
+replay_rejected	tt	{0} нче атлам («{1}») кабатлау вакытында кире кагылды: {2}
+replay_rejected	tr	{0}. hamle («{1}») yeniden oynatma sırasında reddedildi: {2}
+replay_rejected	uk	хід {0} («{1}») відхилено під час відтворення: {2}
+replay_rejected	rue	хід {0} («{1}») быв одкинутый при повторёваню: {2}
+replay_rejected	eo	movo {0} («{1}») malakceptiĝis dum reludado: {2}
+replay_rejected	la	motus {0} («{1}») in repetitione repudiatus est: {2}
+replay_mismatch	sq	pozicioni i riluajtur nuk përputhet me atë të ruajtur (lojë me gjendje të fshehur)
+replay_mismatch	hy	վերարտադրված դիրքը չի համընկնում պահպանվածի հետ (թաքնված վիճակով խաղ)
+replay_mismatch	bg	възпроизведената позиция не съвпада със записаната (игра със скрито състояние)
+replay_mismatch	hr	ponovljeni položaj ne odgovara spremljenom (igra sa skrivenim stanjem)
+replay_mismatch	cs	přehraná pozice neodpovídá uložené (hra se skrytým stavem)
+replay_mismatch	el	η θέση της επανάληψης δεν ταιριάζει με την αποθηκευμένη (παιχνίδι με κρυφή κατάσταση)
+replay_mismatch	yi	די װידער־געשפּילטע שטעלע שטימט נישט מיט דער אײַנגעהיטענער (שפּיל מיט באַהאַלטענעם מצבֿ)
+replay_mismatch	ru	воспроизведённая позиция не совпадает с сохранённой (игра со скрытым состоянием)
+replay_mismatch	mk	повторената позиција не се совпаѓа со зачуваната (игра со скриена состојба)
+replay_mismatch	pl	odtworzona pozycja nie zgadza się z zapisaną (gra z ukrytym stanem)
+replay_mismatch	rmy	e pozicija palpale kheldi na si sar e arakhli (khelipen garuvde pozicijasa)
+replay_mismatch	sr	поновљени положај не одговара сачуваном (игра са скривеним стањем)
+replay_mismatch	sk	prehraná pozícia nezodpovedá uloženej (hra so skrytým stavom)
+replay_mismatch	tt	кабатланган хәл сакланганга туры килми (яшерен хәлле уен)
+replay_mismatch	tr	yeniden oynatılan konum kaydedilenle uyuşmuyor (gizli durumlu oyun)
+replay_mismatch	uk	відтворена позиція не збігається зі збереженою (гра з прихованим станом)
+replay_mismatch	rue	повторена позіция не сповідать зохраненій (гра зо скрытым станом)
+replay_mismatch	eo	la reludita pozicio ne kongruas kun la konservita (ludo kun kaŝita stato)
+replay_mismatch	la	positio repetita cum servata non congruit (ludus cum statu celato)
+j_bad_magic	sq	nuk është skedar ditari (mungon titulli)
+j_bad_magic	hy	մատյանի ֆայլ չէ (վերնագիրը բացակայում է)
+j_bad_magic	bg	не е файл на дневник (липсва заглавие)
+j_bad_magic	hr	nije datoteka dnevnika (nedostaje zaglavlje)
+j_bad_magic	cs	není soubor deníku (chybí hlavička)
+j_bad_magic	el	δεν είναι αρχείο ημερολογίου (λείπει η κεφαλίδα)
+j_bad_magic	yi	נישט קײן טאָגבוך־טעקע (די קעפּל פֿעלט)
+j_bad_magic	ru	это не файл журнала (нет заголовка)
+j_bad_magic	mk	не е датотека на дневник (недостасува заглавие)
+j_bad_magic	pl	to nie jest plik dziennika (brak nagłówka)
+j_bad_magic	rmy	nane žurnalosko fajlo (našti o šero)
+j_bad_magic	sr	није датотека дневника (недостаје заглавље)
+j_bad_magic	sk	nie je súbor denníka (chýba hlavička)
+j_bad_magic	tt	журнал файлы түгел (башлык юк)
+j_bad_magic	tr	günlük dosyası değil (başlık yok)
+j_bad_magic	uk	це не файл журналу (немає заголовка)
+j_bad_magic	rue	не є файл журналу (бракує голова)
+j_bad_magic	eo	ne estas taglibra dosiero (mankas la kapo)
+j_bad_magic	la	non est tabella ephemeridis (caput deest)
+j_incomplete	sq	ditar i paplotë (mungon seksioni «mutari:»)
+j_incomplete	hy	թերի մատյան («mutari:» բաժինը բացակայում է)
+j_incomplete	bg	непълен дневник (липсва разделът «mutari:»)
+j_incomplete	hr	nepotpun dnevnik (nedostaje odjeljak «mutari:»)
+j_incomplete	cs	neúplný deník (chybí sekce «mutari:»)
+j_incomplete	el	ελλιπές ημερολόγιο (λείπει η ενότητα «mutari:»)
+j_incomplete	yi	אומגאַנצס טאָגבוך (די אָפּטײלונג «mutari:» פֿעלט)
+j_incomplete	ru	неполный журнал (нет раздела «mutari:»)
+j_incomplete	mk	нецелосен дневник (недостасува делот «mutari:»)
+j_incomplete	pl	niekompletny dziennik (brak sekcji «mutari:»)
+j_incomplete	rmy	na pherdo žurnalo (našti e sekcija «mutari:»)
+j_incomplete	sr	непотпун дневник (недостаје одељак «mutari:»)
+j_incomplete	sk	neúplný denník (chýba sekcia «mutari:»)
+j_incomplete	tt	тулы булмаган журнал («mutari:» бүлеге юк)
+j_incomplete	tr	eksik günlük («mutari:» bölümü yok)
+j_incomplete	uk	неповний журнал (немає розділу «mutari:»)
+j_incomplete	rue	неповный журнал (бракує секция «mutari:»)
+j_incomplete	eo	nekompleta taglibro (mankas la sekcio «mutari:»)
+j_incomplete	la	ephemeris imperfecta (pars «mutari:» deest)
+j_bad_check	sq	shumë kontrolli e pavlefshme
+j_bad_check	hy	անվավեր ստուգիչ գումար
+j_bad_check	bg	невалидна контролна сума
+j_bad_check	hr	neispravan kontrolni zbroj
+j_bad_check	cs	neplatný kontrolní součet
+j_bad_check	el	μη έγκυρο άθροισμα ελέγχου
+j_bad_check	yi	אומגילטיקע קאָנטראָל־סומע
+j_bad_check	ru	неверная контрольная сумма
+j_bad_check	mk	неважечка контролна сума
+j_bad_check	pl	nieprawidłowa suma kontrolna
+j_bad_check	rmy	na lačhi kontrolno suma
+j_bad_check	sr	неисправан контролни збир
+j_bad_check	sk	neplatný kontrolný súčet
+j_bad_check	tt	дөрес булмаган тикшерү суммасы
+j_bad_check	tr	geçersiz sağlama toplamı
+j_bad_check	uk	хибна контрольна сума
+j_bad_check	rue	неправилна контролна сума
+j_bad_check	eo	nevalida kontrolsumo
+j_bad_check	la	summa probationis invalida
+j_missing_game	sq	mungon «joc:»
+j_missing_game	hy	«joc:»-ը բացակայում է
+j_missing_game	bg	липсва «joc:»
+j_missing_game	hr	nedostaje «joc:»
+j_missing_game	cs	chybí «joc:»
+j_missing_game	el	λείπει το «joc:»
+j_missing_game	yi	«joc:» פֿעלט
+j_missing_game	ru	отсутствует «joc:»
+j_missing_game	mk	недостасува «joc:»
+j_missing_game	pl	brak «joc:»
+j_missing_game	rmy	našti «joc:»
+j_missing_game	sr	недостаје «joc:»
+j_missing_game	sk	chýba «joc:»
+j_missing_game	tt	«joc:» юк
+j_missing_game	tr	«joc:» eksik
+j_missing_game	uk	відсутнє «joc:»
+j_missing_game	rue	бракує «joc:»
+j_missing_game	eo	mankas «joc:»
+j_missing_game	la	«joc:» deest
+borne_off	sq	jashtë
+borne_off	hy	դուրս
+borne_off	bg	извън игра
+borne_off	hr	izvan igre
+borne_off	cs	mimo hru
+borne_off	el	εκτός
+borne_off	yi	אַרױס
+borne_off	ru	снято
+borne_off	mk	надвор
+borne_off	pl	zdjęte
+borne_off	rmy	avri
+borne_off	sr	ван игре
+borne_off	sk	mimo hry
+borne_off	tt	чыккан
+borne_off	tr	dışarıda
+borne_off	uk	знято
+borne_off	rue	вонка
+borne_off	eo	ekstere
+borne_off	la	foris
+die	sq	zari
+die	hy	զառ
+die	bg	зар
+die	hr	kocka
+die	cs	kostka
+die	el	ζάρι
+die	yi	װערפֿל
+die	ru	кубик
+die	mk	коцка
+die	pl	kość
+die	rmy	zaro
+die	sr	коцка
+die	sk	kocka
+die	tt	зар
+die	tr	zar
+die	uk	кубик
+die	rue	коцка
+die	eo	ĵetkubo
+die	la	tessera
+roll	sq	hidh
+roll	hy	նետել
+roll	bg	хвърляне
+roll	hr	baci
+roll	cs	hod
+roll	el	ρίψη
+roll	yi	װאַרפֿן
+roll	ru	бросок
+roll	mk	фрлање
+roll	pl	rzut
+roll	rmy	čhiv
+roll	sr	бацање
+roll	sk	hod
+roll	tt	ташлау
+roll	tr	at
+roll	uk	кидок
+roll	rue	кідь
+roll	eo	ĵeti
+roll	la	iace
+cat.Abstract	sq	Abstrakte
+cat.Abstract	hy	Աբստրակտ
+cat.Abstract	bg	Абстрактни
+cat.Abstract	hr	Apstraktne
+cat.Abstract	cs	Abstraktní
+cat.Abstract	el	Αφηρημένα
+cat.Abstract	yi	אַבסטראַקטע
+cat.Abstract	ru	Абстрактные
+cat.Abstract	mk	Апстрактни
+cat.Abstract	pl	Abstrakcyjne
+cat.Abstract	rmy	Abstrakta
+cat.Abstract	sr	Апстрактне
+cat.Abstract	sk	Abstraktné
+cat.Abstract	tt	Абстракт
+cat.Abstract	tr	Soyut
+cat.Abstract	uk	Абстрактні
+cat.Abstract	rue	Абстрактны
+cat.Abstract	eo	Abstraktaj
+cat.Abstract	la	Abstracti
+cat.Clasic	sq	Klasike
+cat.Clasic	hy	Դասական
+cat.Clasic	bg	Класически
+cat.Clasic	hr	Klasične
+cat.Clasic	cs	Klasické
+cat.Clasic	el	Κλασικά
+cat.Clasic	yi	קלאַסישע
+cat.Clasic	ru	Классические
+cat.Clasic	mk	Класични
+cat.Clasic	pl	Klasyczne
+cat.Clasic	rmy	Klasika
+cat.Clasic	sr	Класичне
+cat.Clasic	sk	Klasické
+cat.Clasic	tt	Классик
+cat.Clasic	tr	Klasik
+cat.Clasic	uk	Класичні
+cat.Clasic	rue	Класічны
+cat.Clasic	eo	Klasikaj
+cat.Clasic	la	Classici
+cat.Cooperativ	sq	Bashkëpunuese
+cat.Cooperativ	hy	Կոոպերատիվ
+cat.Cooperativ	bg	Кооперативни
+cat.Cooperativ	hr	Kooperativne
+cat.Cooperativ	cs	Kooperativní
+cat.Cooperativ	el	Συνεργατικά
+cat.Cooperativ	yi	קאָאָפּעראַטיװע
+cat.Cooperativ	ru	Кооперативные
+cat.Cooperativ	mk	Кооперативни
+cat.Cooperativ	pl	Kooperacyjne
+cat.Cooperativ	rmy	Kooperativa
+cat.Cooperativ	sr	Кооперативне
+cat.Cooperativ	sk	Kooperatívne
+cat.Cooperativ	tt	Кооператив
+cat.Cooperativ	tr	Kooperatif
+cat.Cooperativ	uk	Кооперативні
+cat.Cooperativ	rue	Кооперативны
+cat.Cooperativ	eo	Kunlaboraj
+cat.Cooperativ	la	Cooperativi
+cat.Copii	sq	Fëmijë
+cat.Copii	hy	Երեխաների
+cat.Copii	bg	Детски
+cat.Copii	hr	Dječje
+cat.Copii	cs	Dětské
+cat.Copii	el	Παιδικά
+cat.Copii	yi	קינדער־שפּילן
+cat.Copii	ru	Детские
+cat.Copii	mk	Детски
+cat.Copii	pl	Dla dzieci
+cat.Copii	rmy	Čhavorenge
+cat.Copii	sr	Дечје
+cat.Copii	sk	Detské
+cat.Copii	tt	Балалар өчен
+cat.Copii	tr	Çocuk
+cat.Copii	uk	Дитячі
+cat.Copii	rue	Детьскы
+cat.Copii	eo	Porinfanaj
+cat.Copii	la	Puerorum
+cat.Cuvinte	sq	Lojëra me fjalë
+cat.Cuvinte	hy	Բառախաղեր
+cat.Cuvinte	bg	Игри с думи
+cat.Cuvinte	hr	Igre riječima
+cat.Cuvinte	cs	Slovní hry
+cat.Cuvinte	el	Παιχνίδια λέξεων
+cat.Cuvinte	yi	װאָרט־שפּילן
+cat.Cuvinte	ru	Игры в слова
+cat.Cuvinte	mk	Игри со зборови
+cat.Cuvinte	pl	Gry słowne
+cat.Cuvinte	rmy	Lavengere khelimata
+cat.Cuvinte	sr	Игре речима
+cat.Cuvinte	sk	Slovné hry
+cat.Cuvinte	tt	Сүз уеннары
+cat.Cuvinte	tr	Kelime oyunları
+cat.Cuvinte	uk	Ігри зі словами
+cat.Cuvinte	rue	Словны гры
+cat.Cuvinte	eo	Vortaj ludoj
+cat.Cuvinte	la	Ludi verborum
+cat.Cărți	sq	Letra
+cat.Cărți	hy	Թղթախաղեր
+cat.Cărți	bg	Карти
+cat.Cărți	hr	Karte
+cat.Cărți	cs	Karty
+cat.Cărți	el	Χαρτιά
+cat.Cărți	yi	קאָרטן
+cat.Cărți	ru	Карточные
+cat.Cărți	mk	Карти
+cat.Cărți	pl	Karty
+cat.Cărți	rmy	Karte
+cat.Cărți	sr	Карте
+cat.Cărți	sk	Karty
+cat.Cărți	tt	Карталар
+cat.Cărți	tr	Kartlar
+cat.Cărți	uk	Карти
+cat.Cărți	rue	Карты
+cat.Cărți	eo	Kartoj
+cat.Cărți	la	Chartae
+cat.Deducție	sq	Deduktim
+cat.Deducție	hy	Դեդուկցիա
+cat.Deducție	bg	Дедукция
+cat.Deducție	hr	Dedukcija
+cat.Deducție	cs	Dedukce
+cat.Deducție	el	Επαγωγή
+cat.Deducție	yi	דעדוקציע
+cat.Deducție	ru	Дедукция
+cat.Deducție	mk	Дедукција
+cat.Deducție	pl	Dedukcja
+cat.Deducție	rmy	Dedukcija
+cat.Deducție	sr	Дедукција
+cat.Deducție	sk	Dedukcia
+cat.Deducție	tt	Дедукция
+cat.Deducție	tr	Çıkarım
+cat.Deducție	uk	Дедукція
+cat.Deducție	rue	Дедукция
+cat.Deducție	eo	Dedukto
+cat.Deducție	la	Deductio
+cat.Familie	sq	Familjare
+cat.Familie	hy	Ընտանեկան
+cat.Familie	bg	Семейни
+cat.Familie	hr	Obiteljske
+cat.Familie	cs	Rodinné
+cat.Familie	el	Οικογενειακά
+cat.Familie	yi	משפּחה־שפּילן
+cat.Familie	ru	Семейные
+cat.Familie	mk	Семејни
+cat.Familie	pl	Rodzinne
+cat.Familie	rmy	Familijakere
+cat.Familie	sr	Породичне
+cat.Familie	sk	Rodinné
+cat.Familie	tt	Гаилә өчен
+cat.Familie	tr	Aile
+cat.Familie	uk	Родинні
+cat.Familie	rue	Родинны
+cat.Familie	eo	Familiaj
+cat.Familie	la	Familiares
+cat.Miniaturi	sq	Miniatura
+cat.Miniaturi	hy	Մանրակերտներ
+cat.Miniaturi	bg	Миниатюри
+cat.Miniaturi	hr	Minijature
+cat.Miniaturi	cs	Miniatury
+cat.Miniaturi	el	Μινιατούρες
+cat.Miniaturi	yi	מיניאַטורן
+cat.Miniaturi	ru	Миниатюры
+cat.Miniaturi	mk	Минијатури
+cat.Miniaturi	pl	Miniatury
+cat.Miniaturi	rmy	Miniaturi
+cat.Miniaturi	sr	Минијатуре
+cat.Miniaturi	sk	Miniatúry
+cat.Miniaturi	tt	Миниатюралар
+cat.Miniaturi	tr	Minyatürler
+cat.Miniaturi	uk	Мініатюри
+cat.Miniaturi	rue	Мініатуры
+cat.Miniaturi	eo	Miniaturoj
+cat.Miniaturi	la	Miniaturae
+cat.Party	sq	Festive
+cat.Party	hy	Երեկույթի
+cat.Party	bg	Парти
+cat.Party	hr	Društvene (party)
+cat.Party	cs	Společenské (party)
+cat.Party	el	Πάρτι
+cat.Party	yi	פּאַרטי־שפּילן
+cat.Party	ru	Вечеринка
+cat.Party	mk	Забавни (party)
+cat.Party	pl	Imprezowe
+cat.Party	rmy	Party
+cat.Party	sr	Друштвене (party)
+cat.Party	sk	Spoločenské (party)
+cat.Party	tt	Күңел ачу (party)
+cat.Party	tr	Parti
+cat.Party	uk	Вечірки
+cat.Party	rue	Забавны (party)
+cat.Party	eo	Festaj
+cat.Party	la	Convivales
+cat.Rol (RPG)	sq	Me role (RPG)
+cat.Rol (RPG)	hy	Դերային (RPG)
+cat.Rol (RPG)	bg	Ролеви (RPG)
+cat.Rol (RPG)	hr	Igranje uloga (RPG)
+cat.Rol (RPG)	cs	Hraní rolí (RPG)
+cat.Rol (RPG)	el	Παιχνίδια ρόλων (RPG)
+cat.Rol (RPG)	yi	ראָלן־שפּילן (RPG)
+cat.Rol (RPG)	ru	Ролевые (RPG)
+cat.Rol (RPG)	mk	Играње улоги (RPG)
+cat.Rol (RPG)	pl	Fabularne (RPG)
+cat.Rol (RPG)	rmy	Roluri (RPG)
+cat.Rol (RPG)	sr	Играње улога (RPG)
+cat.Rol (RPG)	sk	Hranie rolí (RPG)
+cat.Rol (RPG)	tt	Рольле (RPG)
+cat.Rol (RPG)	tr	Rol yapma (RPG)
+cat.Rol (RPG)	uk	Рольові (RPG)
+cat.Rol (RPG)	rue	Роловы (RPG)
+cat.Rol (RPG)	eo	Rolludoj (RPG)
+cat.Rol (RPG)	la	Ludi partium (RPG)
+cat.Strategie	sq	Strategji
+cat.Strategie	hy	Ռազմավարություն
+cat.Strategie	bg	Стратегии
+cat.Strategie	hr	Strategija
+cat.Strategie	cs	Strategie
+cat.Strategie	el	Στρατηγικής
+cat.Strategie	yi	סטראַטעגיע
+cat.Strategie	ru	Стратегии
+cat.Strategie	mk	Стратегија
+cat.Strategie	pl	Strategiczne
+cat.Strategie	rmy	Strategija
+cat.Strategie	sr	Стратегија
+cat.Strategie	sk	Stratégia
+cat.Strategie	tt	Стратегия
+cat.Strategie	tr	Strateji
+cat.Strategie	uk	Стратегії
+cat.Strategie	rue	Стратегія
+cat.Strategie	eo	Strategio
+cat.Strategie	la	Consilium
+cat.TCG	sq	Letra koleksioni (TCG)
+cat.TCG	hy	Հավաքովի թղթեր (TCG)
+cat.TCG	bg	Колекционерски карти (TCG)
+cat.TCG	hr	Zbirne karte (TCG)
+cat.TCG	cs	Sběratelské karty (TCG)
+cat.TCG	el	Συλλεκτικά χαρτιά (TCG)
+cat.TCG	yi	זאַמלקאָרטן (TCG)
+cat.TCG	ru	Коллекционные карты (TCG)
+cat.TCG	mk	Збирачки карти (TCG)
+cat.TCG	pl	Karty kolekcjonerskie (TCG)
+cat.TCG	rmy	Karte te ginavel (TCG)
+cat.TCG	sr	Колекционарске карте (TCG)
+cat.TCG	sk	Zberateľské karty (TCG)
+cat.TCG	tt	Коллекцион карталар (TCG)
+cat.TCG	tr	Koleksiyon kartları (TCG)
+cat.TCG	uk	Колекційні карти (TCG)
+cat.TCG	rue	Збераны карты (TCG)
+cat.TCG	eo	Kolekteblaj kartoj (TCG)
+cat.TCG	la	Chartae collectibiles (TCG)
+cat.Zaruri	sq	Zare
+cat.Zaruri	hy	Զառախաղեր
+cat.Zaruri	bg	Зарове
+cat.Zaruri	hr	Kocke
+cat.Zaruri	cs	Kostky
+cat.Zaruri	el	Ζάρια
+cat.Zaruri	yi	װערפֿל־שפּילן
+cat.Zaruri	ru	Кости
+cat.Zaruri	mk	Коцки
+cat.Zaruri	pl	Kości
+cat.Zaruri	rmy	Zaruri
+cat.Zaruri	sr	Коцке
+cat.Zaruri	sk	Kocky
+cat.Zaruri	tt	Зарлар
+cat.Zaruri	tr	Zarlar
+cat.Zaruri	uk	Кості
+cat.Zaruri	rue	Коцькы
+cat.Zaruri	eo	Ĵetkuboj
+cat.Zaruri	la	Tesserae
+ai_level	sq	Niveli i AI-së:
+ai_level	hy	ԱԲ-ի մակարդակ՝
+ai_level	bg	Ниво на ИИ:
+ai_level	hr	Razina UI-ja:
+ai_level	cs	Úroveň UI:
+ai_level	el	Επίπεδο ΤΝ:
+ai_level	yi	AI־ניװאָ:
+ai_level	ru	Уровень ИИ:
+ai_level	mk	Ниво на ВИ:
+ai_level	pl	Poziom SI:
+ai_level	rmy	Nivelo le AI:
+ai_level	sr	Ниво ВИ:
+ai_level	sk	Úroveň UI:
+ai_level	tt	ЯА дәрәҗәсе:
+ai_level	tr	YZ düzeyi:
+ai_level	uk	Рівень ШІ:
+ai_level	rue	Рівень ШІ:
+ai_level	eo	Nivelo de AI:
+ai_level	la	Gradus IA:
+level_easy	sq	I lehtë
+level_easy	hy	Հեշտ
+level_easy	bg	Лесно
+level_easy	hr	Lako
+level_easy	cs	Snadná
+level_easy	el	Εύκολο
+level_easy	yi	גרינג
+level_easy	ru	Лёгкий
+level_easy	mk	Лесно
+level_easy	pl	Łatwy
+level_easy	rmy	Lokho
+level_easy	sr	Лако
+level_easy	sk	Ľahká
+level_easy	tt	Җиңел
+level_easy	tr	Kolay
+level_easy	uk	Легкий
+level_easy	rue	Легке
+level_easy	eo	Facila
+level_easy	la	Facilis
+level_normal	sq	Normal
+level_normal	hy	Նորմալ
+level_normal	bg	Нормално
+level_normal	hr	Normalno
+level_normal	cs	Normální
+level_normal	el	Κανονικό
+level_normal	yi	נאָרמאַל
+level_normal	ru	Обычный
+level_normal	mk	Нормално
+level_normal	pl	Normalny
+level_normal	rmy	Normalno
+level_normal	sr	Нормално
+level_normal	sk	Normálna
+level_normal	tt	Гадәти
+level_normal	tr	Normal
+level_normal	uk	Звичайний
+level_normal	rue	Нормалне
+level_normal	eo	Normala
+level_normal	la	Mediocris
+level_hard	sq	I vështirë
+level_hard	hy	Դժվար
+level_hard	bg	Трудно
+level_hard	hr	Teško
+level_hard	cs	Těžká
+level_hard	el	Δύσκολο
+level_hard	yi	שװער
+level_hard	ru	Трудный
+level_hard	mk	Тешко
+level_hard	pl	Trudny
+level_hard	rmy	Zoralo
+level_hard	sr	Тешко
+level_hard	sk	Ťažká
+level_hard	tt	Авыр
+level_hard	tr	Zor
+level_hard	uk	Важкий
+level_hard	rue	Тяжке
+level_hard	eo	Malfacila
+level_hard	la	Difficilis
+level_expert	sq	Ekspert
+level_expert	hy	Փորձագետ
+level_expert	bg	Експерт
+level_expert	hr	Stručnjak
+level_expert	cs	Expert
+level_expert	el	Έμπειρο
+level_expert	yi	עקספּערט
+level_expert	ru	Эксперт
+level_expert	mk	Експерт
+level_expert	pl	Ekspert
+level_expert	rmy	Eksperto
+level_expert	sr	Стручњак
+level_expert	sk	Expert
+level_expert	tt	Эксперт
+level_expert	tr	Uzman
+level_expert	uk	Експерт
+level_expert	rue	Експерт
+level_expert	eo	Spertulo
+level_expert	la	Peritus
+anim_on	sq	Animacione
+anim_on	hy	Անիմացիաներ
+anim_on	bg	Анимации
+anim_on	hr	Animacije
+anim_on	cs	Animace
+anim_on	el	Κινούμενα σχέδια
+anim_on	yi	אַנימאַציעס
+anim_on	ru	Анимация
+anim_on	mk	Анимации
+anim_on	pl	Animacje
+anim_on	rmy	Animaciji
+anim_on	sr	Анимације
+anim_on	sk	Animácie
+anim_on	tt	Анимацияләр
+anim_on	tr	Animasyonlar
+anim_on	uk	Анімація
+anim_on	rue	Анімациї
+anim_on	eo	Animacioj
+anim_on	la	Animationes
+graphics_on	sq	Grafika
+graphics_on	hy	Գրաֆիկա
+graphics_on	bg	Графика
+graphics_on	hr	Grafika
+graphics_on	cs	Grafika
+graphics_on	el	Γραφικά
+graphics_on	yi	גראַפֿיק
+graphics_on	ru	Графика
+graphics_on	mk	Графика
+graphics_on	pl	Grafika
+graphics_on	rmy	Grafika
+graphics_on	sr	Графика
+graphics_on	sk	Grafika
+graphics_on	tt	Графика
+graphics_on	tr	Grafikler
+graphics_on	uk	Графіка
+graphics_on	rue	Графіка
+graphics_on	eo	Grafiko
+graphics_on	la	Graphica

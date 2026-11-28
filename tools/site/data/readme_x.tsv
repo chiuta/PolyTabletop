@@ -1,0 +1,419 @@
+# README.<lang>.md strings for the 19 additional languages: lang<TAB>key<TAB>text  ({n} = games, {codes}/{names} = language lists); used by tools/site/gen_readmes.py
+sq	what_h	Çfarë është
+sq	what_p	PolyTabletop është një koleksion lojërash tavoline clean-room, i shkruar në Rust: {n} lojëra të luajtshme kundër kompjuterit, në terminal ose në dritare grafike, plus lojë me një tastierë të përbashkët dhe lojë në rrjet për dy vetë.
+sq	use_h	Përdorimi
+sq	use_build	Ndërtimi: `cargo build --release`. Lista e lojërave: `polytabletop list`. Luaj: `polytabletop play chess`.
+sq	use_lang	Gjuha: `--lang xx` ose ndryshorja `POLYTABLETOP_LANG` (kodet: {codes}); `polytabletop langs` i liston.
+sq	use_gui	Ndërfaqja grafike: `cargo run --release -p polytabletop-gui`; gjuha zgjidhet te cilësimet.
+sq	games_h	Lojërat
+sq	games_p	Tani mund të luhen {n} lojëra, në terminal dhe në ndërfaqen grafike, në këto kategori:
+sq	cat_h	Kategoria
+sq	col_games	Lojëra
+sq	total	Gjithsej
+sq	lang_h	Gjuhët
+sq	lang_p	PolyTabletop flet 27 gjuhë ({names}). Komandat, ndërfaqja grafike dhe faqja e internetit janë përkthyer në të 27; titujt dhe rregullat e lojërave janë përkthyer ku ekziston përkthim, përndryshe shfaqen në anglisht. Jidishja shkruhet nga e djathta në të majtë. Përkthimet nuk janë rishikuar nga folës amtarë.
+sq	clean_h	Clean-room dhe shenjat tregtare
+sq	clean_p	Rregullat vijnë vetëm nga përshkrime publike të lojërave; nuk përdoret kod, tekst, grafikë apo të dhëna të produkteve tregtare. Emrat e markave nuk përdoren kurrë për identifikues, tituj apo përmbajtje.
+sq	lic_h	Licenca
+sq	lic_p	`MIT OR Apache-2.0`; tekstet e plota te [LICENSE-MIT](LICENSE-MIT) dhe [LICENSE-APACHE](LICENSE-APACHE). Copyright (c) 2026 Alexandru-Ionuț Chiuță (Alexio).
+sq	cred_h	Kreditet
+sq	cred_p	Autori: Alexio (Alexandru-Ionuț Chiuță), pjesë e serisë «Fără Frontiere» (pa kufij) të aplikacioneve trade-free. Kontakt: alexio@trom.tf. Faqja e prezantimit: <https://polytabletop.chiuta.ro>.
+sq	ver	Versioni
+sq	upd	Përditësuar së fundi
+sq	full	Dokumentacioni i plotë (anglisht dhe rumanisht): [README.md](README.md), [docs/](docs/).
+hy	what_h	Ինչ է սա
+hy	what_p	PolyTabletop-ը clean-room սկզբունքով ստեղծված սեղանի խաղերի հավաքածու է՝ գրված Rust-ով. {n} խաղարկելի խաղ համակարգչի դեմ՝ տերմինալում կամ գրաֆիկական պատուհանում, ինչպես նաև խաղ մեկ ստեղնաշարի առաջ և ցանցային խաղ երկու հոգու համար։
+hy	use_h	Օգտագործում
+hy	use_build	Կառուցում՝ `cargo build --release`։ Խաղերի ցանկ՝ `polytabletop list`։ Խաղալ՝ `polytabletop play chess`։
+hy	use_lang	Լեզու՝ `--lang xx` կամ `POLYTABLETOP_LANG` փոփոխականը (կոդեր՝ {codes}); `polytabletop langs`-ը դրանք ցուցադրում է։
+hy	use_gui	Գրաֆիկական միջերես՝ `cargo run --release -p polytabletop-gui`; լեզուն ընտրվում է կարգավորումներում։
+hy	games_h	Խաղեր
+hy	games_p	Այժմ կարելի է խաղալ {n} խաղ՝ տերմինալում և գրաֆիկական միջերեսում, հետևյալ կատեգորիաներում՝
+hy	cat_h	Կատեգորիա
+hy	col_games	Խաղեր
+hy	total	Ընդամենը
+hy	lang_h	Լեզուներ
+hy	lang_p	PolyTabletop-ը խոսում է 27 լեզվով ({names})։ Հրամանի տողը, գրաֆիկական միջերեսը և կայքը թարգմանված են բոլոր 27 լեզուներով. խաղերի վերնագրերը և կանոնները թարգմանված են այնտեղ, որտեղ թարգմանություն կա, հակառակ դեպքում ցուցադրվում են անգլերեն։ Իդիշը գրվում է աջից ձախ։ Թարգմանությունները չեն ստուգվել մայրենի լեզվով խոսողների կողմից։
+hy	clean_h	Clean-room և ապրանքանիշեր
+hy	clean_p	Կանոնները վերցված են միայն խաղերի հանրային նկարագրություններից. առևտրային արտադրանքի ոչ մի կոդ, տեքստ, գրաֆիկա կամ տվյալ չի օգտագործվում։ Ապրանքանիշերի անունները երբեք չեն օգտագործվում նույնացուցիչների, վերնագրերի կամ բովանդակության մեջ։
+hy	lic_h	Լիցենզիա
+hy	lic_p	`MIT OR Apache-2.0`; ամբողջական տեքստերը՝ [LICENSE-MIT](LICENSE-MIT) և [LICENSE-APACHE](LICENSE-APACHE)։ Copyright (c) 2026 Alexandru-Ionuț Chiuță (Alexio)։
+hy	cred_h	Հեղինակներ
+hy	cred_p	Հեղինակ՝ Alexio (Alexandru-Ionuț Chiuță), trade-free հավելվածների «Fără Frontiere» («առանց սահմանների») շարքի մաս։ Կապ՝ alexio@trom.tf։ Ներկայացման էջ՝ <https://polytabletop.chiuta.ro>։
+hy	ver	Տարբերակ
+hy	upd	Վերջին թարմացում
+hy	full	Ամբողջական փաստաթղթերը (անգլերեն և ռումիներեն)՝ [README.md](README.md), [docs/](docs/)։
+bg	what_h	Какво е това
+bg	what_p	PolyTabletop е clean-room колекция от настолни игри, написана на Rust: {n} игри, в които може да се играе срещу компютъра, в терминала или в графичен прозорец, както и игра на един екран и мрежова игра за двама.
+bg	use_h	Употреба
+bg	use_build	Компилиране: `cargo build --release`. Списък на игрите: `polytabletop list`. Игра: `polytabletop play chess`.
+bg	use_lang	Език: `--lang xx` или променливата `POLYTABLETOP_LANG` (кодове: {codes}); `polytabletop langs` ги изброява.
+bg	use_gui	Графичен интерфейс: `cargo run --release -p polytabletop-gui`; езикът се избира в настройките.
+bg	games_h	Игри
+bg	games_p	Сега могат да се играят {n} игри, в терминала и в графичния интерфейс, в тези категории:
+bg	cat_h	Категория
+bg	col_games	Игри
+bg	total	Общо
+bg	lang_h	Езици
+bg	lang_p	PolyTabletop говори 27 езика ({names}). Командният ред, графичният интерфейс и сайтът са преведени на всичките 27; заглавията и правилата на игрите са преведени там, където има превод, а иначе се показват на английски. Идишът се пише отдясно наляво. Преводите не са проверени от носители на езика.
+bg	clean_h	Clean-room и търговски марки
+bg	clean_p	Правилата идват само от публични описания на игрите; не се използват код, текст, графики или данни от търговски продукти. Имена на марки никога не се използват в идентификатори, заглавия или съдържание.
+bg	lic_h	Лиценз
+bg	lic_p	`MIT OR Apache-2.0`; пълните текстове са в [LICENSE-MIT](LICENSE-MIT) и [LICENSE-APACHE](LICENSE-APACHE). Copyright (c) 2026 Alexandru-Ionuț Chiuță (Alexio).
+bg	cred_h	Автор
+bg	cred_p	Автор: Alexio (Alexandru-Ionuț Chiuță), част от серията trade-free приложения «Fără Frontiere» («без граници»). Контакт: alexio@trom.tf. Страница за представяне: <https://polytabletop.chiuta.ro>.
+bg	ver	Версия
+bg	upd	Последна промяна
+bg	full	Пълна документация (на английски и румънски): [README.md](README.md), [docs/](docs/).
+hr	what_h	Što je to
+hr	what_p	PolyTabletop je clean-room zbirka društvenih igara napisana u Rustu: {n} igara koje se mogu igrati protiv računala, u terminalu ili u grafičkom prozoru, uz igru za jednom tipkovnicom i mrežnu igru za dvoje.
+hr	use_h	Uporaba
+hr	use_build	Izgradnja: `cargo build --release`. Popis igara: `polytabletop list`. Igranje: `polytabletop play chess`.
+hr	use_lang	Jezik: `--lang xx` ili varijabla `POLYTABLETOP_LANG` (kodovi: {codes}); `polytabletop langs` ih ispisuje.
+hr	use_gui	Grafičko sučelje: `cargo run --release -p polytabletop-gui`; jezik se bira u postavkama.
+hr	games_h	Igre
+hr	games_p	Sada se može igrati {n} igara, u terminalu i u grafičkom sučelju, u ovim kategorijama:
+hr	cat_h	Kategorija
+hr	col_games	Igre
+hr	total	Ukupno
+hr	lang_h	Jezici
+hr	lang_p	PolyTabletop govori 27 jezika ({names}). Naredbeni redak, grafičko sučelje i web-stranica prevedeni su na svih 27; nazivi i pravila igara prevedeni su gdje prijevod postoji, a inače se prikazuju na engleskom. Jidiš se piše zdesna nalijevo. Prijevode nisu provjerili izvorni govornici.
+hr	clean_h	Clean-room i zaštitni znakovi
+hr	clean_p	Pravila potječu samo iz javnih opisa igara; ne koristi se kod, tekst, grafika ni podaci komercijalnih proizvoda. Nazivi robnih marki nikad se ne koriste u identifikatorima, naslovima ni sadržaju.
+hr	lic_h	Licencija
+hr	lic_p	`MIT OR Apache-2.0`; potpuni tekstovi u [LICENSE-MIT](LICENSE-MIT) i [LICENSE-APACHE](LICENSE-APACHE). Copyright (c) 2026 Alexandru-Ionuț Chiuță (Alexio).
+hr	cred_h	Zasluge
+hr	cred_p	Autor: Alexio (Alexandru-Ionuț Chiuță), dio serije trade-free aplikacija «Fără Frontiere» («bez granica»). Kontakt: alexio@trom.tf. Prezentacijska stranica: <https://polytabletop.chiuta.ro>.
+hr	ver	Verzija
+hr	upd	Zadnje ažuriranje
+hr	full	Potpuna dokumentacija (na engleskom i rumunjskom): [README.md](README.md), [docs/](docs/).
+cs	what_h	Co to je
+cs	what_p	PolyTabletop je clean-room sbírka deskových her napsaná v Rustu: {n} her, které lze hrát proti počítači, v terminálu nebo v grafickém okně, a také hru u jedné klávesnice a síťovou hru pro dva.
+cs	use_h	Použití
+cs	use_build	Sestavení: `cargo build --release`. Seznam her: `polytabletop list`. Hra: `polytabletop play chess`.
+cs	use_lang	Jazyk: `--lang xx` nebo proměnná `POLYTABLETOP_LANG` (kódy: {codes}); `polytabletop langs` je vypíše.
+cs	use_gui	Grafické rozhraní: `cargo run --release -p polytabletop-gui`; jazyk se volí v nastavení.
+cs	games_h	Hry
+cs	games_p	Nyní lze hrát {n} her, v terminálu i v grafickém rozhraní, v těchto kategoriích:
+cs	cat_h	Kategorie
+cs	col_games	Hry
+cs	total	Celkem
+cs	lang_h	Jazyky
+cs	lang_p	PolyTabletop mluví 27 jazyky ({names}). Příkazový řádek, grafické rozhraní i web jsou přeloženy do všech 27; názvy a pravidla her jsou přeloženy tam, kde překlad existuje, jinak se zobrazí anglicky. Jidiš se píše zprava doleva. Překlady nekontrolovali rodilí mluvčí.
+cs	clean_h	Clean-room a ochranné známky
+cs	clean_p	Pravidla pocházejí jen z veřejných popisů her; nepoužívá se kód, text, grafika ani data komerčních produktů. Názvy značek se nikdy nepoužívají v identifikátorech, názvech ani obsahu.
+cs	lic_h	Licence
+cs	lic_p	`MIT OR Apache-2.0`; plná znění v [LICENSE-MIT](LICENSE-MIT) a [LICENSE-APACHE](LICENSE-APACHE). Copyright (c) 2026 Alexandru-Ionuț Chiuță (Alexio).
+cs	cred_h	Autoři
+cs	cred_p	Autor: Alexio (Alexandru-Ionuț Chiuță), součást série trade-free aplikací «Fără Frontiere» («bez hranic»). Kontakt: alexio@trom.tf. Prezentační stránka: <https://polytabletop.chiuta.ro>.
+cs	ver	Verze
+cs	upd	Poslední aktualizace
+cs	full	Úplná dokumentace (anglicky a rumunsky): [README.md](README.md), [docs/](docs/).
+el	what_h	Τι είναι
+el	what_p	Το PolyTabletop είναι μια clean-room συλλογή επιτραπέζιων παιχνιδιών γραμμένη σε Rust: {n} παιχνίδια που παίζονται εναντίον του υπολογιστή, στο τερματικό ή σε γραφικό παράθυρο, καθώς και παιχνίδι με κοινό πληκτρολόγιο και παιχνίδι δύο παικτών μέσω δικτύου.
+el	use_h	Χρήση
+el	use_build	Μεταγλώττιση: `cargo build --release`. Λίστα παιχνιδιών: `polytabletop list`. Παιχνίδι: `polytabletop play chess`.
+el	use_lang	Γλώσσα: `--lang xx` ή η μεταβλητή `POLYTABLETOP_LANG` (κωδικοί: {codes}); η εντολή `polytabletop langs` τους εμφανίζει.
+el	use_gui	Γραφική διεπαφή: `cargo run --release -p polytabletop-gui`· η γλώσσα επιλέγεται στις ρυθμίσεις.
+el	games_h	Παιχνίδια
+el	games_p	Αυτή τη στιγμή παίζονται {n} παιχνίδια, στο τερματικό και στη γραφική διεπαφή, στις εξής κατηγορίες:
+el	cat_h	Κατηγορία
+el	col_games	Παιχνίδια
+el	total	Σύνολο
+el	lang_h	Γλώσσες
+el	lang_p	Το PolyTabletop μιλά 27 γλώσσες ({names}). Η γραμμή εντολών, η γραφική διεπαφή και ο ιστότοπος είναι μεταφρασμένα και στις 27· οι τίτλοι και οι κανόνες των παιχνιδιών είναι μεταφρασμένοι όπου υπάρχει μετάφραση, αλλιώς εμφανίζονται στα αγγλικά. Τα γίντις γράφονται από δεξιά προς τα αριστερά. Οι μεταφράσεις δεν έχουν ελεγχθεί από φυσικούς ομιλητές.
+el	clean_h	Clean-room και εμπορικά σήματα
+el	clean_p	Οι κανόνες προέρχονται μόνο από δημόσιες περιγραφές των παιχνιδιών· δεν χρησιμοποιείται κώδικας, κείμενο, γραφικά ή δεδομένα εμπορικών προϊόντων. Ονόματα μαρκών δεν χρησιμοποιούνται ποτέ σε αναγνωριστικά, τίτλους ή περιεχόμενο.
+el	lic_h	Άδεια
+el	lic_p	`MIT OR Apache-2.0`· τα πλήρη κείμενα στα [LICENSE-MIT](LICENSE-MIT) και [LICENSE-APACHE](LICENSE-APACHE). Copyright (c) 2026 Alexandru-Ionuț Chiuță (Alexio).
+el	cred_h	Συντελεστές
+el	cred_p	Δημιουργός: Alexio (Alexandru-Ionuț Chiuță), μέρος της σειράς trade-free εφαρμογών «Fără Frontiere» («χωρίς σύνορα»). Επικοινωνία: alexio@trom.tf. Σελίδα παρουσίασης: <https://polytabletop.chiuta.ro>.
+el	ver	Έκδοση
+el	upd	Τελευταία ενημέρωση
+el	full	Πλήρης τεκμηρίωση (στα αγγλικά και στα ρουμανικά): [README.md](README.md), [docs/](docs/).
+yi	what_h	וואָס עס איז
+yi	what_p	PolyTabletop איז אַ clean-room זאַמלונג פֿון טיש־שפּילן, געשריבן אין Rust: {n} שפּילן וואָס מען קען שפּילן קעגן דעם קאָמפּיוטער, אין דער טערמינאַל אָדער אין אַ גראַפֿישן פֿענצטער, פּלוס שפּיל ביי איין קלאַוויאַטור און נעץ־שפּיל פֿאַר צוויי מענטשן.
+yi	use_h	נוצן
+yi	use_build	בויען: `cargo build --release`. ליסטע פֿון שפּילן: `polytabletop list`. שפּילן: `polytabletop play chess`.
+yi	use_lang	שפּראַך: `--lang xx` אָדער די וועריאַבלע `POLYTABLETOP_LANG` (קאָדן: {codes}); `polytabletop langs` ווײַזט זיי.
+yi	use_gui	גראַפֿישער אינטערפֿייס: `cargo run --release -p polytabletop-gui`; די שפּראַך װערט אויסגעקליבן אין די איינשטעלונגען.
+yi	games_h	שפּילן
+yi	games_p	איצט קען מען שפּילן {n} שפּילן, אין דער טערמינאַל און אין דעם גראַפֿישן אינטערפֿייס, אין די קאַטעגאָריעס:
+yi	cat_h	קאַטעגאָריע
+yi	col_games	שפּילן
+yi	total	סך־הכּל
+yi	lang_h	שפּראַכן
+yi	lang_p	PolyTabletop רעדט 27 שפּראַכן ({names}). די קאָמאַנד־שורה, דער גראַפֿישער אינטערפֿייס און דער וועבזײַטל זענען איבערגעזעצט אין אַלע 27; די טיטלען און כּללים פֿון די שפּילן זענען איבערגעזעצט וווּ עס איז פֿאַראַן אַן איבערזעצונג, אַנדערש װערן זיי געוויזן אויף ענגליש. ייִדיש װערט געשריבן פֿון רעכטס צו לינקס. די איבערזעצונגען זענען נישט איבערגעקוקט געוואָרן דורך מוטערשפּראַכיקע רעדנער.
+yi	clean_h	Clean-room און האַנדל־צייכנס
+yi	clean_p	די כּללים קומען נאָר פֿון עפֿנטלעכע באַשרײַבונגען פֿון די שפּילן; עס װערט נישט גענוצט קיין קאָד, טעקסט, גראַפֿיק אָדער דאַטן פֿון האַנדל־פּראָדוקטן. מאַרקע־נעמען װערן קיינמאָל נישט גענוצט אין אידענטיפֿיצירערס, טיטלען אָדער אינהאַלט.
+yi	lic_h	דערלויבעניש
+yi	lic_p	`MIT OR Apache-2.0`; פֿולע טעקסטן אין [LICENSE-MIT](LICENSE-MIT) און [LICENSE-APACHE](LICENSE-APACHE). Copyright (c) 2026 Alexandru-Ionuț Chiuță (Alexio).
+yi	cred_h	קרעדיטן
+yi	cred_p	מחבר: Alexio (Alexandru-Ionuț Chiuță), טייל פֿון דער סעריע trade-free אַפּליקאַציעס «Fără Frontiere» («אָן גרענעצן»). קאָנטאַקט: alexio@trom.tf. פּרעזענטאַציע־בלאַט: <https://polytabletop.chiuta.ro>.
+yi	ver	ווערסיע
+yi	upd	לעצטע דערנײַערונג
+yi	full	פֿולע דאָקומענטאַציע (אויף ענגליש און רומעניש): [README.md](README.md), [docs/](docs/).
+ru	what_h	Что это
+ru	what_p	PolyTabletop — это clean-room коллекция настольных игр, написанная на Rust: {n} игр, в которые можно играть против компьютера, в терминале или в графическом окне, а также игра за одной клавиатурой и сетевая игра для двоих.
+ru	use_h	Использование
+ru	use_build	Сборка: `cargo build --release`. Список игр: `polytabletop list`. Игра: `polytabletop play chess`.
+ru	use_lang	Язык: `--lang xx` или переменная `POLYTABLETOP_LANG` (коды: {codes}); `polytabletop langs` выводит их список.
+ru	use_gui	Графический интерфейс: `cargo run --release -p polytabletop-gui`; язык выбирается в настройках.
+ru	games_h	Игры
+ru	games_p	Сейчас можно играть в {n} игр, в терминале и в графическом интерфейсе, в таких категориях:
+ru	cat_h	Категория
+ru	col_games	Игры
+ru	total	Всего
+ru	lang_h	Языки
+ru	lang_p	PolyTabletop говорит на 27 языках ({names}). Командная строка, графический интерфейс и сайт переведены на все 27; названия и правила игр переведены там, где перевод есть, а иначе показываются по-английски. Идиш пишется справа налево. Переводы не проверялись носителями языка.
+ru	clean_h	Clean-room и товарные знаки
+ru	clean_p	Правила берутся только из публичных описаний игр; код, текст, графика и данные коммерческих продуктов не используются. Названия торговых марок никогда не используются в идентификаторах, названиях и содержимом.
+ru	lic_h	Лицензия
+ru	lic_p	`MIT OR Apache-2.0`; полные тексты в [LICENSE-MIT](LICENSE-MIT) и [LICENSE-APACHE](LICENSE-APACHE). Copyright (c) 2026 Alexandru-Ionuț Chiuță (Alexio).
+ru	cred_h	Авторы
+ru	cred_p	Автор: Alexio (Alexandru-Ionuț Chiuță), часть серии trade-free приложений «Fără Frontiere» («без границ»). Контакт: alexio@trom.tf. Страница проекта: <https://polytabletop.chiuta.ro>.
+ru	ver	Версия
+ru	upd	Последнее обновление
+ru	full	Полная документация (на английском и румынском): [README.md](README.md), [docs/](docs/).
+mk	what_h	Што е ова
+mk	what_p	PolyTabletop е clean-room збирка на друштвени игри напишана во Rust: {n} игри што може да се играат против компјутерот, во терминал или во графички прозорец, како и игра на една тастатура и мрежна игра за двајца.
+mk	use_h	Употреба
+mk	use_build	Градење: `cargo build --release`. Список на игри: `polytabletop list`. Играње: `polytabletop play chess`.
+mk	use_lang	Јазик: `--lang xx` или променливата `POLYTABLETOP_LANG` (кодови: {codes}); `polytabletop langs` ги прикажува.
+mk	use_gui	Графички интерфејс: `cargo run --release -p polytabletop-gui`; јазикот се избира во поставките.
+mk	games_h	Игри
+mk	games_p	Сега може да се играат {n} игри, во терминал и во графичкиот интерфејс, во овие категории:
+mk	cat_h	Категорија
+mk	col_games	Игри
+mk	total	Вкупно
+mk	lang_h	Јазици
+mk	lang_p	PolyTabletop зборува 27 јазици ({names}). Командната линија, графичкиот интерфејс и веб-страницата се преведени на сите 27; насловите и правилата на игрите се преведени таму каде што има превод, а инаку се прикажуваат на англиски. Јидишот се пишува оддесно налево. Преводите не ги провериле мајчини говорители.
+mk	clean_h	Clean-room и трговски марки
+mk	clean_p	Правилата доаѓаат само од јавни описи на игрите; не се користат код, текст, графика или податоци од комерцијални производи. Имињата на марки никогаш не се користат во идентификатори, наслови или содржина.
+mk	lic_h	Лиценца
+mk	lic_p	`MIT OR Apache-2.0`; целосните текстови се во [LICENSE-MIT](LICENSE-MIT) и [LICENSE-APACHE](LICENSE-APACHE). Copyright (c) 2026 Alexandru-Ionuț Chiuță (Alexio).
+mk	cred_h	Автор
+mk	cred_p	Автор: Alexio (Alexandru-Ionuț Chiuță), дел од серијата trade-free апликации «Fără Frontiere» («без граници»). Контакт: alexio@trom.tf. Презентациска страница: <https://polytabletop.chiuta.ro>.
+mk	ver	Верзија
+mk	upd	Последно ажурирање
+mk	full	Целосна документација (на англиски и романски): [README.md](README.md), [docs/](docs/).
+pl	what_h	Czym jest
+pl	what_p	PolyTabletop to clean-room kolekcja gier planszowych napisana w Rust: {n} gier, w które można grać przeciwko komputerowi, w terminalu lub w oknie graficznym, a także grę przy jednej klawiaturze i grę sieciową dla dwóch osób.
+pl	use_h	Użycie
+pl	use_build	Budowanie: `cargo build --release`. Lista gier: `polytabletop list`. Gra: `polytabletop play chess`.
+pl	use_lang	Język: `--lang xx` lub zmienna `POLYTABLETOP_LANG` (kody: {codes}); `polytabletop langs` je wypisuje.
+pl	use_gui	Interfejs graficzny: `cargo run --release -p polytabletop-gui`; język wybiera się w ustawieniach.
+pl	games_h	Gry
+pl	games_p	Obecnie można zagrać w {n} gier, w terminalu i w interfejsie graficznym, w tych kategoriach:
+pl	cat_h	Kategoria
+pl	col_games	Gry
+pl	total	Razem
+pl	lang_h	Języki
+pl	lang_p	PolyTabletop mówi w 27 językach ({names}). Wiersz poleceń, interfejs graficzny i strona internetowa są przetłumaczone na wszystkie 27; tytuły i zasady gier są przetłumaczone tam, gdzie istnieje tłumaczenie, a w pozostałych przypadkach pokazywane po angielsku. Jidysz zapisuje się od prawej do lewej. Tłumaczeń nie sprawdzili rodzimi użytkownicy języków.
+pl	clean_h	Clean-room i znaki towarowe
+pl	clean_p	Zasady pochodzą wyłącznie z publicznych opisów gier; nie używa się kodu, tekstu, grafiki ani danych produktów komercyjnych. Nazwy marek nigdy nie są używane w identyfikatorach, tytułach ani treści.
+pl	lic_h	Licencja
+pl	lic_p	`MIT OR Apache-2.0`; pełne teksty w [LICENSE-MIT](LICENSE-MIT) i [LICENSE-APACHE](LICENSE-APACHE). Copyright (c) 2026 Alexandru-Ionuț Chiuță (Alexio).
+pl	cred_h	Autorzy
+pl	cred_p	Autor: Alexio (Alexandru-Ionuț Chiuță), część serii aplikacji trade-free «Fără Frontiere» («bez granic»). Kontakt: alexio@trom.tf. Strona prezentacyjna: <https://polytabletop.chiuta.ro>.
+pl	ver	Wersja
+pl	upd	Ostatnia aktualizacja
+pl	full	Pełna dokumentacja (po angielsku i rumuńsku): [README.md](README.md), [docs/](docs/).
+rmy	what_h	Sosko si
+rmy	what_p	PolyTabletop si jekh clean-room kolekcija e stolengere khelibnasqi, ramome andi Rust: {n} khelibnaja save šaj khelen pehtar o kompjuteri, andi terminala vaj andi grafiko uzi, thaj khelibe pe jekh tastatura thaj khelibe andi rijeća vaš duj manuša.
+rmy	use_h	Xasnaripen
+rmy	use_build	Kerdipen: `cargo build --release`. Lista e khelibnengi: `polytabletop list`. Khelipen: `polytabletop play chess`.
+rmy	use_lang	Čhib: `--lang xx` vaj e variabla `POLYTABLETOP_LANG` (kodura: {codes}); `polytabletop langs` sikavel len.
+rmy	use_gui	Grafiko interfejso: `cargo run --release -p polytabletop-gui`; e čhib dikhljol ando podešavipena.
+rmy	games_h	Khelibnaja
+rmy	games_p	Akana šaj khelen {n} khelibnaja, andi terminala thaj andi grafiko interfejso, andi kala kategorije:
+rmy	cat_h	Kategorija
+rmy	col_games	Khelibnaja
+rmy	total	Sa jekhethane
+rmy	lang_h	Čhiba
+rmy	lang_p	PolyTabletop vakjarel 27 čhibenca ({names}). E komandno rig, o grafiko interfejso thaj o sajto si prevedime pe sa e 27; e anava thaj e pravila e khelibnengere si prevedime kaj si prevodo, aver dikhle pe anglicka. O jidiš ramol thaj genol katar e sasti rig k-o čhavo. E prevodura na si dikhline katar manuša save kala čhib vakjaren sar dej-čhib.
+rmy	clean_h	Clean-room thaj markonipena
+rmy	clean_p	E pravila aven numaj katar e javna objasnisaripena e khelibnengere; na xasnarel kod, tekst, grafika vaj podatki katar komercijalno butja. E anava e markengere ni jekhvar na xasnaren ando identifikatora, anava vaj sadržaj.
+rmy	lic_h	Licenca
+rmy	lic_p	`MIT OR Apache-2.0`; sa e teksturi si ando [LICENSE-MIT](LICENSE-MIT) thaj [LICENSE-APACHE](LICENSE-APACHE). Copyright (c) 2026 Alexandru-Ionuț Chiuță (Alexio).
+rmy	cred_h	Autori
+rmy	cred_p	Autori: Alexio (Alexandru-Ionuț Chiuță), kotor katar e serija trade-free aplikacije «Fără Frontiere» («bi granice»). Kontakto: alexio@trom.tf. Sajto vaš o sikavipen: <https://polytabletop.chiuta.ro>.
+rmy	ver	Verzija
+rmy	upd	Palutni aktualizacija
+rmy	full	Sasti dokumentacija (pe anglicka thaj pe rumunjska): [README.md](README.md), [docs/](docs/).
+sr	what_h	Шта је ово
+sr	what_p	PolyTabletop је clean-room збирка друштвених игара написана у Rust-у: {n} игара које се могу играти против рачунара, у терминалу или у графичком прозору, уз игру за једном тастатуром и мрежну игру за двоје.
+sr	use_h	Употреба
+sr	use_build	Изградња: `cargo build --release`. Списак игара: `polytabletop list`. Игра: `polytabletop play chess`.
+sr	use_lang	Језик: `--lang xx` или променљива `POLYTABLETOP_LANG` (кодови: {codes}); `polytabletop langs` их исписује.
+sr	use_gui	Графички интерфејс: `cargo run --release -p polytabletop-gui`; језик се бира у подешавањима.
+sr	games_h	Игре
+sr	games_p	Сада се може играти {n} игара, у терминалу и у графичком интерфејсу, у овим категоријама:
+sr	cat_h	Категорија
+sr	col_games	Игре
+sr	total	Укупно
+sr	lang_h	Језици
+sr	lang_p	PolyTabletop говори 27 језика ({names}). Командна линија, графички интерфејс и веб-сајт преведени су на свих 27; наслови и правила игара преведени су тамо где превод постоји, а иначе се приказују на енглеском. Јидиш се пише здесна налево. Преводе нису проверили изворни говорници.
+sr	clean_h	Clean-room и жигови
+sr	clean_p	Правила потичу само из јавних описа игара; не користе се кôд, текст, графика ни подаци комерцијалних производа. Називи робних марки никада се не користе у идентификаторима, насловима ни садржају.
+sr	lic_h	Лиценца
+sr	lic_p	`MIT OR Apache-2.0`; пуни текстови у [LICENSE-MIT](LICENSE-MIT) и [LICENSE-APACHE](LICENSE-APACHE). Copyright (c) 2026 Alexandru-Ionuț Chiuță (Alexio).
+sr	cred_h	Заслуге
+sr	cred_p	Аутор: Alexio (Alexandru-Ionuț Chiuță), део серије trade-free апликација «Fără Frontiere» («без граница»). Контакт: alexio@trom.tf. Презентациона страница: <https://polytabletop.chiuta.ro>.
+sr	ver	Верзија
+sr	upd	Последње ажурирање
+sr	full	Потпуна документација (на енглеском и румунском): [README.md](README.md), [docs/](docs/).
+sk	what_h	Čo to je
+sk	what_p	PolyTabletop je clean-room zbierka stolových hier napísaná v Ruste: {n} hier, ktoré možno hrať proti počítaču, v termináli alebo v grafickom okne, a tiež hru pri jednej klávesnici a sieťovú hru pre dvoch.
+sk	use_h	Použitie
+sk	use_build	Zostavenie: `cargo build --release`. Zoznam hier: `polytabletop list`. Hra: `polytabletop play chess`.
+sk	use_lang	Jazyk: `--lang xx` alebo premenná `POLYTABLETOP_LANG` (kódy: {codes}); `polytabletop langs` ich vypíše.
+sk	use_gui	Grafické rozhranie: `cargo run --release -p polytabletop-gui`; jazyk sa vyberá v nastaveniach.
+sk	games_h	Hry
+sk	games_p	Teraz možno hrať {n} hier, v termináli aj v grafickom rozhraní, v týchto kategóriách:
+sk	cat_h	Kategória
+sk	col_games	Hry
+sk	total	Spolu
+sk	lang_h	Jazyky
+sk	lang_p	PolyTabletop hovorí 27 jazykmi ({names}). Príkazový riadok, grafické rozhranie aj web sú preložené do všetkých 27; názvy a pravidlá hier sú preložené tam, kde preklad existuje, inak sa zobrazia po anglicky. Jidiš sa píše sprava doľava. Preklady nekontrolovali rodení hovoriaci.
+sk	clean_h	Clean-room a ochranné známky
+sk	clean_p	Pravidlá pochádzajú len z verejných opisov hier; nepoužíva sa kód, text, grafika ani údaje komerčných produktov. Názvy značiek sa nikdy nepoužívajú v identifikátoroch, názvoch ani obsahu.
+sk	lic_h	Licencia
+sk	lic_p	`MIT OR Apache-2.0`; úplné znenia v [LICENSE-MIT](LICENSE-MIT) a [LICENSE-APACHE](LICENSE-APACHE). Copyright (c) 2026 Alexandru-Ionuț Chiuță (Alexio).
+sk	cred_h	Autori
+sk	cred_p	Autor: Alexio (Alexandru-Ionuț Chiuță), súčasť série trade-free aplikácií «Fără Frontiere» («bez hraníc»). Kontakt: alexio@trom.tf. Prezentačná stránka: <https://polytabletop.chiuta.ro>.
+sk	ver	Verzia
+sk	upd	Posledná aktualizácia
+sk	full	Úplná dokumentácia (po anglicky a rumunsky): [README.md](README.md), [docs/](docs/).
+tt	what_h	Бу нәрсә
+tt	what_p	PolyTabletop — Rust телендә язылган clean-room өстәл уеннары җыелмасы: {n} уен, аларны компьютерга каршы терминалда яки график тәрәзәдә уйнап була, шулай ук бер клавиатура артында уен һәм ике кеше өчен челтәр уены бар.
+tt	use_h	Куллану
+tt	use_build	Төзү: `cargo build --release`. Уеннар исемлеге: `polytabletop list`. Уйнау: `polytabletop play chess`.
+tt	use_lang	Тел: `--lang xx` яки `POLYTABLETOP_LANG` үзгәрүчәне (кодлар: {codes}); `polytabletop langs` аларны күрсәтә.
+tt	use_gui	График интерфейс: `cargo run --release -p polytabletop-gui`; тел көйләүләрдә сайлана.
+tt	games_h	Уеннар
+tt	games_p	Хәзер {n} уен уйнап була, терминалда да, график интерфейста да, түбәндәге категорияләрдә:
+tt	cat_h	Категория
+tt	col_games	Уеннар
+tt	total	Барысы
+tt	lang_h	Телләр
+tt	lang_p	PolyTabletop 27 телдә сөйләшә ({names}). Команда юлы, график интерфейс һәм сайт барлык 27 телгә тәрҗемә ителгән; уеннарның исемнәре һәм кагыйдәләре тәрҗемә булган җирдә тәрҗемәдә, булмаганда инглизчә күрсәтелә. Идиш уңнан сулга таба языла. Тәрҗемәләрне туган тел вәкилләре тикшермәгән.
+tt	clean_h	Clean-room һәм сәүдә билгеләре
+tt	clean_p	Кагыйдәләр уеннарның ачык тасвирламаларыннан гына алына; коммерция продуктларының коды, тексты, графикасы яки мәгълүматы кулланылмый. Бренд исемнәре беркайчан да идентификаторларда, исемнәрдә яки эчтәлектә кулланылмый.
+tt	lic_h	Лицензия
+tt	lic_p	`MIT OR Apache-2.0`; тулы текстлар [LICENSE-MIT](LICENSE-MIT) һәм [LICENSE-APACHE](LICENSE-APACHE) файлларында. Copyright (c) 2026 Alexandru-Ionuț Chiuță (Alexio).
+tt	cred_h	Авторлар
+tt	cred_p	Автор: Alexio (Alexandru-Ionuț Chiuță), trade-free кушымталарның «Fără Frontiere» («чикләрсез») сериясе өлеше. Элемтә: alexio@trom.tf. Тәкъдим итү бите: <https://polytabletop.chiuta.ro>.
+tt	ver	Версия
+tt	upd	Соңгы яңарту
+tt	full	Тулы документация (инглиз һәм румын телләрендә): [README.md](README.md), [docs/](docs/).
+tr	what_h	Nedir
+tr	what_p	PolyTabletop, Rust ile yazılmış clean-room bir masa oyunları koleksiyonudur: bilgisayara karşı terminalde veya grafik pencerede oynanabilen {n} oyun; ayrıca tek klavyede sırayla oynama ve iki kişilik ağ oyunu.
+tr	use_h	Kullanım
+tr	use_build	Derleme: `cargo build --release`. Oyun listesi: `polytabletop list`. Oynama: `polytabletop play chess`.
+tr	use_lang	Dil: `--lang xx` veya `POLYTABLETOP_LANG` değişkeni (kodlar: {codes}); `polytabletop langs` bunları listeler.
+tr	use_gui	Grafik arayüz: `cargo run --release -p polytabletop-gui`; dil ayarlardan seçilir.
+tr	games_h	Oyunlar
+tr	games_p	Şu anda {n} oyun oynanabilir, hem terminalde hem grafik arayüzde, şu kategorilerde:
+tr	cat_h	Kategori
+tr	col_games	Oyunlar
+tr	total	Toplam
+tr	lang_h	Diller
+tr	lang_p	PolyTabletop 27 dil konuşur ({names}). Komut satırı, grafik arayüz ve web sitesi 27 dilin hepsine çevrilmiştir; oyunların adları ve kuralları çevirisi olan yerde çevrilmiş, olmayan yerde İngilizce gösterilir. Yidiş sağdan sola yazılır. Çeviriler anadili konuşanlar tarafından gözden geçirilmemiştir.
+tr	clean_h	Clean-room ve ticari markalar
+tr	clean_p	Kurallar yalnızca oyunların kamuya açık tanımlarından gelir; ticari ürünlere ait kod, metin, grafik veya veri kullanılmaz. Marka adları kimliklerde, başlıklarda veya içerikte asla kullanılmaz.
+tr	lic_h	Lisans
+tr	lic_p	`MIT OR Apache-2.0`; tam metinler [LICENSE-MIT](LICENSE-MIT) ve [LICENSE-APACHE](LICENSE-APACHE) dosyalarında. Copyright (c) 2026 Alexandru-Ionuț Chiuță (Alexio).
+tr	cred_h	Katkıda bulunanlar
+tr	cred_p	Yazar: Alexio (Alexandru-Ionuț Chiuță), trade-free uygulamalar serisi «Fără Frontiere» («sınırsız») içindedir. İletişim: alexio@trom.tf. Tanıtım sayfası: <https://polytabletop.chiuta.ro>.
+tr	ver	Sürüm
+tr	upd	Son güncelleme
+tr	full	Tam belgeler (İngilizce ve Rumence): [README.md](README.md), [docs/](docs/).
+uk	what_h	Що це
+uk	what_p	PolyTabletop — це clean-room колекція настільних ігор, написана на Rust: {n} ігор, у які можна грати проти комп'ютера, у терміналі або в графічному вікні, а також гра за однією клавіатурою та мережева гра для двох.
+uk	use_h	Використання
+uk	use_build	Збірка: `cargo build --release`. Список ігор: `polytabletop list`. Гра: `polytabletop play chess`.
+uk	use_lang	Мова: `--lang xx` або змінна `POLYTABLETOP_LANG` (коди: {codes}); `polytabletop langs` виводить їх список.
+uk	use_gui	Графічний інтерфейс: `cargo run --release -p polytabletop-gui`; мову обирають у налаштуваннях.
+uk	games_h	Ігри
+uk	games_p	Зараз можна грати в {n} ігор, у терміналі та в графічному інтерфейсі, у таких категоріях:
+uk	cat_h	Категорія
+uk	col_games	Ігри
+uk	total	Усього
+uk	lang_h	Мови
+uk	lang_p	PolyTabletop говорить 27 мовами ({names}). Командний рядок, графічний інтерфейс і вебсайт перекладено всіма 27; назви й правила ігор перекладено там, де переклад є, а інакше показано англійською. Їдиш пишеться справа наліво. Переклади не перевіряли носії мови.
+uk	clean_h	Clean-room і торговельні марки
+uk	clean_p	Правила беруться лише з публічних описів ігор; код, текст, графіка й дані комерційних продуктів не використовуються. Назви торговельних марок ніколи не використовуються в ідентифікаторах, назвах чи вмісті.
+uk	lic_h	Ліцензія
+uk	lic_p	`MIT OR Apache-2.0`; повні тексти в [LICENSE-MIT](LICENSE-MIT) і [LICENSE-APACHE](LICENSE-APACHE). Copyright (c) 2026 Alexandru-Ionuț Chiuță (Alexio).
+uk	cred_h	Автори
+uk	cred_p	Автор: Alexio (Alexandru-Ionuț Chiuță), частина серії trade-free застосунків «Fără Frontiere» («без кордонів»). Контакт: alexio@trom.tf. Сторінка проєкту: <https://polytabletop.chiuta.ro>.
+uk	ver	Версія
+uk	upd	Останнє оновлення
+uk	full	Повна документація (англійською та румунською): [README.md](README.md), [docs/](docs/).
+rue	what_h	Што то є
+rue	what_p	PolyTabletop є clean-room колекція столовых гур, написана в Rust: {n} гур, в котры мож граты проти компутера, в терміналї або в графічным окнї, а тот так гра при єднім клавіатурї і сітёва гра про двох.
+rue	use_h	Хоснованя
+rue	use_build	Збудованя: `cargo build --release`. Список гур: `polytabletop list`. Гра: `polytabletop play chess`.
+rue	use_lang	Язык: `--lang xx` або перемінна `POLYTABLETOP_LANG` (коды: {codes}); `polytabletop langs` іх выпише.
+rue	use_gui	Графічный інтерфейс: `cargo run --release -p polytabletop-gui`; язык ся выбера в наставлёваніх.
+rue	games_h	Гры
+rue	games_p	Теперь мож граты в {n} гур, в терміналї і в графічнім інтерфейсї, в тых катеґоріях:
+rue	cat_h	Катеґорія
+rue	col_games	Гры
+rue	total	Разом
+rue	lang_h	Языкы
+rue	lang_p	PolyTabletop говорить 27 языками ({names}). Командный рядок, графічный інтерфейс і веб-сайт переложены на вшыткых 27; назвы і правила гур переложены там, де переклад єст, а ліпше ся указують по анґліцькы. Їдыш ся пише справа вліво. Переклады не перевірили родны бесідникы.
+rue	clean_h	Clean-room і торґовы значкы
+rue	clean_p	Правила беруть ся лем з публічных описів гур; не хоснує ся код, текст, графіка ани дакы дані комерційных продуктів. Назвы торґовых значок ніґда не хоснують ся в ідентіфікаторах, назвах ани в обсягу.
+rue	lic_h	Ліцензія
+rue	lic_p	`MIT OR Apache-2.0`; повны тексты в [LICENSE-MIT](LICENSE-MIT) і [LICENSE-APACHE](LICENSE-APACHE). Copyright (c) 2026 Alexandru-Ionuț Chiuță (Alexio).
+rue	cred_h	Автор
+rue	cred_p	Автор: Alexio (Alexandru-Ionuț Chiuță), часть серії trade-free проґрам «Fără Frontiere» («без граніць»). Контакт: alexio@trom.tf. Сторінка проєкту: <https://polytabletop.chiuta.ro>.
+rue	ver	Верзія
+rue	upd	Послїдня актуалізація
+rue	full	Повна документація (по анґліцькы і румунькы): [README.md](README.md), [docs/](docs/).
+eo	what_h	Kio ĝi estas
+eo	what_p	PolyTabletop estas clean-room kolekto de tabulludoj verkita en Rust: {n} ludeblaj ludoj kontraŭ la komputilo, en la terminalo aŭ en grafika fenestro, plie ludo ĉe unu klavaro kaj reta ludo por du personoj.
+eo	use_h	Uzado
+eo	use_build	Konstruo: `cargo build --release`. Listo de ludoj: `polytabletop list`. Ludi: `polytabletop play chess`.
+eo	use_lang	Lingvo: `--lang xx` aŭ la variablo `POLYTABLETOP_LANG` (kodoj: {codes}); `polytabletop langs` listigas ilin.
+eo	use_gui	Grafika interfaco: `cargo run --release -p polytabletop-gui`; la lingvo estas elektata en la agordoj.
+eo	games_h	Ludoj
+eo	games_p	Nun eblas ludi {n} ludojn, en la terminalo kaj en la grafika interfaco, en ĉi tiuj kategorioj:
+eo	cat_h	Kategorio
+eo	col_games	Ludoj
+eo	total	Entute
+eo	lang_h	Lingvoj
+eo	lang_p	PolyTabletop parolas 27 lingvojn ({names}). La komandlinio, la grafika interfaco kaj la retejo estas tradukitaj en ĉiujn 27; titoloj kaj reguloj de ludoj estas tradukitaj kie traduko ekzistas, alie ili aperas angle. La jida estas skribata de dekstre maldekstren. La tradukoj ne estas kontrolitaj de denaskaj parolantoj.
+eo	clean_h	Clean-room kaj varmarkoj
+eo	clean_p	La reguloj venas nur el publikaj priskriboj de ludoj; neniu kodo, teksto, grafikaĵo aŭ datumo de komercaj produktoj estas uzata. Markonomoj neniam estas uzataj en identigiloj, titoloj aŭ enhavo.
+eo	lic_h	Permesilo
+eo	lic_p	`MIT OR Apache-2.0`; plenaj tekstoj en [LICENSE-MIT](LICENSE-MIT) kaj [LICENSE-APACHE](LICENSE-APACHE). Copyright (c) 2026 Alexandru-Ionuț Chiuță (Alexio).
+eo	cred_h	Dankoj
+eo	cred_p	Aŭtoro: Alexio (Alexandru-Ionuț Chiuță), parto de la serio de trade-free aplikaĵoj «Fără Frontiere» («sen limoj»). Kontakto: alexio@trom.tf. Prezenta paĝo: <https://polytabletop.chiuta.ro>.
+eo	ver	Versio
+eo	upd	Lasta ĝisdatigo
+eo	full	Plena dokumentaro (angle kaj rumane): [README.md](README.md), [docs/](docs/).
+la	what_h	Quid sit
+la	what_p	PolyTabletop est collectio ludorum tabularium clean-room, lingua Rust scripta: {n} ludi qui contra computatrum ludi possunt, in terminali vel in fenestra graphica, item ludus ad unam clavium tabulam et ludus retialis duobus hominibus.
+la	use_h	Usus
+la	use_build	Aedificatio: `cargo build --release`. Index ludorum: `polytabletop list`. Ludere: `polytabletop play chess`.
+la	use_lang	Lingua: `--lang xx` vel variabilis `POLYTABLETOP_LANG` (codices: {codes}); `polytabletop langs` eos enumerat.
+la	use_gui	Interfacies graphica: `cargo run --release -p polytabletop-gui`; lingua in optionibus eligitur.
+la	games_h	Ludi
+la	games_p	Nunc {n} ludi ludi possunt, in terminali et in interfacie graphica, his in generibus:
+la	cat_h	Genus
+la	col_games	Ludi
+la	total	Summa
+la	lang_h	Linguae
+la	lang_p	PolyTabletop XXVII linguis loquitur ({names}). Linea mandatorum, interfacies graphica et situs interretialis in omnes XXVII translata sunt; tituli et regulae ludorum translata sunt ubi translatio exstat, aliter Anglice monstrantur. Iudaeogermanica a dextra ad sinistram scribitur. Translationes a nativis locutoribus non sunt recognitae.
+la	clean_h	Clean-room et notae mercatoriae
+la	clean_p	Regulae ex publicis tantum ludorum descriptionibus veniunt; nullus codex, textus, imago vel datum productorum mercatoriorum adhibetur. Nomina notarum mercatoriarum numquam in identificatoribus, titulis vel contentis adhibentur.
+la	lic_h	Licentia
+la	lic_p	`MIT OR Apache-2.0`; textus pleni in [LICENSE-MIT](LICENSE-MIT) et [LICENSE-APACHE](LICENSE-APACHE). Copyright (c) 2026 Alexandru-Ionuț Chiuță (Alexio).
+la	cred_h	Auctores
+la	cred_p	Auctor: Alexio (Alexandru-Ionuț Chiuță), pars seriei applicationum trade-free «Fără Frontiere» («sine finibus»). Contactus: alexio@trom.tf. Pagina praesentationis: <https://polytabletop.chiuta.ro>.
+la	ver	Versio
+la	upd	Ultima renovatio
+la	full	Documentatio plena (Anglice et Romanice): [README.md](README.md), [docs/](docs/).

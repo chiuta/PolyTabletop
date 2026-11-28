@@ -101,17 +101,21 @@ hu:{d3:"3D nézet",d2:"2D nézet",r3:"Nézet visszaállítása",t3:"Nézet felü
 for(const l in Y)Object.assign(T[l],Y[l]);
 const $=id=>document.getElementById(id);
 const qs=new URLSearchParams(location.search);
-let lang=qs.get('lang')||localStorage.getItem('ptt_lang')||(navigator.language||'en').slice(0,2);
-if(!T[lang])lang='en';
+// 27 languages: the first 8 are inline (T); the other 19 are loaded on demand from ../i18n/<code>.js
+const ALL=["en", "ro", "fr", "it", "es", "pt", "de", "hu", "sq", "hy", "bg", "hr", "cs", "el", "yi", "ru", "mk", "pl", "rmy", "sr", "sk", "tt", "tr", "uk", "rue", "eo", "la"],NAT={"en": "English", "ro": "Română", "fr": "Français", "it": "Italiano", "es": "Español", "pt": "Português", "de": "Deutsch", "hu": "Magyar", "sq": "Shqip", "hy": "Հայերեն", "bg": "Български", "hr": "Hrvatski", "cs": "Čeština", "el": "Ελληνικά", "yi": "ייִדיש", "ru": "Русский", "mk": "Македонски", "pl": "Polski", "rmy": "Romani čhib", "sr": "Српски", "sk": "Slovenčina", "tt": "Татарча", "tr": "Türkçe", "uk": "Українська", "rue": "Русиньскый", "eo": "Esperanto", "la": "Latina"},RTLS=['yi'];
+let lang=String(qs.get('lang')||localStorage.getItem('ptt_lang')||navigator.language||'en').split(/[-_]/)[0].toLowerCase();
+if(!ALL.includes(lang))lang='en';
+function addLang(l){const d=window.PT_I18N&&PT_I18N[l];if(T[l])return true;if(!d)return false;const p=d.play;T[l]=Object.assign({},T.en,p,{lv:[p.lv0,p.lv1,p.lv2,p.lv3]});return true}
+function loadLang(l){return new Promise(r=>{if(T[l])return r(true);const s=document.createElement('script');s.src='../i18n/'+l+'.js';s.onload=()=>r(addLang(l));s.onerror=()=>r(false);document.head.appendChild(s)})}
 let W,games=[],cur=null,M=null,busy=false;
 const tr=()=>T[lang];
-function ui(){const t=tr();document.documentElement.lang=lang;document.title='PolyTabletop — '+t.t;
+function ui(){const t=tr();document.documentElement.lang=lang;document.documentElement.dir=RTLS.includes(lang)?'rtl':'ltr';document.title='PolyTabletop — '+t.t;
 $('q').placeholder=t.search;$('l_mode').textContent=t.mode;$('l_level').textContent=t.level;$('restart').textContent=t.restart;$('go').textContent=t.go;$('mv').placeholder=t.ph;$('l_rules').textContent=t.rules;
 $('mode').innerHTML=[0,1,2].map(i=>`<option value="${i}">${t['m'+i]}</option>`).join('');
 $('level').innerHTML=t.lv.map((l,i)=>`<option value="${i}"${i==1?' selected':''}>${l}</option>`).join('');
 if(!cur)$('welcome').textContent=t.pick;$('home').href='../?lang='+lang;$('l_anim').textContent=t.anim;$('l_hc').textContent=t.hc;$('kbdhint').textContent=t.kbd;$('viewtgl').textContent=gfx?t.txt:t.gfx;$('kbdhint3').textContent=t.k3;$('v3reset').textContent=t.r3;$('v3top').textContent=t.t3;$('v3tgl').textContent=v3?t.d2:t.d3;if(cur&&gfx&&M)paintScene();tutUi()}
-$('lang').innerHTML=Object.keys(T).map(l=>`<option value="${l}"${l==lang?' selected':''}>${l.toUpperCase()}</option>`).join('');
-$('lang').onchange=e=>{lang=e.target.value;localStorage.setItem('ptt_lang',lang);ui();loadList();if(cur)select(cur.id,true)};
+$('lang').innerHTML=ALL.map(l=>`<option value="${l}"${l==lang?' selected':''}>${NAT[l]}</option>`).join('');
+$('lang').onchange=async e=>{const l=e.target.value;if(!await loadLang(l)){e.target.value=lang;return}lang=l;localStorage.setItem('ptt_lang',lang);ui();loadList();if(cur)select(cur.id,true)};
 function loadList(){games=JSON.parse(W.games_json(lang));renderList()}
 function renderList(){const f=$('q').value.trim().toLowerCase();const by={};
 for(const g of games){if(f&&!g.title.toLowerCase().includes(f)&&!g.id.includes(f))continue;(by[g.cat]??=[]).push(g)}
@@ -196,6 +200,7 @@ $('tutbtn').onclick=()=>{const open=$('tutp').hidden;$('tutp').hidden=!open;$('t
 $('tutclose').onclick=()=>{$('tutp').hidden=true;$('tutbtn').setAttribute('aria-expanded','false');$('tutbtn').focus()};
 $('tut5').onclick=()=>{tlv='eli5';tutRender()};$('tut10').onclick=()=>{tlv='eli10';tutRender()};
 fetch('tutorials.json').then(r=>r.ok?r.json():null).then(j=>{TUI=j;tutUi()}).catch(()=>{});
+if(!T[lang]&&!await loadLang(lang))lang='en';
 ui();setGfx(gfx);$('welcome').textContent=tr().load;
 try{W=await import('./pkg/polytabletop_web.js');await W.default();if(v3&&!can3())setV3(false);loadList();$('welcome').textContent=tr().pick+' ('+games.length+' '+tr().cnt+')';
 const g=qs.get('g');if(g)select(g)}catch(e){console.error(e);$('welcome').textContent=tr().err}

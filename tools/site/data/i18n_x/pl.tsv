@@ -1,0 +1,310 @@
+# site strings for pl: ns<TAB>key<TAB>text  (ns: site = ui_i18n, land = landing page, play = /play page)
+site	cat_rpg	Fabularne (RPG)
+site	cat_kids	Dla dzieci
+site	nav_rank	Rankingi
+site	nav_pages	Wszystkie strony gier
+site	rk_h	Rankingi: najpopularniejsze gry planszowe
+site	rk_intro	Dziewięć rankingów top 100 (świat, Europa, Afryka, Azja, Ameryka Północna, Ameryka Południowa, Oceania, pozostałe kontynenty, Rumunia) i to, co PolyTabletop oferuje przy każdej pozycji. Nazwy gier na listach to nazwy własne i pozostają bez zmian; tam, gdzie PolyTabletop ma grywalną grę, obok pojawia się jej własny tytuł i odnośnik do jej strony. Oprócz nich dwanaście rankingów światowych, po dokładnie 100 gier każdy, porządkuje gry każdej kategorii.
+site	rk_tabs	Rankingi
+site	rk_t_world	Świat
+site	rk_t_europe	Europa
+site	rk_t_africa	Afryka
+site	rk_t_asia	Azja
+site	rk_t_namerica	Ameryka Północna
+site	rk_t_samerica	Ameryka Południowa
+site	rk_t_oceania	Oceania
+site	rk_t_other	Pozostałe kontynenty
+site	rk_t_romania	Rumunia
+site	rk_cap	Top 100 gier planszowych: {list}
+site	rk_sum	W PolyTabletop można zagrać w {n} z {t} ({p} gier tradycyjnych, {v} własnych wariantów).
+site	rk_cat_f	Filtruj według kategorii
+site	rk_q_f	Szukaj na tej liście
+site	rk_shown	Pokazano {n} z {t}
+site	rk_none	Żaden wpis nie pasuje do filtra.
+site	th_place	Miejsce
+site	th_game	Gra
+site	th_cat	Kategoria
+site	th_origin	Pochodzenie
+site	th_where	Gdzie jest najpopularniejsza
+site	th_obs	Uwaga
+site	th_status	W PolyTabletop
+site	th_page	Strona
+site	rk_scroll	Przewijana tabela (użyj klawiszy strzałek)
+site	st_play	Grywalna
+site	st_var	Własny wariant
+site	st_kit	Ogólny zestaw narzędzi
+site	st_brand	Niezaimplementowana
+site	st_plan	Planowana
+site	stl_play	Grywalna: gra tradycyjna lub z domeny publicznej, z jej standardowymi zasadami.
+site	stl_var	Własny wariant: grywalna gra oryginalna, z własnym tytułem i zasadami, zainspirowana mechaniką (nie nazwą, grafiką ani tekstem) gry z rankingu.
+site	stl_kit	Ogólny zestaw narzędzi: kości, karty postaci i talie do gier fabularnych, miniatur i kart kolekcjonerskich, bez kopiowania zasad żadnego wydawcy.
+site	stl_brand	Niezaimplementowana: nazwa, grafika i tekst tej gry są chronione, więc PolyTabletop jej nie kopiuje.
+site	stl_plan	Planowana: gra tradycyjna, której nie ma jeszcze w programie.
+site	rk_legend	Co oznaczają odznaki
+site	rk_page	Strona gry
+site	rk_ours	PolyTabletop: {t}
+site	rk_note_h	Jak czytać rankingi
+site	rk_n1	Nie istnieje jeden oficjalny ranking. Miejsca to oceny redakcyjne, łączące sprzedaż, liczbę graczy, obecność w społecznościach i publiczne listy.
+site	rk_n2	Źródła danych: sprzedaż Catana (Kosmos), Roll20/Orr Group (gry fabularne), ICv2/GAMA (miniatury i kolekcjonerskie gry karciane), Statista (rynki), Gameology (Rumunia).
+site	rk_n3	Lista dla Rumunii jest najmniej pewna: nie ma publicznych statystyk sprzedaży, więc jest to szacunek.
+site	rk_n4	Kategorie: Klasyczne, Abstrakcyjne, Rodzinne, Strategiczne, Imprezowe, Kooperacyjne, Karty, Fabularne (RPG), Miniatury, Karty kolekcjonerskie (TCG), Dla dzieci, Kości.
+site	rk_n5	Lista «Pozostałe kontynenty» nie obejmuje Europy.
+site	rk_n6	Wszystkie listy są ocenami redakcyjnymi i nie stanowią oficjalnej klasyfikacji.
+site	rk_n7	Listy kontynentów stosują taki podział: Turcja i Bliski Wschód leżą w Azji; Egipt i Maghreb w Afryce; Meksyk, Ameryka Środkowa i Karaiby w Ameryce Północnej; Australia, Nowa Zelandia, Hawaje i wyspy Pacyfiku w Oceanii; Rosja występuje w Europie.
+site	rk_n8	Listy dla Afryki, Ameryki Południowej i Oceanii są, podobnie jak lista dla Rumunii, mniej pewne: o grach planszowych w tych regionach jest mało publicznych statystyk, a ostatnie miejsca zajmują gry międzynarodowe uporządkowane według obecności na rynkach regionalnych (RPA, Brazylia, Australia).
+site	rk_n9	Regionalne gry tradycyjne, których nie ma jeszcze w programie (na przykład Oware, Bao, Escoba, Burako, Two-up), są oznaczone jako «planowane»; mają publiczne zasady i nie noszą nazwy marki.
+site	rk_n10	Antarktyda nie ma listy: nie ma stałej ludności ani własnej tradycji gier; stacje badawcze grają w gry przywiezione z ojczystych krajów, które już występują na innych listach.
+site	rk_g_reg	Według regionu
+site	rk_g_cat	Według kategorii (świat)
+site	rk_ccap	Ranking światowy kategorii: {list}
+site	rk_n11	Listy kategorii to rankingi światowe po dokładnie 100 gier, w kolejności badania redakcyjnego. Gra występuje tylko w jednej kategorii; miejsca zwolnione po usunięciu duplikatów uzupełniono kolejnymi prawdziwymi grami kategorii, umieszczonymi na końcu listy.
+site	rk_pages_h	Strona dla każdej gry
+site	rk_pages_p	Każda z {t} grywalnych gier ma własną stronę z zasadami, poleceniem uruchamiającym, miejscem w rankingach, zrzutami ekranu i filmikiem.
+site	rk_pages_a	Przeglądaj wszystkie strony gier
+site	rk_nojs	Rankingi wymagają JavaScriptu. Lista stron gier działa także bez niego:
+site	pg_home	Strona główna
+site	pg_games	Gry
+site	pg_bc	Ścieżka nawigacji
+site	pg_cat	Kategoria
+site	pg_play_h	Zagraj
+site	pg_play_p	Uruchom z terminala (po zainstalowaniu PolyTabletop):
+site	pg_opts	Opcje
+site	pg_o_you	które miejsca zajmujesz: one (jedno), two (drugie), both (dwie osoby przy jednej klawiaturze) lub none (komputer gra za obie strony)
+site	pg_o_level	siła komputera: easy, normal, hard lub expert
+site	pg_o_lang	język interfejsu, piszesz go przed poleceniem: en ro fr it es pt de hu sq hy bg hr cs el yi ru mk pl rmy sr sk tt tr uk rue eo la
+site	pg_o_seed	stała liczba, dzięki której rozdanie i rzuty kośćmi są powtarzalne
+site	pg_copy	Kopiuj
+site	pg_copied	Skopiowano
+site	pg_rules_h	Zasady w skrócie
+site	pg_play_web	▶ Graj w przeglądarce
+site	pg_rules_full	Pełna strona z zasadami (po rumuńsku, na GitHubie)
+site	pg_rules_note	Pełne zasady każdej gry napisano wyłącznie po rumuńsku; powyższe streszczenie jest wyświetlane w twoim języku, jeśli istnieje tłumaczenie (w przeciwnym razie po angielsku), a sam program mówi w 27 językach.
+site	pg_table_h	Przy stole
+site	pg_hot_safe	Bezpieczna do dzielenia jednego ekranu: informacje prywatne (karty na ręce, ukryte pionki) widzi tylko gracz na ruchu, więc dwie osoby mogą grać przy jednej klawiaturze.
+site	pg_hot_open	W tej grze nic nie jest ukryte, więc dwie osoby mogą dzielić jeden ekran bez ryzyka podglądania.
+site	pg_hot_god	Przeznaczona dla jednej osoby przeciw komputerowi lub losowi, z ukrytymi informacjami: nie do dzielenia ekranu. Druga osoba może obejrzeć pełny widok dopiero na końcu.
+site	pg_hot_unk	Nie oznaczona jako bezpieczna do dzielenia jednego ekranu.
+site	pg_ai_h	Przeciwnik komputerowy
+site	pg_ai_nocheat	Widzi tylko to, co widziałby gracz-człowiek: ukryte karty pozostają ukryte, a kości są uczciwe.
+site	pg_ai_ab	Przeszukiwanie alfa-beta, stała głębokość {d}.
+site	pg_ai_abt	Przeszukiwanie alfa-beta z iteracyjnym pogłębianiem i budżetem czasu ({ms} ms, głębokość do {d}).
+site	pg_ai_mcts	Przeszukiwanie drzewa metodą Monte Carlo (UCT).
+site	pg_rank_h	Miejsce w rankingach
+site	pg_rank_p	Gra, której dotyczy ta strona, występuje na tych listach (jako pokazany wpis; nazwa na liście jest nazwą własną wymienionej gry):
+site	pg_rank_none	Tej gry nie ma wśród wpisów list top 100; jest częścią szerszej kolekcji PolyTabletop.
+site	pg_rank_list	Lista
+site	pg_rank_place	Miejsce
+site	pg_rank_entry	Wpis na liście
+site	pg_rank_cap	Miejsca tej gry w rankingach
+site	pg_kind_play	Gra tradycyjna lub z domeny publicznej, z jej standardowymi zasadami.
+site	pg_kind_var	Oryginalny wariant z własnym tytułem i zasadami, zainspirowany mechaniką gry z listy; nie używa jej nazwy, grafiki ani tekstu.
+site	pg_media_h	Zrzuty ekranu i filmik
+site	pg_media_cap	Zrzuty z terminala (CLI), wygenerowane przez sam program, a nie z interfejsu graficznego.
+site	pg_shot_alt	Zrzut terminala {n} z {t}: {title}
+site	pg_clip	Filmik z sesji gry w terminalu
+site	pg_media_hidden	Uwaga: ten zrzut pokazuje także informacje, które w prawdziwej grze są ukryte przed drugim graczem.
+site	pg_media_part	Filmik to fragment, a nie cała gra.
+site	pg_novideo	Twoja przeglądarka nie może odtworzyć tego wideo.
+site	pg_nav	Inne gry z tej kategorii
+site	pg_prev	Poprzednia
+site	pg_next	Następna
+site	pg_back	Wróć do gier na stronie głównej
+site	pg_all	Wszystkie strony gier
+site	pg_desc	{title}: gra, w którą możesz zagrać w PolyTabletop ({cat}). Zasady w skrócie, polecenie, rankingi, zrzuty ekranu.
+site	pg_title	{title} — PolyTabletop
+site	pg_js	Zasady, polecenie i treść angielska działają bez JavaScriptu; JavaScript dodaje pozostałe języki.
+site	pg_gui_h	Interfejs graficzny (GUI)
+site	pg_gui_cap	Zrzuty interfejsu graficznego, renderowane programowo, z partii komputer kontra komputer.
+site	pg_gui_text	W GUI ta gra jest pokazana w panelu tekstowym; nie ma narysowanej planszy.
+site	pg_gui_hidden	Uwaga: zrzut GUI pokazuje także informacje, które w prawdziwej grze są ukryte przed drugim graczem.
+site	pg_gui_shot_alt	Zrzut GUI {n} z {t}: {title}
+site	pg_gui_clip	Filmik z gry w interfejsie graficznym
+site	pg_cli_h	Terminal (CLI)
+site	idx_media	Każda strona gry pokazuje zrzuty i filmik z interfejsu graficznego oraz z terminala.
+site	cat_l	Kategoria
+site	cat_abstract	Abstrakcyjne
+site	cat_cards	Karty
+site	cat_strategy	Strategiczne
+site	cat_party	Imprezowe
+site	cat_dice	Kości
+site	cat_classic	Klasyczne
+site	cat_family	Rodzinne
+site	cat_minis	Miniatury
+site	cat_coop	Kooperacyjne
+site	cat_tcg	Karty kolekcjonerskie
+site	cat_deduction	Dedukcja
+site	cat_words	Słowa
+site	pg_skip	Przejdź do treści
+site	pg_theme	Przełącz motyw jasny/ciemny
+site	pg_lang	Język
+site	pg_foot	© 2026 Alexio · Fără Frontiere · trade-free
+site	pg_main_nav	Nawigacja główna
+site	pg_cats_nav	Kategoria
+site	pg_all_cats	Wszystkie
+site	pg_search	Szukaj gier
+site	pg_count	{n} z {t} gier
+site	pg_none	Żadna gra nie pasuje do wyszukiwania.
+site	lb_dialog	Przeglądarka zrzutów ekranu
+site	lb_close	Zamknij
+site	lb_prev	Poprzedni zrzut
+site	lb_next	Następny zrzut
+site	lb_full	Pełny ekran
+site	lb_orig	Otwórz oryginalny obraz w nowej karcie
+site	lb_label	Zrzut {n} z {t}
+site	lb_s1	początek
+site	lb_s2	środek
+site	lb_s3	koniec
+site	ls_title	Wszystkie strony gier — PolyTabletop
+site	ls_h	Wszystkie strony gier
+site	ls_p	{t} grywalnych gier, każda z własną stroną: zasady, polecenie, miejsca w rankingach, zrzuty ekranu i filmik. Szukaj w dowolnym języku lub filtruj według kategorii.
+site	ls_in_rank	w rankingach
+site	ls_only_rank	Tylko gry z rankingów
+site	tu_h	Wyjaśnione prosto
+site	tu_eli5	Bardzo prosto (5 lat)
+site	tu_eli10	Wyjaśnione (10 lat)
+site	tu_tabs	Poziom wyjaśnienia
+site	tu_alt	Pozycja w grze, krok {n}
+site	tu_btn	Jak grać
+site	tu_close	Zamknij
+site	tu_none	Dla tej gry nie ma jeszcze wyjaśnienia krok po kroku.
+site	tu_loading	Wczytywanie…
+land	title	PolyTabletop — gry planszowe bez granic
+land	desc	__N__ grywalnych gier planszowych w jednym programie w Rust: szachy, go, karty, kości i więcej. Clean-room, SI, która nie oszukuje, 27 języków, brak zewnętrznych zależności w silniku.
+land	skip	Przejdź do treści
+land	nav_aria	Nawigacja główna
+land	nav_what	Co to jest
+land	nav_games	Gry
+land	nav_modes	Sposoby gry
+land	nav_install	Instalacja
+land	nav_clean	Clean-room
+land	nav_free	Fără Frontiere
+land	lang_label	Język
+land	theme	Przełącz motyw jasny/ciemny
+land	eyebrow	Otwarty kod · Rust · działa offline
+land	tagline	Gry planszowe bez granic.
+land	lead	__N__ grywalnych gier z całego świata — szachy, go, karty, kości, dedukcja, kooperacyjne przygody — w jednym małym programie dla terminala, okna lub sieci lokalnej.
+land	cta_install	Zainstaluj
+land	cta_gh	Zobacz na GitHubie
+land	st_games	grywalnych gier
+land	st_langs	języków
+land	st_deps	zewnętrznych zależności w silniku
+land	what_h	Czym jest PolyTabletop?
+land	what_p1	PolyTabletop to kolekcja gier planszowych napisana od zera w Rust: klasyczne gry abstrakcyjne, gry tradycyjne z każdego kontynentu, gry karciane i kościane, gry imprezowe i dedukcyjne, przygody kooperacyjne oraz małe gry strategiczne z oryginalnymi zasadami.
+land	what_p2	To jeden program z jednym silnikiem zasad: w tę samą grę można grać w terminalu, w oknie graficznym, przeciw komputerowi, z przyjacielem przy jednej klawiaturze lub przez sieć.
+land	f1t	Gry bez granic
+land	f1d	Gry z Azji, Afryki, Ameryk i Europy stoją obok siebie, z interfejsem w 27 językach.
+land	f2t	SI, która nie oszukuje
+land	f2d	Komputer widzi tylko to, co widziałby gracz-człowiek: twoje ukryte karty pozostają ukryte, a kości rzucane są uczciwie.
+land	f3t	Clean-room
+land	f3d	Napisane na podstawie publicznych zasad i oryginalnych pomysłów, bez kopiowania kodu, grafiki ani nazw, które do kogokolwiek należą.
+land	f4t	27 języków
+land	f4d	Interfejs w 27 językach, w tym esperanto i łacinie; tytuły i zasady gier tam, gdzie zostały przetłumaczone.
+land	f5t	Rust, bez zewnętrznych zależności
+land	f5d	Silnik opiera się wyłącznie na bibliotece standardowej Rusta: nic do pobierania w trakcie działania i żadnego instalatora.
+land	games_h	Gry
+land	games_p	{t} gier, każda z pełnymi zasadami w programie. Szukaj po nazwie (w dowolnym języku) lub filtruj według kategorii. Każda karta pokazuje polecenie uruchamiające grę.
+land	search_l	Szukaj gier
+land	search_ph	np. szachy, go, remik…
+land	cat_l	Kategoria
+land	cat_all	Wszystkie
+land	cat_abstract	Abstrakcyjne
+land	cat_cards	Karty
+land	cat_strategy	Strategiczne
+land	cat_party	Imprezowe
+land	cat_dice	Kości
+land	cat_classic	Klasyczne
+land	cat_family	Rodzinne
+land	cat_minis	Miniatury
+land	cat_coop	Kooperacyjne
+land	cat_tcg	Karty kolekcjonerskie
+land	cat_deduction	Dedukcja
+land	cat_words	Słowa
+land	count	{n} z {t} gier
+land	none	Żadna gra nie pasuje do wyszukiwania.
+land	modes_h	Sposoby gry
+land	m1t	Terminal (CLI)
+land	m1d	Wpisuj ruchy, np. e2e4, ? pokazuje dozwolone ruchy, hint daje podpowiedź. Działa przez SSH, w maleńkim oknie, wszędzie.
+land	m2t	Okno graficzne (egui)
+land	m2d	Opcjonalny interfejs na pulpit zbudowany w egui: klikaj, by wykonać ruch, z tymi samymi zasadami i tą samą SI.
+land	m3t	Sieć: host i join
+land	m3d	Jedna maszyna uruchamia host chess, druga łączy się przez join ADRES:PORT. Grajcie razem w tej samej sieci lokalnej.
+land	m4t	Arena i pomiary
+land	m4d	Zmierz SI samą z sobą (arena), zmierz szybkość (bench) lub uszereguj budżety czasu według Elo (ladder).
+land	m5t	Cztery poziomy trudności
+land	m5d	--level easy, normal, hard lub expert określa, jak długo i jak głęboko myśli SI.
+land	m6t	Odtwarzanie i eksport
+land	m6d	Zapisz partię, odtwórz ją krok po kroku i wyeksportuj jako PGN, tekst lub JSON; pliki PGN można zaimportować z powrotem.
+land	m7t	Deterministyczne ziarno
+land	m7d	--seed N czyni rozdania i rzuty kośćmi powtarzalnymi: ta sama liczba daje tę samą grę, co przydaje się do łamigłówek, testów i uczciwych pojedynków.
+land	demo_h	Prawdziwa sesja
+land	demo_p	Czwórki w rzędzie z obydwoma miejscami przy jednej klawiaturze (--you both) i stałym ziarnem. Plansza to prawdziwe wyjście programu, skrócone do pozycji końcowej.
+land	demo_aria	Końcowa plansza czwórek w rzędzie: Gracz 1 ma cztery w kolumnie
+land	demo_cap	Wpisano siedem ruchów (4 3 4 3 4 3 4): Gracz 1 wygrywa czterema w kolumnie.
+land	inst_h	Instalacja
+land	inst_p	Wybierz to, co ci odpowiada. Nie ma instalatora ani zewnętrznej biblioteki do skonfigurowania.
+land	inst_a	Gotowe wydanie (Linux, macOS)
+land	inst_a_d	Pobiera wydanie dla twojej platformy, weryfikuje SHA-256 i umieszcza polytabletop (oraz krótki alias ptt) w ~/.local/bin. W Windows pobierz plik .zip ze strony Releases.
+land	inst_b	Ze źródeł z użyciem cargo
+land	inst_b_d	Wymaga aktualnego stabilnego zestawu narzędzi Rust. Opcjonalny interfejs graficzny: cargo run --release -p polytabletop-gui.
+land	inst_c_d	Wersja wiersza poleceń, na obrazie Ubuntu 26.04.
+land	inst_first	Pierwsza gra
+land	inst_first_d	W grze: wpisz ruch, ? — dozwolone ruchy, hint — podpowiedź, q — wyjście.
+land	guide	Pełny przewodnik instalacji
+land	copy	Kopiuj
+land	copied	Skopiowano
+land	clean_h	Clean-room, publiczne zasady
+land	clean_p1	Każda gra jest zaimplementowana na podstawie powszechnie znanych zasad lub oryginalnych projektów, bez kodu, grafiki, tekstu czy dźwięku zaczerpniętych z produktów komercyjnych. Program nie używa nazw handlowych, chronionych postaci ani skopiowanych obrazów; gdy gra jest oryginalnym wariantem, mówi o tym.
+land	clean_p2	Gry tradycyjne należą do wszystkich: PolyTabletop dodaje tylko staranny kod i własne teksty zasad.
+land	lic_h	Licencja i znaki towarowe
+land	lic_p	Kod źródłowy na licencji MIT lub Apache-2.0, do wyboru. Nazwy gier tradycyjnych są używane opisowo; jeśli któraś jest znakiem towarowym, służy wyłącznie do identyfikacji publicznych zasad. PolyTabletop nie jest powiązany z żadnym wydawcą ani przez niego popierany.
+land	free_p1	PolyTabletop należy do Fără Frontiere («bez granic»), serii aplikacji trade-free autora: offline, bez kont, bez reklam, bez śledzenia, do swobodnego używania i udostępniania.
+land	free_p2	Stworzone przez Alexio (Alexandru-Ionuț Chiuță), rumuńskiego autora fantastyki naukowej i wieloletniego wolontariusza ruchu trade-free.
+land	contact_l	Kontakt
+land	src_l	Kod źródłowy i zgłoszenia
+land	foot	© 2026 Alexio · Fără Frontiere · trade-free
+play	t	graj w przeglądarce
+play	search	Szukaj gry…
+play	all	Wszystkie
+play	mode	Tryb
+play	m0	Gram pierwszy przeciw SI
+play	m1	Gram drugi przeciw SI
+play	m2	Dwoje ludzi (ten sam ekran)
+play	level	Poziom SI
+play	lv0	Łatwy
+play	lv1	Normalny
+play	lv2	Trudny
+play	lv3	Ekspert
+play	restart	Nowa gra
+play	go	Graj
+play	ph	Wpisz ruch…
+play	rules	Zasady
+play	your	Twój ruch
+play	ai	SI myśli…
+play	p	Na ruchu gracz:
+play	win	Wygrałeś!
+play	lose	Wygrała SI.
+play	wp	Zwycięzca: gracz
+play	draw	Remis.
+play	load	Wczytywanie silnika…
+play	err	Nie udało się wczytać silnika WebAssembly.
+play	pick	Wybierz grę z listy.
+play	cnt	gier
+play	hot	Gracz 2: naciśnij, aby zobaczyć rękę
+play	show	Pokaż rękę
+play	gfx	Grafika
+play	txt	Tekst
+play	cvl	Plansza gry (rysunek)
+play	pickfirst	Wybierz miejsce docelowe…
+play	anim	Animacje
+play	hc	Wysoki kontrast
+play	kbd	Strzałki przechodzą między akcjami, Enter wykonuje zaznaczoną, Escape anuluje wybór.
+play	last	Ostatni ruch:
+play	foc	W fokusie:
+play	sel	Wybierz, jak grać:
+play	sc	Wybrano
+play	d3	Widok 3D
+play	d2	Widok 2D
+play	r3	Resetuj widok
+play	t3	Widok z góry
+play	k3	Widok 3D: przeciągnij, aby obracać, kółko lub szczypanie — powiększenie, przeciąganie prawym przyciskiem lub dwoma palcami — przesuwanie, dwukrotne kliknięcie — reset. Klawisze: strzałki obracają, plus i minus powiększają, 0 resetuje, T widok z góry, B widok z dołu.
+play	c3	Stół do gry (widok 3D)

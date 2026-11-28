@@ -266,10 +266,10 @@ impl App {
             ui.label(tr("language"));
             let cur = gui_i18n::lang();
             egui::ComboBox::from_id_salt("lang")
-                .selected_text(cur.native())
+                .selected_text(cur.native_display())
                 .show_ui(ui, |ui| {
                     for l in Lang::ALL {
-                        if ui.selectable_label(l == cur, l.native()).clicked() {
+                        if ui.selectable_label(l == cur, l.native_display()).clicked() {
                             gui_i18n::set_lang(l);
                             settings::save_lang(l);
                         }

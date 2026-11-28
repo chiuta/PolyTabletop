@@ -178,7 +178,7 @@ def subset(html_text, extra=()):
     for m in re.finditer(r'data-a=\'([^\']*)\'', html_text):
         for v in json.loads(H.unescape(m.group(1))).values():
             if isinstance(v, str) and v.startswith('cat_'): keys.add(v)
-    return {k: [UI[l][k] for l in LANGS] for k in sorted(keys)}
+    return {k: [UI[l][k] for l in ui_i18n.OLD] for k in sorted(keys)}
 def render(main, page_js, title, desc, path, d, extra_keys=(), ld=''):
     T = subset(main + shell, extra_keys)
     out = shell
@@ -391,7 +391,7 @@ for gid, _, cat in games:
 <dl class="opts">
 <dt>--you one|two|both|none</dt><dd data-i="pg_o_you"></dd>
 <dt>--level easy|normal|hard|expert</dt><dd data-i="pg_o_level"></dd>
-<dt>--lang en|ro|fr|it|es|pt|de|hu</dt><dd data-i="pg_o_lang"></dd>
+<dt>--lang {'|'.join(LANGS)}</dt><dd data-i="pg_o_lang"></dd>
 <dt>--seed N</dt><dd data-i="pg_o_seed"></dd>
 </dl>
 <div class="codebox"><pre><code>{ex}</code></pre><button type="button" class="cp" data-i="pg_copy">Copy</button></div>
@@ -455,9 +455,12 @@ lm = '2026-11-26'
 def url(path, imgs=()):
     loc = f'{SITE}/{path}'
     alt = '\n'.join(f'    <xhtml:link rel="alternate" hreflang="{l}" href="{loc}?lang={l}"/>' for l in LANGS) + f'\n    <xhtml:link rel="alternate" hreflang="x-default" href="{loc}"/>'
+    if path.endswith('/'):   # pagini de aterizare per limbă (gen_landing.py): alternative = celelalte pagini de aterizare
+        loc = f'{SITE}/{path}'
+        alt = '\n'.join(f'    <xhtml:link rel="alternate" hreflang="{l}" href="{SITE}/{l}/"/>' for l in LANGS) + f'\n    <xhtml:link rel="alternate" hreflang="x-default" href="{SITE}/"/>'
     im = ''.join(f'\n    <image:image><image:loc>{SITE}/{i}</image:loc></image:image>' for i in imgs)
     return f'  <url>\n    <loc>{loc}</loc>\n    <lastmod>{lm}</lastmod>\n{alt}{im}\n  </url>'
-paths = ['', 'jocuri/index.html'] + [f'jocuri/{gid}.html' for gid, _, _ in games]
+paths = ['', 'jocuri/index.html'] + [f'{l}/' for l in LANGS] + [f'jocuri/{gid}.html' for gid, _, _ in games]
 IMGS = {f'jocuri/{gid}.html': [f'jocuri/img/{gid}/s{n}.svg' for n in TU_SNAPS.get(gid, [])] for gid, _, _ in games}
 open(f'{docs}/sitemap.xml', 'w', encoding='utf8').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' + '\n'.join(url(p, IMGS.get(p, ())) for p in paths) + '\n</urlset>\n')
 open(f'{docs}/robots.txt', 'w', encoding='utf8').write('User-agent: *\nAllow: /\n\n# Paginile jocurilor: /jocuri/<id>.html; capturile și clipurile sunt în /media/<id>/ (nu sunt puse în cache de service worker).\nSitemap: https://polytabletop.chiuta.ro/sitemap.xml\n')

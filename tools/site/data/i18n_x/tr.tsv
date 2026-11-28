@@ -1,0 +1,310 @@
+# site strings for tr: ns<TAB>key<TAB>text  (ns: site = ui_i18n, land = landing page, play = /play page)
+site	cat_rpg	Rol yapma (RPG)
+site	cat_kids	Çocuk
+site	nav_rank	Sıralamalar
+site	nav_pages	Tüm oyun sayfaları
+site	rk_h	Sıralamalar: en popüler masa oyunları
+site	rk_intro	Dokuz ilk-100 listesi (dünya, Avrupa, Afrika, Asya, Kuzey Amerika, Güney Amerika, Okyanusya, diğer kıtalar, Romanya) ve PolyTabletop'un her kayıt için sunduğu. Listelerdeki oyun adları özel adlardır ve olduğu gibi kalır; PolyTabletop'ta oynanabilir bir oyun varsa yanında kendi başlığı ve sayfasına bir bağlantı görünür. Bunların yanında, her biri tam 100 oyunluk on iki dünya listesi her kategorinin oyunlarını sıralar.
+site	rk_tabs	Sıralamalar
+site	rk_t_world	Dünya
+site	rk_t_europe	Avrupa
+site	rk_t_africa	Afrika
+site	rk_t_asia	Asya
+site	rk_t_namerica	Kuzey Amerika
+site	rk_t_samerica	Güney Amerika
+site	rk_t_oceania	Okyanusya
+site	rk_t_other	Diğer kıtalar
+site	rk_t_romania	Romanya
+site	rk_cap	İlk 100 masa oyunu: {list}
+site	rk_sum	{t} oyundan {n} tanesi PolyTabletop'ta oynanabilir ({p} geleneksel oyun, {v} kendi varyantımız).
+site	rk_cat_f	Kategoriye göre filtrele
+site	rk_q_f	Bu listede ara
+site	rk_shown	{t} içinden {n} gösteriliyor
+site	rk_none	Hiçbir kayıt filtreyle eşleşmiyor.
+site	th_place	Sıra
+site	th_game	Oyun
+site	th_cat	Kategori
+site	th_origin	Köken
+site	th_where	En popüler olduğu yer
+site	th_obs	Not
+site	th_status	PolyTabletop'ta
+site	th_page	Sayfa
+site	rk_scroll	Kaydırılabilir tablo (ok tuşlarını kullanın)
+site	st_play	Oynanabilir
+site	st_var	Kendi varyantımız
+site	st_kit	Genel araç seti
+site	st_brand	Uygulanmadı
+site	st_plan	Planlandı
+site	stl_play	Oynanabilir: standart kurallarıyla geleneksel ya da kamu malı bir oyun.
+site	stl_var	Kendi varyantımız: listedeki oyunun mekaniğinden (adından, görsellerinden ya da metninden değil) esinlenen, kendi başlığı ve kuralları olan oynanabilir özgün oyun.
+site	stl_kit	Genel araç seti: rol yapma, minyatür ve koleksiyon kartı oyunları için zarlar, formlar ve desteler; hiçbir yayıncının kurallarını kopyalamadan.
+site	stl_brand	Uygulanmadı: bu oyunun adı, görselleri ve metni korunmaktadır; bu yüzden PolyTabletop onu kopyalamaz.
+site	stl_plan	Planlandı: henüz programda olmayan geleneksel bir oyun.
+site	rk_legend	Rozetlerin anlamı
+site	rk_page	Oyun sayfası
+site	rk_ours	PolyTabletop: {t}
+site	rk_note_h	Sıralamalar nasıl okunur
+site	rk_n1	Tek bir resmî sıralama yoktur. Yerler; satışları, oyuncu sayılarını, topluluklardaki varlığı ve herkese açık listeleri birleştiren editoryal tahminlerdir.
+site	rk_n2	Kaynak veriler: Catan satışları (Kosmos), Roll20/Orr Group (rol yapma oyunları), ICv2/GAMA (minyatürler ve koleksiyon kartı oyunları), Statista (pazarlar), Gameology (Romanya).
+site	rk_n3	Romanya listesi en belirsiz olanıdır: herkese açık satış istatistiği yoktur, bu yüzden bir tahmindir.
+site	rk_n4	Kategoriler: Klasik, Soyut, Aile, Strateji, Parti, Kooperatif, Kartlar, Rol yapma (RPG), Minyatürler, Koleksiyon kartları (TCG), Çocuk, Zarlar.
+site	rk_n5	«Diğer kıtalar» listesi Avrupa'yı içermez.
+site	rk_n6	Tüm listeler editoryal tahminlerdir ve resmî bir sınıflandırma değildir.
+site	rk_n7	Kıta listeleri şu ayrımı izler: Türkiye ve Orta Doğu Asya'dadır; Mısır ve Mağrip Afrika'dadır; Meksika, Orta Amerika ve Karayipler Kuzey Amerika'dadır; Avustralya, Yeni Zelanda, Hawaii ve Pasifik adaları Okyanusya'dadır; Rusya Avrupa'da yer alır.
+site	rk_n8	Afrika, Güney Amerika ve Okyanusya listeleri, Romanya listesi gibi daha az güvenilirdir: bu bölgelerde masa oyunlarına dair az sayıda herkese açık istatistik vardır ve son sıraları bölgesel pazarlardaki varlıklarına göre sıralanmış uluslararası oyunlar alır (Güney Afrika, Brezilya, Avustralya).
+site	rk_n9	Programda henüz olmayan bölgesel geleneksel oyunlar (örneğin Oware, Bao, Escoba, Burako, Two-up) «planlandı» olarak işaretlenir; kuralları herkese açıktır ve marka adı taşımazlar.
+site	rk_n10	Antarktika'nın listesi yoktur: sürekli nüfusu ve kendine ait bir oyun geleneği yoktur; araştırma istasyonları kendi ülkelerinden getirilen oyunları oynar ve bunlar zaten diğer listelerde yer alır.
+site	rk_g_reg	Bölgeye göre
+site	rk_g_cat	Kategoriye göre (dünya)
+site	rk_ccap	Kategorinin dünya sıralaması: {list}
+site	rk_n11	Kategori listeleri, editoryal araştırma sırasına göre tam 100 oyunluk dünya sıralamalarıdır. Bir oyun yalnızca tek bir kategoride görünür; yinelenenlerin çıkarılmasıyla boşalan yerler kategorinin sonraki gerçek oyunlarıyla doldurulmuş ve listenin sonuna konmuştur.
+site	rk_pages_h	Her oyun için bir sayfa
+site	rk_pages_p	Oynanabilir {t} oyunun her birinin kuralları, onu başlatan komutu, sıralamalardaki yeri, ekran görüntüleri ve bir klibi olan kendi sayfası vardır.
+site	rk_pages_a	Tüm oyun sayfalarına göz at
+site	rk_nojs	Sıralamalar için JavaScript gerekir. Oyun sayfaları listesi onsuz da çalışır:
+site	pg_home	Ana sayfa
+site	pg_games	Oyunlar
+site	pg_bc	Gezinti yolu
+site	pg_cat	Kategori
+site	pg_play_h	Oynayın
+site	pg_play_p	Terminalden başlatın (PolyTabletop kurulduktan sonra):
+site	pg_opts	Seçenekler
+site	pg_o_you	hangi koltukları oynayacağınız: one (bir), two (iki), both (aynı klavyede iki kişi) ya da none (bilgisayar her iki tarafı oynar)
+site	pg_o_level	bilgisayarın gücü: easy, normal, hard veya expert
+site	pg_o_lang	arayüz dili, komuttan önce yazılır: en ro fr it es pt de hu sq hy bg hr cs el yi ru mk pl rmy sr sk tt tr uk rue eo la
+site	pg_o_seed	dağıtımı ve zarları tekrarlanabilir kılan sabit sayı
+site	pg_copy	Kopyala
+site	pg_copied	Kopyalandı
+site	pg_rules_h	Kısaca kurallar
+site	pg_play_web	▶ Tarayıcıda oyna
+site	pg_rules_full	Tam kurallar sayfası (Rumence, GitHub'da)
+site	pg_rules_note	Her oyunun tam kuralları yalnızca Rumence yazılmıştır; yukarıdaki özet çevirisi varsa sizin dilinizde (yoksa İngilizce) gösterilir, programın kendisi ise 27 dil konuşur.
+site	pg_table_h	Masada
+site	pg_hot_safe	Tek ekranı paylaşmak için güvenli: özel bilgiler (eller, gizli taşlar) yalnızca sıradaki oyuncuya gösterilir, böylece iki kişi aynı klavyede oynayabilir.
+site	pg_hot_open	Bu oyunda hiçbir şey gizli değildir, bu yüzden iki kişi göz atma riski olmadan tek ekranı paylaşabilir.
+site	pg_hot_god	Gizli bilgili, bilgisayara ya da şansa karşı tek kişilik oynamak için tasarlanmıştır: tek ekran paylaşımı için değil. İkinci bir kişi tam görünümü ancak sonunda inceleyebilir.
+site	pg_hot_unk	Tek ekranı paylaşmak için güvenli olarak işaretlenmemiştir.
+site	pg_ai_h	Bilgisayar rakibi
+site	pg_ai_nocheat	Yalnızca insan bir oyuncunun göreceğini görür: gizli kartlar gizli kalır ve zarlar adildir.
+site	pg_ai_ab	Alfa-beta araması, sabit derinlik {d}.
+site	pg_ai_abt	Yinelemeli derinleştirme ve zaman bütçesiyle alfa-beta araması ({ms} ms, derinlik en çok {d}).
+site	pg_ai_mcts	Monte Carlo ağaç araması (UCT).
+site	pg_rank_h	Sıralamalardaki yeri
+site	pg_rank_p	Bu sayfanın oyunu şu listelerde yer alır (gösterilen kayıt olarak; listedeki ad, listelenen oyunun özel adıdır):
+site	pg_rank_none	Bu oyun ilk-100 listelerinin kayıtları arasında değildir; PolyTabletop'un daha geniş koleksiyonunun parçasıdır.
+site	pg_rank_list	Liste
+site	pg_rank_place	Sıra
+site	pg_rank_entry	Listedeki kayıt
+site	pg_rank_cap	Bu oyunun sıralamalardaki yerleri
+site	pg_kind_play	Standart kurallarıyla geleneksel ya da kamu malı bir oyun.
+site	pg_kind_var	Listedeki bir oyunun mekaniğinden esinlenen, kendi başlığı ve kuralları olan özgün bir varyant; adını, görsellerini ya da metnini kullanmaz.
+site	pg_media_h	Ekran görüntüleri ve klip
+site	pg_media_cap	Grafik arayüzden değil, programın kendisi tarafından üretilen terminal (CLI) görüntüleri.
+site	pg_shot_alt	Terminal ekran görüntüsü {n}/{t}: {title}
+site	pg_clip	Terminalde bir oyun oturumunun klibi
+site	pg_media_hidden	Not: bu görüntü, gerçek bir oyunda diğer oyuncudan gizlenen bilgileri de gösterir.
+site	pg_media_part	Klip bir alıntıdır, oyunun tamamı değildir.
+site	pg_novideo	Tarayıcınız bu videoyu oynatamıyor.
+site	pg_nav	Bu kategorideki diğer oyunlar
+site	pg_prev	Önceki
+site	pg_next	Sonraki
+site	pg_back	Ana sayfadaki oyunlara dön
+site	pg_all	Tüm oyun sayfaları
+site	pg_desc	{title}: PolyTabletop'ta oynayabileceğiniz bir oyun ({cat}). Kısaca kurallar, komut, sıralamalar, ekran görüntüleri.
+site	pg_title	{title} — PolyTabletop
+site	pg_js	Kurallar, komut ve İngilizce içerik JavaScript olmadan çalışır; JavaScript diğer dilleri ekler.
+site	pg_gui_h	Grafik arayüz (GUI)
+site	pg_gui_cap	Bilgisayar-bilgisayar oyunundan, yazılımla çizilmiş grafik arayüz görüntüleri.
+site	pg_gui_text	GUI'de bu oyun metin panelinde gösterilir; çizilmiş bir tahtası yoktur.
+site	pg_gui_hidden	Not: GUI görüntüsü, gerçek bir oyunda diğer oyuncudan gizlenen bilgileri de gösterir.
+site	pg_gui_shot_alt	GUI ekran görüntüsü {n}/{t}: {title}
+site	pg_gui_clip	Grafik arayüzde bir oyunun klibi
+site	pg_cli_h	Terminal (CLI)
+site	idx_media	Her oyun sayfası, grafik arayüzden ve terminalden görüntüler ve bir klip gösterir.
+site	cat_l	Kategori
+site	cat_abstract	Soyut
+site	cat_cards	Kartlar
+site	cat_strategy	Strateji
+site	cat_party	Parti
+site	cat_dice	Zarlar
+site	cat_classic	Klasik
+site	cat_family	Aile
+site	cat_minis	Minyatürler
+site	cat_coop	Kooperatif
+site	cat_tcg	Koleksiyon kartları
+site	cat_deduction	Çıkarım
+site	cat_words	Kelimeler
+site	pg_skip	İçeriğe geç
+site	pg_theme	Açık/koyu temayı değiştir
+site	pg_lang	Dil
+site	pg_foot	© 2026 Alexio · Fără Frontiere · trade-free
+site	pg_main_nav	Ana gezinme
+site	pg_cats_nav	Kategori
+site	pg_all_cats	Tümü
+site	pg_search	Oyun ara
+site	pg_count	{t} oyundan {n}
+site	pg_none	Hiçbir oyun aramayla eşleşmiyor.
+site	lb_dialog	Ekran görüntüsü görüntüleyici
+site	lb_close	Kapat
+site	lb_prev	Önceki görüntü
+site	lb_next	Sonraki görüntü
+site	lb_full	Tam ekran
+site	lb_orig	Özgün görseli yeni sekmede aç
+site	lb_label	Görüntü {n}/{t}
+site	lb_s1	başlangıç
+site	lb_s2	orta
+site	lb_s3	son
+site	ls_title	Tüm oyun sayfaları — PolyTabletop
+site	ls_h	Tüm oyun sayfaları
+site	ls_p	Oynanabilir {t} oyun, her birinin kendi sayfası var: kurallar, komut, sıralamalardaki yerler, ekran görüntüleri ve bir klip. Herhangi bir dilde arayın ya da kategoriye göre filtreleyin.
+site	ls_in_rank	sıralamalarda
+site	ls_only_rank	Yalnızca sıralamalardaki oyunlar
+site	tu_h	Basitçe anlatım
+site	tu_eli5	Çok basit (5 yaş)
+site	tu_eli10	Anlatım (10 yaş)
+site	tu_tabs	Anlatım düzeyi
+site	tu_alt	Oyundaki konum, adım {n}
+site	tu_btn	Nasıl oynanır
+site	tu_close	Kapat
+site	tu_none	Bu oyun için henüz adım adım bir anlatım yok.
+site	tu_loading	Yükleniyor…
+land	title	PolyTabletop — sınırsız masa oyunları
+land	desc	Tek bir Rust programında __N__ oynanabilir masa oyunu: satranç, go, kartlar, zarlar ve daha fazlası. Clean-room, hile yapmayan bir YZ, 27 dil, çekirdekte harici bağımlılık yok.
+land	skip	İçeriğe geç
+land	nav_aria	Ana gezinme
+land	nav_what	Nedir
+land	nav_games	Oyunlar
+land	nav_modes	Oynama yolları
+land	nav_install	Kurulum
+land	nav_clean	Clean-room
+land	nav_free	Fără Frontiere
+land	lang_label	Dil
+land	theme	Açık/koyu temayı değiştir
+land	eyebrow	Açık kaynak · Rust · çevrimdışı çalışır
+land	tagline	Sınırsız masa oyunları.
+land	lead	Dünyanın dört bir yanından __N__ oynanabilir oyun — satranç, go, kartlar, zarlar, çıkarım, kooperatif maceralar — terminaliniz, bir pencere veya yerel ağınız için tek küçük bir programda.
+land	cta_install	Kur
+land	cta_gh	GitHub'da gör
+land	st_games	oynanabilir oyun
+land	st_langs	dil
+land	st_deps	çekirdekte harici bağımlılık
+land	what_h	PolyTabletop nedir?
+land	what_p1	PolyTabletop, Rust ile sıfırdan yazılmış bir masa oyunları koleksiyonudur: klasik soyut oyunlar, her kıtadan geleneksel oyunlar, kart ve zar oyunları, parti ve çıkarım oyunları, kooperatif maceralar ve özgün kurallı küçük strateji oyunları.
+land	what_p2	Tek bir program, tek bir kural motoru: aynı oyun terminalde, grafik bir pencerede, bilgisayara karşı, bir arkadaşla aynı klavyede veya ağ üzerinden oynanabilir.
+land	f1t	Sınırsız oyunlar
+land	f1d	Asya, Afrika, Amerika ve Avrupa'dan oyunlar yan yana duruyor; arayüz 27 dilde.
+land	f2t	Hile yapmayan bir YZ
+land	f2d	Bilgisayar yalnızca insan bir oyuncunun göreceğini görür: gizli kartlarınız gizli kalır ve zarlar adil atılır.
+land	f3t	Clean-room
+land	f3d	Kimseye ait kod, görsel ya da ad kopyalamadan, kamuya açık kurallardan ve özgün fikirlerden yazılmıştır.
+land	f4t	27 dil
+land	f4d	Esperanto ve Latince dahil 27 dilde arayüz; oyun başlıkları ve kuralları çevrildikleri yerde.
+land	f5t	Rust, harici bağımlılık yok
+land	f5d	Çekirdek yalnızca Rust'ın standart kütüphanesine dayanır: çalışma sırasında indirilecek bir şey yok ve çalıştırılacak bir kurulum programı yok.
+land	games_h	Oyunlar
+land	games_p	{t} oyun, her biri programda eksiksiz kurallarla. Ada göre (herhangi bir dilde) arayın ya da kategoriye göre filtreleyin. Her kart oyunu başlatan komutu gösterir.
+land	search_l	Oyun ara
+land	search_ph	ör. satranç, go, remi…
+land	cat_l	Kategori
+land	cat_all	Tümü
+land	cat_abstract	Soyut
+land	cat_cards	Kartlar
+land	cat_strategy	Strateji
+land	cat_party	Parti
+land	cat_dice	Zarlar
+land	cat_classic	Klasik
+land	cat_family	Aile
+land	cat_minis	Minyatürler
+land	cat_coop	Kooperatif
+land	cat_tcg	Koleksiyon kartları
+land	cat_deduction	Çıkarım
+land	cat_words	Kelimeler
+land	count	{t} oyundan {n}
+land	none	Hiçbir oyun aramayla eşleşmiyor.
+land	modes_h	Oynama yolları
+land	m1t	Terminal (CLI)
+land	m1d	e2e4 gibi hamleleri yazın, yasal hamleler için ? girin, öneri için hint yazın. SSH üzerinden, minicik bir pencerede, her yerde çalışır.
+land	m2t	Grafik pencere (egui)
+land	m2d	egui ile yapılmış isteğe bağlı bir masaüstü arayüzü: hamle için tıklayın, aynı kurallar ve aynı YZ ile.
+land	m3t	Ağ: host ve join
+land	m3d	Bir makine host chess çalıştırır, diğeri join ADRES:PORT ile bağlanır. Aynı yerel ağda birlikte oynayın.
+land	m4t	Arena ve ölçüm
+land	m4d	YZ'yi kendisine karşı oynatın (arena), hızı ölçün (bench) ya da zaman bütçelerini Elo'ya göre sıralayın (ladder).
+land	m5t	Dört zorluk düzeyi
+land	m5d	--level easy, normal, hard veya expert YZ'nin ne kadar süre ve ne kadar derin düşüneceğini belirler.
+land	m6t	Yeniden oynatma ve dışa aktarma
+land	m6d	Bir oyunu kaydedin, adım adım yeniden oynatın ve PGN, metin ya da JSON olarak dışa aktarın; PGN dosyaları geri içe aktarılabilir.
+land	m7t	Belirlenimci tohum
+land	m7d	--seed N dağıtımı ve zarları tekrarlanabilir kılar: aynı sayı aynı oyunu verir; bulmacalar, testler ve adil düellolar için kullanışlıdır.
+land	demo_h	Gerçek bir oturum
+land	demo_p	Her iki koltuk aynı klavyede (--you both) ve sabit bir tohumla dört bir sırada. Tahta, programın gerçek çıktısıdır ve son konuma kısaltılmıştır.
+land	demo_aria	Dört bir sıra oyununun son tahtası: Oyuncu 1'in bir sütunda dördü var
+land	demo_cap	Yedi hamle yazıldı (4 3 4 3 4 3 4): Oyuncu 1 bir sütunda dörtle kazanır.
+land	inst_h	Kurulum
+land	inst_p	Size uyanı seçin. Kurulum programı ve ayarlanacak harici kütüphane yoktur.
+land	inst_a	Hazır sürüm (Linux, macOS)
+land	inst_a_d	Platformunuzun sürümünü indirir, SHA-256'sını doğrular ve polytabletop'u (ile kısa takma adı ptt'yi) ~/.local/bin içine koyar. Windows'ta .zip dosyasını Releases sayfasından indirin.
+land	inst_b	Kaynaktan cargo ile
+land	inst_b_d	Güncel kararlı Rust araç zincirini gerektirir. İsteğe bağlı grafik arayüz: cargo run --release -p polytabletop-gui.
+land	inst_c_d	Komut satırı sürümü, bir Ubuntu 26.04 imajında.
+land	inst_first	İlk oyun
+land	inst_first_d	Oyunda: bir hamle yazın, yasal hamleler için ?, öneri için hint, çıkmak için q.
+land	guide	Tam kurulum kılavuzu
+land	copy	Kopyala
+land	copied	Kopyalandı
+land	clean_h	Clean-room, herkese açık kurallar
+land	clean_p1	Her oyun, ticari ürünlerden alınmış kod, görsel, metin ya da ses olmadan, kamuya bilinen kurallardan veya özgün tasarımlardan uygulanmıştır. Program marka adları, korunan karakterler ve kopyalanmış görseller kullanmaz; bir oyun özgün bir varyantsa bunu belirtir.
+land	clean_p2	Geleneksel oyunlar herkesindir: PolyTabletop yalnızca özenli kod ve kendi kural metinlerini ekler.
+land	lic_h	Lisans ve ticari markalar
+land	lic_p	Kaynak kodu, tercihinize göre MIT veya Apache-2.0 lisansı altındadır. Geleneksel oyunların adları tanımlayıcı olarak kullanılır; bunlardan biri ticari markaysa yalnızca herkese açık kuralları tanımlamak için kullanılır. PolyTabletop hiçbir yayıncıyla bağlantılı değildir ve onlarca onaylanmamıştır.
+land	free_p1	PolyTabletop, yazarın trade-free uygulama serisi Fără Frontiere'ye («sınırsız») aittir: çevrimdışı, hesapsız, reklamsız, izlemesiz; kullanması ve paylaşması serbest.
+land	free_p2	Rumen bilimkurgu yazarı ve trade-free hareketinin uzun süreli gönüllüsü Alexio (Alexandru-Ionuț Chiuță) tarafından yapılmıştır.
+land	contact_l	İletişim
+land	src_l	Kaynak kodu ve sorunlar
+land	foot	© 2026 Alexio · Fără Frontiere · trade-free
+play	t	tarayıcıda oyna
+play	search	Oyun ara…
+play	all	Tümü
+play	mode	Mod
+play	m0	YZ'ye karşı ilk ben oynarım
+play	m1	YZ'ye karşı ikinci ben oynarım
+play	m2	İki kişi (aynı ekran)
+play	level	YZ düzeyi
+play	lv0	Kolay
+play	lv1	Normal
+play	lv2	Zor
+play	lv3	Uzman
+play	restart	Yeni oyun
+play	go	Oyna
+play	ph	Bir hamle yazın…
+play	rules	Kurallar
+play	your	Sıra sizde
+play	ai	YZ düşünüyor…
+play	p	Sıradaki oyuncu:
+play	win	Kazandınız!
+play	lose	YZ kazandı.
+play	wp	Kazanan: oyuncu
+play	draw	Berabere.
+play	load	Motor yükleniyor…
+play	err	WebAssembly motoru yüklenemedi.
+play	pick	Listeden bir oyun seçin.
+play	cnt	oyun
+play	hot	Oyuncu 2: eli görmek için basın
+play	show	Eli göster
+play	gfx	Grafik
+play	txt	Metin
+play	cvl	Oyun tahtası (çizim)
+play	pickfirst	Hedefi seçin…
+play	anim	Animasyonlar
+play	hc	Yüksek karşıtlık
+play	kbd	Ok tuşları eylemler arasında gezer, Enter odaktakini oynar, Escape seçimi temizler.
+play	last	Son hamle:
+play	foc	Odakta:
+play	sel	Nasıl oynayacağınızı seçin:
+play	sc	Seçili
+play	d3	3B görünüm
+play	d2	2B görünüm
+play	r3	Görünümü sıfırla
+play	t3	Üstten görünüm
+play	k3	3B görünüm: döndürmek için sürükleyin, yakınlaştırmak için tekerlek veya çimdikleme, kaydırmak için sağ tuşla sürükleme veya iki parmak, sıfırlamak için çift tıklama. Tuşlar: oklar döndürür, artı ve eksi yakınlaştırır, 0 sıfırlar, T üstten görünüm, B alttan görünüm.
+play	c3	Oyun masası (3B görünüm)

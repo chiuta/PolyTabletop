@@ -1,0 +1,310 @@
+# site strings for hr: ns<TAB>key<TAB>text  (ns: site = ui_i18n, land = landing page, play = /play page)
+site	cat_rpg	Igranje uloga (RPG)
+site	cat_kids	Dječje
+site	nav_rank	Ljestvice
+site	nav_pages	Sve stranice igara
+site	rk_h	Ljestvice: najpopularnije stolne igre
+site	rk_intro	Devet ljestvica top 100 (svijet, Europa, Afrika, Azija, Sjeverna Amerika, Južna Amerika, Oceanija, ostali kontinenti, Rumunjska) i ono što PolyTabletop nudi za svaku stavku. Nazivi igara na ljestvicama vlastita su imena i ostaju kakvi jesu; gdje PolyTabletop ima igru koja se može igrati, pokraj nje se prikazuju njezin naslov i poveznica na njezinu stranicu. Uz njih, dvanaest svjetskih ljestvica, od točno 100 igara svaka, rangira igre svake kategorije.
+site	rk_tabs	Ljestvice
+site	rk_t_world	Svijet
+site	rk_t_europe	Europa
+site	rk_t_africa	Afrika
+site	rk_t_asia	Azija
+site	rk_t_namerica	Sjeverna Amerika
+site	rk_t_samerica	Južna Amerika
+site	rk_t_oceania	Oceanija
+site	rk_t_other	Ostali kontinenti
+site	rk_t_romania	Rumunjska
+site	rk_cap	Top 100 stolnih igara: {list}
+site	rk_sum	{n} od {t} može se igrati u PolyTabletopu ({p} tradicionalnih igara, {v} vlastitih varijanti).
+site	rk_cat_f	Filtriraj po kategoriji
+site	rk_q_f	Traži na ovoj ljestvici
+site	rk_shown	Prikazano {n} od {t}
+site	rk_none	Nijedna stavka ne odgovara filtru.
+site	th_place	Mjesto
+site	th_game	Igra
+site	th_cat	Kategorija
+site	th_origin	Podrijetlo
+site	th_where	Gdje je najpopularnija
+site	th_obs	Napomena
+site	th_status	U PolyTabletopu
+site	th_page	Stranica
+site	rk_scroll	Tablica s pomicanjem (koristite tipke sa strelicama)
+site	st_play	Igriva
+site	st_var	Vlastita varijanta
+site	st_kit	Opći alat
+site	st_brand	Nije implementirano
+site	st_plan	Planirano
+site	stl_play	Igriva: tradicionalna igra ili igra u javnom vlasništvu sa svojim standardnim pravilima.
+site	stl_var	Vlastita varijanta: igriva izvorna igra s vlastitim naslovom i pravilima, nadahnuta mehanikom (ne imenom, grafikom ni tekstom) igre s ljestvice.
+site	stl_kit	Opći alat: kocke, listovi i špilovi za igranje uloga, minijature i zbirne karte, bez kopiranja pravila ijednog izdavača.
+site	stl_brand	Nije implementirano: naziv, grafika i tekst ove igre zaštićeni su, pa ih PolyTabletop ne kopira.
+site	stl_plan	Planirano: tradicionalna igra koje još nema u programu.
+site	rk_legend	Što znače oznake
+site	rk_page	Stranica igre
+site	rk_ours	PolyTabletop: {t}
+site	rk_note_h	Kako čitati ljestvice
+site	rk_n1	Ne postoji jedna službena ljestvica. Mjesta su urednička procjena, spoj prodaje, broja igrača, prisutnosti u zajednicama i javnih top-lista.
+site	rk_n2	Izvori podataka: prodaja Catana (Kosmos), Roll20/Orr Group (igre uloga), ICv2/GAMA (minijature i zbirne kartaške igre), Statista (tržišta), Gameology (Rumunjska).
+site	rk_n3	Ljestvica za Rumunjsku najnesigurnija je: nema javnih statistika prodaje, pa je riječ o procjeni.
+site	rk_n4	Kategorije: Klasične, Apstraktne, Obiteljske, Strategija, Društvene (party), Kooperativne, Karte, Igranje uloga (RPG), Minijature, Zbirne karte (TCG), Dječje, Kocke.
+site	rk_n5	Ljestvica «Ostali kontinenti» isključuje Europu.
+site	rk_n6	Sve su ljestvice uredničke procjene i nisu službena klasifikacija.
+site	rk_n7	Ljestvice kontinenata slijede ovu podjelu: Turska i Bliski istok u Aziji; Egipat i Magreb u Africi; Meksiko, Srednja Amerika i Karibi u Sjevernoj Americi; Australija, Novi Zeland, Havaji i pacifički otoci u Oceaniji; Rusija se pojavljuje u Europi.
+site	rk_n8	Ljestvice za Afriku, Južnu Ameriku i Oceaniju, kao i ona za Rumunjsku, manje su pouzdane: o stolnim igrama u tim regijama malo je javnih statistika, a posljednja mjesta zauzimaju međunarodne igre poredane prema prisutnosti na regionalnim tržištima (Južnoafrička Republika, Brazil, Australija).
+site	rk_n9	Regionalne tradicionalne igre kojih još nema u programu (na primjer Oware, Bao, Escoba, Burako, Two-up) označene su kao «planirano»; imaju javna pravila i ne nose naziv robne marke.
+site	rk_n10	Antarktika nema ljestvicu: nema stalnog stanovništva ni vlastite tradicije igara; istraživačke postaje igraju igre donesene iz matičnih zemalja, koje se već nalaze na drugim ljestvicama.
+site	rk_g_reg	Po regijama
+site	rk_g_cat	Po kategorijama (svijet)
+site	rk_ccap	Svjetska ljestvica kategorije: {list}
+site	rk_n11	Ljestvice kategorija svjetske su ljestvice od točno 100 igara svaka, po redoslijedu uredničkog istraživanja. Igra se pojavljuje u samo jednoj kategoriji; mjesta oslobođena uklanjanjem duplikata popunjena su sljedećim stvarnim igrama kategorije, postavljenima na kraj ljestvice.
+site	rk_pages_h	Stranica za svaku igru
+site	rk_pages_p	Svaka od {t} igara koje se mogu igrati ima vlastitu stranicu s pravilima, naredbom za pokretanje, mjestom na ljestvicama, snimkama zaslona i isječkom.
+site	rk_pages_a	Pregledaj sve stranice igara
+site	rk_nojs	Ljestvice zahtijevaju JavaScript. Popis stranica igara radi i bez njega:
+site	pg_home	Početna
+site	pg_games	Igre
+site	pg_bc	Navigacijska staza
+site	pg_cat	Kategorija
+site	pg_play_h	Igrajte
+site	pg_play_p	Pokrenite iz terminala (nakon instalacije PolyTabletopa):
+site	pg_opts	Opcije
+site	pg_o_you	koja mjesta zauzimate: one (jedno), two (dva), both (dvoje ljudi za jednom tipkovnicom) ili none (računalo igra za obje strane)
+site	pg_o_level	jačina računala: easy, normal, hard ili expert
+site	pg_o_lang	jezik sučelja, piše se prije naredbe: en ro fr it es pt de hu sq hy bg hr cs el yi ru mk pl rmy sr sk tt tr uk rue eo la
+site	pg_o_seed	fiksni broj koji dijeljenje i kocke čini ponovljivima
+site	pg_copy	Kopiraj
+site	pg_copied	Kopirano
+site	pg_rules_h	Pravila ukratko
+site	pg_play_web	▶ Igrajte u pregledniku
+site	pg_rules_full	Potpuna stranica pravila (na rumunjskom, na GitHubu)
+site	pg_rules_note	Potpuna pravila svake igre napisana su samo na rumunjskom; sažetak iznad prikazuje se na vašem jeziku ako postoji prijevod (inače na engleskom), a sam program govori 27 jezika.
+site	pg_table_h	Za stolom
+site	pg_hot_safe	Sigurno za dijeljenje jednog zaslona: privatni se podaci (ruke, skrivene figure) prikazuju samo igraču na potezu, pa dvoje ljudi može igrati za istom tipkovnicom.
+site	pg_hot_open	U ovoj igri ništa nije skriveno, pa dvoje ljudi može dijeliti zaslon bez ikakve opasnosti od virenja.
+site	pg_hot_god	Namijenjeno jednoj osobi protiv računala ili slučaja, sa skrivenim podacima: nije za dijeljenje zaslona. Druga osoba može vidjeti puni prikaz tek na kraju.
+site	pg_hot_unk	Nije označeno kao sigurno za dijeljenje jednog zaslona.
+site	pg_ai_h	Računalni protivnik
+site	pg_ai_nocheat	Vidi samo ono što bi vidio ljudski igrač: skrivene karte ostaju skrivene, a kocke su poštene.
+site	pg_ai_ab	Alfa-beta pretraživanje, fiksna dubina {d}.
+site	pg_ai_abt	Alfa-beta pretraživanje s iterativnim produbljivanjem i vremenskim proračunom ({ms} ms, dubina do {d}).
+site	pg_ai_mcts	Pretraživanje stabla Monte Carlo (UCT).
+site	pg_rank_h	Mjesto na ljestvicama
+site	pg_rank_p	Igra o kojoj je ova stranica pojavljuje se na ovim ljestvicama (kao prikazana stavka; naziv na ljestvici vlastito je ime navedene igre):
+site	pg_rank_none	Ova igra nije među stavkama ljestvica top 100; dio je šire zbirke PolyTabletopa.
+site	pg_rank_list	Ljestvica
+site	pg_rank_place	Mjesto
+site	pg_rank_entry	Stavka na ljestvici
+site	pg_rank_cap	Mjesta ove igre na ljestvicama
+site	pg_kind_play	Tradicionalna igra ili igra u javnom vlasništvu sa svojim standardnim pravilima.
+site	pg_kind_var	Izvorna varijanta s vlastitim naslovom i pravilima, nadahnuta mehanikom igre s ljestvice; ne koristi njezin naziv, grafiku ni tekst.
+site	pg_media_h	Snimke zaslona i isječak
+site	pg_media_cap	Snimke terminala (CLI) koje je izradio sam program, a ne grafičko sučelje.
+site	pg_shot_alt	Snimka terminala {n} od {t}: {title}
+site	pg_clip	Isječak igraće sesije u terminalu
+site	pg_media_hidden	Napomena: ova snimka prikazuje i podatke koji su u stvarnoj igri skriveni od drugog igrača.
+site	pg_media_part	Isječak je odlomak, a ne cijela igra.
+site	pg_novideo	Vaš preglednik ne može reproducirati ovaj video.
+site	pg_nav	Ostale igre u ovoj kategoriji
+site	pg_prev	Prethodna
+site	pg_next	Sljedeća
+site	pg_back	Natrag na igre na početnoj stranici
+site	pg_all	Sve stranice igara
+site	pg_desc	{title}: igra koju možete igrati u PolyTabletopu ({cat}). Pravila ukratko, naredba, ljestvice, snimke zaslona.
+site	pg_title	{title} — PolyTabletop
+site	pg_js	Pravila, naredba i engleski sadržaj rade bez JavaScripta; JavaScript dodaje ostale jezike.
+site	pg_gui_h	Grafičko sučelje (GUI)
+site	pg_gui_cap	Snimke grafičkog sučelja, softverski iscrtane, iz igre računalo protiv računala.
+site	pg_gui_text	U GUI-ju ova se igra prikazuje u tekstnom panelu; nema nacrtanu ploču.
+site	pg_gui_hidden	Napomena: snimka GUI-ja prikazuje i podatke koji su u stvarnoj igri skriveni od drugog igrača.
+site	pg_gui_shot_alt	Snimka GUI-ja {n} od {t}: {title}
+site	pg_gui_clip	Isječak igre u grafičkom sučelju
+site	pg_cli_h	Terminal (CLI)
+site	idx_media	Svaka stranica igre prikazuje snimke i isječak iz grafičkog sučelja i iz terminala.
+site	cat_l	Kategorija
+site	cat_abstract	Apstraktne
+site	cat_cards	Karte
+site	cat_strategy	Strategija
+site	cat_party	Društvene (party)
+site	cat_dice	Kocke
+site	cat_classic	Klasične
+site	cat_family	Obiteljske
+site	cat_minis	Minijature
+site	cat_coop	Kooperativne
+site	cat_tcg	Zbirne karte
+site	cat_deduction	Dedukcija
+site	cat_words	Riječi
+site	pg_skip	Preskoči na sadržaj
+site	pg_theme	Prebaci svijetlu/tamnu temu
+site	pg_lang	Jezik
+site	pg_foot	© 2026 Alexio · Fără Frontiere · trade-free
+site	pg_main_nav	Glavna navigacija
+site	pg_cats_nav	Kategorija
+site	pg_all_cats	Sve
+site	pg_search	Traži igre
+site	pg_count	{n} od {t} igara
+site	pg_none	Nijedna igra ne odgovara pretrazi.
+site	lb_dialog	Preglednik snimaka zaslona
+site	lb_close	Zatvori
+site	lb_prev	Prethodna snimka
+site	lb_next	Sljedeća snimka
+site	lb_full	Cijeli zaslon
+site	lb_orig	Otvori izvornu sliku u novoj kartici
+site	lb_label	Snimka {n} od {t}
+site	lb_s1	početak
+site	lb_s2	sredina
+site	lb_s3	kraj
+site	ls_title	Sve stranice igara — PolyTabletop
+site	ls_h	Sve stranice igara
+site	ls_p	{t} igara koje se mogu igrati, svaka s vlastitom stranicom: pravila, naredba, mjesta na ljestvicama, snimke zaslona i isječak. Tražite na bilo kojem jeziku ili filtrirajte po kategoriji.
+site	ls_in_rank	na ljestvicama
+site	ls_only_rank	Samo igre s ljestvica
+site	tu_h	Objašnjeno jednostavno
+site	tu_eli5	Vrlo jednostavno (5 godina)
+site	tu_eli10	Objašnjeno (10 godina)
+site	tu_tabs	Razina objašnjenja
+site	tu_alt	Položaj u igri, korak {n}
+site	tu_btn	Kako se igra
+site	tu_close	Zatvori
+site	tu_none	Za ovu igru još nema objašnjenja korak po korak.
+site	tu_loading	Učitavanje…
+land	title	PolyTabletop — stolne igre bez granica
+land	desc	__N__ stolnih igara koje se mogu igrati u jednom Rust programu: šah, go, karte, kocke i još mnogo toga. Clean-room, UI koji ne vara, 27 jezika, bez vanjskih ovisnosti u jezgri.
+land	skip	Preskoči na sadržaj
+land	nav_aria	Glavna navigacija
+land	nav_what	Što je to
+land	nav_games	Igre
+land	nav_modes	Načini igranja
+land	nav_install	Instalacija
+land	nav_clean	Clean-room
+land	nav_free	Fără Frontiere
+land	lang_label	Jezik
+land	theme	Prebaci svijetlu/tamnu temu
+land	eyebrow	Otvoreni kod · Rust · radi izvan mreže
+land	tagline	Stolne igre bez granica.
+land	lead	__N__ igara iz cijelog svijeta — šah, go, karte, kocke, dedukcija, kooperativne pustolovine — u jednom malom programu za terminal, prozor ili vašu lokalnu mrežu.
+land	cta_install	Instaliraj
+land	cta_gh	Pogledaj na GitHubu
+land	st_games	igara koje se mogu igrati
+land	st_langs	jezika
+land	st_deps	vanjskih ovisnosti u jezgri
+land	what_h	Što je PolyTabletop?
+land	what_p1	PolyTabletop je zbirka stolnih igara napisana od nule u Rustu: klasične apstraktne igre, tradicionalne igre sa svakog kontinenta, igre kartama i kockama, društvene i dedukcijske igre, kooperativne pustolovine i male strateške igre s izvornim pravilima.
+land	what_p2	To je jedan program s jednim mehanizmom pravila: ista se igra može igrati u terminalu, u grafičkom prozoru, protiv računala, s prijateljem za istom tipkovnicom ili preko mreže.
+land	f1t	Igre bez granica
+land	f1d	Igre iz Azije, Afrike, Amerika i Europe stoje jedna uz drugu, sa sučeljem na 27 jezika.
+land	f2t	UI koji ne vara
+land	f2d	Računalo vidi samo ono što bi vidio ljudski igrač: vaše skrivene karte ostaju skrivene, a kocke se bacaju pošteno.
+land	f3t	Clean-room
+land	f3d	Napisano prema javnim pravilima i izvornim idejama, bez kopiranja koda, grafike ili imena koji nekome pripadaju.
+land	f4t	27 jezika
+land	f4d	Sučelje na 27 jezika, uključujući esperanto i latinski; nazivi i pravila igara gdje su prevedeni.
+land	f5t	Rust, bez vanjskih ovisnosti
+land	f5d	Jezgra se oslanja samo na standardnu biblioteku Rusta: ništa za preuzimanje tijekom rada i nikakav instalacijski program.
+land	games_h	Igre
+land	games_p	{t} igara, svaka s potpunim pravilima u programu. Tražite po nazivu (na bilo kojem jeziku) ili filtrirajte po kategoriji. Svaka kartica prikazuje naredbu koja pokreće igru.
+land	search_l	Traži igre
+land	search_ph	npr. šah, go, remi…
+land	cat_l	Kategorija
+land	cat_all	Sve
+land	cat_abstract	Apstraktne
+land	cat_cards	Karte
+land	cat_strategy	Strategija
+land	cat_party	Društvene (party)
+land	cat_dice	Kocke
+land	cat_classic	Klasične
+land	cat_family	Obiteljske
+land	cat_minis	Minijature
+land	cat_coop	Kooperativne
+land	cat_tcg	Zbirne karte
+land	cat_deduction	Dedukcija
+land	cat_words	Riječi
+land	count	{n} od {t} igara
+land	none	Nijedna igra ne odgovara pretrazi.
+land	modes_h	Načini igranja
+land	m1t	Terminal (CLI)
+land	m1d	Upisujte poteze poput e2e4, unesite ? za dopuštene poteze ili hint za prijedlog. Radi preko SSH-a, u sićušnom prozoru, bilo gdje.
+land	m2t	Grafički prozor (egui)
+land	m2d	Neobavezno radno sučelje izrađeno u eguiju: kliknite za potez, uz ista pravila i isti UI.
+land	m3t	Mreža: host i join
+land	m3d	Jedan stroj pokreće host chess, drugi se spaja s join ADRESA:PORT. Igrajte zajedno u istoj lokalnoj mreži.
+land	m4t	Arena i mjerenje
+land	m4d	Suprotstavite UI samom sebi (arena), izmjerite brzinu (bench) ili rangirajte vremenske proračune po Elu (ladder).
+land	m5t	Četiri razine težine
+land	m5d	--level easy, normal, hard ili expert određuje koliko dugo i koliko duboko UI razmišlja.
+land	m6t	Ponavljanje i izvoz
+land	m6d	Spremite igru, ponovite je korak po korak i izvezite kao PGN, tekst ili JSON; PGN datoteke mogu se ponovno uvesti.
+land	m7t	Deterministično sjeme
+land	m7d	--seed N čini dijeljenje i kocke ponovljivima: isti broj daje istu igru, što je zgodno za zagonetke, testove i poštene dvoboje.
+land	demo_h	Prava sesija
+land	demo_p	Četiri u nizu s oba mjesta za jednom tipkovnicom (--you both) i fiksnim sjemenom. Ploča je stvaran izlaz programa, skraćen na završni položaj.
+land	demo_aria	Završna ploča igre četiri u nizu: Igrač 1 ima četiri u stupcu
+land	demo_cap	Upisano je sedam poteza (4 3 4 3 4 3 4): Igrač 1 pobjeđuje s četiri u stupcu.
+land	inst_h	Instalacija
+land	inst_p	Odaberite što vam odgovara. Nema instalacijskog programa ni vanjske biblioteke koju treba postaviti.
+land	inst_a	Gotovo izdanje (Linux, macOS)
+land	inst_a_d	Preuzima izdanje za vašu platformu, provjerava SHA-256 i stavlja polytabletop (i kratki alias ptt) u ~/.local/bin. Na Windowsima preuzmite .zip sa stranice Releases.
+land	inst_b	Iz izvornog koda uz cargo
+land	inst_b_d	Treba aktualni stabilni Rust alatni lanac. Neobavezno grafičko sučelje: cargo run --release -p polytabletop-gui.
+land	inst_c_d	Verzija naredbenog retka, na slici Ubuntu 26.04.
+land	inst_first	Prva igra
+land	inst_first_d	U igri: upišite potez, ? za dopuštene poteze, hint za prijedlog, q za izlaz.
+land	guide	Potpuni vodič za instalaciju
+land	copy	Kopiraj
+land	copied	Kopirano
+land	clean_h	Clean-room, javna pravila
+land	clean_p1	Svaka je igra implementirana prema javno poznatim pravilima ili izvornim zamislima, bez koda, grafike, teksta ili zvuka preuzetih iz komercijalnih proizvoda. Program ne koristi nazive robnih marki, zaštićene likove ni kopirane slike; kad je igra izvorna varijanta, to i piše.
+land	clean_p2	Tradicionalne igre pripadaju svima: PolyTabletop dodaje samo pažljiv kod i vlastite tekstove pravila.
+land	lic_h	Licencija i zaštitni znakovi
+land	lic_p	Izvorni kod pod licencijom MIT ili Apache-2.0, po vašem izboru. Nazivi tradicionalnih igara koriste se opisno; ako je neki od njih zaštitni znak, koristi se samo za označavanje javnih pravila. PolyTabletop nije povezan ni s jednim izdavačem niti ga oni podržavaju.
+land	free_p1	PolyTabletop pripada serijalu Fără Frontiere («bez granica»), autorovu nizu trade-free aplikacija: izvan mreže, bez računa, bez oglasa, bez praćenja, slobodnih za uporabu i dijeljenje.
+land	free_p2	Izradio Alexio (Alexandru-Ionuț Chiuță), rumunjski autor znanstvene fantastike i dugogodišnji volonter trade-free pokreta.
+land	contact_l	Kontakt
+land	src_l	Izvorni kod i problemi
+land	foot	© 2026 Alexio · Fără Frontiere · trade-free
+play	t	igrajte u pregledniku
+play	search	Traži igru…
+play	all	Sve
+play	mode	Način
+play	m0	Igram prvi protiv UI-ja
+play	m1	Igram drugi protiv UI-ja
+play	m2	Dvoje ljudi (isti zaslon)
+play	level	Razina UI-ja
+play	lv0	Lako
+play	lv1	Normalno
+play	lv2	Teško
+play	lv3	Stručnjak
+play	restart	Nova igra
+play	go	Igraj
+play	ph	Upišite potez…
+play	rules	Pravila
+play	your	Vi ste na potezu
+play	ai	UI razmišlja…
+play	p	Na potezu je igrač:
+play	win	Pobijedili ste!
+play	lose	UI je pobijedio.
+play	wp	Pobjednik: igrač
+play	draw	Neriješeno.
+play	load	Učitavanje jezgre…
+play	err	WebAssembly jezgru nije bilo moguće učitati.
+play	pick	Odaberite igru s popisa.
+play	cnt	igara
+play	hot	Igrač 2: pritisnite za prikaz ruke
+play	show	Prikaži ruku
+play	gfx	Grafika
+play	txt	Tekst
+play	cvl	Ploča igre (crtež)
+play	pickfirst	Odaberite odredište…
+play	anim	Animacije
+play	hc	Visoki kontrast
+play	kbd	Strelice se pomiču između radnji, Enter izvršava fokusiranu, Escape poništava odabir.
+play	last	Posljednji potez:
+play	foc	U fokusu:
+play	sel	Odaberite kako igrati:
+play	sc	Odabrano
+play	d3	3D prikaz
+play	d2	2D prikaz
+play	r3	Vrati prikaz
+play	t3	Prikaz odozgo
+play	k3	3D prikaz: povucite za kruženje, kotačić ili štipanje za zumiranje, povlačenje desnom tipkom ili dva prsta za pomicanje, dvostruki klik za povratak. Tipke: strelice kruže, plus i minus zumiraju, 0 vraća, T prikaz odozgo, B prikaz odozdo.
+play	c3	Stol za igru (3D prikaz)

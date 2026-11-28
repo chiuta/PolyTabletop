@@ -322,7 +322,7 @@ mod tests {
     use super::*;
     use read_fonts::{types::GlyphId, FontRef, TableProvider};
 
-    /// Caracterele ne-ASCII din jocuri (ro/en/fr/it/es/pt/de/hu), din `gui.tsv` și din
+    /// Caracterele ne-ASCII din jocuri (limbile de bază), din `gui.tsv` și din
     /// desenele GUI — generat de auditul de caractere.
     const USED_CHARS: &str = include_str!("../assets/used_chars.txt");
 
@@ -342,6 +342,33 @@ mod tests {
             .chars()
             .filter(|c| !c.is_whitespace() && !covered(*c))
             .collect();
+        assert!(miss.is_empty(), "caractere fără glifă: {miss}");
+    }
+
+    /// Toate cele 27 de limbi: textele din `gui_x.tsv` și numele native sunt afișabile
+    /// (DejaVu Sans acoperă latina extinsă, greaca, cirilica, armeana și ebraica).
+    #[test]
+    fn toate_limbile_au_glife() {
+        let mut miss = String::new();
+        let texts = [
+            include_str!("../data/gui.tsv"),
+            include_str!("../data/gui_x.tsv"),
+        ];
+        for t in texts {
+            for line in t.lines().filter(|l| !l.starts_with('#')) {
+                let text = line.splitn(3, '\t').nth(2).unwrap_or("");
+                for c in text.chars().filter(|c| !c.is_whitespace() && !covered(*c)) {
+                    if !miss.contains(c) {
+                        miss.push(c);
+                    }
+                }
+            }
+        }
+        for l in crate::gui_i18n::Lang::ALL {
+            for c in l.native().chars().filter(|c| !covered(*c)) {
+                miss.push(c);
+            }
+        }
         assert!(miss.is_empty(), "caractere fără glifă: {miss}");
     }
 

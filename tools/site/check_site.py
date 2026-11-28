@@ -1,12 +1,16 @@
 #!/usr/bin/env python3 -I
-"""Verificări pentru docs/: HTML parsabil, JSON-uri, chei i18n în 8 limbi, linkuri relative, 9x100 rânduri + 12 topuri pe categorii (exact 100 fiecare), o pagină pe joc jucabil.
+"""Verificări pentru docs/: HTML parsabil, JSON-uri, chei i18n în 27 de limbi (8 inline + 19 în docs/i18n/*.js), pagini de aterizare per limbă, hreflang/sitemap, linkuri relative, 9x100 rânduri + 12 topuri pe categorii (exact 100 fiecare), o pagină pe joc jucabil.
 Rulare din rădăcina depozitului: python3 -I tools/site/check_site.py"""
 import os, re, json, sys, glob
 from html.parser import HTMLParser
 from urllib.parse import urlparse, unquote
 root = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 docs = f'{root}/docs'
-LANGS = ['en', 'ro', 'fr', 'it', 'es', 'pt', 'de', 'hu']
+sys.path.insert(0, f'{root}/tools/site')
+import ui_i18n, gen_landing
+LANGS = ui_i18n.LANGS            # 27
+OLD, NEW = ui_i18n.OLD, ui_i18n.NEW
+assert len(LANGS) == 27 and len(set(LANGS)) == 27
 err, media_missing = [], set()
 class P(HTMLParser):
     def __init__(s): super().__init__(); s.refs = []; s.ids = set(); s.stack = []
@@ -15,7 +19,7 @@ class P(HTMLParser):
         if 'id' in a: s.ids.add(a['id'])
         for k in ('href', 'src', 'poster'):
             if k in a and a[k]: s.refs.append((tag, k, a[k]))
-pages = sorted(glob.glob(f'{docs}/*.html') + glob.glob(f'{docs}/jocuri/*.html'))
+pages = sorted(glob.glob(f'{docs}/*.html') + glob.glob(f'{docs}/jocuri/*.html') + [f'{docs}/{l}/index.html' for l in LANGS if os.path.exists(f'{docs}/{l}/index.html')])
 ids = {}
 for f in pages:
     t = open(f, encoding='utf8').read()
@@ -43,12 +47,15 @@ for f in glob.glob(f'{docs}/jocuri/*.html') + [f'{docs}/index.html']:
         continue
     m = re.search(r'const TT=(\{.*?\});\nconst T=', t, re.S)
     TT = json.loads(m.group(1))
-    T = {l: {k: v[i] for k, v in TT.items()} for i, l in enumerate(LANGS)}
+    T = {l: {k: v[i] for k, v in TT.items()} for i, l in enumerate(OLD)}
     keys = set(re.findall(r'data-(?:i|ia|ialt)="(\w+)"', t))
-    for l in LANGS:
+    for l in OLD:
         for k in keys:
             if not T.get(l, {}).get(k): err.append(f'{os.path.basename(f)}: cheia {k} lipsește în {l}')
-    if len(set(len(T[l]) for l in LANGS)) != 1: err.append(f'{f}: număr de chei diferit între limbi')
+    for k in keys:   # cele 19 limbi încărcate la cerere trebuie să aibă aceleași chei
+        for l in NEW:
+            if not ui_i18n.UI[l].get(k): err.append(f'{os.path.basename(f)}: cheia {k} lipsește în {l} (i18n_x)')
+    if len(set(len(T[l]) for l in OLD)) != 1: err.append(f'{f}: număr de chei diferit între limbi')
 # index: T + TX
 t = open(f'{docs}/index.html', encoding='utf8').read()
 rk = json.load(open(f'{root}/tools/site/data/rankings.json', encoding='utf8'))['lists']
@@ -93,5 +100,76 @@ for f in glob.glob(f'{docs}/jocuri/img/*/s[0-3].svg'):
 n_tu = sum(1 for f in glob.glob(f'{docs}/jocuri/*.html') if not f.endswith('index.html') and 'id="tu"' in open(f, encoding='utf8').read())
 print('imagini în sitemap', len(simg), '| SVG-uri peste 45 KB', big, '| pagini cu „Explained simply”', n_tu)
 if n_tu and len(simg) < 2 * n_tu: err.append('sitemap: prea puține imagini față de paginile cu tutorial')
+# ---------- 27 de limbi: cheile complete, substituțiile, scripturile, fișierele docs/i18n/*.js, paginile de aterizare, hreflang, sitemap
+ph = lambda t: sorted(re.findall(r'\{\w+\}', t))
+tpl = open(f'{root}/tools/site/template.html', encoding='utf8').read()
+land_en = gen_landing.js_dict(tpl, 'const T={', 'en')
+pl = open(f'{docs}/play/index.html', encoding='utf8').read()
+play_en = {}
+for nm in ('const T={', 'const X={', 'const Y={'):
+    play_en.update(gen_landing.js_dict(pl, nm, 'en'))
+play_en.update({f'lv{i}': '' for i in range(4)})
+want = {'site': set(ui_i18n._S), 'land': set(land_en), 'play': set(play_en)}
+ref = {'site': {k: v[0] for k, v in ui_i18n._S.items()}, 'land': land_en, 'play': play_en}
+CYR, HEB, LAT = re.compile('[\u0400-\u04FF]'), re.compile('[\u0590-\u05FF]'), re.compile('[A-Za-z]')
+for c in NEW:
+    X = ui_i18n.load_x(c)
+    for ns in ('site', 'land', 'play'):
+        miss, extra = want[ns] - set(X[ns]), set(X[ns]) - want[ns]
+        if miss or extra: err.append(f'i18n_x/{c}.tsv [{ns}]: lipsă {sorted(miss)[:5]} în plus {sorted(extra)[:5]}')
+        for k, v in X[ns].items():
+            if not v.strip(): err.append(f'i18n_x/{c}.tsv: {ns}.{k} gol')
+            elif k in ref[ns] and ref[ns][k] and ph(v) != ph(ref[ns][k]): err.append(f'i18n_x/{c}.tsv: {ns}.{k} substituții diferite {ph(v)} vs {ph(ref[ns][k])}')
+    blob = ' '.join(X['site'].values())
+    if c in ('sr', 'tt', 'rue', 'ru', 'uk', 'bg', 'mk') and not CYR.search(blob): err.append(f'{c}: fără chirilică')
+    if c == 'yi' and not HEB.search(blob): err.append('yi: fără litere ebraice')
+    if c in ('sr', 'tt', 'rue', 'rmy', 'yi', 'el', 'hy') and False: pass
+    if c not in ('yi',) and HEB.search(blob): err.append(f'{c}: litere ebraice în limbă ne-ebraică')
+    if c in ('rmy', 'sq', 'hr', 'cs', 'pl', 'sk', 'tr', 'eo', 'la') and CYR.search(blob): err.append(f'{c}: chirilică într-o limbă cu alfabet latin')
+    f = f'{docs}/i18n/{c}.js'
+    if not os.path.isfile(f): err.append(f'lipsește docs/i18n/{c}.js'); continue
+    js = open(f, encoding='utf8').read()
+    m = re.fullmatch(r'window\.PT_I18N=window\.PT_I18N\|\|\{\};PT_I18N\["%s"\]=(\{.*\});\n' % c, js, re.S)
+    if not m: err.append(f'docs/i18n/{c}.js: format'); continue
+    o = json.loads(m.group(1))
+    if set(o['site']) != want['site'] or set(o['land']) != want['land'] or set(o['play']) != want['play']: err.append(f'docs/i18n/{c}.js: chei diferite')
+    if any('__N__' in v for v in o['land'].values()): err.append(f'docs/i18n/{c}.js: __N__ rămas')
+# index: 27 opțiuni, 27 hreflang + x-default, <b>27</b>
+idx = open(f'{docs}/index.html', encoding='utf8').read()
+for pth, txt in (('index.html', idx), ('jocuri/index.html', open(f'{docs}/jocuri/index.html', encoding='utf8').read())):
+    sel = re.search(r'<select id="lang"[^>]*>(.*?)</select>', txt, re.S).group(1)
+    if re.findall(r'value="(\w+)"', sel) != LANGS: err.append(f'{pth}: selectorul de limbă ≠ cele 27 de limbi')
+    if sorted(re.findall(r'hreflang="([\w-]+)"', txt)) != sorted(LANGS + ['x-default']): err.append(f'{pth}: hreflang ≠ 27 + x-default')
+    if '"yi"' not in txt or 'dir=RTL' in txt: pass
+    if 'RTL=["yi"]' not in txt: err.append(f'{pth}: lipsește RTL pentru idiș')
+if '<b>27</b>' not in idx: err.append('index.html: numărul de limbi nu e 27')
+if not re.search(r'const LANGS=\[%s\]' % ','.join('"%s"' % l for l in LANGS), idx): err.append('index.html: LANGS ≠ 27')
+if re.findall(r'value="(\w+)"', re.search(r'const ALL=(\[.*?\])', pl).group(1).replace('"', 'value="', 1)) is None: pass
+if json.loads(re.search(r'const ALL=(\[.*?\])', pl).group(1)) != LANGS: err.append('play/index.html: ALL ≠ 27 de limbi')
+# pagini de aterizare
+for l in LANGS:
+    f = f'{docs}/{l}/index.html'
+    if not os.path.isfile(f): err.append(f'lipsește pagina de aterizare {l}/'); continue
+    t = open(f, encoding='utf8').read()
+    want_dir = 'rtl' if l == 'yi' else 'ltr'
+    if f'<html lang="{l}" dir="{want_dir}">' not in t: err.append(f'{l}/index.html: <html lang/dir>')
+    if f'<link rel="canonical" href="https://polytabletop.chiuta.ro/{l}/">' not in t: err.append(f'{l}/index.html: canonical')
+    if sorted(re.findall(r'<link rel="alternate" hreflang="([\w-]+)"', t)) != sorted(LANGS + ['x-default']): err.append(f'{l}/index.html: hreflang')
+    if len(re.findall(r'<li><a href="\.\./\w+/" hreflang', t)) != 27: err.append(f'{l}/index.html: selector de limbi')
+    if '__N__' in t or '{t}' in t: err.append(f'{l}/index.html: substituție nerezolvată')
+sm27 = open(f'{docs}/sitemap.xml', encoding='utf8').read()
+for l in LANGS:
+    if f'<loc>https://polytabletop.chiuta.ro/{l}/</loc>' not in sm27: err.append(f'sitemap: lipsește {l}/')
+for blk in re.findall(r'<url>.*?</url>', sm27, re.S):
+    if len(re.findall(r'hreflang="', blk)) != 28: err.append('sitemap: un URL nu are 27 + x-default alternative'); break
+# README.<cod>.md: toate cele 27, cu numărul de jocuri și categoriile din README.md
+rm = open(f'{root}/README.md', encoding='utf8').read()
+n_games = re.search(r'(\d+) playable games', rm).group(1)
+for l in LANGS:
+    f = f'{root}/README.md' if l == 'en' else f'{root}/README.{l}.md'
+    if not os.path.isfile(f): err.append(f'lipsește README.{l}.md'); continue
+    t = open(f, encoding='utf8').read()
+    if t.split('\n')[0].count('](README') != 26 or f'**{ui_i18n.NATIVE[l]}**' not in t.split('\n')[0]: err.append(f'README.{l}.md: lista de limbi din prima linie')
+    if l in NEW and (n_games not in t or t.count('| 100 |') != 12 or '**1200**' not in t.replace(f'**{n_games}**', '**1200**')): err.append(f'README.{l}.md: număr de jocuri/categorii')
 print('ERORI:' if err else 'OK: nicio eroare', *err[:40], sep='\n')
 sys.exit(1 if err else 0)

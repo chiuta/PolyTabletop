@@ -1,0 +1,310 @@
+# site strings for la: ns<TAB>key<TAB>text  (ns: site = ui_i18n, land = landing page, play = /play page)
+site	cat_rpg	Ludi partium (RPG)
+site	cat_kids	Puerorum
+site	nav_rank	Ordines
+site	nav_pages	Omnes paginae ludorum
+site	rk_h	Ordines: ludi tabulares celeberrimi
+site	rk_intro	Novem indices centum optimorum (mundus, Europa, Africa, Asia, America Septentrionalis, America Meridionalis, Oceania, ceteri continentes, Romania) et quid PolyTabletop pro singulis inscriptionibus praebeat. Nomina ludorum in indicibus sunt propria et immutata manent; ubi PolyTabletop ludum ludibilem habet, iuxta eum titulus eius proprius et nexus ad paginam eius apparent. Praeterea duodecim indices mundani, singuli centum ludorum exacte, ludos cuiusque generis ordinant.
+site	rk_tabs	Ordines
+site	rk_t_world	Mundus
+site	rk_t_europe	Europa
+site	rk_t_africa	Africa
+site	rk_t_asia	Asia
+site	rk_t_namerica	America Septentrionalis
+site	rk_t_samerica	America Meridionalis
+site	rk_t_oceania	Oceania
+site	rk_t_other	Ceteri continentes
+site	rk_t_romania	Romania
+site	rk_cap	Centum optimi ludi tabulares: {list}
+site	rk_sum	{n} ex {t} in PolyTabletop ludi possunt ({p} ludi traditicii, {v} variantes propriae).
+site	rk_cat_f	Per genus excerne
+site	rk_q_f	In hoc indice quaere
+site	rk_shown	Ostenduntur {n} ex {t}
+site	rk_none	Nulla inscriptio cum excretione congruit.
+site	th_place	Locus
+site	th_game	Ludus
+site	th_cat	Genus
+site	th_origin	Origo
+site	th_where	Ubi celeberrimus sit
+site	th_obs	Nota
+site	th_status	In PolyTabletop
+site	th_page	Pagina
+site	rk_scroll	Tabula volubilis (utere clavibus sagittarum)
+site	st_play	Ludibilis
+site	st_var	Varians propria
+site	st_kit	Instrumentarium generale
+site	st_brand	Non perfectus
+site	st_plan	Destinatus
+site	stl_play	Ludibilis: ludus traditicius vel publici iuris cum suis regulis vulgaribus.
+site	stl_var	Varians propria: ludus novus ludibilis cum titulo regulisque suis, mechanica (non nomine, imaginibus, textu) ludi in indice inspiratus.
+site	stl_kit	Instrumentarium generale: tesserae, schedae, fasciculi chartarum pro ludis partium, miniaturis chartisque collectibilibus, nullius editoris regulis descriptis.
+site	stl_brand	Non perfectus: nomen, imagines et textus huius ludi protecta sunt, itaque PolyTabletop eum non describit.
+site	stl_plan	Destinatus: ludus traditicius qui nondum in programmate est.
+site	rk_legend	Quid insignia significent
+site	rk_page	Pagina ludi
+site	rk_ours	PolyTabletop: {t}
+site	rk_note_h	Quomodo ordines legantur
+site	rk_n1	Nullus unus ordo officialis est. Loci sunt aestimationes redactionis, ex venditionibus, numero lusorum, praesentia in communitatibus et indicibus publicis conflatae.
+site	rk_n2	Fontes: venditiones Catan (Kosmos), Roll20/Orr Group (ludi partium), ICv2/GAMA (miniaturae et ludi chartarum collectibilium), Statista (mercatus), Gameology (Romania).
+site	rk_n3	Index Romaniae est incertissimus: nullae statisticae venditionum publicae sunt, itaque aestimatio est.
+site	rk_n4	Genera: Classici, Abstracti, Familiares, Consilium, Convivales, Cooperativi, Chartae, Ludi partium (RPG), Miniaturae, Chartae collectibiles (TCG), Puerorum, Tesserae.
+site	rk_n5	Index «Ceteri continentes» Europam excludit.
+site	rk_n6	Omnes indices sunt aestimationes redactionis nec classificatio officialis.
+site	rk_n7	Indices continentium hanc divisionem sequuntur: Turcia et Oriens Medius in Asia; Aegyptus et Maghrebum in Africa; Mexicum, America Centralis et Caribaea in America Septentrionali; Australia, Nova Zelandia, Hawaii et insulae Pacifici in Oceania; Russia in Europa apparet.
+site	rk_n8	Indices Africae, Americae Meridionalis et Oceaniae, sicut index Romaniae, minus certi sunt: paucae statisticae publicae de ludis tabularibus in his regionibus exstant, et ultima loca tenent ludi internationales secundum praesentiam in mercatibus regionalibus ordinati (Africa Australis, Brasilia, Australia).
+site	rk_n9	Ludi traditicii regionales qui nondum in programmate sunt (exempli gratia Oware, Bao, Escoba, Burako, Two-up) «destinati» notantur; regulas publicas habent nec nomen mercis ferunt.
+site	rk_n10	Antarctica indicem non habet: nec incolas perpetuos nec traditionem ludorum propriam habet; stationes investigationis ludos ex patriis terris allatos ludunt, qui iam in aliis indicibus apparent.
+site	rk_g_reg	Per regionem
+site	rk_g_cat	Per genus (mundus)
+site	rk_ccap	Ordo mundanus generis: {list}
+site	rk_n11	Indices generum sunt ordines mundani, singuli centum ludorum exacte, secundum ordinem investigationis redactionis. Ludus in uno tantum genere apparet; loca duplicatis remotis vacua proximis ludis veris generis implentur, in fine indicis posita.
+site	rk_pages_h	Pagina pro quoque ludo
+site	rk_pages_p	Quisque ex {t} ludis ludibilibus paginam propriam habet cum regulis, imperio quod eum incipit, loco in ordinibus, imaginibus velorum et breve video.
+site	rk_pages_a	Omnes paginas ludorum percurre
+site	rk_nojs	Ordines JavaScript requirunt. Index paginarum ludorum etiam sine eo operatur:
+site	pg_home	Domus
+site	pg_games	Ludi
+site	pg_bc	Via navigationis
+site	pg_cat	Genus
+site	pg_play_h	Lude eum
+site	pg_play_p	Incipe ex terminali (post PolyTabletop institutum):
+site	pg_opts	Optiones
+site	pg_o_you	quas sedes occupes: one (unam), two (duas), both (duo homines ad unam clavium tabulam) vel none (computatrum utramque partem ludit)
+site	pg_o_level	vis computatri: easy, normal, hard vel expert
+site	pg_o_lang	lingua interfaciei, ante imperium scribenda: en ro fr it es pt de hu sq hy bg hr cs el yi ru mk pl rmy sr sk tt tr uk rue eo la
+site	pg_o_seed	numerus fixus qui distributionem tesserasque repetibiles facit
+site	pg_copy	Describe
+site	pg_copied	Descriptum
+site	pg_rules_h	Regulae breviter
+site	pg_play_web	▶ Lude in navigatro
+site	pg_rules_full	Pagina plena regularum (Romanice, in GitHub)
+site	pg_rules_note	Plenae regulae cuiusque ludi Romanice tantum scriptae sunt; summarium supra ostenditur lingua tua ubi translatio exstat (aliter Anglice), et programma ipsum 27 linguis loquitur.
+site	pg_table_h	Ad mensam
+site	pg_hot_safe	Tutum ad velum commune: notitiae privatae (manus, calculi celati) soli lusori, cuius vicis est, ostenduntur, itaque duo homines ad eandem clavium tabulam ludere possunt.
+site	pg_hot_open	In hoc ludo nihil celatum est, itaque duo homines velum unum sine periculo inspiciendi communicare possunt.
+site	pg_hot_god	Pro una persona contra computatrum vel casum destinatus, cum notitiis celatis: non ad velum commune. Secunda persona plenum aspectum in fine tantum spectare potest.
+site	pg_hot_unk	Non notatus ut tutus ad velum commune.
+site	pg_ai_h	Adversarius computatralis
+site	pg_ai_nocheat	Id solum videt quod lusor humanus videret: chartae celatae celatae manent et tesserae iustae sunt.
+site	pg_ai_ab	Quaestio alpha-beta, altitudo fixa {d}.
+site	pg_ai_abt	Quaestio alpha-beta cum approfundatione iterativa et tempore destinato ({ms} ms, altitudo usque ad {d}).
+site	pg_ai_mcts	Quaestio arboris Monte Carlo (UCT).
+site	pg_rank_h	Locus in ordinibus
+site	pg_rank_p	Ludus huius paginae in his indicibus apparet (ut inscriptio ostensa; nomen in indice est nomen proprium ludi relati):
+site	pg_rank_none	Hic ludus inter inscriptiones indicum centum optimorum non est; pars est collectionis amplioris PolyTabletop.
+site	pg_rank_list	Index
+site	pg_rank_place	Locus
+site	pg_rank_entry	Inscriptio in indice
+site	pg_rank_cap	Loca huius ludi in ordinibus
+site	pg_kind_play	Ludus traditicius vel publici iuris cum suis regulis vulgaribus.
+site	pg_kind_var	Varians nova cum titulo regulisque suis, mechanica ludi in indice inspirata; nomen, imagines, textum eius non adhibet.
+site	pg_media_h	Imagines velorum et breve video
+site	pg_media_cap	Imagines terminalis (CLI) ab ipso programmate genitae, non ab interfacie graphica.
+site	pg_shot_alt	Imago terminalis {n} ex {t}: {title}
+site	pg_clip	Breve video sessionis ludi in terminali
+site	pg_media_hidden	Nota: haec imago etiam notitias ostendit quae in vero ludo ab altero lusore celantur.
+site	pg_media_part	Breve video est excerptum, non ludus totus.
+site	pg_novideo	Navigatrum tuum hoc video ludere non potest.
+site	pg_nav	Alii ludi huius generis
+site	pg_prev	Prior
+site	pg_next	Proxima
+site	pg_back	Ad ludos in pagina principali redi
+site	pg_all	Omnes paginae ludorum
+site	pg_desc	{title}: ludus quem in PolyTabletop ludere potes ({cat}). Regulae breviter, imperium, ordines, imagines velorum.
+site	pg_title	{title} — PolyTabletop
+site	pg_js	Regulae, imperium et contentum Anglicum sine JavaScript operantur; JavaScript ceteras linguas addit.
+site	pg_gui_h	Interfacies graphica (GUI)
+site	pg_gui_cap	Imagines interfaciei graphicae, programmatice depictae, ex ludo computatrum contra computatrum.
+site	pg_gui_text	In GUI hic ludus in tabula textus ostenditur; tabulam pictam non habet.
+site	pg_gui_hidden	Nota: imago GUI etiam notitias ostendit quae in vero ludo ab altero lusore celantur.
+site	pg_gui_shot_alt	Imago GUI {n} ex {t}: {title}
+site	pg_gui_clip	Breve video ludi in interfacie graphica
+site	pg_cli_h	Terminalis (CLI)
+site	idx_media	Quaeque pagina ludi imagines et breve video ex interfacie graphica et ex terminali ostendit.
+site	cat_l	Genus
+site	cat_abstract	Abstracti
+site	cat_cards	Chartae
+site	cat_strategy	Consilium
+site	cat_party	Convivales
+site	cat_dice	Tesserae
+site	cat_classic	Classici
+site	cat_family	Familiares
+site	cat_minis	Miniaturae
+site	cat_coop	Cooperativi
+site	cat_tcg	Chartae collectibiles
+site	cat_deduction	Deductio
+site	cat_words	Verba
+site	pg_skip	Transili ad contentum
+site	pg_theme	Muta thema clarum/obscurum
+site	pg_lang	Lingua
+site	pg_foot	© 2026 Alexio · Fără Frontiere · trade-free
+site	pg_main_nav	Navigatio principalis
+site	pg_cats_nav	Genus
+site	pg_all_cats	Omnia
+site	pg_search	Quaere ludos
+site	pg_count	{n} ex {t} ludis
+site	pg_none	Nullus ludus cum quaestione congruit.
+site	lb_dialog	Spectator imaginum velorum
+site	lb_close	Occlude
+site	lb_prev	Imago prior
+site	lb_next	Imago proxima
+site	lb_full	Velum totum
+site	lb_orig	Imaginem originalem in nova tabella aperi
+site	lb_label	Imago {n} ex {t}
+site	lb_s1	initium
+site	lb_s2	medium
+site	lb_s3	finis
+site	ls_title	Omnes paginae ludorum — PolyTabletop
+site	ls_h	Omnes paginae ludorum
+site	ls_p	{t} ludi ludibiles, singuli cum pagina propria: regulae, imperium, loca in ordinibus, imagines velorum et breve video. Quaere quacumque lingua vel per genus excerne.
+site	ls_in_rank	in ordinibus
+site	ls_only_rank	Solum ludi in ordinibus relati
+site	tu_h	Simpliciter explicatum
+site	tu_eli5	Simplicissime (quinque annorum)
+site	tu_eli10	Explicatum (decem annorum)
+site	tu_tabs	Gradus explicationis
+site	tu_alt	Positio in ludo, gradus {n}
+site	tu_btn	Quomodo ludatur
+site	tu_close	Occlude
+site	tu_none	Huic ludo nondum est explicatio gradatim.
+site	tu_loading	Oneratur…
+land	title	PolyTabletop — ludi tabulares sine finibus
+land	desc	__N__ ludi tabulares ludibiles in uno programmate Rust: latrunculi, go, chartae, tesserae et plura. Clean-room, IA quae non fallit, 27 linguae, nullae dependentiae externae in nucleo.
+land	skip	Transili ad contentum
+land	nav_aria	Navigatio principalis
+land	nav_what	Quid sit
+land	nav_games	Ludi
+land	nav_modes	Modi ludendi
+land	nav_install	Institutio
+land	nav_clean	Clean-room
+land	nav_free	Fără Frontiere
+land	lang_label	Lingua
+land	theme	Muta thema clarum/obscurum
+land	eyebrow	Fons apertus · Rust · sine rete operatur
+land	tagline	Ludi tabulares sine finibus.
+land	lead	__N__ ludi ludibiles ex toto orbe terrarum — latrunculi, go, chartae, tesserae, deductio, aventurae cooperativae — in uno programmate parvo pro terminali, fenestra vel rete locali tuo.
+land	cta_install	Instituere
+land	cta_gh	Vide in GitHub
+land	st_games	ludi ludibiles
+land	st_langs	linguae
+land	st_deps	dependentiae externae in nucleo
+land	what_h	Quid est PolyTabletop?
+land	what_p1	PolyTabletop est collectio ludorum tabularium ab initio in Rust scripta: ludi abstracti classici, ludi traditicii ex omni continente, ludi chartarum et tesserarum, ludi convivales et deductivi, aventurae cooperativae et parvi ludi consilii cum regulis novis.
+land	what_p2	Unum programma est cum uno motore regularum: idem ludus in terminali, in fenestra graphica, contra computatrum, cum amico ad eandem clavium tabulam vel per rete ludi potest.
+land	f1t	Ludi sine finibus
+land	f1d	Ludi ex Asia, Africa, Americis et Europa iuxta se stant, cum interfacie 27 linguarum.
+land	f2t	IA quae non fallit
+land	f2d	Computatrum id solum videt quod lusor humanus videret: chartae tuae celatae celatae manent et tesserae iuste iaciuntur.
+land	f3t	Clean-room
+land	f3d	Ex regulis publicis et ideis novis scriptum, nullo codice, nullis imaginibus nominibusve cuiusquam descriptis.
+land	f4t	27 linguae
+land	f4d	Interfacies 27 linguarum, inter quas Esperanto et Latina; tituli regulaeque ludorum ubi translata sunt.
+land	f5t	Rust, sine dependentiis externis
+land	f5d	Nucleus solum bibliotheca normali Rust nititur: nihil in cursu deferendum et nullum instrumentum institutionis.
+land	games_h	Ludi
+land	games_p	{t} ludi, singuli cum regulis plenis in programmate. Quaere per nomen (quacumque lingua) vel per genus excerne. Quaeque charta imperium quod ludum incipit ostendit.
+land	search_l	Quaere ludos
+land	search_ph	e.g. latrunculi, go, rummy…
+land	cat_l	Genus
+land	cat_all	Omnia
+land	cat_abstract	Abstracti
+land	cat_cards	Chartae
+land	cat_strategy	Consilium
+land	cat_party	Convivales
+land	cat_dice	Tesserae
+land	cat_classic	Classici
+land	cat_family	Familiares
+land	cat_minis	Miniaturae
+land	cat_coop	Cooperativi
+land	cat_tcg	Chartae collectibiles
+land	cat_deduction	Deductio
+land	cat_words	Verba
+land	count	{n} ex {t} ludis
+land	none	Nullus ludus cum quaestione congruit.
+land	modes_h	Modi ludendi
+land	m1t	Terminalis (CLI)
+land	m1d	Scribe motus ut e2e4, ? pro motibus licitis vel hint pro suggestione. Per SSH operatur, in fenestra minima, ubique.
+land	m2t	Fenestra graphica (egui)
+land	m2d	Interfacies mensae optativa cum egui facta: preme ut moveas, cum isdem regulis eademque IA.
+land	m3t	Rete: host et join
+land	m3d	Una machina host chess currit, altera per join ADDRESSIO:PORTA connectitur. Ludite una in eodem rete locali.
+land	m4t	Arena et mensurae
+land	m4d	IA contra se ipsam pone (arena), celeritatem metire (bench) vel tempora destinata secundum Elo ordina (ladder).
+land	m5t	Quattuor gradus difficultatis
+land	m5d	--level easy, normal, hard vel expert definit quamdiu et quam alte IA cogitet.
+land	m6t	Repetitio et exportatio
+land	m6d	Ludum serva, eum gradatim repete et ut PGN, textum vel JSON exporta; tabellae PGN rursus importari possunt.
+land	m7t	Semen deterministicum
+land	m7d	--seed N distributionem tesserasque repetibiles facit: idem numerus eundem ludum dat, utile ad aenigmata, probationes et certamina iusta.
+land	demo_h	Sessio vera
+land	demo_p	Quattuor in ordine cum ambabus sedibus ad unam clavium tabulam (--you both) et semine fixo. Tabula est vera exitus programmatis, ad positionem finalem abbreviatus.
+land	demo_aria	Tabula finalis ludi quattuor in ordine: Lusor 1 quattuor in columna habet
+land	demo_cap	Septem motus scripti (4 3 4 3 4 3 4): Lusor 1 quattuor in columna vincit.
+land	inst_h	Institutio
+land	inst_p	Elige quod tibi convenit. Nullum instrumentum institutionis nec bibliotheca externa configuranda est.
+land	inst_a	Emissio parata (Linux, macOS)
+land	inst_a_d	Emissionem pro tua suggestu defert, SHA-256 eius probat et polytabletop (et brevem ptt) in ~/.local/bin ponit. In Windows .zip ex pagina Releases defer.
+land	inst_b	Ex fonte cum cargo
+land	inst_b_d	Catenam instrumentorum Rust stabilem currentem requirit. Interfacies graphica optativa: cargo run --release -p polytabletop-gui.
+land	inst_c_d	Versio lineae imperiorum, in imagine Ubuntu 26.04.
+land	inst_first	Primus ludus
+land	inst_first_d	In ludo: scribe motum, ? pro motibus licitis, hint pro suggestione, q ut exeas.
+land	guide	Dux institutionis plenus
+land	copy	Describe
+land	copied	Descriptum
+land	clean_h	Clean-room, regulae publicae
+land	clean_p1	Omnis ludus ex regulis publice notis vel ex consiliis novis effectus est, sine codice, imaginibus, textu aut sono ex productis mercatoriis sumptis. Programma nomina mercis, personas protectas, imagines descriptas non adhibet; ubi ludus est varians nova, id dicit.
+land	clean_p2	Ludi traditicii omnium sunt: PolyTabletop tantum codicem diligentem et textus regularum proprios addit.
+land	lic_h	Licentia et notae mercatoriae
+land	lic_p	Codex fontis sub licentia MIT vel Apache-2.0, ut tibi placet. Nomina ludorum traditiciorum descriptive adhibentur; si quod eorum nota mercatoria est, ad regulas publicas designandas tantum adhibetur. PolyTabletop nulli editori coniunctum est nec ab eis probatur.
+land	free_p1	PolyTabletop ad Fără Frontiere («sine finibus») pertinet, seriem applicationum trade-free auctoris: sine rete, sine rationibus, sine publicitate, sine investigatione, libere usui et communicationi.
+land	free_p2	Creatum ab Alexio (Alexandru-Ionuț Chiuță), auctore Romeno scientiae fictionis et voluntario diuturno motus trade-free.
+land	contact_l	Contactus
+land	src_l	Codex fontis et quaestiones
+land	foot	© 2026 Alexio · Fără Frontiere · trade-free
+play	t	lude in navigatro
+play	search	Quaere ludum…
+play	all	Omnia
+play	mode	Modus
+play	m0	Primus contra IA ludo
+play	m1	Secundus contra IA ludo
+play	m2	Duo homines (idem velum)
+play	level	Gradus IA
+play	lv0	Facilis
+play	lv1	Mediocris
+play	lv2	Difficilis
+play	lv3	Peritus
+play	restart	Ludus novus
+play	go	Lude
+play	ph	Scribe motum…
+play	rules	Regulae
+play	your	Vicis tua
+play	ai	IA cogitat…
+play	p	Vicis lusoris:
+play	win	Vicisti!
+play	lose	IA vicit.
+play	wp	Victor: lusor
+play	draw	Par.
+play	load	Motor oneratur…
+play	err	Motor WebAssembly onerari non potuit.
+play	pick	Elige ludum ex indice.
+play	cnt	ludi
+play	hot	Lusor 2: preme ut manum videas
+play	show	Ostende manum
+play	gfx	Graphica
+play	txt	Textus
+play	cvl	Tabula ludi (pictura)
+play	pickfirst	Elige destinationem…
+play	anim	Animationes
+play	hc	Contrastus altus
+play	kbd	Sagittae inter actiones moventur, Enter electam agit, Escape electionem tollit.
+play	last	Ultimus motus:
+play	foc	In foco:
+play	sel	Elige quomodo ludas:
+play	sc	Electum
+play	d3	Aspectus 3D
+play	d2	Aspectus 2D
+play	r3	Aspectum restitue
+play	t3	Aspectus desuper
+play	k3	Aspectus 3D: trahe ut vertas, rota vel pinctio ad magnitudinem, tractio dextra vel duo digiti ad movendum, duplex pressio ad restituendum. Claves: sagittae vertunt, plus et minus magnitudinem mutant, 0 restituit, T desuper, B subtus.
+play	c3	Mensa ludi (aspectus 3D)

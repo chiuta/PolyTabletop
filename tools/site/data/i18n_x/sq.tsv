@@ -1,0 +1,310 @@
+# site strings for sq: ns<TAB>key<TAB>text  (ns: site = ui_i18n, land = landing page, play = /play page)
+site	cat_rpg	Me role (RPG)
+site	cat_kids	Fëmijë
+site	nav_rank	Renditjet
+site	nav_pages	Të gjitha faqet e lojërave
+site	rk_h	Renditjet: lojërat e tavolinës më të njohura
+site	rk_intro	Nëntë lista top-100 (bota, Evropa, Afrika, Azia, Amerika e Veriut, Amerika e Jugut, Oqeania, kontinentet e tjera, Rumania) dhe ajo që ofron PolyTabletop për çdo zë. Emrat e lojërave në lista janë emra të përveçëm dhe mbeten siç janë; ku PolyTabletop ka një lojë të luajtshme, pranë tij shfaqen titulli i saj dhe një lidhje te faqja. Përveç tyre, dymbëdhjetë lista botërore, me saktësisht 100 lojëra secila, renditin lojërat e çdo kategorie.
+site	rk_tabs	Renditjet
+site	rk_t_world	Bota
+site	rk_t_europe	Evropa
+site	rk_t_africa	Afrika
+site	rk_t_asia	Azia
+site	rk_t_namerica	Amerika e Veriut
+site	rk_t_samerica	Amerika e Jugut
+site	rk_t_oceania	Oqeania
+site	rk_t_other	Kontinentet e tjera
+site	rk_t_romania	Rumania
+site	rk_cap	Top 100 lojëra tavoline: {list}
+site	rk_sum	{n} nga {t} luhen në PolyTabletop ({p} lojëra tradicionale, {v} variante origjinale).
+site	rk_cat_f	Filtro sipas kategorisë
+site	rk_q_f	Kërko në këtë listë
+site	rk_shown	Shfaqen {n} nga {t}
+site	rk_none	Asnjë zë nuk i përgjigjet filtrit.
+site	th_place	Vendi
+site	th_game	Loja
+site	th_cat	Kategoria
+site	th_origin	Origjina
+site	th_where	Ku është më e njohur
+site	th_obs	Shënim
+site	th_status	Në PolyTabletop
+site	th_page	Faqja
+site	rk_scroll	Tabelë me rrëshqitje (përdor shigjetat)
+site	st_play	E luajtshme
+site	st_var	Variant origjinal
+site	st_kit	Kuti mjetesh e përgjithshme
+site	st_brand	E parealizuar
+site	st_plan	E planifikuar
+site	stl_play	E luajtshme: lojë tradicionale ose në domen publik, me rregullat e saj standarde.
+site	stl_var	Variant origjinal: lojë origjinale e luajtshme, me titull dhe rregulla të veta, e frymëzuar nga mekanika (jo nga emri, grafika apo teksti) i lojës në listë.
+site	stl_kit	Kuti mjetesh e përgjithshme: zare, fletë dhe pako letrash për lojëra me role, miniatura dhe letra koleksioni, pa kopjuar rregullat e asnjë botuesi.
+site	stl_brand	E parealizuar: emri, grafika dhe teksti i kësaj loje janë të mbrojtura, ndaj PolyTabletop nuk e kopjon.
+site	stl_plan	E planifikuar: lojë tradicionale që nuk është ende në program.
+site	rk_legend	Çfarë nënkuptojnë distinktivët
+site	rk_page	Faqja e lojës
+site	rk_ours	PolyTabletop: {t}
+site	rk_note_h	Si lexohen renditjet
+site	rk_n1	Nuk ka një renditje zyrtare të vetme. Vendet janë vlerësime editoriale, të bashkuara nga shitjet, numri i lojtarëve, prania në komunitete dhe listat publike.
+site	rk_n2	Të dhënat burimore: shitjet e Catan (Kosmos), Roll20/Orr Group (lojëra me role), ICv2/GAMA (miniatura dhe lojëra me letra koleksioni), Statista (tregjet), Gameology (Rumania).
+site	rk_n3	Lista për Rumaninë është më e pasigurta: nuk ka statistika publike shitjesh, kështu që është një vlerësim.
+site	rk_n4	Kategoritë: Klasike, Abstrakte, Familjare, Strategji, Festive, Bashkëpunuese, Letra, Me role (RPG), Miniatura, Letra koleksioni (TCG), Fëmijë, Zare.
+site	rk_n5	Lista «Kontinentet e tjera» nuk e përfshin Evropën.
+site	rk_n6	Të gjitha listat janë vlerësime editoriale dhe nuk përbëjnë klasifikim zyrtar.
+site	rk_n7	Listat e kontinenteve ndjekin këtë ndarje: Turqia dhe Lindja e Mesme janë në Azi; Egjipti dhe Magrebi në Afrikë; Meksika, Amerika Qendrore dhe Karaibet në Amerikën e Veriut; Australia, Zelanda e Re, Hawai dhe ishujt e Paqësorit në Oqeani; Rusia shfaqet në Evropë.
+site	rk_n8	Listat për Afrikën, Amerikën e Jugut dhe Oqeaninë janë, ashtu si ajo për Rumaninë, më pak të sigurta: ka pak statistika publike për lojërat e tavolinës në këto rajone, dhe vendet e fundit i zënë lojëra ndërkombëtare të renditura sipas pranisë së tyre në tregjet rajonale (Afrika e Jugut, Brazili, Australia).
+site	rk_n9	Lojërat tradicionale rajonale që nuk janë ende në program (p.sh. Oware, Bao, Escoba, Burako, Two-up) shënohen «e planifikuar»; kanë rregulla publike dhe nuk mbajnë emër marke.
+site	rk_n10	Antarktida nuk ka listë: nuk ka popullsi të përhershme dhe as traditë lojërash të vetën; stacionet kërkimore luajnë lojëra të sjella nga vendet e tyre, të cilat shfaqen tashmë në listat e tjera.
+site	rk_g_reg	Sipas rajonit
+site	rk_g_cat	Sipas kategorisë (bota)
+site	rk_ccap	Renditja botërore e kategorisë: {list}
+site	rk_n11	Listat e kategorive janë renditje botërore me saktësisht 100 lojëra secila, sipas radhës së kërkimit editorial. Një lojë shfaqet në një kategori të vetme; vendet e liruara nga heqja e dublikatave u plotësuan me lojërat e ardhshme reale të kategorisë, të vendosura në fund të listës.
+site	rk_pages_h	Një faqe për çdo lojë
+site	rk_pages_p	Secila nga {t} lojërat e luajtshme ka faqen e vet me rregulla, komandën që e nis, vendin në renditje, pamje ekrani dhe një klip.
+site	rk_pages_a	Shfleto të gjitha faqet e lojërave
+site	rk_nojs	Renditjet kërkojnë JavaScript. Lista e faqeve të lojërave funksionon pa të:
+site	pg_home	Ballina
+site	pg_games	Lojërat
+site	pg_bc	Shtegu i navigimit
+site	pg_cat	Kategoria
+site	pg_play_h	Luaje
+site	pg_play_p	Nise nga terminali (pas instalimit të PolyTabletop):
+site	pg_opts	Opsionet
+site	pg_o_you	cilat vende zë ti: një, dy, të dyja (dy vetë në të njëjtën tastierë) ose asnjë (kompjuteri luan të dyja)
+site	pg_o_level	forca e kompjuterit: easy, normal, hard ose expert
+site	pg_o_lang	gjuha e ndërfaqes, e shkruar para komandës: en ro fr it es pt de hu sq hy bg hr cs el yi ru mk pl rmy sr sk tt tr uk rue eo la
+site	pg_o_seed	numër i fiksuar që e bën shpërndarjen dhe zarat të përsëritshme
+site	pg_copy	Kopjo
+site	pg_copied	U kopjua
+site	pg_rules_h	Rregullat shkurt
+site	pg_play_web	▶ Luaje në shfletues
+site	pg_rules_full	Faqja e plotë e rregullave (në rumanisht, në GitHub)
+site	pg_rules_note	Rregullat e plota të çdo loje janë shkruar vetëm në rumanisht; përmbledhja më sipër shfaqet në gjuhën tënde kur ka përkthim (përndryshe në anglisht), ndërsa vetë programi flet 27 gjuhë.
+site	pg_table_h	Në tavolinë
+site	pg_hot_safe	E sigurt për një ekran të përbashkët: informacioni privat (duart, copat e fshehura) i shfaqet vetëm lojtarit në radhë, ndaj dy vetë mund të luajnë në të njëjtën tastierë.
+site	pg_hot_open	Në këtë lojë asgjë nuk fshihet, ndaj dy vetë mund të ndajnë një ekran pa asnjë rrezik për të parë fshehurazi.
+site	pg_hot_god	Synohet për një person kundër kompjuterit ose rastësisë, me informacion të fshehur: jo për ndarjen e një ekrani. Një person i dytë mund ta shohë pamjen e plotë vetëm në fund.
+site	pg_hot_unk	Nuk është shënuar si e sigurt për një ekran të përbashkët.
+site	pg_ai_h	Kundërshtari kompjuter
+site	pg_ai_nocheat	Ai sheh vetëm atë që do të shihte një lojtar njeri: letrat e fshehura mbeten të fshehura dhe zarat janë të ndershme.
+site	pg_ai_ab	Kërkim alfa-beta, thellësi e fiksuar {d}.
+site	pg_ai_abt	Kërkim alfa-beta me thellim përsëritës dhe buxhet kohe ({ms} ms, thellësi deri në {d}).
+site	pg_ai_mcts	Kërkim pemë Monte-Carlo (UCT).
+site	pg_rank_h	Vendi në renditje
+site	pg_rank_p	Loja e kësaj faqeje shfaqet në këto lista (si zëri i treguar; emri në listë është emër i përveçëm i lojës së listuar):
+site	pg_rank_none	Kjo lojë nuk është mes zërave të listave top-100; është pjesë e koleksionit më të gjerë të PolyTabletop.
+site	pg_rank_list	Lista
+site	pg_rank_place	Vendi
+site	pg_rank_entry	Zëri në listë
+site	pg_rank_cap	Vendet e kësaj loje në renditje
+site	pg_kind_play	Lojë tradicionale ose në domen publik, me rregullat e saj standarde.
+site	pg_kind_var	Variant origjinal me titull dhe rregulla të veta, i frymëzuar nga mekanika e një loje në listë; nuk përdor emrin, grafikën apo tekstin e saj.
+site	pg_media_h	Pamje ekrani dhe klip
+site	pg_media_cap	Pamje nga terminali (CLI), të gjeneruara nga vetë programi, jo nga ndërfaqja grafike.
+site	pg_shot_alt	Pamja e terminalit {n} nga {t}: {title}
+site	pg_clip	Klip i një seance loje në terminal
+site	pg_media_hidden	Shënim: kjo pamje tregon edhe informacion që në një lojë të vërtetë i fshihet lojtarit tjetër.
+site	pg_media_part	Klipi është një fragment, jo një lojë e plotë.
+site	pg_novideo	Shfletuesi yt nuk e luan dot këtë video.
+site	pg_nav	Lojëra të tjera të kësaj kategorie
+site	pg_prev	Paraprakja
+site	pg_next	Tjetra
+site	pg_back	Kthehu te lojërat në ballinë
+site	pg_all	Të gjitha faqet e lojërave
+site	pg_desc	{title}: lojë që mund ta luash në PolyTabletop ({cat}). Rregullat shkurt, komanda, renditjet, pamje ekrani.
+site	pg_title	{title} — PolyTabletop
+site	pg_js	Rregullat, komanda dhe përmbajtja në anglisht funksionojnë pa JavaScript; JavaScript shton gjuhët e tjera.
+site	pg_gui_h	Ndërfaqja grafike (GUI)
+site	pg_gui_cap	Pamje nga ndërfaqja grafike, të vizatuara me softuer, nga një lojë kompjuter kundër kompjuterit.
+site	pg_gui_text	Në GUI kjo lojë shfaqet në panelin e tekstit; nuk ka tabelë të vizatuar.
+site	pg_gui_hidden	Shënim: pamja e GUI-së tregon edhe informacion që në një lojë të vërtetë i fshihet lojtarit tjetër.
+site	pg_gui_shot_alt	Pamja e GUI-së {n} nga {t}: {title}
+site	pg_gui_clip	Klip i një loje në ndërfaqen grafike
+site	pg_cli_h	Terminali (CLI)
+site	idx_media	Çdo faqe loje tregon pamje dhe një klip nga ndërfaqja grafike dhe nga terminali.
+site	cat_l	Kategoria
+site	cat_abstract	Abstrakte
+site	cat_cards	Letra
+site	cat_strategy	Strategji
+site	cat_party	Festive
+site	cat_dice	Zare
+site	cat_classic	Klasike
+site	cat_family	Familjare
+site	cat_minis	Miniatura
+site	cat_coop	Bashkëpunuese
+site	cat_tcg	Letra koleksioni
+site	cat_deduction	Deduktim
+site	cat_words	Fjalë
+site	pg_skip	Kalo te përmbajtja
+site	pg_theme	Ndërro temën e çelët/të errët
+site	pg_lang	Gjuha
+site	pg_foot	© 2026 Alexio · Fără Frontiere · trade-free
+site	pg_main_nav	Navigimi kryesor
+site	pg_cats_nav	Kategoria
+site	pg_all_cats	Të gjitha
+site	pg_search	Kërko lojëra
+site	pg_count	{n} nga {t} lojëra
+site	pg_none	Asnjë lojë nuk i përgjigjet kërkimit.
+site	lb_dialog	Shikuesi i pamjeve
+site	lb_close	Mbyll
+site	lb_prev	Pamja e mëparshme
+site	lb_next	Pamja tjetër
+site	lb_full	Ekran i plotë
+site	lb_orig	Hap imazhin origjinal në një skedë të re
+site	lb_label	Pamja {n} nga {t}
+site	lb_s1	fillimi
+site	lb_s2	mesi
+site	lb_s3	fundi
+site	ls_title	Të gjitha faqet e lojërave — PolyTabletop
+site	ls_h	Të gjitha faqet e lojërave
+site	ls_p	{t} lojëra të luajtshme, secila me faqen e vet: rregullat, komanda, vendet në renditje, pamje ekrani dhe një klip. Kërko në çdo gjuhë ose filtro sipas kategorisë.
+site	ls_in_rank	në renditje
+site	ls_only_rank	Vetëm lojërat e listuara në renditje
+site	tu_h	Shpjeguar thjesht
+site	tu_eli5	Shumë thjesht (5 vjeç)
+site	tu_eli10	Shpjeguar (10 vjeç)
+site	tu_tabs	Niveli i shpjegimit
+site	tu_alt	Pozicioni në lojë, hapi {n}
+site	tu_btn	Si luhet
+site	tu_close	Mbyll
+site	tu_none	Ende nuk ka shpjegim hap pas hapi për këtë lojë.
+site	tu_loading	Po ngarkohet…
+land	title	PolyTabletop — lojëra tavoline pa kufij
+land	desc	__N__ lojëra tavoline të luajtshme në një program Rust: shah, go, letra, zare e më shumë. Clean-room, një AI që nuk mashtron, 27 gjuhë, pa varësi të jashtme në motor.
+land	skip	Kalo te përmbajtja
+land	nav_aria	Navigimi kryesor
+land	nav_what	Çfarë është
+land	nav_games	Lojërat
+land	nav_modes	Mënyrat e lojës
+land	nav_install	Instalimi
+land	nav_clean	Clean-room
+land	nav_free	Fără Frontiere
+land	lang_label	Gjuha
+land	theme	Ndërro temën e çelët/të errët
+land	eyebrow	Kod i hapur · Rust · funksionon pa internet
+land	tagline	Lojëra tavoline pa kufij.
+land	lead	__N__ lojëra të luajtshme nga e gjithë bota — shah, go, letra, zare, deduktim, aventura bashkëpunuese — në një program të vogël për terminalin, një dritare ose rrjetin tënd lokal.
+land	cta_install	Instalo
+land	cta_gh	Shiko në GitHub
+land	st_games	lojëra të luajtshme
+land	st_langs	gjuhë
+land	st_deps	varësi të jashtme në motor
+land	what_h	Çfarë është PolyTabletop?
+land	what_p1	PolyTabletop është një koleksion lojërash tavoline i shkruar nga e para në Rust: lojëra klasike abstrakte, lojëra tradicionale nga çdo kontinent, lojëra me letra dhe zare, lojëra festive e deduktive, aventura bashkëpunuese dhe lojëra të vogla strategjike me rregulla origjinale.
+land	what_p2	Është një program me një motor rregullash: e njëjta lojë mund të luhet në terminal, në një dritare grafike, kundër kompjuterit, me një mik në të njëjtën tastierë ose nëpërmjet rrjetit.
+land	f1t	Lojëra pa kufij
+land	f1d	Lojëra nga Azia, Afrika, Amerikat dhe Evropa rrinë krah për krah, me ndërfaqe në 27 gjuhë.
+land	f2t	Një AI që nuk mashtron
+land	f2d	Kompjuteri sheh vetëm atë që do të shihte një lojtar njeri: letrat e tua të fshehura mbeten të fshehura dhe zarat hidhen ndershmërisht.
+land	f3t	Clean-room
+land	f3d	Shkruar nga rregulla publike dhe ide origjinale, pa kopjuar kod, grafikë apo emra që i përkasin dikujt.
+land	f4t	27 gjuhë
+land	f4d	Ndërfaqe në 27 gjuhë, përfshirë esperanton dhe latinishten; tituj dhe rregulla lojërash kudo ku janë përkthyer.
+land	f5t	Rust, pa varësi të jashtme
+land	f5d	Motori mbështetet vetëm te biblioteka standarde e Rust: asgjë për t'u shkarkuar gjatë ekzekutimit dhe asnjë instalues për t'u nisur.
+land	games_h	Lojërat
+land	games_p	{t} lojëra, secila me rregulla të plota në program. Kërko sipas emrit (në çdo gjuhë) ose filtro sipas kategorisë. Çdo kartë tregon komandën që e nis lojën.
+land	search_l	Kërko lojëra
+land	search_ph	p.sh. shah, go, rummy…
+land	cat_l	Kategoria
+land	cat_all	Të gjitha
+land	cat_abstract	Abstrakte
+land	cat_cards	Letra
+land	cat_strategy	Strategji
+land	cat_party	Festive
+land	cat_dice	Zare
+land	cat_classic	Klasike
+land	cat_family	Familjare
+land	cat_minis	Miniatura
+land	cat_coop	Bashkëpunuese
+land	cat_tcg	Letra koleksioni
+land	cat_deduction	Deduktim
+land	cat_words	Fjalë
+land	count	{n} nga {t} lojëra
+land	none	Asnjë lojë nuk i përgjigjet kërkimit.
+land	modes_h	Mënyrat e lojës
+land	m1t	Terminali (CLI)
+land	m1d	Shkruaj lëvizje si e2e4, jep ? për lëvizjet e lejuara ose hint për një sugjerim. Funksionon me SSH, në një dritare të vogël, kudo.
+land	m2t	Dritare grafike (egui)
+land	m2d	Një ndërfaqe opsionale për desktop e ndërtuar me egui: kliko për të lëvizur, me të njëjtat rregulla dhe të njëjtën AI.
+land	m3t	Rrjeti: host dhe join
+land	m3d	Një makinë ekzekuton host chess, tjetra lidhet me join ADRESA:PORTA. Luani së bashku në të njëjtin rrjet lokal.
+land	m4t	Arena dhe matja e performancës
+land	m4d	Përplas AI-në me vetveten (arena), mat shpejtësinë (bench) ose renditi buxhetet kohore sipas Elo (ladder).
+land	m5t	Katër nivele vështirësie
+land	m5d	--level easy, normal, hard ose expert përcakton sa gjatë dhe sa thellë mendon AI.
+land	m6t	Riluajtje dhe eksport
+land	m6d	Ruaj një lojë, riluaje hap pas hapi dhe eksportoje si PGN, tekst ose JSON; skedarët PGN mund të importohen përsëri.
+land	m7t	Farë deterministe
+land	m7d	--seed N e bën shpërndarjen dhe zarat të përsëritshme: i njëjti numër jep të njëjtën lojë, e dobishme për enigma, teste dhe dyluftime të ndershme.
+land	demo_h	Një seancë e vërtetë
+land	demo_p	Katër në një rresht me të dy vendet në një tastierë (--you both) dhe farë të fiksuar. Tabela është dalja reale e programit, e shkurtuar në pozicionin përfundimtar.
+land	demo_aria	Tabela përfundimtare e katër në një rresht: Lojtari 1 ka katër në një kolonë
+land	demo_cap	Shtatë lëvizje të shtypura (4 3 4 3 4 3 4): Lojtari 1 fiton me katër në një kolonë.
+land	inst_h	Instalimi
+land	inst_p	Zgjidh çka të përshtatet. Nuk ka instalues dhe as bibliotekë të jashtme për t'u konfiguruar.
+land	inst_a	Version i gatshëm (Linux, macOS)
+land	inst_a_d	Shkarkon versionin për platformën tënde, verifikon SHA-256 dhe vendos polytabletop (dhe shkurtesën ptt) te ~/.local/bin. Në Windows, shkarko .zip nga faqja Releases.
+land	inst_b	Nga kodi burimor me cargo
+land	inst_b_d	Kërkon vargun e tanishëm të qëndrueshëm të mjeteve të Rust. Ndërfaqe grafike opsionale: cargo run --release -p polytabletop-gui.
+land	inst_c_d	Versioni me vijë komande, në një imazh Ubuntu 26.04.
+land	inst_first	Loja e parë
+land	inst_first_d	Brenda lojës: shkruaj një lëvizje, ? për lëvizjet e lejuara, hint për një sugjerim, q për të dalë.
+land	guide	Udhëzuesi i plotë i instalimit
+land	copy	Kopjo
+land	copied	U kopjua
+land	clean_h	Clean-room, rregulla publike
+land	clean_p1	Çdo lojë realizohet nga rregulla të njohura publikisht ose nga dizajne origjinale, pa kod, grafikë, tekst apo zë të marrë nga produkte komerciale. Programi nuk përdor emra markash, personazhe të mbrojtur apo imazhe të kopjuara; kur një lojë është variant origjinal, e thotë.
+land	clean_p2	Lojërat tradicionale i përkasin të gjithëve: PolyTabletop shton vetëm kod të kujdesshëm dhe tekste rregullash të veta.
+land	lic_h	Licenca dhe shenjat tregtare
+land	lic_p	Kodi burimor nën licencën MIT ose Apache-2.0, sipas zgjedhjes tënde. Emrat e lojërave tradicionale përdoren përshkrues; nëse ndonjëri është shenjë tregtare, përdoret vetëm për të identifikuar rregulla publike. PolyTabletop nuk është i lidhur me asnjë botues dhe nuk mbështetet prej tij.
+land	free_p1	PolyTabletop i përket Fără Frontiere («pa kufij»), serisë së aplikacioneve trade-free të autorit: pa internet, pa llogari, pa reklama, pa gjurmim, falas për t'u përdorur dhe ndarë.
+land	free_p2	Krijuar nga Alexio (Alexandru-Ionuț Chiuță), autor rumun fantashkencë dhe vullnetar i vjetër i lëvizjes trade-free.
+land	contact_l	Kontakt
+land	src_l	Kodi burimor dhe problemet
+land	foot	© 2026 Alexio · Fără Frontiere · trade-free
+play	t	luaj në shfletues
+play	search	Kërko një lojë…
+play	all	Të gjitha
+play	mode	Mënyra
+play	m0	Luaj i pari kundër AI-së
+play	m1	Luaj i dyti kundër AI-së
+play	m2	Dy njerëz (i njëjti ekran)
+play	level	Niveli i AI-së
+play	lv0	I lehtë
+play	lv1	Normal
+play	lv2	I vështirë
+play	lv3	Ekspert
+play	restart	Lojë e re
+play	go	Luaj
+play	ph	Shkruaj një lëvizje…
+play	rules	Rregullat
+play	your	Radha jote
+play	ai	AI po mendon…
+play	p	Radha e lojtarit:
+play	win	Fitove!
+play	lose	Fitoi AI.
+play	wp	Fitues: lojtari
+play	draw	Barazim.
+play	load	Po ngarkohet motori…
+play	err	Motori WebAssembly nuk u ngarkua dot.
+play	pick	Zgjidh një lojë nga lista.
+play	cnt	lojëra
+play	hot	Lojtari 2: shtyp për të parë dorën
+play	show	Trego dorën
+play	gfx	Grafik
+play	txt	Tekst
+play	cvl	Tabela e lojës (vizatim)
+play	pickfirst	Zgjidh destinacionin…
+play	anim	Animacione
+play	hc	Kontrast i lartë
+play	kbd	Shigjetat lëvizin mes veprimeve, Enter luan veprimin e fokusuar, Escape heq përzgjedhjen.
+play	last	Lëvizja e fundit:
+play	foc	Në fokus:
+play	sel	Zgjidh si të luash:
+play	sc	Përzgjedhur
+play	d3	Pamje 3D
+play	d2	Pamje 2D
+play	r3	Rivendos pamjen
+play	t3	Pamje nga sipër
+play	k3	Pamje 3D: tërhiq për të rrotulluar, rrotëza ose pinçi për zmadhim, tërheqje me të djathtën ose dy gishta për zhvendosje, dyklik për rivendosje. Tastet: shigjetat rrotullojnë, plus dhe minus zmadhojnë, 0 rivendos, T pamje nga sipër, B pamje nga poshtë.
+play	c3	Tavolina e lojës (pamje 3D)

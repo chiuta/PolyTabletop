@@ -1,7 +1,7 @@
 #!/usr/bin/env python3 -I
 """Generează datele tutorialelor pentru player-ul wasm (docs/play/):
   tutorials.json   {"ui": {lang: {btn, close, none, eli5, eli10, tabs, alt, loading}}, "n": {id: [pași_eli5, pași_eli10]}}
-  tut_<lang>.json  {id: {"eli5": [[snap, text], ...], "eli10": [...]}}   pentru fiecare din cele 8 limbi
+  tut_<lang>.json  {id: {"eli5": [[snap, text], ...], "eli10": [...]}}   pentru fiecare din cele 8 limbi de bază (celelalte 19 doar dacă au pași traduși)
 tut_en și tut_ro sunt complete; celelalte limbi conțin doar jocurile cu cel puțin un pas tradus (tools/data/tutorial/tr_<lang>.tsv),
 iar textul "" înseamnă „folosește engleza” (player-ul încarcă mereu și tut_en.json). Imaginile sunt ../jocuri/img/<id>/s<snap>.svg.
 Rulare din rădăcina depozitului: python3 -I tools/site/gen_tutorial_json.py"""
@@ -31,6 +31,9 @@ for lg in LANGS:
                 rows.append([snap, t])
             if rows: e[level] = rows
         if e and any_tr: d[gid] = e
+    if not d and lg not in ui_i18n.OLD:   # limbi fără pași traduși: nu se emite fișier (player-ul folosește engleza)
+        if os.path.exists(f'{out}/tut_{lg}.json'): os.remove(f'{out}/tut_{lg}.json')
+        continue
     s = dump(d)
     open(f'{out}/tut_{lg}.json', 'w', encoding='utf8').write(s)
     tot += len(s.encode('utf8'))

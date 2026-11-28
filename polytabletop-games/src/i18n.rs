@@ -2,7 +2,7 @@
 //!
 //! Data: `data/i18n/titles_*.tsv`, lines `id<TAB>lang<TAB>title<TAB>rules`
 //! (`\n`, `\t`, `\\` escapes; `#` comments). Later files override earlier ones.
-//! Missing entries fall back to the Romanian `Playable.title` / `Playable.rules`.
+//! Missing entries fall back to English, then to the Romanian `Playable.title` / `Playable.rules`.
 
 use polytabletop_core::i18n::{unescape, Lang};
 use std::collections::HashMap;
@@ -100,24 +100,25 @@ pub fn entry(id: &str, lang: Lang) -> Option<(&'static str, &'static str)> {
     table().get(&lang)?.get(id).copied()
 }
 
-/// Title of game `id` in `lang`; Romanian `Playable.title` if no translation. `None` for unknown ids.
+/// Title of game `id` in `lang`; falls back to English, then to the Romanian
+/// `Playable.title`. `None` for unknown ids.
 pub fn title(id: &str, lang: Lang) -> Option<&'static str> {
     let ro = crate::find(id)?;
     Some(
-        entry(id, lang)
-            .map(|e| e.0)
-            .filter(|t| !t.is_empty())
+        [lang, Lang::En]
+            .into_iter()
+            .find_map(|l| entry(id, l).map(|e| e.0).filter(|t| !t.is_empty()))
             .unwrap_or(ro.title),
     )
 }
 
-/// Rules of game `id` in `lang`; Romanian `Playable.rules` if no translation.
+/// Rules of game `id` in `lang`; falls back to English, then to the Romanian `Playable.rules`.
 pub fn rules(id: &str, lang: Lang) -> Option<&'static str> {
     let ro = crate::find(id)?;
     Some(
-        entry(id, lang)
-            .map(|e| e.1)
-            .filter(|t| !t.is_empty())
+        [lang, Lang::En]
+            .into_iter()
+            .find_map(|l| entry(id, l).map(|e| e.1).filter(|t| !t.is_empty()))
             .unwrap_or(ro.rules),
     )
 }

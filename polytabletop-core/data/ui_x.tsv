@@ -1,0 +1,438 @@
+# UI strings for the 19 additional languages: key<TAB>lang<TAB>text  (\n = newline; the first 8 languages are in ui.tsv)
+cli.usage_head	sq	{app} — lojëra tavoline, clean-room, në Rust\n\nPërdorimi:
+cli.usage_head	hy	{app} — սեղանի խաղեր, clean-room, Rust-ով\n\nՕգտագործում՝
+cli.usage_head	bg	{app} — настолни игри, clean-room, на Rust\n\nИзползване:
+cli.usage_head	hr	{app} — stolne igre, clean-room, u Rustu\n\nUporaba:
+cli.usage_head	cs	{app} — stolní hry, clean-room, v Rustu\n\nPoužití:
+cli.usage_head	el	{app} — επιτραπέζια παιχνίδια, clean-room, σε Rust\n\nΧρήση:
+cli.usage_head	yi	{app} — טיש־שפּילן, clean-room, אין Rust\n\nבאַניץ:
+cli.usage_head	ru	{app} — настольные игры, clean-room, на Rust\n\nИспользование:
+cli.usage_head	mk	{app} — игри на маса, clean-room, во Rust\n\nУпотреба:
+cli.usage_head	pl	{app} — gry planszowe, clean-room, w Rust\n\nSkładnia:
+cli.usage_head	rmy	{app} — khelimata pe skamind, clean-room, ando Rust\n\nButeripen:
+cli.usage_head	sr	{app} — друштвене игре, clean-room, у Rust-у\n\nУпотреба:
+cli.usage_head	sk	{app} — stolové hry, clean-room, v Ruste\n\nPoužitie:
+cli.usage_head	tt	{app} — өстәл уеннары, clean-room, Rust телендә\n\nКулланылышы:
+cli.usage_head	tr	{app} — masa oyunları, clean-room, Rust ile\n\nKullanım:
+cli.usage_head	uk	{app} — настільні ігри, clean-room, на Rust\n\nВикористання:
+cli.usage_head	rue	{app} — столовы гры, clean-room, в Rust\n\nВужываня:
+cli.usage_head	eo	{app} — tabulludoj, clean-room, en Rust\n\nUzado:
+cli.usage_head	la	{app} — ludi tabulares, clean-room, in Rust\n\nUsus:
+cli.usage_tail	sq	  polytabletop langs                     (lista e gjuhëve)\n  polytabletop --lang KODI <komandë>     (gjuha e ndërfaqes)
+cli.usage_tail	hy	  polytabletop langs                     (լեզուների ցանկ)\n  polytabletop --lang ԿՈԴ <հրաման>       (ինտերֆեյսի լեզու)
+cli.usage_tail	bg	  polytabletop langs                     (списък на езиците)\n  polytabletop --lang КОД <команда>      (език на интерфейса)
+cli.usage_tail	hr	  polytabletop langs                     (popis jezika)\n  polytabletop --lang KOD <naredba>      (jezik sučelja)
+cli.usage_tail	cs	  polytabletop langs                     (seznam jazyků)\n  polytabletop --lang KÓD <příkaz>       (jazyk rozhraní)
+cli.usage_tail	el	  polytabletop langs                     (λίστα γλωσσών)\n  polytabletop --lang ΚΩΔ <εντολή>      (γλώσσα διεπαφής)
+cli.usage_tail	yi	  polytabletop langs                     (רשימה פֿון שפּראַכן)\n  polytabletop --lang קאָד <באַפֿעל>     (שפּראַך פֿון דער אינטערפֿייס)
+cli.usage_tail	ru	  polytabletop langs                     (список языков)\n  polytabletop --lang КОД <команда>      (язык интерфейса)
+cli.usage_tail	mk	  polytabletop langs                     (список на јазици)\n  polytabletop --lang КОД <команда>      (јазик на интерфејсот)
+cli.usage_tail	pl	  polytabletop langs                     (lista języków)\n  polytabletop --lang KOD <polecenie>    (język interfejsu)
+cli.usage_tail	rmy	  polytabletop langs                     (lista čhibenge)\n  polytabletop --lang KODO <komanda>     (čhib le interfejsosko)
+cli.usage_tail	sr	  polytabletop langs                     (списак језика)\n  polytabletop --lang КОД <наредба>      (језик интерфејса)
+cli.usage_tail	sk	  polytabletop langs                     (zoznam jazykov)\n  polytabletop --lang KÓD <príkaz>       (jazyk rozhrania)
+cli.usage_tail	tt	  polytabletop langs                     (телләр исемлеге)\n  polytabletop --lang КОД <боерык>       (интерфейс теле)
+cli.usage_tail	tr	  polytabletop langs                     (diller listesi)\n  polytabletop --lang KOD <komut>        (arayüz dili)
+cli.usage_tail	uk	  polytabletop langs                     (список мов)\n  polytabletop --lang КОД <команда>      (мова інтерфейсу)
+cli.usage_tail	rue	  polytabletop langs                     (список языків)\n  polytabletop --lang КОД <приказ>       (язык интерфейсу)
+cli.usage_tail	eo	  polytabletop langs                     (listo de lingvoj)\n  polytabletop --lang KODO <komando>     (lingvo de la interfaco)
+cli.usage_tail	la	  polytabletop langs                     (index linguarum)\n  polytabletop --lang CODEX <imperium>   (lingua interfaciei)
+cli.unknown_game	sq	Lojë e panjohur: {id}. Provo `polytabletop list`.
+cli.unknown_game	hy	Անհայտ խաղ՝ {id}։ Փորձեք `polytabletop list`։
+cli.unknown_game	bg	Непозната игра: {id}. Опитайте `polytabletop list`.
+cli.unknown_game	hr	Nepoznata igra: {id}. Pokušajte `polytabletop list`.
+cli.unknown_game	cs	Neznámá hra: {id}. Zkuste `polytabletop list`.
+cli.unknown_game	el	Άγνωστο παιχνίδι: {id}. Δοκιμάστε `polytabletop list`.
+cli.unknown_game	yi	אומבאַקאַנט שפּיל: {id}. פּרוּװט `polytabletop list`.
+cli.unknown_game	ru	Неизвестная игра: {id}. Попробуйте `polytabletop list`.
+cli.unknown_game	mk	Непозната игра: {id}. Обидете се со `polytabletop list`.
+cli.unknown_game	pl	Nieznana gra: {id}. Spróbuj `polytabletop list`.
+cli.unknown_game	rmy	Nanikhino khelipen: {id}. Zumav `polytabletop list`.
+cli.unknown_game	sr	Непозната игра: {id}. Покушајте `polytabletop list`.
+cli.unknown_game	sk	Neznáma hra: {id}. Skúste `polytabletop list`.
+cli.unknown_game	tt	Билгесез уен: {id}. `polytabletop list` боерыгын сынагыз.
+cli.unknown_game	tr	Bilinmeyen oyun: {id}. `polytabletop list` komutunu deneyin.
+cli.unknown_game	uk	Невідома гра: {id}. Спробуйте `polytabletop list`.
+cli.unknown_game	rue	Незнама гра: {id}. Спробуйте `polytabletop list`.
+cli.unknown_game	eo	Nekonata ludo: {id}. Provu `polytabletop list`.
+cli.unknown_game	la	Ludus ignotus: {id}. Tempta `polytabletop list`.
+cli.unknown_lang	sq	Gjuhë e panjohur: {code}. Të disponueshme: {list}.
+cli.unknown_lang	hy	Անհայտ լեզու՝ {code}։ Հասանելի են՝ {list}։
+cli.unknown_lang	bg	Непознат език: {code}. Налични: {list}.
+cli.unknown_lang	hr	Nepoznat jezik: {code}. Dostupno: {list}.
+cli.unknown_lang	cs	Neznámý jazyk: {code}. K dispozici: {list}.
+cli.unknown_lang	el	Άγνωστη γλώσσα: {code}. Διαθέσιμες: {list}.
+cli.unknown_lang	yi	אומבאַקאַנטע שפּראַך: {code}. בנימצא: {list}.
+cli.unknown_lang	ru	Неизвестный язык: {code}. Доступны: {list}.
+cli.unknown_lang	mk	Непознат јазик: {code}. Достапни: {list}.
+cli.unknown_lang	pl	Nieznany język: {code}. Dostępne: {list}.
+cli.unknown_lang	rmy	Nanikhini čhib: {code}. Si: {list}.
+cli.unknown_lang	sr	Непознат језик: {code}. Доступни су: {list}.
+cli.unknown_lang	sk	Neznámy jazyk: {code}. K dispozícii: {list}.
+cli.unknown_lang	tt	Билгесез тел: {code}. Бар: {list}.
+cli.unknown_lang	tr	Bilinmeyen dil: {code}. Mevcut olanlar: {list}.
+cli.unknown_lang	uk	Невідома мова: {code}. Доступні: {list}.
+cli.unknown_lang	rue	Незнамый язык: {code}. Доступны: {list}.
+cli.unknown_lang	eo	Nekonata lingvo: {code}. Disponeblaj: {list}.
+cli.unknown_lang	la	Lingua ignota: {code}. Praesto sunt: {list}.
+cli.lang_missing	sq	--lang pret një kod gjuhe. Të disponueshme: {list}.
+cli.lang_missing	hy	--lang-ը սպասում է լեզվի կոդ։ Հասանելի են՝ {list}։
+cli.lang_missing	bg	--lang очаква код на език. Налични: {list}.
+cli.lang_missing	hr	--lang očekuje kod jezika. Dostupno: {list}.
+cli.lang_missing	cs	--lang očekává kód jazyka. K dispozici: {list}.
+cli.lang_missing	el	Το --lang περιμένει κωδικό γλώσσας. Διαθέσιμες: {list}.
+cli.lang_missing	yi	--lang װאַרט אױף אַ שפּראַך־קאָד. בנימצא: {list}.
+cli.lang_missing	ru	--lang ожидает код языка. Доступны: {list}.
+cli.lang_missing	mk	--lang очекува код на јазик. Достапни: {list}.
+cli.lang_missing	pl	--lang oczekuje kodu języka. Dostępne: {list}.
+cli.lang_missing	rmy	--lang manglol kodo čhibako. Si: {list}.
+cli.lang_missing	sr	--lang очекује код језика. Доступни су: {list}.
+cli.lang_missing	sk	--lang očakáva kód jazyka. K dispozícii: {list}.
+cli.lang_missing	tt	--lang тел кодын көтә. Бар: {list}.
+cli.lang_missing	tr	--lang bir dil kodu bekliyor. Mevcut olanlar: {list}.
+cli.lang_missing	uk	--lang очікує код мови. Доступні: {list}.
+cli.lang_missing	rue	--lang чекать код языка. Доступны: {list}.
+cli.lang_missing	eo	--lang atendas lingvokodon. Disponeblaj: {list}.
+cli.lang_missing	la	--lang codicem linguae exspectat. Praesto sunt: {list}.
+cli.langs_header	sq	Gjuhët e disponueshme (aktualja: {cur}):
+cli.langs_header	hy	Հասանելի լեզուներ (ընթացիկ՝ {cur})՝
+cli.langs_header	bg	Налични езици (текущ: {cur}):
+cli.langs_header	hr	Dostupni jezici (trenutni: {cur}):
+cli.langs_header	cs	Dostupné jazyky (aktuální: {cur}):
+cli.langs_header	el	Διαθέσιμες γλώσσες (τρέχουσα: {cur}):
+cli.langs_header	yi	בנימצאיקע שפּראַכן (איצטיקע: {cur}):
+cli.langs_header	ru	Доступные языки (текущий: {cur}):
+cli.langs_header	mk	Достапни јазици (тековен: {cur}):
+cli.langs_header	pl	Dostępne języki (bieżący: {cur}):
+cli.langs_header	rmy	Čhiba save si (akanutni: {cur}):
+cli.langs_header	sr	Доступни језици (тренутни: {cur}):
+cli.langs_header	sk	Dostupné jazyky (aktuálny: {cur}):
+cli.langs_header	tt	Бар телләр (хәзерге: {cur}):
+cli.langs_header	tr	Mevcut diller (geçerli: {cur}):
+cli.langs_header	uk	Доступні мови (поточна: {cur}):
+cli.langs_header	rue	Доступны языкы (теперішній: {cur}):
+cli.langs_header	eo	Disponeblaj lingvoj (nuna: {cur}):
+cli.langs_header	la	Linguae praesto (praesens: {cur}):
+cli.catalog_total	sq	\nGjithsej {total}: të realizuara {impl}, tradicionale {trad}, variante origjinale {own}, kuti mjetesh {toolkit}
+cli.catalog_total	hy	\nԸնդամենը {total}՝ իրականացված {impl}, ավանդական {trad}, սեփական տարբերակներ {own}, գործիքակազմ {toolkit}
+cli.catalog_total	bg	\nОбщо {total}: реализирани {impl}, традиционни {trad}, собствени варианти {own}, комплект инструменти {toolkit}
+cli.catalog_total	hr	\nUkupno {total}: implementirano {impl}, tradicionalnih {trad}, vlastitih varijanti {own}, alata {toolkit}
+cli.catalog_total	cs	\nCelkem {total}: implementováno {impl}, tradičních {trad}, vlastních variant {own}, sad nástrojů {toolkit}
+cli.catalog_total	el	\nΣύνολο {total}: υλοποιημένα {impl}, παραδοσιακά {trad}, δικές μας παραλλαγές {own}, εργαλειοθήκες {toolkit}
+cli.catalog_total	yi	\nאַלע צוזאַמען {total}: אײַנגעפֿירט {impl}, טראַדיציאָנעלע {trad}, אײגענע װאַריאַנטן {own}, געצײַג־קאַסטן {toolkit}
+cli.catalog_total	ru	\nВсего {total}: реализовано {impl}, традиционных {trad}, собственных вариантов {own}, наборов инструментов {toolkit}
+cli.catalog_total	mk	\nВкупно {total}: имплементирани {impl}, традиционални {trad}, сопствени варијанти {own}, комплети алатки {toolkit}
+cli.catalog_total	pl	\nRazem {total}: zaimplementowane {impl}, tradycyjne {trad}, własne warianty {own}, zestawy narzędzi {toolkit}
+cli.catalog_total	rmy	\nSa {total}: kerdine {impl}, traditsionale {trad}, ple varijanti {own}, toolkit {toolkit}
+cli.catalog_total	sr	\nУкупно {total}: имплементирано {impl}, традиционалних {trad}, сопствених варијанти {own}, комплета алата {toolkit}
+cli.catalog_total	sk	\nSpolu {total}: implementovaných {impl}, tradičných {trad}, vlastných variantov {own}, súprav nástrojov {toolkit}
+cli.catalog_total	tt	\nБарысы {total}: тормышка ашырылган {impl}, традицион {trad}, үз вариантлар {own}, кораллар җыелмасы {toolkit}
+cli.catalog_total	tr	\nToplam {total}: uygulanmış {impl}, geleneksel {trad}, kendi varyantlarımız {own}, araç seti {toolkit}
+cli.catalog_total	uk	\nУсього {total}: реалізовано {impl}, традиційних {trad}, власних варіантів {own}, наборів інструментів {toolkit}
+cli.catalog_total	rue	\nЗато {total}: реалізованых {impl}, традічных {trad}, властных варіантів {own}, наборів нарядів {toolkit}
+cli.catalog_total	eo	\nEntute {total}: realigitaj {impl}, tradiciaj {trad}, propraj variantoj {own}, ilaroj {toolkit}
+cli.catalog_total	la	\nIn summa {total}: perfecti {impl}, traditicii {trad}, variantes propriae {own}, instrumentaria {toolkit}
+kind.implemented	sq	e realizuar
+kind.implemented	hy	իրականացված
+kind.implemented	bg	реализирана
+kind.implemented	hr	implementirana
+kind.implemented	cs	implementováno
+kind.implemented	el	υλοποιημένο
+kind.implemented	yi	אײַנגעפֿירט
+kind.implemented	ru	реализована
+kind.implemented	mk	имплементирана
+kind.implemented	pl	zaimplementowana
+kind.implemented	rmy	kerdo
+kind.implemented	sr	имплементирана
+kind.implemented	sk	implementovaná
+kind.implemented	tt	тормышка ашырылган
+kind.implemented	tr	uygulandı
+kind.implemented	uk	реалізовано
+kind.implemented	rue	реалізована
+kind.implemented	eo	realigita
+kind.implemented	la	perfectus
+kind.traditional	sq	e planifikuar (në domen publik)
+kind.traditional	hy	նախատեսված (հանրային սեփականություն)
+kind.traditional	bg	планирана (обществено достояние)
+kind.traditional	hr	planirana (javno vlasništvo)
+kind.traditional	cs	plánováno (volné dílo)
+kind.traditional	el	προγραμματισμένο (κοινό κτήμα)
+kind.traditional	yi	געפּלאַנט (עפֿנטלעך אײגנטום)
+kind.traditional	ru	запланирована (общественное достояние)
+kind.traditional	mk	планирана (јавен домен)
+kind.traditional	pl	planowana (domena publiczna)
+kind.traditional	rmy	planuimo (publiko)
+kind.traditional	sr	планирана (јавно власништво)
+kind.traditional	sk	plánovaná (verejná doména)
+kind.traditional	tt	планлаштырылган (гомуми милек)
+kind.traditional	tr	planlandı (kamu malı)
+kind.traditional	uk	заплановано (суспільне надбання)
+kind.traditional	rue	плановане (общинне майно)
+kind.traditional	eo	planita (publika havaĵo)
+kind.traditional	la	destinatus (publici iuris)
+kind.branded	sq	e planifikuar (variant origjinal)
+kind.branded	hy	նախատեսված (սեփական տարբերակ)
+kind.branded	bg	планирана (собствен вариант)
+kind.branded	hr	planirana (vlastita varijanta)
+kind.branded	cs	plánováno (vlastní varianta)
+kind.branded	el	προγραμματισμένο (δική μας παραλλαγή)
+kind.branded	yi	געפּלאַנט (אײגענער װאַריאַנט)
+kind.branded	ru	запланирована (собственный вариант)
+kind.branded	mk	планирана (сопствена варијанта)
+kind.branded	pl	planowana (własny wariant)
+kind.branded	rmy	planuimo (pli varijanta)
+kind.branded	sr	планирана (сопствена варијанта)
+kind.branded	sk	plánovaná (vlastný variant)
+kind.branded	tt	планлаштырылган (үз вариант)
+kind.branded	tr	planlandı (kendi varyantımız)
+kind.branded	uk	заплановано (власний варіант)
+kind.branded	rue	плановане (властный варіант)
+kind.branded	eo	planita (propra varianto)
+kind.branded	la	destinatus (varians propria)
+kind.toolkit	sq	kuti mjetesh e përgjithshme (RPG: shih polytabletop-rpg; TCG/miniatura: të planifikuara)
+kind.toolkit	hy	ընդհանուր գործիքակազմ (RPG՝ տես polytabletop-rpg. TCG/մանրակերտներ՝ նախատեսված)
+kind.toolkit	bg	универсален комплект (RPG: вижте polytabletop-rpg; TCG/миниатюри: планирани)
+kind.toolkit	hr	opći alat (RPG: vidi polytabletop-rpg; TCG/minijature: planirano)
+kind.toolkit	cs	obecná sada nástrojů (RPG: viz polytabletop-rpg; TCG/miniatury: plánováno)
+kind.toolkit	el	γενική εργαλειοθήκη (RPG: βλ. polytabletop-rpg· TCG/μινιατούρες: προγραμματισμένα)
+kind.toolkit	yi	אַלגעמײנער געצײַג־קאַסטן (RPG: זעט polytabletop-rpg; TCG/מיניאַטורן: געפּלאַנט)
+kind.toolkit	ru	универсальный набор (RPG: см. polytabletop-rpg; TCG/миниатюры: запланированы)
+kind.toolkit	mk	општ комплет алатки (RPG: види polytabletop-rpg; TCG/минијатури: планирани)
+kind.toolkit	pl	ogólny zestaw narzędzi (RPG: zob. polytabletop-rpg; TCG/miniatury: planowane)
+kind.toolkit	rmy	generiko toolkit (RPG: dikh polytabletop-rpg; TCG/miniaturi: planuime)
+kind.toolkit	sr	општи комплет алата (RPG: види polytabletop-rpg; TCG/минијатуре: планирано)
+kind.toolkit	sk	všeobecná súprava nástrojov (RPG: pozri polytabletop-rpg; TCG/miniatúry: plánované)
+kind.toolkit	tt	гомуми кораллар җыелмасы (RPG: polytabletop-rpg карагыз; TCG/миниатюралар: планлаштырылган)
+kind.toolkit	tr	genel araç seti (RPG: bkz. polytabletop-rpg; TCG/minyatürler: planlandı)
+kind.toolkit	uk	універсальний набір (RPG: див. polytabletop-rpg; TCG/мініатюри: заплановано)
+kind.toolkit	rue	загальный набор нарядів (RPG: поз. polytabletop-rpg; TCG/мініатуры: плановане)
+kind.toolkit	eo	ĝenerala ilaro (RPG: vidu polytabletop-rpg; TCG/miniaturoj: planitaj)
+kind.toolkit	la	instrumentarium generale (RPG: vide polytabletop-rpg; TCG/miniaturae: destinata)
+play.hotseat_warn	sq	Kujdes: kjo lojë nuk fsheh informacionin privat kur luhet në një ekran; ekrani mund të tregojë dorën/informacionin e Lojtarit 1.
+play.hotseat_warn	hy	Ուշադրություն. այս խաղը մեկ էկրանով խաղի ժամանակ չի թաքցնում մասնավոր տեղեկությունը. էկրանը կարող է ցույց տալ Խաղացող 1-ի ձեռքը/տեղեկությունը։
+play.hotseat_warn	bg	Внимание: тази игра не скрива личната информация при игра на един екран; екранът може да показва ръката/информацията на Играч 1.
+play.hotseat_warn	hr	Upozorenje: ova igra ne skriva privatne podatke pri igri na istom zaslonu; prikaz može pokazati ruku/podatke Igrača 1.
+play.hotseat_warn	cs	Pozor: tato hra při hře na jedné obrazovce neskrývá soukromé informace; zobrazení může ukázat ruku/informace Hráče 1.
+play.hotseat_warn	el	Προσοχή: αυτό το παιχνίδι δεν κρύβει τα ιδιωτικά στοιχεία όταν παίζετε στην ίδια οθόνη· η οθόνη μπορεί να δείξει το χέρι/τα στοιχεία του Παίκτη 1.
+play.hotseat_warn	yi	װאָרענונג: דאָס שפּיל באַהאַלט נישט פּריװאַטע אינפֿאָרמאַציע בײַם שפּילן אױף איין עקראַן; דער עקראַן קען װײַזן די האַנט/אינפֿאָרמאַציע פֿון שפּילער 1.
+play.hotseat_warn	ru	Внимание: эта игра не скрывает личные сведения при игре на одном экране; на экране может быть видна рука/сведения Игрока 1.
+play.hotseat_warn	mk	Внимание: оваа игра не ги крие личните податоци при игра на еден екран; екранот може да ја покаже раката/податоците на Играч 1.
+play.hotseat_warn	pl	Uwaga: ta gra nie ukrywa informacji prywatnych przy grze na jednym ekranie; ekran może pokazać rękę/informacje Gracza 1.
+play.hotseat_warn	rmy	Dikh: ada khelipen na garuvel e privatune informaciji kana kheles pe jek ekrano; o ekrano šaj sikavel o vast/e informaciji le Khelutnesko 1.
+play.hotseat_warn	sr	Упозорење: ова игра не крије приватне податке при игри на истом екрану; приказ може показати руку/податке Играча 1.
+play.hotseat_warn	sk	Pozor: táto hra pri hre na jednej obrazovke neskrýva súkromné informácie; zobrazenie môže ukázať ruku/informácie Hráča 1.
+play.hotseat_warn	tt	Игътибар: бу уен бер экранда уйнаганда шәхси мәгълүматны яшермәй; экран 1 нче уенчының кулын/мәгълүматын күрсәтергә мөмкин.
+play.hotseat_warn	tr	Uyarı: bu oyun aynı ekranda oynarken özel bilgileri gizlemiyor; ekran Oyuncu 1'in elini/bilgilerini gösterebilir.
+play.hotseat_warn	uk	Увага: ця гра не приховує особисті дані під час гри на одному екрані; на екрані може бути видно руку/дані Гравця 1.
+play.hotseat_warn	rue	Позор: тота гра не скрывать особны дакты при грі на єдным екрані; екран може указати руку/дакты Грача 1.
+play.hotseat_warn	eo	Atentu: ĉi tiu ludo ne kaŝas privatajn informojn dum ludado sur unu ekrano; la ekrano povas montri la manon/informojn de Ludanto 1.
+play.hotseat_warn	la	Cave: hic ludus notitias privatas in uno velo ludenti non celat; velum manum/notitias Lusoris 1 ostendere potest.
+play.seed_bad	sq	--seed pret një numër të plotë pa shenjë.
+play.seed_bad	hy	--seed-ը սպասում է ոչ բացասական ամբողջ թվի։
+play.seed_bad	bg	--seed очаква неотрицателно цяло число.
+play.seed_bad	hr	--seed očekuje nenegativan cijeli broj.
+play.seed_bad	cs	--seed očekává nezáporné celé číslo.
+play.seed_bad	el	Το --seed περιμένει έναν μη αρνητικό ακέραιο.
+play.seed_bad	yi	--seed װאַרט אױף אַן ניט־נעגאַטיװער גאַנצער צאָל.
+play.seed_bad	ru	--seed ожидает неотрицательное целое число.
+play.seed_bad	mk	--seed очекува ненегативен цел број.
+play.seed_bad	pl	--seed oczekuje nieujemnej liczby całkowitej.
+play.seed_bad	rmy	--seed manglol jek cilo numero bi minusosko.
+play.seed_bad	sr	--seed очекује ненегативан цео број.
+play.seed_bad	sk	--seed očakáva nezáporné celé číslo.
+play.seed_bad	tt	--seed тискәре булмаган бөтен сан көтә.
+play.seed_bad	tr	--seed negatif olmayan bir tam sayı bekliyor.
+play.seed_bad	uk	--seed очікує невід’ємне ціле число.
+play.seed_bad	rue	--seed чекать неодмінне цілé чісло.
+play.seed_bad	eo	--seed atendas nenegativan entjeron.
+play.seed_bad	la	--seed numerum integrum non negativum exspectat.
+play.win1	sq	Fiton Lojtari 1.
+play.win1	hy	Խաղացող 1-ը հաղթեց։
+play.win1	bg	Играч 1 печели.
+play.win1	hr	Igrač 1 pobjeđuje.
+play.win1	cs	Vyhrává Hráč 1.
+play.win1	el	Κερδίζει ο Παίκτης 1.
+play.win1	yi	שפּילער 1 געװינט.
+play.win1	ru	Игрок 1 побеждает.
+play.win1	mk	Играч 1 победува.
+play.win1	pl	Wygrywa Gracz 1.
+play.win1	rmy	Pherdol o Khelutno 1.
+play.win1	sr	Играч 1 побеђује.
+play.win1	sk	Vyhráva Hráč 1.
+play.win1	tt	1 нче уенчы җиңә.
+play.win1	tr	Oyuncu 1 kazandı.
+play.win1	uk	Гравець 1 перемагає.
+play.win1	rue	Выграє Грач 1.
+play.win1	eo	Ludanto 1 venkas.
+play.win1	la	Lusor 1 vincit.
+play.win2	sq	Fiton Lojtari 2.
+play.win2	hy	Խաղացող 2-ը հաղթեց։
+play.win2	bg	Играч 2 печели.
+play.win2	hr	Igrač 2 pobjeđuje.
+play.win2	cs	Vyhrává Hráč 2.
+play.win2	el	Κερδίζει ο Παίκτης 2.
+play.win2	yi	שפּילער 2 געװינט.
+play.win2	ru	Игрок 2 побеждает.
+play.win2	mk	Играч 2 победува.
+play.win2	pl	Wygrywa Gracz 2.
+play.win2	rmy	Pherdol o Khelutno 2.
+play.win2	sr	Играч 2 побеђује.
+play.win2	sk	Vyhráva Hráč 2.
+play.win2	tt	2 нче уенчы җиңә.
+play.win2	tr	Oyuncu 2 kazandı.
+play.win2	uk	Гравець 2 перемагає.
+play.win2	rue	Выграє Грач 2.
+play.win2	eo	Ludanto 2 venkas.
+play.win2	la	Lusor 2 vincit.
+play.you_win	sq	Fitove!
+play.you_win	hy	Դուք հաղթեցիք։
+play.you_win	bg	Печелите!
+play.you_win	hr	Pobijedili ste!
+play.you_win	cs	Vyhráli jste!
+play.you_win	el	Κερδίσατε!
+play.you_win	yi	איר האָט געװוּנען!
+play.you_win	ru	Вы победили!
+play.you_win	mk	Победивте!
+play.you_win	pl	Wygrałeś!
+play.you_win	rmy	Pherdian!
+play.you_win	sr	Победили сте!
+play.you_win	sk	Vyhrali ste!
+play.you_win	tt	Сез җиңдегез!
+play.you_win	tr	Kazandınız!
+play.you_win	uk	Ви перемогли!
+play.you_win	rue	Выграли сьте!
+play.you_win	eo	Vi venkis!
+play.you_win	la	Vicisti!
+play.draw	sq	Barazim.
+play.draw	hy	Ոչ-ոքի։
+play.draw	bg	Равенство.
+play.draw	hr	Neriješeno.
+play.draw	cs	Remíza.
+play.draw	el	Ισοπαλία.
+play.draw	yi	גלײַכשפּיל.
+play.draw	ru	Ничья.
+play.draw	mk	Нерешено.
+play.draw	pl	Remis.
+play.draw	rmy	Egalo.
+play.draw	sr	Нерешено.
+play.draw	sk	Remíza.
+play.draw	tt	Тигез нәтиҗә.
+play.draw	tr	Berabere.
+play.draw	uk	Нічия.
+play.draw	rue	Ремиза.
+play.draw	eo	Remizo.
+play.draw	la	Par.
+play.prompt	sq	Lojtari {n} > 
+play.prompt	hy	Խաղացող {n} > 
+play.prompt	bg	Играч {n} > 
+play.prompt	hr	Igrač {n} > 
+play.prompt	cs	Hráč {n} > 
+play.prompt	el	Παίκτης {n} > 
+play.prompt	yi	שפּילער {n} > 
+play.prompt	ru	Игрок {n} > 
+play.prompt	mk	Играч {n} > 
+play.prompt	pl	Gracz {n} > 
+play.prompt	rmy	Khelutno {n} > 
+play.prompt	sr	Играч {n} > 
+play.prompt	sk	Hráč {n} > 
+play.prompt	tt	Уенчы {n} > 
+play.prompt	tr	Oyuncu {n} > 
+play.prompt	uk	Гравець {n} > 
+play.prompt	rue	Грач {n} > 
+play.prompt	eo	Ludanto {n} > 
+play.prompt	la	Lusor {n} > 
+play.moves	sq	Lëvizjet: {list}
+play.moves	hy	Քայլեր՝ {list}
+play.moves	bg	Ходове: {list}
+play.moves	hr	Potezi: {list}
+play.moves	cs	Tahy: {list}
+play.moves	el	Κινήσεις: {list}
+play.moves	yi	צוּגן: {list}
+play.moves	ru	Ходы: {list}
+play.moves	mk	Потези: {list}
+play.moves	pl	Ruchy: {list}
+play.moves	rmy	Phirimata: {list}
+play.moves	sr	Потези: {list}
+play.moves	sk	Ťahy: {list}
+play.moves	tt	Атламнар: {list}
+play.moves	tr	Hamleler: {list}
+play.moves	uk	Ходи: {list}
+play.moves	rue	Ходы: {list}
+play.moves	eo	Movoj: {list}
+play.moves	la	Motus: {list}
+play.hint_unavailable	sq	Sugjerimi nuk ofrohet: loja nuk fsheh informacion privat kur luhet në një ekran.
+play.hint_unavailable	hy	Հուշումը հասանելի չէ. խաղը մեկ էկրանով խաղի ժամանակ չի թաքցնում մասնավոր տեղեկությունը։
+play.hint_unavailable	bg	Подсказката не е налична: играта не скрива личната информация при игра на един екран.
+play.hint_unavailable	hr	Savjet nije dostupan: igra ne skriva privatne podatke pri igri na istom zaslonu.
+play.hint_unavailable	cs	Nápověda není k dispozici: hra neskrývá soukromé informace při hře na jedné obrazovce.
+play.hint_unavailable	el	Η υπόδειξη δεν είναι διαθέσιμη: το παιχνίδι δεν κρύβει τα ιδιωτικά στοιχεία όταν παίζετε στην ίδια οθόνη.
+play.hint_unavailable	yi	דער עצה איז נישט בנימצא: דאָס שפּיל באַהאַלט נישט פּריװאַטע אינפֿאָרמאַציע בײַם שפּילן אױף איין עקראַן.
+play.hint_unavailable	ru	Подсказка недоступна: игра не скрывает личные сведения при игре на одном экране.
+play.hint_unavailable	mk	Совет не е достапен: играта не ги крие личните податоци при игра на еден екран.
+play.hint_unavailable	pl	Podpowiedź niedostępna: gra nie ukrywa informacji prywatnych przy grze na jednym ekranie.
+play.hint_unavailable	rmy	O sfato nane: o khelipen na garuvel e privatune informaciji kana kheles pe jek ekrano.
+play.hint_unavailable	sr	Савет није доступан: игра не крије приватне податке при игри на истом екрану.
+play.hint_unavailable	sk	Nápoveda nie je dostupná: hra neskrýva súkromné informácie pri hre na jednej obrazovke.
+play.hint_unavailable	tt	Киңәш мөмкин түгел: уен бер экранда уйнаганда шәхси мәгълүматны яшермәй.
+play.hint_unavailable	tr	İpucu kullanılamıyor: oyun aynı ekranda oynarken özel bilgileri gizlemiyor.
+play.hint_unavailable	uk	Підказка недоступна: гра не приховує особисті дані під час гри на одному екрані.
+play.hint_unavailable	rue	Порада не є доступна: гра не скрывать особны дакты при грі на єдным екрані.
+play.hint_unavailable	eo	La konsilo ne disponeblas: la ludo ne kaŝas privatajn informojn dum ludado sur unu ekrano.
+play.hint_unavailable	la	Monitum non praesto est: ludus notitias privatas in uno velo ludenti non celat.
+play.hint	sq	Sugjerim: {m}
+play.hint	hy	Հուշում՝ {m}
+play.hint	bg	Подсказка: {m}
+play.hint	hr	Savjet: {m}
+play.hint	cs	Nápověda: {m}
+play.hint	el	Υπόδειξη: {m}
+play.hint	yi	עצה: {m}
+play.hint	ru	Подсказка: {m}
+play.hint	mk	Совет: {m}
+play.hint	pl	Podpowiedź: {m}
+play.hint	rmy	Sfato: {m}
+play.hint	sr	Савет: {m}
+play.hint	sk	Nápoveda: {m}
+play.hint	tt	Киңәш: {m}
+play.hint	tr	İpucu: {m}
+play.hint	uk	Підказка: {m}
+play.hint	rue	Порада: {m}
+play.hint	eo	Konsilo: {m}
+play.hint	la	Monitum: {m}
+play.no_move	sq	Nuk ka lëvizje.
+play.no_move	hy	Քայլ չկա։
+play.no_move	bg	Няма ход.
+play.no_move	hr	Nema poteza.
+play.no_move	cs	Žádný tah.
+play.no_move	el	Καμία κίνηση.
+play.no_move	yi	קײן צוג נישטאָ.
+play.no_move	ru	Нет хода.
+play.no_move	mk	Нема потег.
+play.no_move	pl	Brak ruchu.
+play.no_move	rmy	Nane phirimos.
+play.no_move	sr	Нема потеза.
+play.no_move	sk	Žiadny ťah.
+play.no_move	tt	Атлам юк.
+play.no_move	tr	Hamle yok.
+play.no_move	uk	Немає ходу.
+play.no_move	rue	Ниякый хід.
+play.no_move	eo	Neniu movo.
+play.no_move	la	Nullus motus.
+play.ai_plays	sq	Lojtari {n} (kompjuteri) luan: {m}
+play.ai_plays	hy	Խաղացող {n} (համակարգիչ) խաղում է՝ {m}
+play.ai_plays	bg	Играч {n} (компютър) играе: {m}
+play.ai_plays	hr	Igrač {n} (računalo) igra: {m}
+play.ai_plays	cs	Hráč {n} (počítač) hraje: {m}
+play.ai_plays	el	Ο Παίκτης {n} (υπολογιστής) παίζει: {m}
+play.ai_plays	yi	שפּילער {n} (קאָמפּיוטער) שפּילט: {m}
+play.ai_plays	ru	Игрок {n} (компьютер) играет: {m}
+play.ai_plays	mk	Играч {n} (компјутер) игра: {m}
+play.ai_plays	pl	Gracz {n} (komputer) gra: {m}
+play.ai_plays	rmy	Khelutno {n} (kompjuteri) khelel: {m}
+play.ai_plays	sr	Играч {n} (рачунар) игра: {m}
+play.ai_plays	sk	Hráč {n} (počítač) hrá: {m}
+play.ai_plays	tt	Уенчы {n} (компьютер) уйный: {m}
+play.ai_plays	tr	Oyuncu {n} (bilgisayar) oynuyor: {m}
+play.ai_plays	uk	Гравець {n} (комп’ютер) грає: {m}
+play.ai_plays	rue	Грач {n} (компютер) грать: {m}
+play.ai_plays	eo	Ludanto {n} (komputilo) ludas: {m}
+play.ai_plays	la	Lusor {n} (computatrum) ludit: {m}

@@ -1,4 +1,4 @@
-**English** · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md)
+**English** · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md) · [Shqip](README.sq.md) · [Հայերեն](README.hy.md) · [Български](README.bg.md) · [Hrvatski](README.hr.md) · [Čeština](README.cs.md) · [Ελληνικά](README.el.md) · [ייִדיש](README.yi.md) · [Русский](README.ru.md) · [Македонски](README.mk.md) · [Polski](README.pl.md) · [Romani čhib](README.rmy.md) · [Српски](README.sr.md) · [Slovenčina](README.sk.md) · [Татарча](README.tt.md) · [Türkçe](README.tr.md) · [Українська](README.uk.md) · [Русиньскый](README.rue.md) · [Esperanto](README.eo.md) · [Latina](README.la.md)
 
 # **PolyTabletop**
 
@@ -18,7 +18,7 @@ Presentation page: <https://polytabletop.chiuta.ro>. Short install guide in your
 - AI against AI: `polytabletop arena ID [--games N] [--ms A:B[:C]] [--level easy:hard] [--threads T]`, `polytabletop bench`, `polytabletop ladder ID` (see [docs/ARENA.md](docs/ARENA.md)).
 - Two people over the network: `polytabletop host ID [--port P] [--seed N] [--side 1|2|random]` and `polytabletop join HOST:PORT`.
 - Transcripts: `polytabletop replay FILE [--step]`, `polytabletop export FILE --format pgn|text|json` (PGN only for chess), `polytabletop import-pgn FILE [--out TRANSCRIPT]`.
-- Languages: `polytabletop langs` lists the 8 interface languages; `--lang xx` can be given anywhere on the command line.
+- Languages: `polytabletop langs` lists the 27 interface languages; `--lang xx` can be given anywhere on the command line.
 - Graphical interface: `cargo run --release -p polytabletop-gui` (`-- --selftest` runs the headless checks). RPG toolkit: `cargo run --release -p polytabletop-rpg`.
 - Installed by `install.sh`: `polytabletop`, `polytabletop-gui`, `polytabletop-rpg`, the man page and the short alias `ptt` (`ptt list` = `polytabletop list`).
 - Environment variables: `POLYTABLETOP_LANG` (language), `POLYTABLETOP_LEVEL` (easy, normal, hard or expert), `POLYTABLETOP_AI_MS` (time budget of the AI in milliseconds).
@@ -55,7 +55,7 @@ cargo build --release
 
 ## Languages
 
-PolyTabletop speaks 8 languages: English, Română, Français, Italiano, Español, Português, Deutsch, Magyar. The command-line and graphical interfaces are translated in all 8. The language is chosen by `--lang xx`, then `POLYTABLETOP_LANG`, then the system `LANG`, otherwise Romanian. The titles and rules of all 240 games are translated into the 8 languages (`polytabletop-games/data/i18n/`, with fallback to the Romanian text if an entry is missing); the text inside the games (cards, content banks, prompts) is still in Romanian. Move notation (`e2e4`, `c3-d4`) never changes. Details: [docs/I18N.md](docs/I18N.md).
+PolyTabletop speaks 27 languages: English, Română, Français, Italiano, Español, Português, Deutsch, Magyar, Shqip, Հայերեն, Български, Hrvatski, Čeština, Ελληνικά, ייִדיש (right to left), Русский, Македонски, Polski, Romani čhib (Latin script), Српски (Cyrillic), Slovenčina, Татарча (Cyrillic), Türkçe, Українська, Русиньскый (Cyrillic), Esperanto, Latina. The command-line and graphical interfaces and the website are translated in all 27; a short README exists for each of the 19 languages added later (`README.sq.md`, ..., `README.la.md`, linked from the first line). The 19 added languages were not proofread by native speakers (least certain: Romani, Rusyn, Tatar, Esperanto, Latin, Yiddish). The language is chosen by `--lang xx`, then `POLYTABLETOP_LANG`, then the system `LANG`, otherwise Romanian. The titles and rules of all games are translated into the first 8 languages (`polytabletop-games/data/i18n/`); for the other languages a missing entry falls back to English, then to the Romanian text; the text inside the games (cards, content banks, prompts) is still in Romanian. Move notation (`e2e4`, `c3-d4`) never changes. Details: [docs/I18N.md](docs/I18N.md).
 
 ## AI
 

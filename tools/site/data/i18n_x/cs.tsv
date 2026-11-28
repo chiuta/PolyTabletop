@@ -1,0 +1,310 @@
+# site strings for cs: ns<TAB>key<TAB>text  (ns: site = ui_i18n, land = landing page, play = /play page)
+site	cat_rpg	Hraní rolí (RPG)
+site	cat_kids	Dětské
+site	nav_rank	Žebříčky
+site	nav_pages	Všechny stránky her
+site	rk_h	Žebříčky: nejoblíbenější stolní hry
+site	rk_intro	Devět žebříčků top 100 (svět, Evropa, Afrika, Asie, Severní Amerika, Jižní Amerika, Oceánie, ostatní kontinenty, Rumunsko) a to, co PolyTabletop nabízí u každé položky. Názvy her v žebříčcích jsou vlastní jména a zůstávají beze změny; kde má PolyTabletop hratelnou hru, objeví se vedle ní její vlastní název a odkaz na její stránku. Kromě nich dvanáct světových žebříčků o přesně 100 hrách řadí hry každé kategorie.
+site	rk_tabs	Žebříčky
+site	rk_t_world	Svět
+site	rk_t_europe	Evropa
+site	rk_t_africa	Afrika
+site	rk_t_asia	Asie
+site	rk_t_namerica	Severní Amerika
+site	rk_t_samerica	Jižní Amerika
+site	rk_t_oceania	Oceánie
+site	rk_t_other	Ostatní kontinenty
+site	rk_t_romania	Rumunsko
+site	rk_cap	Top 100 stolních her: {list}
+site	rk_sum	{n} z {t} lze hrát v PolyTabletopu ({p} tradičních her, {v} vlastních variant).
+site	rk_cat_f	Filtrovat podle kategorie
+site	rk_q_f	Hledat v tomto žebříčku
+site	rk_shown	Zobrazeno {n} z {t}
+site	rk_none	Filtru neodpovídá žádná položka.
+site	th_place	Pořadí
+site	th_game	Hra
+site	th_cat	Kategorie
+site	th_origin	Původ
+site	th_where	Kde je nejoblíbenější
+site	th_obs	Poznámka
+site	th_status	V PolyTabletopu
+site	th_page	Stránka
+site	rk_scroll	Posuvná tabulka (použijte šipky)
+site	st_play	Hratelná
+site	st_var	Vlastní varianta
+site	st_kit	Obecná sada nástrojů
+site	st_brand	Neimplementováno
+site	st_plan	Plánováno
+site	stl_play	Hratelná: tradiční hra nebo volné dílo se svými standardními pravidly.
+site	stl_var	Vlastní varianta: hratelná původní hra s vlastním názvem a pravidly, inspirovaná mechanikou (nikoli názvem, grafikou ani textem) hry ze žebříčku.
+site	stl_kit	Obecná sada nástrojů: kostky, listy a balíčky pro hraní rolí, miniatury a sběratelské karty, bez kopírování pravidel jakéhokoli vydavatele.
+site	stl_brand	Neimplementováno: název, grafika a text této hry jsou chráněny, proto je PolyTabletop nekopíruje.
+site	stl_plan	Plánováno: tradiční hra, která v programu zatím není.
+site	rk_legend	Co znamenají štítky
+site	rk_page	Stránka hry
+site	rk_ours	PolyTabletop: {t}
+site	rk_note_h	Jak číst žebříčky
+site	rk_n1	Neexistuje jediný oficiální žebříček. Pořadí jsou redakční odhady kombinující prodeje, počty hráčů, přítomnost v komunitách a veřejné žebříčky.
+site	rk_n2	Zdroje dat: prodeje Catanu (Kosmos), Roll20/Orr Group (hry na hrdiny), ICv2/GAMA (miniatury a sběratelské karetní hry), Statista (trhy), Gameology (Rumunsko).
+site	rk_n3	Žebříček pro Rumunsko je nejméně jistý: neexistují veřejné statistiky prodeje, proto jde o odhad.
+site	rk_n4	Kategorie: Klasické, Abstraktní, Rodinné, Strategie, Společenské (party), Kooperativní, Karty, Hraní rolí (RPG), Miniatury, Sběratelské karty (TCG), Dětské, Kostky.
+site	rk_n5	Žebříček «Ostatní kontinenty» nezahrnuje Evropu.
+site	rk_n6	Všechny žebříčky jsou redakční odhady a nejsou oficiální klasifikací.
+site	rk_n7	Žebříčky kontinentů se řídí tímto rozdělením: Turecko a Blízký východ patří do Asie; Egypt a Maghreb do Afriky; Mexiko, Střední Amerika a Karibik do Severní Ameriky; Austrálie, Nový Zéland, Havaj a tichomořské ostrovy do Oceánie; Rusko se objevuje v Evropě.
+site	rk_n8	Žebříčky pro Afriku, Jižní Ameriku a Oceánii jsou stejně jako rumunský méně jisté: o stolních hrách v těchto oblastech je málo veřejných statistik a na posledních místech jsou mezinárodní hry seřazené podle přítomnosti na regionálních trzích (Jihoafrická republika, Brazílie, Austrálie).
+site	rk_n9	Regionální tradiční hry, které zatím v programu nejsou (například Oware, Bao, Escoba, Burako, Two-up), jsou označeny jako «plánováno»; mají veřejná pravidla a nenesou obchodní značku.
+site	rk_n10	Antarktida žebříček nemá: nemá stálé obyvatelstvo ani vlastní herní tradici; výzkumné stanice hrají hry přivezené ze svých domovských zemí, které se již objevují v ostatních žebříčcích.
+site	rk_g_reg	Podle regionu
+site	rk_g_cat	Podle kategorie (svět)
+site	rk_ccap	Světový žebříček kategorie: {list}
+site	rk_n11	Žebříčky kategorií jsou světové žebříčky o přesně 100 hrách, v pořadí redakčního průzkumu. Hra se objevuje jen v jedné kategorii; místa uvolněná odstraněním duplicit byla doplněna dalšími skutečnými hrami kategorie, umístěnými na konec žebříčku.
+site	rk_pages_h	Stránka pro každou hru
+site	rk_pages_p	Každá z {t} hratelných her má vlastní stránku s pravidly, příkazem ke spuštění, místem v žebříčcích, snímky obrazovky a ukázkou.
+site	rk_pages_a	Procházet všechny stránky her
+site	rk_nojs	Žebříčky vyžadují JavaScript. Seznam stránek her funguje i bez něj:
+site	pg_home	Domů
+site	pg_games	Hry
+site	pg_bc	Drobečková navigace
+site	pg_cat	Kategorie
+site	pg_play_h	Zahrajte si
+site	pg_play_p	Spusťte z terminálu (po instalaci PolyTabletopu):
+site	pg_opts	Možnosti
+site	pg_o_you	která místa obsadíte: one (jedno), two (dvě), both (dva lidé u jedné klávesnice) nebo none (počítač hraje za obě strany)
+site	pg_o_level	síla počítače: easy, normal, hard nebo expert
+site	pg_o_lang	jazyk rozhraní, píše se před příkaz: en ro fr it es pt de hu sq hy bg hr cs el yi ru mk pl rmy sr sk tt tr uk rue eo la
+site	pg_o_seed	pevné číslo, které činí rozdávání a kostky opakovatelnými
+site	pg_copy	Kopírovat
+site	pg_copied	Zkopírováno
+site	pg_rules_h	Pravidla ve zkratce
+site	pg_play_web	▶ Hrát v prohlížeči
+site	pg_rules_full	Úplná stránka pravidel (v rumunštině, na GitHubu)
+site	pg_rules_note	Úplná pravidla každé hry jsou psána pouze rumunsky; shrnutí výše se zobrazí ve vašem jazyce, pokud překlad existuje (jinak anglicky), a samotný program mluví 27 jazyky.
+site	pg_table_h	U stolu
+site	pg_hot_safe	Bezpečné pro sdílení jedné obrazovky: soukromé informace (karty v ruce, skryté figurky) se zobrazují jen hráči na tahu, takže dva lidé mohou hrát u jedné klávesnice.
+site	pg_hot_open	V této hře není nic skryté, takže dva lidé mohou sdílet jednu obrazovku bez rizika nahlížení.
+site	pg_hot_god	Určeno pro jednoho člověka proti počítači nebo náhodě, se skrytými informacemi: ne pro sdílení jedné obrazovky. Druhá osoba se může podívat na úplný pohled až na konci.
+site	pg_hot_unk	Není označeno jako bezpečné pro sdílení jedné obrazovky.
+site	pg_ai_h	Počítačový soupeř
+site	pg_ai_nocheat	Vidí jen to, co by viděl lidský hráč: skryté karty zůstávají skryté a kostky jsou spravedlivé.
+site	pg_ai_ab	Alfa-beta prohledávání, pevná hloubka {d}.
+site	pg_ai_abt	Alfa-beta prohledávání s iterativním prohlubováním a časovým rozpočtem ({ms} ms, hloubka až {d}).
+site	pg_ai_mcts	Prohledávání stromu metodou Monte Carlo (UCT).
+site	pg_rank_h	Místo v žebříčcích
+site	pg_rank_p	Hra, které je tato stránka věnována, se objevuje v těchto seznamech (jako zobrazená položka; název v seznamu je vlastní jméno uvedené hry):
+site	pg_rank_none	Tato hra není mezi položkami žebříčků top 100; je součástí širší sbírky PolyTabletopu.
+site	pg_rank_list	Seznam
+site	pg_rank_place	Pořadí
+site	pg_rank_entry	Položka v seznamu
+site	pg_rank_cap	Místa této hry v žebříčcích
+site	pg_kind_play	Tradiční hra nebo volné dílo se svými standardními pravidly.
+site	pg_kind_var	Původní varianta s vlastním názvem a pravidly, inspirovaná mechanikou hry ze seznamu; nepoužívá její název, grafiku ani text.
+site	pg_media_h	Snímky obrazovky a ukázka
+site	pg_media_cap	Snímky terminálu (CLI) vytvořené samotným programem, nikoli z grafického rozhraní.
+site	pg_shot_alt	Snímek terminálu {n} z {t}: {title}
+site	pg_clip	Ukázka herní relace v terminálu
+site	pg_media_hidden	Poznámka: tento snímek ukazuje i informace, které jsou ve skutečné hře před druhým hráčem skryté.
+site	pg_media_part	Ukázka je výřez, nikoli celá hra.
+site	pg_novideo	Váš prohlížeč toto video nepřehraje.
+site	pg_nav	Další hry v této kategorii
+site	pg_prev	Předchozí
+site	pg_next	Další
+site	pg_back	Zpět na hry na úvodní stránce
+site	pg_all	Všechny stránky her
+site	pg_desc	{title}: hra, kterou můžete hrát v PolyTabletopu ({cat}). Pravidla ve zkratce, příkaz, žebříčky, snímky obrazovky.
+site	pg_title	{title} — PolyTabletop
+site	pg_js	Pravidla, příkaz a anglický obsah fungují bez JavaScriptu; JavaScript přidává ostatní jazyky.
+site	pg_gui_h	Grafické rozhraní (GUI)
+site	pg_gui_cap	Snímky grafického rozhraní, vykreslené softwarově, ze hry počítač proti počítači.
+site	pg_gui_text	V GUI se tato hra zobrazuje v textovém panelu; nemá nakreslenou desku.
+site	pg_gui_hidden	Poznámka: snímek GUI ukazuje i informace, které jsou ve skutečné hře před druhým hráčem skryté.
+site	pg_gui_shot_alt	Snímek GUI {n} z {t}: {title}
+site	pg_gui_clip	Ukázka hry v grafickém rozhraní
+site	pg_cli_h	Terminál (CLI)
+site	idx_media	Každá stránka hry ukazuje snímky a ukázku z grafického rozhraní i z terminálu.
+site	cat_l	Kategorie
+site	cat_abstract	Abstraktní
+site	cat_cards	Karty
+site	cat_strategy	Strategie
+site	cat_party	Společenské (party)
+site	cat_dice	Kostky
+site	cat_classic	Klasické
+site	cat_family	Rodinné
+site	cat_minis	Miniatury
+site	cat_coop	Kooperativní
+site	cat_tcg	Sběratelské karty
+site	cat_deduction	Dedukce
+site	cat_words	Slova
+site	pg_skip	Přeskočit na obsah
+site	pg_theme	Přepnout světlý/tmavý motiv
+site	pg_lang	Jazyk
+site	pg_foot	© 2026 Alexio · Fără Frontiere · trade-free
+site	pg_main_nav	Hlavní navigace
+site	pg_cats_nav	Kategorie
+site	pg_all_cats	Vše
+site	pg_search	Hledat hry
+site	pg_count	{n} z {t} her
+site	pg_none	Hledání neodpovídá žádná hra.
+site	lb_dialog	Prohlížeč snímků obrazovky
+site	lb_close	Zavřít
+site	lb_prev	Předchozí snímek
+site	lb_next	Další snímek
+site	lb_full	Celá obrazovka
+site	lb_orig	Otevřít původní obrázek na nové kartě
+site	lb_label	Snímek {n} z {t}
+site	lb_s1	začátek
+site	lb_s2	střed
+site	lb_s3	konec
+site	ls_title	Všechny stránky her — PolyTabletop
+site	ls_h	Všechny stránky her
+site	ls_p	{t} hratelných her, každá s vlastní stránkou: pravidla, příkaz, místa v žebříčcích, snímky obrazovky a ukázka. Hledejte v libovolném jazyce nebo filtrujte podle kategorie.
+site	ls_in_rank	v žebříčcích
+site	ls_only_rank	Jen hry uvedené v žebříčcích
+site	tu_h	Jednoduše vysvětleno
+site	tu_eli5	Úplně jednoduše (5 let)
+site	tu_eli10	Vysvětleno (10 let)
+site	tu_tabs	Úroveň vysvětlení
+site	tu_alt	Pozice ve hře, krok {n}
+site	tu_btn	Jak se hraje
+site	tu_close	Zavřít
+site	tu_none	Pro tuto hru zatím neexistuje vysvětlení krok za krokem.
+site	tu_loading	Načítání…
+land	title	PolyTabletop — stolní hry bez hranic
+land	desc	__N__ hratelných stolních her v jednom programu v Rustu: šachy, go, karty, kostky a další. Clean-room, UI, které nepodvádí, 27 jazyků, žádné externí závislosti v jádru.
+land	skip	Přeskočit na obsah
+land	nav_aria	Hlavní navigace
+land	nav_what	Co to je
+land	nav_games	Hry
+land	nav_modes	Způsoby hraní
+land	nav_install	Instalace
+land	nav_clean	Clean-room
+land	nav_free	Fără Frontiere
+land	lang_label	Jazyk
+land	theme	Přepnout světlý/tmavý motiv
+land	eyebrow	Otevřený kód · Rust · funguje offline
+land	tagline	Stolní hry bez hranic.
+land	lead	__N__ hratelných her z celého světa — šachy, go, karty, kostky, dedukce, kooperativní dobrodružství — v jednom malém programu pro terminál, okno nebo místní síť.
+land	cta_install	Instalovat
+land	cta_gh	Zobrazit na GitHubu
+land	st_games	hratelných her
+land	st_langs	jazyků
+land	st_deps	externích závislostí v jádru
+land	what_h	Co je PolyTabletop?
+land	what_p1	PolyTabletop je sbírka stolních her napsaná od základu v Rustu: klasické abstraktní hry, tradiční hry ze všech kontinentů, karetní a kostkové hry, společenské a dedukční hry, kooperativní dobrodružství a malé strategické hry s původními pravidly.
+land	what_p2	Je to jeden program s jedním enginem pravidel: stejnou hru lze hrát v terminálu, v grafickém okně, proti počítači, s přítelem u jedné klávesnice nebo po síti.
+land	f1t	Hry bez hranic
+land	f1d	Hry z Asie, Afriky, Ameriky a Evropy stojí vedle sebe, s rozhraním ve 27 jazycích.
+land	f2t	UI, které nepodvádí
+land	f2d	Počítač vidí jen to, co by viděl lidský hráč: vaše skryté karty zůstávají skryté a kostky se hází spravedlivě.
+land	f3t	Clean-room
+land	f3d	Napsáno podle veřejných pravidel a původních nápadů, bez kopírování kódu, grafiky nebo jmen, která někomu patří.
+land	f4t	27 jazyků
+land	f4d	Rozhraní ve 27 jazycích včetně esperanta a latiny; názvy a pravidla her všude, kde jsou přeloženy.
+land	f5t	Rust, bez externích závislostí
+land	f5d	Jádro spoléhá jen na standardní knihovnu Rustu: nic ke stažení za běhu a žádný instalátor.
+land	games_h	Hry
+land	games_p	{t} her, každá s úplnými pravidly v programu. Hledejte podle názvu (v libovolném jazyce) nebo filtrujte podle kategorie. Každá karta ukazuje příkaz, který hru spustí.
+land	search_l	Hledat hry
+land	search_ph	např. šachy, go, žolíky…
+land	cat_l	Kategorie
+land	cat_all	Vše
+land	cat_abstract	Abstraktní
+land	cat_cards	Karty
+land	cat_strategy	Strategie
+land	cat_party	Společenské (party)
+land	cat_dice	Kostky
+land	cat_classic	Klasické
+land	cat_family	Rodinné
+land	cat_minis	Miniatury
+land	cat_coop	Kooperativní
+land	cat_tcg	Sběratelské karty
+land	cat_deduction	Dedukce
+land	cat_words	Slova
+land	count	{n} z {t} her
+land	none	Hledání neodpovídá žádná hra.
+land	modes_h	Způsoby hraní
+land	m1t	Terminál (CLI)
+land	m1d	Zadávejte tahy jako e2e4, ? vypíše povolené tahy, hint nabídne návrh. Funguje přes SSH, v maličkém okně, kdekoli.
+land	m2t	Grafické okno (egui)
+land	m2d	Volitelné desktopové rozhraní postavené na eguiu: tahy klikáním, se stejnými pravidly a stejným UI.
+land	m3t	Síť: host a join
+land	m3d	Jeden stroj spustí host chess, druhý se připojí příkazem join ADRESA:PORT. Hrajte spolu ve stejné místní síti.
+land	m4t	Aréna a měření výkonu
+land	m4d	Postavte UI proti sobě samému (arena), změřte rychlost (bench) nebo seřaďte časové rozpočty podle Elo (ladder).
+land	m5t	Čtyři úrovně obtížnosti
+land	m5d	--level easy, normal, hard nebo expert určuje, jak dlouho a jak hluboce UI přemýšlí.
+land	m6t	Přehrávání a export
+land	m6d	Uložte hru, přehrajte ji krok za krokem a exportujte jako PGN, text nebo JSON; soubory PGN lze importovat zpět.
+land	m7t	Deterministické zrno
+land	m7d	--seed N činí rozdávání a kostky opakovatelnými: stejné číslo dá stejnou hru, což se hodí pro hádanky, testy a spravedlivé souboje.
+land	demo_h	Skutečná relace
+land	demo_p	Čtyři v řadě s oběma místy u jedné klávesnice (--you both) a pevným zrnem. Deska je skutečný výstup programu, zkrácený na konečnou pozici.
+land	demo_aria	Konečná deska hry čtyři v řadě: Hráč 1 má čtyři ve sloupci
+land	demo_cap	Zadáno sedm tahů (4 3 4 3 4 3 4): Hráč 1 vyhrává čtyřmi ve sloupci.
+land	inst_h	Instalace
+land	inst_p	Vyberte, co vám vyhovuje. Žádný instalátor ani externí knihovna k nastavení.
+land	inst_a	Hotové vydání (Linux, macOS)
+land	inst_a_d	Stáhne vydání pro vaši platformu, ověří SHA-256 a umístí polytabletop (a krátký alias ptt) do ~/.local/bin. Ve Windows stáhněte .zip ze stránky Releases.
+land	inst_b	Ze zdrojového kódu s cargo
+land	inst_b_d	Vyžaduje aktuální stabilní toolchain Rustu. Volitelné grafické rozhraní: cargo run --release -p polytabletop-gui.
+land	inst_c_d	Verze pro příkazový řádek na obrazu Ubuntu 26.04.
+land	inst_first	První hra
+land	inst_first_d	Ve hře: zadejte tah, ? pro povolené tahy, hint pro návrh, q pro ukončení.
+land	guide	Úplný návod k instalaci
+land	copy	Kopírovat
+land	copied	Zkopírováno
+land	clean_h	Clean-room, veřejná pravidla
+land	clean_p1	Každá hra je implementována podle veřejně známých pravidel nebo původních návrhů, bez kódu, grafiky, textu či zvuku převzatých z komerčních produktů. Program nepoužívá obchodní značky, chráněné postavy ani kopírované obrázky; je-li hra původní variantou, uvádí to.
+land	clean_p2	Tradiční hry patří všem: PolyTabletop přidává jen pečlivý kód a vlastní texty pravidel.
+land	lic_h	Licence a ochranné známky
+land	lic_p	Zdrojový kód pod licencí MIT nebo Apache-2.0, podle vaší volby. Názvy tradičních her se používají popisně; je-li některý z nich ochrannou známkou, používá se jen k označení veřejných pravidel. PolyTabletop není spojen s žádným vydavatelem ani jím není podporován.
+land	free_p1	PolyTabletop patří do řady Fără Frontiere («bez hranic»), autorovy řady trade-free aplikací: offline, bez účtů, bez reklam, bez sledování, zdarma k použití a sdílení.
+land	free_p2	Vytvořil Alexio (Alexandru-Ionuț Chiuță), rumunský autor science fiction a dlouholetý dobrovolník hnutí trade-free.
+land	contact_l	Kontakt
+land	src_l	Zdrojový kód a problémy
+land	foot	© 2026 Alexio · Fără Frontiere · trade-free
+play	t	hrajte v prohlížeči
+play	search	Hledat hru…
+play	all	Vše
+play	mode	Režim
+play	m0	Hraji první proti UI
+play	m1	Hraji druhý proti UI
+play	m2	Dva lidé (stejná obrazovka)
+play	level	Úroveň UI
+play	lv0	Snadná
+play	lv1	Normální
+play	lv2	Těžká
+play	lv3	Expert
+play	restart	Nová hra
+play	go	Hrát
+play	ph	Zadejte tah…
+play	rules	Pravidla
+play	your	Jste na tahu
+play	ai	UI přemýšlí…
+play	p	Na tahu je hráč:
+play	win	Vyhráli jste!
+play	lose	Vyhrálo UI.
+play	wp	Vítěz: hráč
+play	draw	Remíza.
+play	load	Načítání jádra…
+play	err	Jádro WebAssembly se nepodařilo načíst.
+play	pick	Vyberte hru ze seznamu.
+play	cnt	her
+play	hot	Hráč 2: stiskněte pro zobrazení karet
+play	show	Ukázat karty
+play	gfx	Grafika
+play	txt	Text
+play	cvl	Herní deska (kresba)
+play	pickfirst	Vyberte cíl…
+play	anim	Animace
+play	hc	Vysoký kontrast
+play	kbd	Šipky přecházejí mezi akcemi, Enter provede zvýrazněnou, Escape zruší výběr.
+play	last	Poslední tah:
+play	foc	V zaměření:
+play	sel	Vyberte, jak hrát:
+play	sc	Vybráno
+play	d3	3D pohled
+play	d2	2D pohled
+play	r3	Obnovit pohled
+play	t3	Pohled shora
+play	k3	3D pohled: tažením otáčíte, kolečkem nebo štípnutím přibližujete, tažením pravým tlačítkem nebo dvěma prsty posouváte, dvojklikem obnovíte. Klávesy: šipky otáčejí, plus a mínus přibližují, 0 obnoví, T pohled shora, B pohled zdola.
+play	c3	Herní stůl (3D pohled)

@@ -6,7 +6,9 @@ root = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 src = open(f'{root}/polytabletop-games/src/lib.rs', encoding='utf8').read()
 src = src[src.index('fn playable_base()'):] + ''.join(open(f'{root}/polytabletop-games/src/{r}.rs', encoding='utf8').read() for r in ('q6_reg', 'b1_reg'))
 games = re.findall(r'id: "([^"]+)",\s*title: "([^"]*)",\s*category: "([^"]*)"', src)
-LANGS = ['en', 'ro', 'fr', 'it', 'es', 'pt', 'de', 'hu']
+sys.path.insert(0, f'{root}/tools/site')
+import ui_i18n
+LANGS = ui_i18n.LANGS   # 27; titlurile lipsă (TSV) cad pe engleză
 tsv = {}
 for f in sorted(glob.glob(f'{root}/polytabletop-games/data/i18n/titles_*.tsv')):
     for l in open(f, encoding='utf8'):
@@ -117,7 +119,7 @@ for k in CATIDS:
 ctabs = '\n'.join(f'<button type="button" role="tab" id="rankings-c-{k}" aria-controls="rkp-c-{k}" aria-selected="false" tabindex="{0 if i == 0 else -1}" data-lid="c-{k}" data-i18n="cat_{k}">{k}</button>' for i, k in enumerate(CATIDS))
 cpanels = '\n'.join(f'<div id="rkp-c-{k}" role="tabpanel" aria-labelledby="rankings-c-{k}" tabindex="0" hidden></div>' for k in CATIDS)
 PREF = ('cat_rpg', 'cat_kids', 'nav_rank', 'rk_', 'th_', 'st_', 'stl_', 'idx_media')
-TX = {l: {k: v for k, v in d.items() if k.startswith(PREF)} for l, d in ui_i18n.UI.items()}
+TX = {l: {k: v for k, v in ui_i18n.UI[l].items() if k.startswith(PREF)} for l in ui_i18n.OLD}
 rkjs = open(f'{root}/tools/site/rank.js', encoding='utf8').read()
 has_media = bool(glob.glob(f'{root}/docs/media/*/*.png') or glob.glob(f'{root}/docs/media/*/*.mp4'))
 note = '<p class="mut" data-i18n="idx_media"></p>' if has_media else ''
@@ -126,4 +128,11 @@ html = (tpl.replace('<!--RK_CAT_TABS-->', ctabs).replace('<!--RK_CAT_PANELS-->',
         .replace('/*TX_JSON*/{}', J(TX)).replace('/*RANK_JS*/', rkjs).replace('<!--MEDIA_NOTE-->', note))
 html = html.replace('__N__', str(N_GAMES))
 open(f'{root}/docs/index.html', 'w', encoding='utf8').write(html)
+# cele 19 limbi adăugate: dicționare încărcate la cerere (docs/i18n/<cod>.js), ca să nu umfle paginile
+os.makedirs(f'{root}/docs/i18n', exist_ok=True)
+for c in ui_i18n.NEW:
+    x = ui_i18n.X[c]
+    land = {k: v.replace('__N__', str(N_GAMES)) for k, v in x['land'].items()}
+    open(f'{root}/docs/i18n/{c}.js', 'w', encoding='utf8', newline='\n').write(
+        'window.PT_I18N=window.PT_I18N||{};PT_I18N[' + J(c) + ']=' + J({'site': x['site'], 'land': land, 'play': x['play']}) + ';\n')
 print('jocuri', len(out), 'titluri din TSV', fromtsv, 'dimensiune', len(html.encode('utf8')), 'media', has_media)

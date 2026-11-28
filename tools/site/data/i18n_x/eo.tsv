@@ -1,0 +1,310 @@
+# site strings for eo: ns<TAB>key<TAB>text  (ns: site = ui_i18n, land = landing page, play = /play page)
+site	cat_rpg	Rolludoj (RPG)
+site	cat_kids	Porinfanaj
+site	nav_rank	Rangotabeloj
+site	nav_pages	Ĉiuj ludopaĝoj
+site	rk_h	Rangotabeloj: la plej popularaj tabulludoj
+site	rk_intro	Naŭ listoj de la plej bonaj 100 (mondo, Eŭropo, Afriko, Azio, Nordameriko, Sudameriko, Oceanio, aliaj kontinentoj, Rumanio) kaj tio, kion PolyTabletop proponas por ĉiu ero. La nomoj de la ludoj en la listoj estas propraj nomoj kaj restas neŝanĝitaj; kie PolyTabletop havas ludeblan ludon, apud ĝi aperas ĝia propra titolo kaj ligilo al ĝia paĝo. Krome dek du mondaj listoj, kun precize 100 ludoj ĉiu, rangas la ludojn de ĉiu kategorio.
+site	rk_tabs	Rangotabeloj
+site	rk_t_world	Mondo
+site	rk_t_europe	Eŭropo
+site	rk_t_africa	Afriko
+site	rk_t_asia	Azio
+site	rk_t_namerica	Nordameriko
+site	rk_t_samerica	Sudameriko
+site	rk_t_oceania	Oceanio
+site	rk_t_other	Aliaj kontinentoj
+site	rk_t_romania	Rumanio
+site	rk_cap	La plej bonaj 100 tabulludoj: {list}
+site	rk_sum	{n} el {t} ludeblas en PolyTabletop ({p} tradiciaj ludoj, {v} propraj variantoj).
+site	rk_cat_f	Filtri laŭ kategorio
+site	rk_q_f	Serĉi en ĉi tiu listo
+site	rk_shown	Montrataj {n} el {t}
+site	rk_none	Neniu ero kongruas kun la filtrilo.
+site	th_place	Loko
+site	th_game	Ludo
+site	th_cat	Kategorio
+site	th_origin	Deveno
+site	th_where	Kie ĝi plej popularas
+site	th_obs	Rimarko
+site	th_status	En PolyTabletop
+site	th_page	Paĝo
+site	rk_scroll	Rulumebla tabelo (uzu la sagoklavojn)
+site	st_play	Ludebla
+site	st_var	Propra varianto
+site	st_kit	Ĝenerala ilaro
+site	st_brand	Ne realigita
+site	st_plan	Planita
+site	stl_play	Ludebla: tradicia aŭ publikhavaĵa ludo kun siaj kutimaj reguloj.
+site	stl_var	Propra varianto: ludebla originala ludo kun propra titolo kaj reguloj, inspirita de la mekaniko (ne de la nomo, bildoj aŭ teksto) de la ludo en la listo.
+site	stl_kit	Ĝenerala ilaro: ĵetkuboj, folioj kaj kartaroj por rolludoj, miniaturoj kaj kolekteblaj kartoj, sen kopii la regulojn de iu eldonisto.
+site	stl_brand	Ne realigita: la nomo, bildoj kaj teksto de ĉi tiu ludo estas protektitaj, tial PolyTabletop ne kopias ĝin.
+site	stl_plan	Planita: tradicia ludo, kiu ankoraŭ ne estas en la programo.
+site	rk_legend	Kion signifas la insignoj
+site	rk_page	Ludopaĝo
+site	rk_ours	PolyTabletop: {t}
+site	rk_note_h	Kiel legi la rangotabelojn
+site	rk_n1	Ne ekzistas unu oficiala rangotabelo. La lokoj estas redakciaj taksoj, kombinantaj vendojn, nombron de ludantoj, ĉeeston en komunumoj kaj publikajn listojn.
+site	rk_n2	Fontaj datumoj: vendoj de Catan (Kosmos), Roll20/Orr Group (rolludoj), ICv2/GAMA (miniaturoj kaj kolekteblaj kartludoj), Statista (merkatoj), Gameology (Rumanio).
+site	rk_n3	La listo por Rumanio estas la plej malcerta: ne ekzistas publikaj vendstatistikoj, do ĝi estas takso.
+site	rk_n4	Kategorioj: Klasikaj, Abstraktaj, Familiaj, Strategio, Festaj, Kunlaboraj, Kartoj, Rolludoj (RPG), Miniaturoj, Kolekteblaj kartoj (TCG), Porinfanaj, Ĵetkuboj.
+site	rk_n5	La listo «Aliaj kontinentoj» ne inkluzivas Eŭropon.
+site	rk_n6	Ĉiuj listoj estas redakciaj taksoj kaj ne estas oficiala klasifiko.
+site	rk_n7	La kontinentaj listoj sekvas ĉi tiun dividon: Turkio kaj Proksima Oriento estas en Azio; Egiptio kaj Magrebo en Afriko; Meksiko, Mezameriko kaj Karibio en Nordameriko; Aŭstralio, Nov-Zelando, Havajo kaj la insuloj de Pacifiko en Oceanio; Rusio aperas en Eŭropo.
+site	rk_n8	La listoj por Afriko, Sudameriko kaj Oceanio estas, kiel tiu por Rumanio, malpli certaj: ekzistas malmultaj publikaj statistikoj pri tabulludoj en ĉi tiuj regionoj, kaj la lastajn lokojn okupas internaciaj ludoj ordigitaj laŭ ilia ĉeesto en la regionaj merkatoj (Sudafriko, Brazilo, Aŭstralio).
+site	rk_n9	Regionaj tradiciaj ludoj, kiuj ankoraŭ ne estas en la programo (ekzemple Oware, Bao, Escoba, Burako, Two-up), estas markitaj «planita»; ili havas publikajn regulojn kaj ne portas markonomon.
+site	rk_n10	Antarkto ne havas liston: ĝi ne havas konstantan loĝantaron nek propran ludotradicion; esplorstacioj ludas ludojn alportitajn el siaj hejmlandoj, kiuj jam aperas en la aliaj listoj.
+site	rk_g_reg	Laŭ regiono
+site	rk_g_cat	Laŭ kategorio (mondo)
+site	rk_ccap	Monda rangotabelo de la kategorio: {list}
+site	rk_n11	La kategoriaj listoj estas mondaj rangotabeloj kun precize 100 ludoj ĉiu, laŭ la ordo de la redakcia esploro. Ludo aperas nur en unu kategorio; la lokoj liberigitaj per forigo de duoblaĵoj estis plenigitaj per la sekvaj veraj ludoj de la kategorio, metitaj ĉe la fino de la listo.
+site	rk_pages_h	Paĝo por ĉiu ludo
+site	rk_pages_p	Ĉiu el la {t} ludeblaj ludoj havas propran paĝon kun reguloj, la komando, kiu ĝin startigas, ĝia loko en la rangotabeloj, ekrankopioj kaj filmeto.
+site	rk_pages_a	Foliumi ĉiujn ludopaĝojn
+site	rk_nojs	La rangotabeloj bezonas JavaScript. La listo de ludopaĝoj funkcias ankaŭ sen ĝi:
+site	pg_home	Hejmo
+site	pg_games	Ludoj
+site	pg_bc	Navigovojo
+site	pg_cat	Kategorio
+site	pg_play_h	Ludu ĝin
+site	pg_play_p	Startigu ĝin el terminalo (post instalo de PolyTabletop):
+site	pg_opts	Ebloj
+site	pg_o_you	kiujn lokojn vi okupas: one (unu), two (du), both (du homoj ĉe unu klavaro) aŭ none (la komputilo ludas ambaŭ flankojn)
+site	pg_o_level	forto de la komputilo: easy, normal, hard aŭ expert
+site	pg_o_lang	lingvo de la interfaco, skribata antaŭ la komando: en ro fr it es pt de hu sq hy bg hr cs el yi ru mk pl rmy sr sk tt tr uk rue eo la
+site	pg_o_seed	fiksa nombro, kiu igas disdonon kaj ĵetkubojn ripeteblaj
+site	pg_copy	Kopii
+site	pg_copied	Kopiita
+site	pg_rules_h	Reguloj mallonge
+site	pg_play_web	▶ Ludu en la retumilo
+site	pg_rules_full	Plena regulpaĝo (en la rumana, en GitHub)
+site	pg_rules_note	La plenaj reguloj de ĉiu ludo estas skribitaj nur en la rumana; la resumo supre montriĝas en via lingvo kie ekzistas traduko (alie en la angla), kaj la programo mem parolas 27 lingvojn.
+site	pg_table_h	Ĉe la tablo
+site	pg_hot_safe	Sekura por komuna ekrano: privataj informoj (manoj, kaŝitaj pecoj) montriĝas nur al la ludanto, kiu havas la vicon, do du homoj povas ludi ĉe la sama klavaro.
+site	pg_hot_open	En ĉi tiu ludo nenio estas kaŝita, do du homoj povas dividi unu ekranon sen risko de ŝtelrigardo.
+site	pg_hot_god	Destinita por unu homo kontraŭ la komputilo aŭ la hazardo, kun kaŝitaj informoj: ne por komuna ekrano. Dua homo povas vidi la plenan vidon nur ĉe la fino.
+site	pg_hot_unk	Ne markita kiel sekura por komuna ekrano.
+site	pg_ai_h	Komputila kontraŭulo
+site	pg_ai_nocheat	Ĝi vidas nur tion, kion vidus homa ludanto: kaŝitaj kartoj restas kaŝitaj kaj la ĵetkuboj estas justaj.
+site	pg_ai_ab	Alfa-beta serĉo, fiksa profundo {d}.
+site	pg_ai_abt	Alfa-beta serĉo kun iteracia profundigo kaj tempobuĝeto ({ms} ms, profundo ĝis {d}).
+site	pg_ai_mcts	Monte-Karlo arba serĉo (UCT).
+site	pg_rank_h	Loko en la rangotabeloj
+site	pg_rank_p	La ludo, pri kiu estas ĉi tiu paĝo, aperas en ĉi tiuj listoj (kiel la montrata ero; la nomo en la listo estas propra nomo de la listigita ludo):
+site	pg_rank_none	Ĉi tiu ludo ne estas inter la eroj de la listoj de la plej bonaj 100; ĝi apartenas al la pli vasta kolekto de PolyTabletop.
+site	pg_rank_list	Listo
+site	pg_rank_place	Loko
+site	pg_rank_entry	Ero en la listo
+site	pg_rank_cap	Lokoj de ĉi tiu ludo en la rangotabeloj
+site	pg_kind_play	Tradicia aŭ publikhavaĵa ludo kun siaj kutimaj reguloj.
+site	pg_kind_var	Originala varianto kun propra titolo kaj reguloj, inspirita de la mekaniko de ludo en la listo; ĝi uzas nek ĝian nomon, nek bildojn, nek tekston.
+site	pg_media_h	Ekrankopioj kaj filmeto
+site	pg_media_cap	Terminalaj (CLI) ekrankopioj generitaj de la programo mem, ne de la grafika interfaco.
+site	pg_shot_alt	Terminala ekrankopio {n} el {t}: {title}
+site	pg_clip	Filmeto de ludsesio en la terminalo
+site	pg_media_hidden	Rimarko: ĉi tiu ekrankopio montras ankaŭ informojn, kiuj en vera ludo estas kaŝitaj kontraŭ la alia ludanto.
+site	pg_media_part	La filmeto estas eltiraĵo, ne tuta ludo.
+site	pg_novideo	Via retumilo ne povas ludi ĉi tiun videon.
+site	pg_nav	Aliaj ludoj de ĉi tiu kategorio
+site	pg_prev	Antaŭa
+site	pg_next	Sekva
+site	pg_back	Reen al la ludoj en la hejmpaĝo
+site	pg_all	Ĉiuj ludopaĝoj
+site	pg_desc	{title}: ludo, kiun vi povas ludi en PolyTabletop ({cat}). Reguloj mallonge, komando, rangotabeloj, ekrankopioj.
+site	pg_title	{title} — PolyTabletop
+site	pg_js	La reguloj, la komando kaj la angla enhavo funkcias sen JavaScript; JavaScript aldonas la aliajn lingvojn.
+site	pg_gui_h	Grafika interfaco (GUI)
+site	pg_gui_cap	Ekrankopioj de la grafika interfaco, programe bildigitaj, el ludo komputilo kontraŭ komputilo.
+site	pg_gui_text	En la GUI ĉi tiu ludo montriĝas en la teksta panelo; ĝi ne havas desegnitan tabulon.
+site	pg_gui_hidden	Rimarko: la ekrankopio de la GUI montras ankaŭ informojn, kiuj en vera ludo estas kaŝitaj kontraŭ la alia ludanto.
+site	pg_gui_shot_alt	Ekrankopio de la GUI {n} el {t}: {title}
+site	pg_gui_clip	Filmeto de ludo en la grafika interfaco
+site	pg_cli_h	Terminalo (CLI)
+site	idx_media	Ĉiu ludopaĝo montras ekrankopiojn kaj filmeton de la grafika interfaco kaj de la terminalo.
+site	cat_l	Kategorio
+site	cat_abstract	Abstraktaj
+site	cat_cards	Kartoj
+site	cat_strategy	Strategio
+site	cat_party	Festaj
+site	cat_dice	Ĵetkuboj
+site	cat_classic	Klasikaj
+site	cat_family	Familiaj
+site	cat_minis	Miniaturoj
+site	cat_coop	Kunlaboraj
+site	cat_tcg	Kolekteblaj kartoj
+site	cat_deduction	Dedukto
+site	cat_words	Vortoj
+site	pg_skip	Salti al la enhavo
+site	pg_theme	Ŝanĝi helan/malhelan etoson
+site	pg_lang	Lingvo
+site	pg_foot	© 2026 Alexio · Fără Frontiere · trade-free
+site	pg_main_nav	Ĉefa navigado
+site	pg_cats_nav	Kategorio
+site	pg_all_cats	Ĉiuj
+site	pg_search	Serĉi ludojn
+site	pg_count	{n} el {t} ludoj
+site	pg_none	Neniu ludo kongruas kun la serĉo.
+site	lb_dialog	Spektilo de ekrankopioj
+site	lb_close	Fermi
+site	lb_prev	Antaŭa ekrankopio
+site	lb_next	Sekva ekrankopio
+site	lb_full	Plena ekrano
+site	lb_orig	Malfermi la originalan bildon en nova langeto
+site	lb_label	Ekrankopio {n} el {t}
+site	lb_s1	komenco
+site	lb_s2	mezo
+site	lb_s3	fino
+site	ls_title	Ĉiuj ludopaĝoj — PolyTabletop
+site	ls_h	Ĉiuj ludopaĝoj
+site	ls_p	{t} ludeblaj ludoj, ĉiu kun propra paĝo: reguloj, komando, lokoj en la rangotabeloj, ekrankopioj kaj filmeto. Serĉu en iu ajn lingvo aŭ filtru laŭ kategorio.
+site	ls_in_rank	en la rangotabeloj
+site	ls_only_rank	Nur ludoj listigitaj en la rangotabeloj
+site	tu_h	Simple klarigita
+site	tu_eli5	Tre simple (5 jaroj)
+site	tu_eli10	Klarigita (10 jaroj)
+site	tu_tabs	Nivelo de klarigo
+site	tu_alt	Pozicio en la ludo, paŝo {n}
+site	tu_btn	Kiel ludi
+site	tu_close	Fermi
+site	tu_none	Por ĉi tiu ludo ankoraŭ ne ekzistas paŝo-post-paŝa klarigo.
+site	tu_loading	Ŝargado…
+land	title	PolyTabletop — tabulludoj sen landlimoj
+land	desc	__N__ ludeblaj tabulludoj en unu Rust-programo: ŝako, go, kartoj, ĵetkuboj kaj pli. Clean-room, AI kiu ne trompas, 27 lingvoj, neniuj eksteraj dependaĵoj en la kerno.
+land	skip	Salti al la enhavo
+land	nav_aria	Ĉefa navigado
+land	nav_what	Kio ĝi estas
+land	nav_games	Ludoj
+land	nav_modes	Manieroj ludi
+land	nav_install	Instalo
+land	nav_clean	Clean-room
+land	nav_free	Fără Frontiere
+land	lang_label	Lingvo
+land	theme	Ŝanĝi helan/malhelan etoson
+land	eyebrow	Malferma fonto · Rust · funkcias senrete
+land	tagline	Tabulludoj sen landlimoj.
+land	lead	__N__ ludeblaj ludoj el la tuta mondo — ŝako, go, kartoj, ĵetkuboj, dedukto, kunlaboraj aventuroj — en unu eta programo por via terminalo, fenestro aŭ loka reto.
+land	cta_install	Instali
+land	cta_gh	Vidi en GitHub
+land	st_games	ludeblaj ludoj
+land	st_langs	lingvoj
+land	st_deps	eksteraj dependaĵoj en la kerno
+land	what_h	Kio estas PolyTabletop?
+land	what_p1	PolyTabletop estas kolekto de tabulludoj verkita de nulo en Rust: klasikaj abstraktaj ludoj, tradiciaj ludoj de ĉiu kontinento, kartaj kaj ĵetkubaj ludoj, festaj kaj deduktaj ludoj, kunlaboraj aventuroj kaj malgrandaj strategiaj ludoj kun originalaj reguloj.
+land	what_p2	Ĝi estas unu programo kun unu regulmotoro: la sama ludo povas esti ludebla en la terminalo, en grafika fenestro, kontraŭ la komputilo, kun amiko ĉe la sama klavaro aŭ tra reto.
+land	f1t	Ludoj sen landlimoj
+land	f1d	Ludoj el Azio, Afriko, Ameriko kaj Eŭropo staras flanko ĉe flanko, kun interfaco en 27 lingvoj.
+land	f2t	AI kiu ne trompas
+land	f2d	La komputilo vidas nur tion, kion vidus homa ludanto: viaj kaŝitaj kartoj restas kaŝitaj kaj la ĵetkuboj estas ĵetataj juste.
+land	f3t	Clean-room
+land	f3d	Verkita laŭ publikaj reguloj kaj originalaj ideoj, sen kopii kodon, bildojn aŭ nomojn, kiuj apartenas al iu ajn.
+land	f4t	27 lingvoj
+land	f4d	Interfaco en 27 lingvoj, inkluzive de Esperanto kaj la latina; titoloj kaj reguloj de ludoj kie ili estas tradukitaj.
+land	f5t	Rust, sen eksteraj dependaĵoj
+land	f5d	La kerno apogas sin nur sur la norma biblioteko de Rust: nenio elŝutenda dum funkciado kaj neniu instalilo.
+land	games_h	La ludoj
+land	games_p	{t} ludoj, ĉiu kun plenaj reguloj en la programo. Serĉu laŭ nomo (en iu ajn lingvo) aŭ filtru laŭ kategorio. Ĉiu karto montras la komandon, kiu startigas la ludon.
+land	search_l	Serĉi ludojn
+land	search_ph	ekz. ŝako, go, remio…
+land	cat_l	Kategorio
+land	cat_all	Ĉiuj
+land	cat_abstract	Abstraktaj
+land	cat_cards	Kartoj
+land	cat_strategy	Strategio
+land	cat_party	Festaj
+land	cat_dice	Ĵetkuboj
+land	cat_classic	Klasikaj
+land	cat_family	Familiaj
+land	cat_minis	Miniaturoj
+land	cat_coop	Kunlaboraj
+land	cat_tcg	Kolekteblaj kartoj
+land	cat_deduction	Dedukto
+land	cat_words	Vortoj
+land	count	{n} el {t} ludoj
+land	none	Neniu ludo kongruas kun la serĉo.
+land	modes_h	Manieroj ludi
+land	m1t	Terminalo (CLI)
+land	m1d	Tajpu movojn kiel e2e4, enigu ? por la permesitaj movoj aŭ hint por sugesto. Funkcias tra SSH, en eta fenestro, ie ajn.
+land	m2t	Grafika fenestro (egui)
+land	m2d	Libervola labortabla interfaco konstruita per egui: klaku por movi, kun la samaj reguloj kaj la sama AI.
+land	m3t	Reto: host kaj join
+land	m3d	Unu maŝino ruligas host chess, la alia konektiĝas per join ADRESO:PORTO. Ludu kune en la sama loka reto.
+land	m4t	Areno kaj mezuroj
+land	m4d	Metu la AI kontraŭ si mem (arena), mezuru rapidon (bench) aŭ rangu tempobuĝetojn laŭ Elo (ladder).
+land	m5t	Kvar malfacilnivelojn
+land	m5d	--level easy, normal, hard aŭ expert difinas kiom longe kaj kiom profunde la AI pensas.
+land	m6t	Reludo kaj eksporto
+land	m6d	Konservu ludon, reludu ĝin paŝon post paŝo kaj eksportu ĝin kiel PGN, tekston aŭ JSON; PGN-dosierojn eblas reenporti.
+land	m7t	Determinisma semo
+land	m7d	--seed N igas disdonon kaj ĵetkubojn ripeteblaj: sama nombro donas saman ludon, utile por enigmoj, testoj kaj justaj dueloj.
+land	demo_h	Vera sesio
+land	demo_p	Kvar en vico kun ambaŭ lokoj ĉe unu klavaro (--you both) kaj fiksa semo. La tabulo estas la vera eligo de la programo, mallongigita ĝis la fina pozicio.
+land	demo_aria	Fina tabulo de kvar en vico: Ludanto 1 havas kvar en kolumno
+land	demo_cap	Sep movoj tajpitaj (4 3 4 3 4 3 4): Ludanto 1 venkas per kvar en kolumno.
+land	inst_h	Instalo
+land	inst_p	Elektu tion, kio taŭgas por vi. Ne estas instalilo kaj ne estas ekstera biblioteko por agordi.
+land	inst_a	Preta eldono (Linux, macOS)
+land	inst_a_d	Elŝutas la eldonon por via platformo, kontrolas ĝian SHA-256 kaj metas polytabletop (kaj la mallongan kromnomon ptt) en ~/.local/bin. En Vindozo elŝutu la .zip el la paĝo Releases.
+land	inst_b	El fontkodo per cargo
+land	inst_b_d	Postulas la nunan stabilan Rust-ilaron. Libervola grafika interfaco: cargo run --release -p polytabletop-gui.
+land	inst_c_d	La komandlinia versio, sur bildo de Ubuntu 26.04.
+land	inst_first	Unua ludo
+land	inst_first_d	En la ludo: tajpu movon, ? por permesitaj movoj, hint por sugesto, q por eliri.
+land	guide	Plena gvidilo pri instalo
+land	copy	Kopii
+land	copied	Kopiita
+land	clean_h	Clean-room, publikaj reguloj
+land	clean_p1	Ĉiu ludo estas realigita laŭ publike konataj reguloj aŭ originalaj dezajnoj, sen kodo, bildoj, teksto aŭ sono prenitaj el komercaj produktoj. La programo ne uzas markonomojn, protektitajn figurojn aŭ kopiitajn bildojn; kiam ludo estas originala varianto, ĝi tion diras.
+land	clean_p2	Tradiciaj ludoj apartenas al ĉiuj: PolyTabletop aldonas nur zorgeman kodon kaj proprajn regultekstojn.
+land	lic_h	Licenco kaj varmarkoj
+land	lic_p	Fontkodo sub la licenco MIT aŭ Apache-2.0, laŭ via elekto. Nomoj de tradiciaj ludoj estas uzataj priskribe; se iu el ili estas varmarko, ĝi estas uzata nur por identigi publikajn regulojn. PolyTabletop ne estas ligita al iu ajn eldonisto kaj ne estas aprobita de ili.
+land	free_p1	PolyTabletop apartenas al Fără Frontiere («sen limoj»), la serio de trade-free aplikaĵoj de la aŭtoro: senrete, sen kontoj, sen reklamoj, sen spurado, libere uzeblaj kaj kundivideblaj.
+land	free_p2	Kreita de Alexio (Alexandru-Ionuț Chiuță), rumana aŭtoro de sciencfikcio kaj delonga volontulo de la trade-free movado.
+land	contact_l	Kontakto
+land	src_l	Fontkodo kaj problemoj
+land	foot	© 2026 Alexio · Fără Frontiere · trade-free
+play	t	ludu en la retumilo
+play	search	Serĉi ludon…
+play	all	Ĉiuj
+play	mode	Reĝimo
+play	m0	Mi ludas unua kontraŭ AI
+play	m1	Mi ludas dua kontraŭ AI
+play	m2	Du homoj (sama ekrano)
+play	level	Nivelo de AI
+play	lv0	Facila
+play	lv1	Normala
+play	lv2	Malfacila
+play	lv3	Spertulo
+play	restart	Nova ludo
+play	go	Ludi
+play	ph	Tajpu movon…
+play	rules	Reguloj
+play	your	Via vico
+play	ai	La AI pensas…
+play	p	Vico de la ludanto:
+play	win	Vi venkis!
+play	lose	La AI venkis.
+play	wp	Gajninto: ludanto
+play	draw	Remizo.
+play	load	Ŝargado de la motoro…
+play	err	La WebAssembly-motoro ne povis ŝargiĝi.
+play	pick	Elektu ludon el la listo.
+play	cnt	ludoj
+play	hot	Ludanto 2: premu por vidi la manon
+play	show	Montri la manon
+play	gfx	Grafika
+play	txt	Teksto
+play	cvl	Ludtabulo (desegno)
+play	pickfirst	Elektu la celon…
+play	anim	Animacioj
+play	hc	Alta kontrasto
+play	kbd	Sagoklavoj moviĝas inter agoj, Enter ludas la fokusitan, Escape forigas la elekton.
+play	last	Lasta movo:
+play	foc	Fokusita:
+play	sel	Elektu kiel ludi:
+play	sc	Elektita
+play	d3	3D-vido
+play	d2	2D-vido
+play	r3	Restarigi la vidon
+play	t3	Supra vido
+play	k3	3D-vido: trenu por orbiti, rado aŭ pinĉo por zomi, dekstra trenado aŭ du fingroj por ŝovi, duobla klako por restarigi. Klavoj: sagoj orbitas, plus kaj minus zomas, 0 restarigas, T supra vido, B suba vido.
+play	c3	Ludotablo (3D-vido)
