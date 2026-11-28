@@ -9,16 +9,33 @@ pub struct Tk {
     pub spec: Option<Spec>,
     /// bridge în licitație: „2c” este ofertă, nu carte
     pub no_cards: bool,
+    /// jetoane extinse (vezi `tk_c`): 0 = generic, 1 = tcg
+    pub ext: u8,
 }
 
 impl Tk {
     pub fn plain() -> Tk {
-        Tk { kind: None, spec: None, no_cards: false }
+        Tk { kind: None, spec: None, no_cards: false, ext: 0 }
     }
 
     /// (jetoane, sufix). Jetoane goale = mutare „specială” (buton).
     pub fn tokens(&self, m: &str) -> (Vec<String>, String) {
         let t = m.trim();
+        if self.ext == crate::tk_c::EXT_TCG {
+            if let Some(r) = crate::tk_c::tcg(t) {
+                return r;
+            }
+        }
+        if self.ext == crate::tk_c::EXT_STRAT {
+            if let Some(r) = crate::tk_c::strat(t) {
+                return r;
+            }
+        }
+        if self.ext == crate::tk_c::EXT_MINI {
+            if let Some(r) = crate::tk_c::mini(t) {
+                return r;
+            }
+        }
         if let (Some(spec), false) = (self.spec, self.no_cards) {
             if let Some(parts) = cards::parse_move(t, spec) {
                 let toks: Vec<String> = parts

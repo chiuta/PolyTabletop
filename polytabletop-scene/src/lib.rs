@@ -23,6 +23,11 @@ pub mod scene;
 pub mod skin;
 pub mod table;
 pub mod tk;
+pub mod tk_c;
+pub mod gfx;
+pub mod layout_tcg;
+pub mod layout_mini;
+pub mod layout_strat;
 
 pub use scene::*;
 
@@ -55,11 +60,17 @@ impl<'a> Input<'a> {
     }
 }
 
-fn tk_for(id: &str, render: &str) -> tk::Tk {
+fn tk_for(id: &str, render: &str, fam: &str) -> tk::Tk {
     tk::Tk {
         kind: board::kind_of(id),
         spec: cards::spec_for(id),
         no_cards: id == "bridge" && !render.contains("Contract:"),
+        ext: match fam {
+            "tcg" => tk_c::EXT_TCG,
+            "mini" => tk_c::EXT_MINI,
+            "strategy" => tk_c::EXT_STRAT,
+            _ => tk_c::EXT_NONE,
+        },
     }
 }
 
@@ -70,7 +81,7 @@ pub fn build(inp: &Input) -> Scene {
     let th = if inp.dark { Theme::dark() } else { Theme::light() };
     let (fam, skin) = table::lookup(inp.id, inp.category);
     let pal = skin::pal(skin, &th);
-    let tk = tk_for(inp.id, inp.render);
+    let tk = tk_for(inp.id, inp.render, fam);
     let width = inp.width.clamp(300.0, 1100.0);
     // jetoane
     let mut union: HashSet<String> = HashSet::new();
@@ -133,10 +144,19 @@ pub fn build(inp: &Input) -> Scene {
         for blk in doc::parse_body(&rest_txt) {
             emit(&mut cv, &blk, &tk, &row_labels);
         }
+    } else if dedicated(&mut cv, fam, inp) {
+        // scenă dedicată familiei (tcg / miniaturi)
     } else {
+        // strategie: titlu + stare + graf + panouri de jucător dedicate, restul textului generic
+        let strat_rest: Option<String> = if fam == "strategy" { Some(layout_strat::pre(&mut cv, inp.render, inp.title, inp.mover_one)) } else { None };
         let sheet = if fam == "dice" { layout_dice::extract_sheet(inp.render) } else { None };
-        let body: String = sheet.as_ref().map(|s| s.rest.clone()).unwrap_or_else(|| inp.render.to_string());
-        let blocks = doc::parse(&body, has_title);
+        let body: String = match (&strat_rest, &sheet) {
+            (Some(r), _) => r.clone(),
+            (None, Some(sh)) => sh.rest.clone(),
+            _ => inp.render.to_string(),
+        };
+        let (parse_title, has_title) = if strat_rest.is_some() { (true, false) } else { (has_title, has_title) };
+        let blocks = if strat_rest.is_some() { doc::parse_body(&body) } else { doc::parse(&body, parse_title) };
         let mut cards_done = tk.spec.is_none();
         if has_title {
             cv.title(inp.title);
@@ -188,6 +208,15 @@ fn draw_rows(cv: &mut Cv, rows: &[cards::Row], inp: &Input, fam: &str) {
         layout_cards::card_table(cv, rows, inp.render, inp.id);
     } else {
         cv.card_rows(rows);
+    }
+}
+
+/// Scene dedicate pe familii (fiecare în fișierul ei `layout_*.rs`).
+fn dedicated(cv: &mut Cv, fam: &str, inp: &Input) -> bool {
+    match fam {
+        "tcg" => layout_tcg::draw(cv, inp.render, inp.title, inp.mover_one),
+        "mini" => layout_mini::draw(cv, inp.render, inp.title, inp.mover_one),
+        _ => false,
     }
 }
 
