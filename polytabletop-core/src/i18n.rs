@@ -18,10 +18,14 @@ pub enum Lang {
     Pt,
     De,
     Hu,
+    Sk,
+    Tt,
+    Tr,
+    Uk,
 }
 
 impl Lang {
-    pub const ALL: [Lang; 8] = [
+    pub const ALL: [Lang; 12] = [
         Lang::En,
         Lang::Ro,
         Lang::Fr,
@@ -30,6 +34,10 @@ impl Lang {
         Lang::Pt,
         Lang::De,
         Lang::Hu,
+        Lang::Sk,
+        Lang::Tt,
+        Lang::Tr,
+        Lang::Uk,
     ];
 
     pub fn code(self) -> &'static str {
@@ -42,6 +50,10 @@ impl Lang {
             Lang::Pt => "pt",
             Lang::De => "de",
             Lang::Hu => "hu",
+            Lang::Sk => "sk",
+            Lang::Tt => "tt",
+            Lang::Tr => "tr",
+            Lang::Uk => "uk",
         }
     }
 
@@ -55,6 +67,10 @@ impl Lang {
             Lang::Pt => "Português",
             Lang::De => "Deutsch",
             Lang::Hu => "Magyar",
+            Lang::Sk => "Slovenčina",
+            Lang::Tt => "Татарча",
+            Lang::Tr => "Türkçe",
+            Lang::Uk => "Українська",
         }
     }
 
@@ -89,7 +105,7 @@ pub fn set_lang(l: Lang) {
 }
 
 pub fn lang() -> Lang {
-    Lang::ALL[CURRENT.load(Ordering::Relaxed) as usize % 8]
+    Lang::ALL[CURRENT.load(Ordering::Relaxed) as usize % Lang::ALL.len()]
 }
 
 /// Pure detection (testable): explicit flag, then `POLYTABLETOP_LANG`, then the
