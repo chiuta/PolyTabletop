@@ -18,7 +18,7 @@ import sys,os,re,glob,collections,json
 W=os.environ.get('W','/tmp/i18n_x')
 REPO=os.path.abspath(os.path.join(os.path.dirname(__file__),'../..'))
 D=REPO+'/polytabletop-games/data/i18n/'
-MOVES={'mk':'Потези:','pl':'Posunięcia:','rmy':'Mutări:','sr':'Потези:','rue':'Ходы:','sk':'Ťahy:','tr':'Hamleler:','eo':'Movoj:','uk':'Ходи:','tt':'Ходлар:'}
+MOVES={'mk':'Потези:','pl':'Posunięcia:','rmy':'Mutări:','sr':'Потези:','rue':'Ходы:','sk':'Ťahy:','tr':'Hamleler:','eo':'Movoj:','uk':'Ходи:','tt':'Ходлар:','la':'Motus:'}
 def outf(lang): return D+(f'titles_{lang}.tsv' if lang in ('sk','tr','uk','tt') else f'titles_X_{lang}.tsv')
 def load_src():
     en={};order=[]
