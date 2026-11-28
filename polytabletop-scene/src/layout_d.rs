@@ -643,6 +643,33 @@ fn hero_cards(cv: &mut Cv, ents: &[Ent]) {
     let gap = 10.0;
     let cols = (((avail + gap) / (176.0 + gap)) as usize).clamp(1, 4).min(ents.len());
     let cw = (avail - gap * (cols as f32 - 1.0)) / cols as f32;
+    let pickable = ents.iter().any(|e| cv.cx.union.contains(&e.n));
+    if !pickable {
+        let cols = (((avail + gap) / (170.0 + gap)) as usize).clamp(1, 4).min(ents.len());
+        let cw = (avail - gap * (cols as f32 - 1.0)) / cols as f32;
+        let mut y = cv.y;
+        for chunk in ents.chunks(cols) {
+            for (j, e) in chunk.iter().enumerate() {
+                let x = M + j as f32 * (cw + gap);
+                let idx: usize = e.n.parse().unwrap_or(j);
+                let base = th.tint(idx % 8);
+                cv.sc.push(Prim::Rect { x, y, w: cw, h: 44.0, r: 22.0, fill: Paint::VGrad(p.panel, p.panel.mix(base, 0.16)), stroke: Some(Stroke { color: base.a(160), w: 1.2 }), shadow: 3.0 });
+                cv.sc.circle_s(x + 23.0, y + 22.0, 16.0, Paint::VGrad(base.lighten(0.15), base.darken(0.3)), Stroke { color: Color(255, 255, 255, 120), w: 1.0 }, 0.0);
+                glyph(&mut cv.sc, class_glyph(&e.name, idx), x + 23.0, y + 22.0, 10.0, Color::hex(0xf4d27a));
+                cv.sc.text(x + 46.0, y + 16.0, &fit(&e.name, 12.5, cw - 100.0), 12.5, p.ink, Align::Left, true);
+                let sub: Vec<String> = e.stats.iter().skip(1).take(3).map(|(k, v)| format!("{} {}", k.chars().take(3).collect::<String>(), v)).collect();
+                cv.sc.text(x + 46.0, y + 32.0, &fit(&sub.join(" · "), 10.5, cw - 100.0), 10.5, p.dim, Align::Left, false);
+                if let Some((k, v)) = e.stats.first() {
+                    glyph(&mut cv.sc, Glyph::Heart, x + cw - 40.0, y + 22.0, 6.0, th.tint(0));
+                    cv.sc.text(x + cw - 14.0, y + 22.0, v, 14.0, p.ink, Align::Right, true);
+                    let _ = k;
+                }
+            }
+            y += 54.0;
+        }
+        cv.y = y;
+        return;
+    }
     let max_rows = ents.iter().map(|e| e.stats.len().min(5)).max().unwrap_or(3);
     let tag_h = if ents.iter().any(|e| !e.tags.is_empty()) { 30.0 } else { 0.0 };
     let ch = 62.0 + max_rows as f32 * 17.0 + tag_h + 8.0;
@@ -811,7 +838,7 @@ fn seat_cards(cv: &mut Cv, seats: &[Seat], mover: Option<usize>) {
             let mut sy = y + 52.0;
             if let Some((k, (a, b))) = hp {
                 glyph(&mut cv.sc, Glyph::Heart, x + 16.0, sy + 8.0, 6.0, th.tint(0));
-                cv.sc.push(Prim::Gauge { x: x + 28.0, y: sy + 3.0, w: cw - 28.0 - 60.0, h: 10.0, value: a, max: b.max(1.0), color: th.tint(0), label: String::new() });
+                cv.sc.push(Prim::Gauge { x: x + 28.0, y: sy + 3.0, w: cw - 28.0 - 60.0, h: 10.0, value: a, max: b.max(1.0), color: th.bad.mix(th.good, (a / b.max(1.0)).clamp(0.0, 1.0)), label: String::new() });
                 cv.sc.text(x + cw - 12.0, sy + 8.0, &format!("{}/{}", a as i64, b as i64), 12.0, p.ink, Align::Right, true);
                 let _ = k;
                 sy += 20.0;
