@@ -1,3 +1,4 @@
 /target
 Cargo.lock.bak
 /docs/play/pkg
+__pycache__/
