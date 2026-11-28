@@ -171,11 +171,22 @@ fn ring(p: &Painter, r: Rect, rad: f32, st: State, mk: &[sc::Color; 5]) {
 
 /// Desenează scena în `origin` (colțul stânga-sus), cu scara 1 (lățimea scenei = lățimea disponibilă).
 pub fn draw_scene(p: &Painter, origin: Pos2, s: &Scene, hover: Option<usize>) {
+    draw_scene_ex(p, origin, s, hover, None)
+}
+
+/// Ca `draw_scene`, cu opacitate per primitivă (fade-in pentru obiecte noi).
+pub fn draw_scene_ex(p: &Painter, origin: Pos2, s: &Scene, hover: Option<usize>, alphas: Option<&[f32]>) {
     let rect = Rect::from_min_size(origin, Vec2::new(s.w, s.h));
     fill_round(p, rect, 10.0, &s.bg);
     let at = |x: f32, y: f32| Pos2::new(origin.x + x, origin.y + y);
     let stroke_of = |st: &Option<sc::Stroke>| st.map(|s| Stroke::new(s.w, c32(s.color))).unwrap_or(Stroke::NONE);
-    for it in &s.items {
+    let ppp = p.ctx().pixels_per_point();
+    for (item_ix, it) in s.items.iter().enumerate() {
+        let mut pp = p.clone();
+        if let Some(a) = alphas.and_then(|a| a.get(item_ix)).filter(|a| **a < 0.999) {
+            pp.multiply_opacity(*a);
+        }
+        let p = &pp;
         match it {
             Prim::Rect { x, y, w, h, r, fill, stroke, shadow: sh } => {
                 let rc = Rect::from_min_size(at(*x, *y), Vec2::new(*w, *h));
@@ -234,11 +245,20 @@ pub fn draw_scene(p: &Painter, origin: Pos2, s: &Scene, hover: Option<usize>) {
                     Align::Center => Align2::CENTER_CENTER,
                     Align::Right => Align2::RIGHT_CENTER,
                 };
-                let f = if *mono { FontId::monospace(*size) } else { FontId::proportional(*size) };
-                p.text(at(*x, *y), an, txt, f.clone(), c32(*color));
-                if *bold {
-                    // „bold” simulat: a doua trecere la 0,6 px
-                    p.text(at(*x + 0.6, *y), an, txt, f, c32(*color));
+                // text net: poziția se aliniază la pixelii fizici (HiDPI)
+                let snap = |q: Pos2| Pos2::new((q.x * ppp).round() / ppp, (q.y * ppp).round() / ppp);
+                let f = if *mono {
+                    FontId::monospace(*size)
+                } else if *bold {
+                    // pondere reală (Lora Medium încorporat), nu trecere dublă
+                    FontId::new(*size, crate::theme::button_family())
+                } else {
+                    FontId::proportional(*size)
+                };
+                p.text(snap(at(*x, *y)), an, txt, f.clone(), c32(*color));
+                if *bold && *mono {
+                    // monospațiat: singurul fișier încorporat are o pondere → simulat
+                    p.text(snap(at(*x + 0.6, *y)), an, txt, f, c32(*color));
                 }
             }
             Prim::Card { x, y, w, h, face, state } => {
@@ -310,7 +330,10 @@ pub fn draw_scene(p: &Painter, origin: Pos2, s: &Scene, hover: Option<usize>) {
 pub fn show(ui: &mut egui::Ui, s: &Scene) -> Option<usize> {
     let (resp, painter) = ui.allocate_painter(Vec2::new(s.w, s.h), egui::Sense::click());
     let hover = resp.hover_pos().and_then(|q| s.hit_at(q.x - resp.rect.min.x, q.y - resp.rect.min.y));
-    draw_scene(&painter, resp.rect.min, s, hover);
+    let fr = crate::scene_fx::frame(ui.ctx(), resp.id, s);
+    draw_scene_ex(&painter, resp.rect.min, &fr.scene, hover, Some(&fr.alphas));
+    let pressed = if resp.is_pointer_button_down_on() { hover } else { None };
+    crate::scene_fx::overlay(&painter, resp.rect.min, &fr, pressed);
     if hover.is_some() {
         ui.ctx().set_cursor_icon(egui::CursorIcon::PointingHand);
     }

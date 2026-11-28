@@ -351,6 +351,32 @@ function drawItem(c, it, mk) {
   }
 }
 
+/** Caseta (x,y,w,h) a unui obiect mobil sau null (jeton / carte / zar / domino). */
+export function itemBox(it) {
+  switch (it[0]) {
+    case 'token': return [it[1] - it[3], it[2] - it[3], it[3] * 2, it[3] * 2];
+    case 'card': case 'domino': return [it[1], it[2], it[3], it[4]];
+    case 'die': return [it[1], it[2], it[3], it[3]];
+    default: return null;
+  }
+}
+
+/** Desenează un obiect cu efecte opționale: {a: opacitate, sx: scară pe x, rot: radiani, item: înlocuitor}. */
+function drawItemFx(c, it, mk, fx) {
+  if (!fx) return drawItem(c, it, mk);
+  const b = itemBox(it);
+  c.save();
+  if (fx.a != null) c.globalAlpha *= fx.a;
+  if (b && (fx.sx != null || fx.rot)) {
+    c.translate(b[0] + b[2] / 2, b[1] + b[3] / 2);
+    if (fx.rot) c.rotate(fx.rot);
+    c.scale(fx.sx == null ? 1 : fx.sx, 1);
+    c.translate(-(b[0] + b[2] / 2), -(b[1] + b[3] / 2));
+  }
+  drawItem(c, fx.item || it, mk);
+  c.restore();
+}
+
 export function sceneSize(s) { return [s.w, s.h]; }
 
 /** Desenează scena; `scale` = pixeli canvas per unitate logică (includ DPR). */
@@ -360,7 +386,9 @@ export function drawScene(c, s, opts = {}) {
   c.setTransform(k, 0, 0, k, 0, 0);
   const bg = paint(c, s.bg, 0, 0, s.w, s.h);
   c.fillStyle = bg || '#f3ecde'; c.fillRect(0, 0, s.w, s.h);
-  for (const it of s.items) drawItem(c, it, s.mk);
+  if (opts.hc) c.filter = 'contrast(1.3) saturate(1.15)';
+  for (let i = 0; i < s.items.length; i++) drawItemFx(c, s.items[i], s.mk, opts.fx && opts.fx[i]);
+  if (opts.hc) c.filter = 'none';
   if (opts.hover != null && s.hits[opts.hover]) {
     const sh = s.hits[opts.hover].s;
     c.fillStyle = 'rgba(255,255,255,.16)'; c.strokeStyle = s.mk[0]; c.lineWidth = 2;

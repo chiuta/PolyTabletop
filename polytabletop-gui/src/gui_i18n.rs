@@ -236,6 +236,7 @@ mod tests {
             include_str!("draw.rs"),
             include_str!("board.rs"),
             include_str!("menu.rs"),
+            include_str!("scene_fx.rs"),
         ];
         let known = keys();
         let mut used = BTreeSet::new();
