@@ -611,7 +611,7 @@ impl W {
             );
             if self.lv < 2 {
                 let s = (w * 0.22).max(2.0);
-                let key = format!("{}", self.n(s));
+                let key = self.n(s).to_string();
                 let id = if let Some(id) = self.pats.get(&key) {
                     id.clone()
                 } else {
@@ -1380,10 +1380,7 @@ pub fn to_svg(s: &Scene, o: &SvgOpts) -> String {
     let _ = rr_d; // rezervat pentru decupaje
     let width = o.width;
     let height = (s.h * width / s.w.max(1.0)).round();
-    let bg = {
-        let p = w.paint(s.bg);
-        p
-    };
+    let bg = w.paint(s.bg);
     let mut out = String::with_capacity(w.body.len() + w.defs.len() + 1024);
     let _ = write!(
         out,
