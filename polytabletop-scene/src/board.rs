@@ -58,8 +58,8 @@ pub enum Kind {
 
 pub fn kind_of(id: &str) -> Option<Kind> {
     Some(match id {
-        "chess" => Kind::Chess,
-        "draughts" => Kind::Draughts,
+        "chess" | "crazyhouse" | "sah960" => Kind::Chess,
+        "draughts" | "shashki" | "damas" => Kind::Draughts,
         "reversi" => Kind::Reversi,
         "connect4" => Kind::Connect4,
         "gomoku" => Kind::Gomoku,
@@ -79,7 +79,7 @@ pub fn kind_of(id: &str) -> Option<Kind> {
         "amazoane" => Kind::Amazons,
         "linii" => Kind::Loa,
         "konane" => Kind::Konane,
-        "fanorona" => Kind::Fanorona,
+        "fanorona" | "alquerque" | "coganh" => Kind::Fanorona,
         "tigri" => Kind::Tigers,
         "surakarta" => Kind::Surakarta,
         "hasami" => Kind::Hasami,

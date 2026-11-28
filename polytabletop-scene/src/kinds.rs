@@ -5,7 +5,7 @@ use crate::layout::{tw, Cv, M};
 use crate::scene::*;
 
 pub fn handles(k: Kind) -> bool {
-    matches!(k, Kind::Connect4 | Kind::Pits | Kind::Hex | Kind::Morris | Kind::Morabaraba | Kind::Backgammon)
+    matches!(k, Kind::Connect4 | Kind::Pits | Kind::Hex | Kind::Morris | Kind::Morabaraba | Kind::Backgammon) || crate::layout_board::handles(k)
 }
 
 /// Liniile de sub tablă (restul textului), după joc.
@@ -35,7 +35,7 @@ pub fn footer(kind: Kind, render: &str) -> String {
             .filter(|l| !l.is_empty() && !l.contains('+') && !l.contains('|') && !l.chars().all(|c| c.is_ascii_lowercase() || c == ' ') && !l.chars().next().is_some_and(|c| c.is_ascii_digit()))
             .map(str::to_string)
             .collect(),
-        _ => vec![],
+        _ => return crate::layout_board::footer(kind, render),
     };
     v.join("\n")
 }
@@ -74,7 +74,7 @@ pub fn draw(cv: &mut Cv, b: &Board) {
         Kind::Hex => hex(cv, b),
         Kind::Morris | Kind::Morabaraba => morris(cv, b),
         Kind::Backgammon => backgammon(cv, b),
-        _ => {}
+        _ => crate::layout_board::draw(cv, b),
     }
 }
 

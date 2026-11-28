@@ -527,6 +527,9 @@ impl<'a> Cv<'a> {
 
     // ───────── grila ─────────
     pub fn grid(&mut self, g: &Grid) {
+        if crate::layout_board::try_grid(self, g) {
+            return;
+        }
         let p = self.cx.pal.clone();
         let th = self.cx.th;
         let rows = g.rows();
