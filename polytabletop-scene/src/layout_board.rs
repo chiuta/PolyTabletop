@@ -272,18 +272,77 @@ fn checker(cv: &mut Cv, g: &Geo, cells: &[Cell], dark_sq: &dyn Fn(&Cell) -> bool
 
 // ───────────────────────── șah / makruk ─────────────────────────
 
+/// Setul de piese al unei table de tip șah (după literele întâlnite).
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum Set {
+    Chess,
+    Makruk,
+    Shatranj,
+    Chaturanga,
+    Sittuyin,
+}
+
+impl Set {
+    pub fn detect(makruk: bool, cells: &[Cell]) -> Set {
+        if makruk {
+            return Set::Makruk;
+        }
+        let used: std::collections::BTreeSet<char> = cells.iter().filter(|c| c.ch.is_ascii_alphabetic()).map(|c| c.ch.to_ascii_lowercase()).collect();
+        if used.contains(&'f') {
+            Set::Shatranj
+        } else if used.contains(&'t') || (used.contains(&'m') && used.contains(&'g')) {
+            Set::Chaturanga
+        } else if (used.contains(&'g') || used.contains(&'e') || used.contains(&'h')) && !used.contains(&'q') && !used.contains(&'b') {
+            Set::Sittuyin
+        } else {
+            Set::Chess
+        }
+    }
+    pub fn kind(&self, ch: char) -> PK {
+        let l = ch.to_ascii_lowercase();
+        match self {
+            Set::Chess => pc::kind_from_letter(ch),
+            Set::Makruk => pc::makruk_kind(ch),
+            Set::Shatranj => match l {
+                'p' => PK::Pawn,
+                'r' => PK::Rook,
+                'n' => PK::Knight,
+                'a' => PK::Khon,
+                'f' => PK::Met,
+                _ => PK::King,
+            },
+            Set::Chaturanga => match l {
+                'p' => PK::Pawn,
+                't' => PK::Rook,
+                'a' => PK::Knight,
+                'g' => PK::Khon,
+                'm' => PK::Met,
+                _ => PK::King,
+            },
+            Set::Sittuyin => match l {
+                'k' => PK::King,
+                'g' => PK::Met,
+                'e' => PK::Khon,
+                'h' => PK::Knight,
+                'r' => PK::Rook,
+                _ => PK::Bia,
+            },
+        }
+    }
+}
+
 fn chess(cv: &mut Cv, b: &Board) {
     let g = geo(cv, b.cols, b.rows, 20.0, 62.0);
     let p = cv.cx.pal.clone();
     board_frame(cv, &g, p.sq_a);
     checker(cv, &g, &b.cells, &|c| (c.col + c.row) % 2 == 1);
-    chess_like(cv, &g, &b.cells, b.kind == Kind::Makruk, |_| true);
+    chess_like(cv, &g, &b.cells, Set::detect(b.kind == Kind::Makruk, &b.cells));
     coords(cv, &g, &b.cells, false);
     finish(cv, &g);
 }
 
 /// Piese + evidențieri pentru grile de tip șah (litere; MAJUSCULE = alb).
-pub fn chess_like(cv: &mut Cv, g: &Geo, cells: &[Cell], makruk: bool, _f: impl Fn(&Cell) -> bool) {
+pub fn chess_like(cv: &mut Cv, g: &Geo, cells: &[Cell], set: Set) {
     let dark = cv.cx.th.dark;
     for c in cells {
         let (x, y) = g.tl(c.col, c.row);
@@ -296,8 +355,7 @@ pub fn chess_like(cv: &mut Cv, g: &Geo, cells: &[Cell], makruk: bool, _f: impl F
             continue;
         }
         let (cx, cy) = g.c(c.col, c.row);
-        let kind = if makruk { pc::makruk_kind(c.ch) } else { pc::kind_from_letter(c.ch) };
-        pc::chess_piece(&mut cv.sc, kind, c.ch.is_ascii_uppercase(), cx, cy + g.cs * 0.02, g.cs * 0.9, !c.ch.is_ascii_uppercase(), dark);
+        pc::chess_piece(&mut cv.sc, set.kind(c.ch), c.ch.is_ascii_uppercase(), cx, cy + g.cs * 0.02, g.cs * 0.9, !c.ch.is_ascii_uppercase(), dark);
     }
     for c in cells {
         let (x, y) = g.tl(c.col, c.row);
@@ -311,7 +369,20 @@ fn draughts(cv: &mut Cv, b: &Board) {
     let g = geo(cv, b.cols, b.rows, 20.0, 62.0);
     let p = cv.cx.pal.clone();
     board_frame(cv, &g, p.sq_a);
-    checker(cv, &g, &b.cells, &|c| c.ch != ' ');
+    let gaps = b.cells.iter().any(|c| c.ch == ' ');
+    checker(cv, &g, &b.cells, &|c| if gaps { c.ch != ' ' } else { false });
+    if !gaps {
+        // dame turcești: pătrate uniforme, rețea fină
+        let lc = p.frame.a(110);
+        for i in 0..=g.cols {
+            let x = g.ox + i as f32 * g.cs;
+            cv.sc.line(x, g.oy, x, g.oy + g.rows as f32 * g.cs, 1.0, lc);
+        }
+        for j in 0..=g.rows {
+            let y = g.oy + j as f32 * g.cs;
+            cv.sc.line(g.ox, y, g.ox + g.cols as f32 * g.cs, y, 1.0, lc);
+        }
+    }
     draughts_pieces(cv, &g, &b.cells);
     coords(cv, &g, &b.cells, false);
     finish(cv, &g);
@@ -426,7 +497,47 @@ fn star_points(cols: usize, rows: usize) -> Vec<(usize, usize)> {
     v
 }
 
+fn tictactoe(cv: &mut Cv, b: &Board) {
+    let g = geo(cv, 3, 3, 16.0, 96.0);
+    let p = cv.cx.pal.clone();
+    let th = cv.cx.th;
+    board_frame(cv, &g, p.sq_a.mix(Color::hex(0xf3e6c2), 0.5));
+    let ink = if th.dark { Color::hex(0x2b1d0c) } else { Color::hex(0x5a3b15) };
+    for i in 1..3 {
+        let x = g.ox + i as f32 * g.cs;
+        let y = g.oy + i as f32 * g.cs;
+        cv.sc.line(x, g.oy + g.cs * 0.1, x, g.oy + 3.0 * g.cs - g.cs * 0.1, 4.0, ink.a(210));
+        cv.sc.line(g.ox + g.cs * 0.1, y, g.ox + 3.0 * g.cs - g.cs * 0.1, y, 4.0, ink.a(210));
+    }
+    for c in &b.cells {
+        let (x, y) = g.c(c.col, c.row);
+        let st = stt(cv, &c.name);
+        let (tx, ty) = g.tl(c.col, c.row);
+        if st == State::Last {
+            cv.sc.rect(tx + 3.0, ty + 3.0, g.cs - 6.0, g.cs - 6.0, 6.0, Paint::Solid(th.last.a(95)));
+        }
+        let d = g.cs * 0.26;
+        match c.ch {
+            'X' => {
+                let col = Color::hex(0xc9352b);
+                cv.sc.line(x - d, y - d, x + d, y + d, g.cs * 0.12, col);
+                cv.sc.line(x - d, y + d, x + d, y - d, g.cs * 0.12, col);
+            }
+            'O' => {
+                cv.sc.circle_s(x, y, d * 1.1, Paint::None, Stroke { color: Color::hex(0x2f62c9), w: g.cs * 0.12 }, 0.0);
+            }
+            _ => pt_marks(cv, x, y, g.cs * 0.3, if st == State::Hint { st } else { State::Normal }, false),
+        }
+        hit_rect(cv, tx, ty, g.cs, g.cs, &c.name);
+    }
+    coords(cv, &g, &b.cells, false);
+    finish(cv, &g);
+}
+
 fn stones_board(cv: &mut Cv, b: &Board) {
+    if b.cols == 3 && b.rows == 3 {
+        return tictactoe(cv, b);
+    }
     let g = geo(cv, b.cols, b.rows, 20.0, 40.0);
     let p = cv.cx.pal.clone();
     let surf = if cv.cx.skin == "kaya" { p.sq_a } else { p.sq_a.mix(Color::hex(0xdcb260), 0.6) };
@@ -1058,7 +1169,7 @@ fn surakarta(cv: &mut Cv, b: &Board) {
 /// șah-like (siluete), dame-like (discuri), pietre (X/O). Întoarce `false` dacă nu
 /// recunoaște grila (se folosește desenul generic).
 pub fn try_grid(cv: &mut Cv, g: &Grid) -> bool {
-    if cv.cx.fam != "board" || g.ragged || g.rows() < 4 || g.cols() < 4 || g.rows() > 26 || g.cols() > 26 {
+    if cv.cx.fam != "board" || g.ragged || g.rows() < 3 || g.cols() < 3 || g.rows() > 26 || g.cols() > 26 {
         return false;
     }
     // toate celulele: un singur caracter, cu nume
@@ -1077,6 +1188,13 @@ pub fn try_grid(cv: &mut Cv, g: &Grid) -> bool {
             cells.push(Cell { name, col: c, row: r, ch, num: 0 });
         }
     }
+    if cells.len() == 9 && cells.iter().all(|c| matches!(c.ch, 'X' | 'O' | '0' | '.')) {
+        for c in &mut cells {
+            if c.ch == '0' {
+                c.ch = 'O';
+            }
+        }
+    }
     let used: std::collections::BTreeSet<char> = cells.iter().map(|c| c.ch).filter(|c| !is_empty_ch(*c)).collect();
     if used.is_empty() {
         return false;
@@ -1085,13 +1203,27 @@ pub fn try_grid(cv: &mut Cv, g: &Grid) -> bool {
     let all_chess = used.iter().all(|c| chess_set.contains(*c));
     let xo = used.iter().all(|c| matches!(c, 'X' | 'O' | 'x' | 'o' | '#'));
     let b = Board { kind: Kind::Chess, cols: g.cols(), rows: g.rows(), cells, links: vec![], active_row: None, extra: Extra::None };
+    if (b.cols < 4 || b.rows < 4) && !xo {
+        return false;
+    }
     if all_chess && used.iter().any(|c| matches!(c, 'K' | 'k')) && b.cols == 8 && b.rows == 8 {
         chess(cv, &b);
         return true;
     }
+    if is_tafl(&used) {
+        tafl(cv, &b);
+        return true;
+    }
+    if xo && b.cols == 3 && b.rows == 3 && !used.contains(&'#') {
+        tictactoe(cv, &b);
+        return true;
+    }
+    if xo && (b.cols < 4 || b.rows < 4) {
+        return false;
+    }
     if xo {
         let skin = cv.cx.skin;
-        let hex_like = b.cols >= 13;
+        let hex_like = matches!(b.cols, 13 | 15 | 19);
         let lines = hex_like || skin == "kaya" || b.cells.iter().any(|c| c.ch == '+');
         if lines && !used.contains(&'#') {
             let geo_ = geo(cv, b.cols, b.rows, 20.0, 40.0);
@@ -1133,4 +1265,50 @@ pub fn try_grid(cv: &mut Cv, g: &Grid) -> bool {
     }
     let _ = board::kind_of("");
     false
+}
+
+fn is_tafl(used: &std::collections::BTreeSet<char>) -> bool {
+    used.contains(&'K') && (used.iter().all(|c| matches!(c, 'X' | 'O' | 'K' | '#')) || used.iter().all(|c| matches!(c, 'a' | 'd' | 'K')))
+}
+
+/// Tafl (Hnefatafl, Brandubh, Tablut): atacatori roșii, apărători fildeș, rege cu coroană,
+/// colțurile / tronul ca pătrate scufundate cu semn.
+fn tafl(cv: &mut Cv, b: &Board) {
+    let g = geo(cv, b.cols, b.rows, 20.0, 54.0);
+    let p = cv.cx.pal.clone();
+    let mkc = mk(cv);
+    board_frame(cv, &g, p.sq_a);
+    checker(cv, &g, &b.cells, &|c| (c.col + c.row) % 2 == 1);
+    let ink = Color::hex(0x2a1e14);
+    let center = (b.cols / 2, b.rows / 2);
+    for c in &b.cells {
+        let (x, y) = g.tl(c.col, c.row);
+        let special = c.ch == '#' || (c.ch == '+' && (c.col, c.row) == center) || (c.ch != 'K' && (c.col, c.row) == center && c.ch == '.');
+        let corner = (c.col == 0 || c.col + 1 == b.cols) && (c.row == 0 || c.row + 1 == b.rows);
+        if special || corner {
+            cv.sc.push(Prim::Rect { x: x + 2.0, y: y + 2.0, w: g.cs - 4.0, h: g.cs - 4.0, r: 4.0, fill: Paint::VGrad(ink.lighten(0.1), ink), stroke: Some(Stroke { color: Color(0, 0, 0, 150), w: 1.0 }), shadow: 0.0 });
+            let (cx, cy) = g.c(c.col, c.row);
+            let d = g.cs * 0.22;
+            cv.sc.line(cx - d, cy - d, cx + d, cy + d, 1.6, Color::hex(0xd9b36a).a(200));
+            cv.sc.line(cx - d, cy + d, cx + d, cy - d, 1.6, Color::hex(0xd9b36a).a(200));
+        } else {
+            let st = stt(cv, &c.name);
+            sq_marks(cv, x, y, g.cs, st, matches!(c.ch, 'X' | 'O' | 'K' | 'a' | 'd'));
+        }
+    }
+    for c in &b.cells {
+        let (cx, cy) = g.c(c.col, c.row);
+        match c.ch {
+            'X' | 'a' => pc::draught(&mut cv.sc, cx, cy, g.cs * 0.38, false, false, State::Normal, &mkc),
+            'O' | 'd' => pc::draught(&mut cv.sc, cx, cy, g.cs * 0.38, true, false, State::Normal, &mkc),
+            'K' => pc::draught(&mut cv.sc, cx, cy, g.cs * 0.42, true, true, State::Normal, &mkc),
+            _ => {}
+        }
+    }
+    for c in &b.cells {
+        let (x, y) = g.tl(c.col, c.row);
+        hit_rect(cv, x, y, g.cs, g.cs, &c.name);
+    }
+    coords(cv, &g, &b.cells, false);
+    finish(cv, &g);
 }

@@ -32,7 +32,7 @@ pub fn footer(kind: Kind, render: &str) -> String {
     let after_board = || lines.iter().rposition(|l| is_board(l)).map(|i| i + 1).unwrap_or(0);
     let v: Vec<String> = match kind {
         Kind::Nim => keep(0, &|l| l.split_once(':').is_some_and(|(a, _)| a.chars().count() == 1)),
-        Kind::Ludo | Kind::Pachisi => keep(0, &|l| l.starts_with(markers::RACE_TRACK) || l.starts_with(markers::RACE_LEGEND) || l.chars().next().is_some_and(|c| c.is_ascii_digit())),
+        Kind::Ludo | Kind::Pachisi => return keep(0, &|l| l.starts_with(markers::RACE_TRACK) || l.contains("pista de ") || l.starts_with(markers::RACE_LEGEND) || l.chars().next().is_some_and(|c| c.is_ascii_digit())).join("\n").replace('[', "(").replace(']', ")"),
         Kind::Puncte => keep(after_board(), &|_| false),
         Kind::Shogi => keep(after_board(), &|l| l.starts_with(markers::SHOGI_SENTE) || l.starts_with(markers::SHOGI_GOTE)),
         _ => keep(after_board(), &|_| false),

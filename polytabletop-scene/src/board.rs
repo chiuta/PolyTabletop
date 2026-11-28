@@ -58,11 +58,11 @@ pub enum Kind {
 
 pub fn kind_of(id: &str) -> Option<Kind> {
     Some(match id {
-        "chess" | "crazyhouse" | "sah960" => Kind::Chess,
-        "draughts" | "shashki" | "damas" => Kind::Draughts,
+        "chess" | "crazyhouse" | "sah960" | "shatranj" | "chaturanga" | "sittuyin" => Kind::Chess,
+        "draughts" | "shashki" | "damas" | "dame10" | "salta" | "dama" | "coloane" => Kind::Draughts,
         "reversi" => Kind::Reversi,
         "connect4" => Kind::Connect4,
-        "gomoku" => Kind::Gomoku,
+        "gomoku" | "pente" | "renju" | "tictactoe" => Kind::Gomoku,
         "go" => Kind::Go,
         "morris" => Kind::Morris,
         "xiangqi" => Kind::Xiangqi,
@@ -70,10 +70,10 @@ pub fn kind_of(id: &str) -> Option<Kind> {
         "janggi" => Kind::Janggi,
         "dara" => Kind::Dara,
         "morabaraba" => Kind::Morabaraba,
-        "mancala" | "sungka" | "ayo" | "pallanguzhi" => Kind::Pits,
+        "mancala" | "sungka" | "ayo" | "pallanguzhi" | "oware" | "kalah" | "mangala" | "congkak" => Kind::Pits,
         "shogi" => Kind::Shogi,
         "backgammon" => Kind::Backgammon,
-        "ludo" => Kind::Ludo,
+        "ludo" | "fia" | "petitschevaux" => Kind::Ludo,
         "pachisi" => Kind::Pachisi,
         "hex" => Kind::Hex,
         "amazoane" => Kind::Amazons,
@@ -654,10 +654,21 @@ fn num_after(line: &str, key: &str) -> Option<u32> {
     d.parse().ok()
 }
 
+/// Variante ale Ludo cu pista și scara de acasă date în text („pista de 56 pătrate … coloana de acasă 6”).
+fn race_from_text(render: &str) -> Option<(usize, usize)> {
+    let l = render.lines().find(|l| l.contains("pista de "))?;
+    let ring = num_after(l, "pista de ")? as usize;
+    let home = num_after(l, "acasă")? as usize;
+    (ring % 4 == 0 && ring >= 16 && (1..=8).contains(&home)).then_some((ring, home))
+}
+
 /// Nume piese: `1:12` / `2:12` (prefixul dispare pentru cel la mutare); `1:0` = în bază.
 fn parse_race(kind: Kind, render: &str) -> Option<Board> {
     let (ring, home, goal, safe) = if kind == Kind::Ludo {
-        (40usize, 3usize, 44u32, 0usize)
+        match race_from_text(render) {
+            Some((r, h)) => (r, h, (r + h + 1) as u32, 0usize),
+            None => (40usize, 3usize, 44u32, 0usize),
+        }
     } else {
         (48, 6, 54, 6)
     };
