@@ -320,8 +320,22 @@ impl Tavli {
     }
 
     fn settle(&mut self) {
+        let mut passes = 0u32;
         while self.var.is_some() && self.winner().is_none() {
             if !self.dice.is_empty() && !self.raw_moves().is_empty() {
+                return;
+            }
+            passes += 1;
+            if passes > 200 {
+                // blocaj reciproc permanent (nimeni nu mai poate muta): câștigă cine a scos mai multe
+                // piese, la egalitate cine are mai puține puncte de parcurs
+                let w = if self.off[0] != self.off[1] {
+                    usize::from(self.off[1] > self.off[0])
+                } else {
+                    usize::from(self.pips(1) < self.pips(0))
+                };
+                self.off[w] = 15;
+                self.log.push_str(" Blocaj reciproc: jocul se încheie.");
                 return;
             }
             if self.played == 0 {
