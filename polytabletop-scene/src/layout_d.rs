@@ -713,7 +713,6 @@ struct Seat {
     idx: usize,
     name: String,
     stats: Vec<(String, String)>,
-    full_line: bool,
 }
 
 fn seat_id(t: &str) -> Option<(String, usize, &str)> {
@@ -758,7 +757,7 @@ fn parse_seat(line: &str) -> Option<Seat> {
     if stats.is_empty() {
         return None;
     }
-    Some(Seat { id, idx: n.saturating_sub(1), name, stats, full_line: true })
+    Some(Seat { id, idx: n.saturating_sub(1), name, stats })
 }
 
 fn seat_cards(cv: &mut Cv, seats: &[Seat], mover: Option<usize>) {
@@ -769,10 +768,29 @@ fn seat_cards(cv: &mut Cv, seats: &[Seat], mover: Option<usize>) {
     let th = cv.cx.th;
     let avail = cv.w - 2.0 * M;
     let gap = 10.0;
-    let cols = (((avail + gap) / (210.0 + gap)) as usize).clamp(1, 3).min(seats.len());
+    let compact = seats.iter().all(|s| s.stats.len() <= 2 && s.stats.iter().all(|(_, v)| frac(v).is_none()));
+    let cols = (((avail + gap) / ((if compact { 150.0 } else { 210.0 }) + gap)) as usize).clamp(1, 4).min(seats.len());
     let cw = (avail - gap * (cols as f32 - 1.0)) / cols as f32;
     let mut y = cv.y;
     for chunk in seats.chunks(cols) {
+        if compact {
+            for (j, s) in chunk.iter().enumerate() {
+                let x = M + j as f32 * (cw + gap);
+                let col = pcol(th, s.idx);
+                let is_mv = mover == Some(s.idx);
+                cv.sc.push(Prim::Rect { x, y, w: cw, h: 46.0, r: 23.0, fill: Paint::VGrad(p.panel, p.panel.mix(col, 0.14)), stroke: Some(Stroke { color: if is_mv { th.gold } else { p.panel_edge }, w: if is_mv { 2.5 } else { 1.1 } }), shadow: 4.0 });
+                avatar(&mut cv.sc, x + 25.0, y + 23.0, 16.0, col, &s.id, th);
+                let nm = if s.name.is_empty() { s.id.clone() } else { s.name.clone() };
+                let vals: Vec<String> = s.stats.iter().map(|(_, v)| v.clone()).collect();
+                let vtxt = vals.join(" · ");
+                let vw = tw(&vtxt, 18.0) + 10.0;
+                cv.sc.text(x + 48.0, y + 16.0, &fit(&nm, 13.0, cw - 60.0 - vw), 13.0, p.ink, Align::Left, true);
+                cv.sc.text(x + 48.0, y + 33.0, &fit(&s.stats.iter().map(|(k, _)| k.clone()).collect::<Vec<_>>().join(" · "), 10.5, cw - 60.0 - vw), 10.5, p.dim, Align::Left, false);
+                cv.sc.text(x + cw - 16.0, y + 23.0, &vtxt, 18.0, p.ink, Align::Right, true);
+            }
+            y += 56.0;
+            continue;
+        }
         let mut ch_max: f32 = 0.0;
         for (j, s) in chunk.iter().enumerate() {
             let x = M + j as f32 * (cw + gap);
@@ -1068,6 +1086,169 @@ fn race_lanes(cv: &mut Cv, lanes: &[Lane], finish_hint: Option<f32>, fam: &str) 
     cv.y += h + 10.0;
 }
 
+
+// ───────────────────────── hartă de noduri (cooperative) ─────────────────────────
+
+#[derive(Clone, Debug)]
+struct Node {
+    id: usize,
+    thr: Option<(f32, f32)>,
+    pawns: Vec<String>,
+    object: bool,
+    exit: bool,
+    chaser: bool,
+    adj: Vec<usize>,
+}
+
+fn parse_node(line: &str) -> Option<Node> {
+    let t = line.trim();
+    let r = t.strip_prefix("nod ")?.trim_start();
+    let end = r.find(|c: char| !c.is_ascii_digit())?;
+    let id: usize = r[..end].parse().ok()?;
+    let rest = &r[end..];
+    let (left, right) = match rest.split_once("->") {
+        Some((a, b)) => (a, b),
+        None => (rest, ""),
+    };
+    let adj: Vec<usize> = right.split(|c: char| !c.is_ascii_digit()).filter(|x| !x.is_empty()).filter_map(|x| x.parse().ok()).collect();
+    let thr = left.split_whitespace().find_map(frac);
+    let mut pawns = Vec::new();
+    for w in left.split_whitespace() {
+        if w.starts_with('<') && w.ends_with('>') && w.len() > 2 {
+            pawns.push(w[1..w.len() - 1].to_string());
+        }
+    }
+    Some(Node { id, thr, pawns, object: left.contains("[obiect]"), exit: left.contains("IEȘIRE") || left.contains("IESIRE"), chaser: left.contains('{'), adj })
+}
+
+fn layout_nodes(nodes: &[Node]) -> Vec<(f32, f32)> {
+    let n = nodes.len();
+    let idx = |id: usize| nodes.iter().position(|x| x.id == id);
+    let mut pos: Vec<(f32, f32)> = (0..n).map(|i| {
+        let a = i as f32 * std::f32::consts::TAU / n as f32;
+        (a.cos() + 0.01 * i as f32, a.sin())
+    }).collect();
+    for it in 0..260 {
+        let cool = 1.0 - it as f32 / 260.0;
+        let mut f = vec![(0.0f32, 0.0f32); n];
+        for i in 0..n {
+            for j in 0..n {
+                if i == j {
+                    continue;
+                }
+                let (dx, dy) = (pos[i].0 - pos[j].0, pos[i].1 - pos[j].1);
+                let d2 = (dx * dx + dy * dy).max(0.0004);
+                let k = 0.02 / d2;
+                f[i].0 += dx * k;
+                f[i].1 += dy * k;
+            }
+            for &a in &nodes[i].adj {
+                if let Some(j) = idx(a) {
+                    let (dx, dy) = (pos[j].0 - pos[i].0, pos[j].1 - pos[i].1);
+                    let d = (dx * dx + dy * dy).sqrt().max(0.001);
+                    let k = (d - 0.35) * 0.35;
+                    f[i].0 += dx / d * k;
+                    f[i].1 += dy / d * k;
+                }
+            }
+        }
+        for i in 0..n {
+            let m = (f[i].0 * f[i].0 + f[i].1 * f[i].1).sqrt().max(1e-6);
+            let step = m.min(0.08) * cool.max(0.05);
+            pos[i].0 += f[i].0 / m * step;
+            pos[i].1 += f[i].1 / m * step;
+        }
+    }
+    pos
+}
+
+fn node_map(cv: &mut Cv, nodes: &[Node]) {
+    if nodes.len() < 3 {
+        return;
+    }
+    let p = cv.cx.pal.clone();
+    let th = cv.cx.th;
+    let w = cv.w - 2.0 * M;
+    let h = (w * 0.5).clamp(210.0, 340.0);
+    cv.sc.push(Prim::Rect { x: M, y: cv.y, w, h, r: 14.0, fill: Paint::VGrad(p.panel.mix(p.sq_a, 0.5), p.panel.mix(p.sq_b, 0.35)), stroke: Some(Stroke { color: p.panel_edge, w: 1.0 }), shadow: 4.0 });
+    let pos = layout_nodes(nodes);
+    // rotește pe axa principală (orizontal)
+    let nn = pos.len() as f32;
+    let (mx, my) = (pos.iter().map(|q| q.0).sum::<f32>() / nn, pos.iter().map(|q| q.1).sum::<f32>() / nn);
+    let (mut sxx, mut syy, mut sxy) = (0.0f32, 0.0f32, 0.0f32);
+    for q in &pos {
+        sxx += (q.0 - mx).powi(2);
+        syy += (q.1 - my).powi(2);
+        sxy += (q.0 - mx) * (q.1 - my);
+    }
+    let th_ = 0.5 * (2.0 * sxy).atan2(sxx - syy);
+    let (cs, sn) = ((-th_).cos(), (-th_).sin());
+    let pos: Vec<(f32, f32)> = pos.iter().map(|q| ((q.0 - mx) * cs - (q.1 - my) * sn, (q.0 - mx) * sn + (q.1 - my) * cs)).collect();
+    let (mut x0, mut x1, mut y0, mut y1) = (f32::MAX, f32::MIN, f32::MAX, f32::MIN);
+    for q in &pos {
+        x0 = x0.min(q.0);
+        x1 = x1.max(q.0);
+        y0 = y0.min(q.1);
+        y1 = y1.max(q.1);
+    }
+    let pad = 34.0;
+    let (sw, sh) = ((x1 - x0).max(0.1), (y1 - y0).max(0.1));
+    let sc_ = ((w - 2.0 * pad) / sw).min((h - 2.0 * pad) / sh);
+    let (ox, oy) = (M + w / 2.0 - (x0 + sw / 2.0) * sc_, cv.y + h / 2.0 - (y0 + sh / 2.0) * sc_);
+    let at = |i: usize| (ox + pos[i].0 * sc_, oy + pos[i].1 * sc_);
+    for (i, nd) in nodes.iter().enumerate() {
+        for &a in &nd.adj {
+            if let Some(j) = nodes.iter().position(|x| x.id == a) {
+                if j > i || !nodes[j].adj.contains(&nd.id) {
+                    let (a1, b1) = (at(i), at(j));
+                    cv.sc.push(Prim::Line { x1: a1.0, y1: a1.1, x2: b1.0, y2: b1.1, w: 5.0, color: p.frame.a(70), dash: false });
+                    cv.sc.push(Prim::Line { x1: a1.0, y1: a1.1, x2: b1.0, y2: b1.1, w: 2.0, color: p.panel.a(230), dash: false });
+                }
+            }
+        }
+    }
+    for (i, nd) in nodes.iter().enumerate() {
+        let (x, y) = at(i);
+        let key = nd.id.to_string();
+        let ratio = nd.thr.map(|(a, b)| if b > 0.0 { a / b } else { 0.0 }).unwrap_or(0.0);
+        let col = th.good.mix(th.bad, ratio.clamp(0.0, 1.0));
+        let st = if cv.cx.pick.iter().any(|q| *q == key) { State::Selected } else if cv.cx.union.contains(&key) { State::Hint } else { State::Normal };
+        let r = 15.0;
+        let ring = match st {
+            State::Hint => (th.hint, 3.0),
+            State::Selected => (th.gold, 3.5),
+            _ => (Color(0, 0, 0, 90), 1.3),
+        };
+        cv.sc.push(Prim::Circle { x, y, r, fill: Paint::Radial(col.lighten(0.5), col), stroke: Some(Stroke { color: ring.0, w: ring.1 }), shadow: 3.0 });
+        cv.sc.text(x, y, &key, 12.5, Color(255, 255, 255, 255), Align::Center, true);
+        if let Some((a, b)) = nd.thr {
+            let n = (b as usize).min(5);
+            for k in 0..n {
+                let px = x - (n as f32 - 1.0) * 4.0 + k as f32 * 8.0;
+                cv.sc.circle_s(px, y + r + 7.0, 3.0, Paint::Solid(if (k as f32) < a { th.bad } else { p.panel }), Stroke { color: Color(0, 0, 0, 90), w: 0.8 }, 0.0);
+            }
+        }
+        if nd.exit {
+            glyph(&mut cv.sc, Glyph::Flag, x + r + 3.0, y - r + 2.0, 9.0, th.gold);
+        }
+        if nd.object {
+            glyph(&mut cv.sc, Glyph::Star, x - r - 1.0, y - r + 3.0, 7.5, th.gold);
+        }
+        if nd.chaser {
+            glyph(&mut cv.sc, Glyph::Monster, x + r, y + r - 2.0, 9.0, th.bad);
+        }
+        for (k, pw) in nd.pawns.iter().enumerate() {
+            let idx: usize = pw.trim_start_matches('J').parse::<usize>().unwrap_or(1).saturating_sub(1);
+            cv.sc.push(Prim::Token { x: x - 6.0 + k as f32 * 12.0, y: y - r - 8.0, r: 8.0, shape: TokenShape::Meeple, color: pcol(th, idx), glyph: String::new(), state: State::Normal });
+        }
+        if cv.cx.union.contains(&key) {
+            cv.claimed.insert(key.clone());
+            cv.sc.hit(Shape::Circle(x, y, 22.0), key, None, format!("nod {}", nd.id));
+        }
+    }
+    cv.y += h + 10.0;
+}
+
 // ───────────────────────── punctul de intrare ─────────────────────────
 
 /// Desenează widgeturile familiei și întoarce textul rămas pentru motorul generic.
@@ -1083,13 +1264,28 @@ pub fn pre(cv: &mut Cv, fam: &str, render: &str) -> String {
     // linii scurte cu fracții și etichetă de pistă (nu liste, nu mutări)
     for (i, l) in lines.iter().enumerate().skip(first + 1).take(5) {
         let t = l.trim();
-        if t.len() < 70 && !t.starts_with("La mutare") && seat_id(t).is_none() && parse_lane(l).is_none() && parse_ent(l).is_none() {
+        if t.len() < 70 && !t.starts_with("La mutare") && seat_id(t).is_none() && parse_lane(l).is_none() && parse_ent(l).is_none() && parse_node(l).is_none() {
             let k = tracks_of(t);
             if !k.is_empty() && k.iter().all(|x| is_danger_label(&x.label) || is_round_label(&x.label) || x.max <= 12.0) {
                 tr.extend(k);
                 consumed[i] = true;
             }
         }
+    }
+    let mut nodes: Vec<Node> = Vec::new();
+    for (i, l) in lines.iter().enumerate() {
+        if let Some(nd) = parse_node(l) {
+            nodes.push(nd);
+            consumed[i] = true;
+        }
+    }
+    if nodes.len() < 3 {
+        for (i, l) in lines.iter().enumerate() {
+            if parse_node(l).is_some() {
+                consumed[i] = false;
+            }
+        }
+        nodes.clear();
     }
     // 2) fișe de erou
     let mut ents: Vec<Ent> = Vec::new();
@@ -1183,6 +1379,7 @@ pub fn pre(cv: &mut Cv, fam: &str, render: &str) -> String {
         round_table(cv, n, &scores, mover, &robots);
     }
     track_panel(cv, fam, &tr);
+    node_map(cv, &nodes);
     if let Some(r) = &role {
         role_card(cv, r);
     }
@@ -1195,7 +1392,7 @@ pub fn pre(cv: &mut Cv, fam: &str, render: &str) -> String {
     if !seats.is_empty() {
         seat_cards(cv, &seats, mover);
     } else if fam != "party" && scores.len() >= 2 {
-        let ss: Vec<Seat> = scores.iter().map(|(k, v)| Seat { id: format!("J{}", k + 1), idx: *k, name: String::new(), stats: vec![("scor".into(), v.clone())], full_line: false }).collect();
+        let ss: Vec<Seat> = scores.iter().map(|(k, v)| Seat { id: format!("J{}", k + 1), idx: *k, name: String::new(), stats: vec![("scor".into(), v.clone())] }).collect();
         seat_cards(cv, &ss, mover);
     }
     // text rămas; din prima linie scoatem fracțiile deja desenate ca piste
@@ -1233,4 +1430,44 @@ pub fn pre(cv: &mut Cv, fam: &str, render: &str) -> String {
         out.push(l);
     }
     out.join("\n")
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn parses_entities_and_nodes() {
+        let e = parse_ent("  erou 0: Pavăzarul (PV 13, luptă 3, furiș 1, vorbă 1, obiect «Buzdugan»)").unwrap();
+        assert_eq!(e.n, "0");
+        assert!(e.stats.iter().any(|(k, v)| k == "PV" && v == "13"));
+        let e = parse_ent("  1. Paladin al Cununii — PV 16, Luptă 4/6, Iscusință 2/6, daune 3, special „Lovitura” (dublă)").unwrap();
+        assert_eq!(e.n, "1");
+        let n = parse_node("  nod  5 amenințare 0/2 <J1> [obiect] IEȘIRE -> [1, 4, 6]").unwrap();
+        assert_eq!((n.id, n.adj.len(), n.pawns.len(), n.object, n.exit), (5, 3, 1, true, true));
+        assert!(parse_node("nod fără număr").is_none());
+    }
+
+    #[test]
+    fn parses_lanes_seats_scores() {
+        let l = parse_lane("2. galbenă (liberă): 7").unwrap();
+        assert_eq!((l.n.as_str(), l.pos as i32), ("2", 7));
+        let s = parse_seat("J1 Paznicul de Far — viață 12/12 la b2").unwrap();
+        assert_eq!(s.idx, 0);
+        assert_eq!(frac(&s.stats[0].1), Some((12.0, 12.0)));
+        assert_eq!(scores_of("Runda 1. Scor: J1 3 – 4 J2").len(), 2);
+        assert_eq!(scores_of("x — puncte: J1 5, J2 7")[1].1, "7");
+    }
+
+    #[test]
+    fn glyphs_and_decor_are_finite() {
+        let th = Theme::light();
+        for f in ["rpg", "coop", "party", "kids", "family"] {
+            for p in decor(f, 360.0, 500.0, &th) {
+                if let Prim::Circle { x, y, r, .. } = p {
+                    assert!(x.is_finite() && y.is_finite() && r > 0.0);
+                }
+            }
+        }
+    }
 }
