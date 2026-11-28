@@ -10,6 +10,7 @@ pub mod doc;
 pub mod json;
 pub mod kinds;
 pub mod layout;
+pub mod layout_d;
 pub mod markers;
 pub mod scene;
 pub mod skin;
@@ -88,6 +89,7 @@ pub fn build(inp: &Input) -> Scene {
     let has_title = !inp.title.is_empty();
     // tablă dedicată (geometrie proprie)?
     let special = tk.kind.filter(|k| kinds::handles(*k)).and_then(|k| board::parse(k, inp.render).map(|b| b.with_mover(inp.mover_one)));
+    let special_none = special.is_none();
     if let Some(b) = special {
         if has_title {
             cv.title(inp.title);
@@ -98,10 +100,17 @@ pub fn build(inp: &Input) -> Scene {
             emit(&mut cv, &blk, &tk, &row_labels);
         }
     } else {
-        let blocks = doc::parse(inp.render, has_title);
+        let fam_d = layout_d::handles(fam) && tk.spec.is_none();
+        if fam_d && has_title {
+            layout_d::title(&mut cv, fam, inp.title);
+        }
+        let render_d: String = if fam_d { layout_d::pre(&mut cv, fam, inp.render) } else { String::new() };
+        let blocks = doc::parse(if fam_d { &render_d } else { inp.render }, has_title);
         let mut cards_done = tk.spec.is_none();
         if has_title {
-            cv.title(inp.title);
+            if !fam_d {
+                cv.title(inp.title);
+            }
             if tk.spec.is_some() {
                 cv.card_rows(&card_rows);
                 cards_done = true;
@@ -133,6 +142,10 @@ pub fn build(inp: &Input) -> Scene {
     let y = cv.y;
     let mut sc = cv.sc;
     sc.h = (y + 6.0).max(120.0);
+    if layout_d::handles(fam) && tk.spec.is_none() && special_none {
+        let dec = layout_d::decor(fam, sc.w, sc.h, &th);
+        sc.items.splice(0..0, dec);
+    }
     sc.family = fam;
     sc.skin = skin;
     sc.legal = inp.legal.to_vec();
