@@ -19,6 +19,7 @@ mod gui_i18n;
 mod journal;
 mod markers;
 mod menu;
+mod scene3d_ui;
 mod scene_fx;
 mod scene_ui;
 mod selftest;
@@ -452,7 +453,14 @@ impl App {
             vec![]
         };
         let mover = self.game.to_move();
+        if scene_fx::graphics_on() {
+            scene3d_ui::toolbar(ui, id);
+        }
+        // vederea 3D folosește scena generică pentru toate jocurile
+        let want3d = scene_fx::graphics_on() && scene3d_ui::view3d_on();
+        let dark = self.dark;
         let parsed: Option<Board> = kind_of(id)
+            .filter(|_| !want3d)
             .and_then(|k| board::parse(k, &render))
             .map(|b| b.with_mover(mover == polytabletop_core::Player::One));
         let my_turn = self.my_turn();
@@ -508,7 +516,11 @@ impl App {
             }
         } else {
             // cărți / zaruri / domino desenate (doar când jetoanele sunt recunoscute sigur)
-            let view = cards_ui::analyze(id, &render, &legal);
+            let view = if want3d {
+                None
+            } else {
+                cards_ui::analyze(id, &render, &legal)
+            };
             let drawn = view.is_some();
             let handles = view.as_ref().is_some_and(|v| v.handles_actions());
             // scena 2D generică (polytabletop-scene) înlocuiește fallback-ul de text
@@ -547,7 +559,11 @@ impl App {
                         }
                     }
                     if let Some(sc) = &scene {
-                        clicked = scene_ui::show(ui, sc);
+                        clicked = if want3d {
+                            scene3d_ui::show(ui, sc, id, dark)
+                        } else {
+                            scene_ui::show(ui, sc)
+                        };
                     }
                     ui.label(
                         egui::RichText::new(&render)

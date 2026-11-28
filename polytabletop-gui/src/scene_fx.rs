@@ -148,6 +148,7 @@ struct Mem {
 pub struct Frame {
     pub scene: Scene,
     pub alphas: Vec<f32>,
+    #[allow(dead_code)]
     pub progress: f64,
     pub since: f64,
 }

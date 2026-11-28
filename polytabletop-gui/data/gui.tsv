@@ -606,3 +606,35 @@ graphics_on	es	Gráficos
 graphics_on	pt	Gráficos
 graphics_on	de	Grafik
 graphics_on	hu	Grafika
+view_3d	en	3D view
+view_3d	ro	Vedere 3D
+view_3d	fr	Vue 3D
+view_3d	it	Vista 3D
+view_3d	es	Vista 3D
+view_3d	pt	Vista 3D
+view_3d	de	3D-Ansicht
+view_3d	hu	3D nézet
+view_2d	en	2D view
+view_2d	ro	Vedere 2D
+view_2d	fr	Vue 2D
+view_2d	it	Vista 2D
+view_2d	es	Vista 2D
+view_2d	pt	Vista 2D
+view_2d	de	2D-Ansicht
+view_2d	hu	2D nézet
+reset_view	en	Reset view
+reset_view	ro	Resetează vederea
+reset_view	fr	Réinitialiser la vue
+reset_view	it	Reimposta la vista
+reset_view	es	Restablecer la vista
+reset_view	pt	Repor a vista
+reset_view	de	Ansicht zurücksetzen
+reset_view	hu	Nézet visszaállítása
+top_view	en	Top view
+top_view	ro	Vedere de sus
+top_view	fr	Vue de dessus
+top_view	it	Vista dall'alto
+top_view	es	Vista superior
+top_view	pt	Vista de cima
+top_view	de	Draufsicht
+top_view	hu	Felülnézet

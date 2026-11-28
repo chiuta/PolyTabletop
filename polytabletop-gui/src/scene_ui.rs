@@ -114,6 +114,7 @@ fn pt(o: Pos2, x: f32, y: f32) -> Pos2 {
     Pos2::new(o.x + x, o.y + y)
 }
 
+#[allow(clippy::too_many_arguments)]
 fn draw_token(
     p: &Painter,
     c: Pos2,
@@ -261,6 +262,7 @@ fn ring(p: &Painter, r: Rect, rad: f32, st: State, mk: &[sc::Color; 5]) {
 }
 
 /// Desenează scena în `origin` (colțul stânga-sus), cu scara 1 (lățimea scenei = lățimea disponibilă).
+#[allow(dead_code)]
 pub fn draw_scene(p: &Painter, origin: Pos2, s: &Scene, hover: Option<usize>) {
     draw_scene_ex(p, origin, s, hover, None)
 }
