@@ -1,0 +1,1201 @@
+# cs: titluri si reguli (id<TAB>lang<TAB>titlu<TAB>reguli); generat din /tmp/S_out
+chess	cs	Šachy	Úplná pravidla: rošáda (král se posune o dvě pole: e1g1 nebo e1c1), braní mimochodem, proměna (povinná; e7e8q, přípona q/r/b/n určuje figuru), remíza patem, trojím opakováním, 50 tahy bez braní a bez tahu pěšcem, nedostatečným materiálem. Tahy: e2e4, e7e8q.
+draughts	cs	Dáma (8×8)	Anglická dáma 8×8: obyčejné kameny se pohybují a berou jen dopředu; dáma (kámen, který dojde na poslední řadu; tah tam končí) se pohybuje o jedno pole ve všech čtyřech diagonálních směrech. Braní je povinné a skoky pokračují, dokud to jde. Tahy: c3-d4, c3xe5xg7.
+reversi	cs	Reversi	Položte kámen tak, aby uzavřel soupeřovy kameny v přímé linii a obrátil je; začíná černý (P1); vyhrává, kdo má na konci víc kamenů. Tahy: d3 (zvolené pole), pass (jen když nemáte tah).
+connect4	cs	Čtyři v řadě	Vhazujte kotouče do sloupců; vyhrává, kdo první získá čtyři v řadě (vodorovně, svisle nebo úhlopříčně). Tahy: 1–7 (číslo sloupce).
+gomoku	cs	Gomoku (15×15)	Pět a více v řadě vyhrává; černý začíná ve středu. Tahy: h8 (sloupce a–o, řady 1–15).
+hex	cs	Hex (11×11)	X spojí horní a dolní okraj, O spojí levý a pravý okraj řetězem sousedních šestiúhelníků; remíza neexistuje, začíná X. Tahy: f6 (sloupce a–k, řady 1–11).
+amazoane	cs	Amazonky (10×10)	Čtyři amazonky na každé straně; jednu pohnete jako šachová dáma a pak vystřelíte šíp (také jako dáma), který zablokuje pole; kdo nemůže táhnout, prohrává. Tahy: d1-d5/d8 (odkud–kam/šíp).
+linii	cs	Linie akce (8×8)	Figurou táhnete po linii o tolik polí, kolik figur na té linii stojí; své figury můžete přeskakovat, soupeřovy ne, a bere se doskokem na ně; vyhrává, kdo spojí všechny své figury do jedné skupiny (po 300 tazích remíza). Tahy: b1-b3, b1xd3.
+nim	cs	Nim s hromádkami	Čtyři hromádky (3, 4, 5, 6 špalíčků); z jedné hromádky vezmete libovolný počet špalíčků; kdo vezme poslední, vyhrává. Tahy: b3 (písmeno hromádky + číslo).
+morris	cs	Mlýn	9 kamenů: pokládání, pak pohyb po liniích; mlýn (tři v řadě) odstraní soupeřův kámen; se 3 kameny můžete „létat“. Tahy: d1 (pokládání), a1-a4 (pohyb); při mlýnu se připojí odstraněný kámen: g1xb2, a1-a4xb2.
+mancala	cs	Mancala (Kalah)	6 jamek a zásobárna; setí, které skončí v zásobárně = další tah; skončí-li ve vaší prázdné jamce = zajmutí. Tahy: 1–6 (zvolená vlastní jamka).
+go	cs	Go (9×9)	Plošné počítání (kameny + území), komi 7,5 pro bílého, prosté ko, bez sebevraždy; dva po sobě jdoucí pasy ukončí hru. Tahy: e5 (sloupce a–h a j, bez i; řady 1–9), pass.
+xiangqi	cs	Xiangqi (čínské šachy)	9×10, palác, řeka, dělo s přeskokem, blokovatelný kůň, generálové nesmějí stát proti sobě. Mat nebo pat = prohra. Tahy: h2e2 (sloupce a–i, řady 0–9).
+shogi	cs	Šógi (japonské šachy)	9×9; vzaté figury se vracejí na desku (vkládání). Proměna v nepřátelské zóně (povinná, pokud by figura jinak neměla tah). Zakázané vkládání: nifu (dva pěšci na jednom sloupci), pěšec/kopiník/kůň bez tahu, pěšec dávající mat. Mat = prohra; 4. opakování nebo 320 půltahů = remíza. Tahy: 7g7f, 2b8h+ (proměna), P*5e (vložení).
+dara	cs	Dara (Nigérie)	Deska 5×6, 12 kamenů na hráče. Fáze 1: střídavé pokládání kamenů (bez braní). Fáze 2: ortogonální kroky o jedno pole; mlýn přesně o 3 (řada nebo sloupec, ne 4) odstraní libovolný soupeřův kámen. Prohráváte s méně než 3 kameny nebo při zablokování; po 100 tazích bez braní je remíza. Tahy: b3, b3-b4, b3-b4xd2 (sloupce a–f, řady 1–5).
+morabaraba	cs	Morabaraba (Jižní Afrika)	Deska jako u mlýna plus úhlopříčky přes rohy (20 „krav“), 12 kamenů. Pokládání, pak pohyb po liniích (i úhlopříčkách); kráva odstraní soupeřův kámen (ne z krávy, pokud má jiný); se 3 kameny létáte; méně než 3 nebo zablokování = prohra; plná deska po pokládání = remíza. Tahy: d1, a1-b2, c3xg7, a1-d5xg7.
+sungka	cs	Sungka (Filipíny)	7 jamek a zásobárna pro každého hráče, v každé jamce 7 semínek. Setí proti směru hodinových ručiček přes vlastní zásobárnu, soupeřovu přeskakujete. Poslední semínko v zásobárně = další tah; v obsazené jamce = vezmete a pokračujete; ve vaší prázdné jamce = zajmete protější jamku; v prázdné soupeřově jamce = tah končí. Jedno kolo, bez „spálených“ jamek, tahy střídavě; vyhrává, kdo má na konci v zásobárně přes 49 nebo víc. Tahy: 1–7 (vlastní jamka, zleva doprava).
+makruk	cs	Makruk (thajské šachy)	8×8: Khun (král), Met (jeden diagonální krok), Khon (jeden diagonální krok nebo vpřed), kůň, věž; pěšci táhnou a berou o jedno pole a na 6. řadě se mění v Met. Bez rošády. Mat = vítězství; pat = remíza; bez pěšců omezené počítání (8–64 tahů) = remíza. Tahy: e3e4.
+janggi	cs	Janggi (korejské šachy)	9×10, paláce s úhlopříčkami, začíná Cho (dole). Vůz po úhlopříčkách paláce, dělo přeskakující právě jednu figuru (ne dělo), blokovatelný kůň, blokovatelný slon (1 ortogonálně + 2 diagonálně), vojáci vpřed/do stran. Pass je povolen, když nejste v šachu; mat = prohra; opakování, 2 passy nebo 150 půltahů bez braní = remíza. Tahy: b2e2, pass.
+popa	cs	Černý Petr	Rumunský Černý Petr: 51 karet (bez křížové dámy), dvojice se odhazují automaticky. Střídavě si berete kartu ze soupeřovy ruky podle pozice; kdo zůstane s „knězem“ (nespárovanou dámou), prohrává. Skryté informace: vidíte jen svou ruku. Tahy: trage 3, sfarsit.
+pescuit	cs	Rybičky (Go Fish)	52 karet, 7 v ruce. Požádáte o hodnotu, kterou držíte (cer 7); soupeř musí odpovědět ano (dá vám všechny takové karty) nebo rybařit (táhnete ze zásoby; pokud chytíte hodnotu, o kterou jste žádali, ptáte se znovu). Čtyři stejné karty tvoří sadu; vyhrává nejvíc sad. Skryté informace: vidíte jen svou ruku. Tahy: cer K, da, pescuieste.
+treizeci1	cs	Třicet jedna (31)	3 karty v ruce, A=11, obrázky=10; hodnota = součet nejlepší barvy (trojice stejných = 30). Táhnete (trage) nebo berete z odhozených (ia), pak odhodíte (arunca 5h) nebo zaklepete (bat): soupeř má ještě jeden tah, pak nejnižší ruka ztrácí život (je-li nejnižší sám klepající: dva). 31 = soupeř ztrácí život. 3 životy. Skryté informace: vidíte jen svou ruku. Tahy: trage, ia, bat, arunca Kd, sfarsit.
+casino	cs	Cassino (braní karet)	
+zarpoker	cs	Kostkový poker	
+septica	cs	Septica	
+macao	cs	Macao	
+domino	cs	Domino (dvojitá šestka)	
+backgammon	cs	Vrhcáby (Backgammon)	
+ludo	cs	Člověče, nezlob se (Ludo)	
+snakes	cs	Hadi a žebříky	Deska 1–100; kostka se hází automaticky a zobrazí se; žebříky vedou nahoru, hadi dolů; do cíle je třeba dojít přesně. Jediný tah: arunc.
+barbut	cs	Barbut (zjednodušený souboj)	
+66	cs	Šedesát šest (Santase)	
+blackjack	cs	Blackjack (oko bere, 21)	
+rummy	cs	Rummy (13 karet)	
+poker	cs	Poker (Texas hold'em, hlava na hlavu)	
+tcg	cs	Sběratelská karetní hra (Popelavá země)	
+miniaturi	cs	Hexové miniatury (Popelavý průsmyk)	
+mahjong	cs	Madžong (Hongkong, 2 hráči)	
+hanafuda	cs	Hanafuda (Koi-Koi)	
+hwatu	cs	Hwatu (Go-Stop)	
+karuta	cs	Karuta (recitace proti AI, přísloví)	
+doudizhu	cs	Dou dizhu (2 hráči)	
+paigow	cs	Pai Gow (čínské domino)	
+teenpatti	cs	Teen Patti (hlava na hlavu)	
+ganjifa	cs	Ganjifa (štychová hra)	
+yut	cs	Yut (Yunnori)	
+sugoroku	cs	Sugoroku (závod po políčkách)	
+chaupar	cs	Chaupar (mušle, 2 hráči)	
+culori	cs	Barvy (přikládání barevných karet)	
+mosii	cs	Statky (obchod s nemovitostmi s kostkami)	
+magistrale	cs	Magistrály (trasy s vagónovými kartami)	
+conac	cs	Záhada v zámku (dedukce)	
+insula	cs	Ostrov (kolonizace se surovinami)	
+mozaic	cs	Mozaika (dlaždice s cestami, hrady, kláštery)	
+litere	cs	Písmena (slova na desce)	
+faianta	cs	Kachlíky (původní varianta)	
+bresla	cs	Cech (původní varianta)	
+cristale	cs	Krystaly (původní varianta)	
+curieri	cs	Kurýři (původní varianta)	
+fitil	cs	Doutnák (původní varianta)	
+bufet	cs	Bufet (původní varianta)	
+expeditii	cs	Expedice	
+artificii	cs	Ohňostroje (kooperativní, partner AI)	
+orasel	cs	Městečko (původní varianta)	
+capcana	cs	Past (původní varianta)	
+congkak	cs	Congkak (Malajsie)	
+pallanguzhi	cs	Pallanguzhi (Tamilnádu)	
+ayo	cs	Ayo (Ayoayo, Jorubové)	
+battleship	cs	Námořní bitva (10×10)	
+mastermind	cs	Louskání kódu (s výměnou rolí)	
+memory	cs	Páry (pexeso)	
+bingo	cs	Bingo (75 kuliček)	
+loteria	cs	Lotería (obrázky)	
+pachisi	cs	Pačísí (závod s mušlemi)	
+carrom	cs	Carrom (diskrétní, bez fyziky)	
+arhipelag	cs	Archipelag v plamenech (dobývání s kostkami)	
+roata	cs	Kolo osudu (životní dráha)	
+zaruri5	cs	Pět kostek (13 kategorií)	
+placute	cs	Dlaždice (sady a řady)	
+turnul	cs	Vratká věž (věž z kostek)	
+cunoastere	cs	Pohár vědění (otázky, 6 výsečí)	
+ceata	cs	Pole mlhy (skryté figurky, 10×10)	
+umbra	cs	Stín města (pronásledování s jízdenkami)	
+zidurile	cs	Pohyblivé zdi (bludiště s posuvnými dlaždicemi)	
+prajituri	cs	Cesta z koláčků (barevný závod)	
+portret	cs	Tajemný portrét (hádej postavu)	
+briscola	cs	Briscola (Itálie)	
+scopa	cs	Scopa (Itálie)	
+durak	cs	Durak (Rusko)	
+belote	cs	Belote (Francie, 2 hráči)	
+skat	cs	Skat (2 hráči)	
+tarot	cs	Francouzské tarot (78 karet, 2 hráči)	
+cribbage	cs	Cribbage	
+euchre	cs	Euchre (2 hráči)	
+inimi	cs	Srdce (vyhýbání se bodům, 2 hráči)	
+pica	cs	Piky (dražba s pikovým trumfem, 2 hráči)	
+prinde	cs	Chyť (přesná dražba, 2 hráči)	
+whist	cs	Whist (2 hráči)	
+tarneeb	cs	Tarneeb (2 hráči)	
+baloot	cs	Baloot (2 hráči)	
+tablanet	cs	Tablanet	
+truco	cs	Truco (Argentina)	
+trix	cs	Trix (2 hráči)	
+bridge	cs	Duplicitní bridž (2 hráči)	
+canasta	cs	Canasta (2 hráči, jedno rozdání)	
+nave	cs	Perutě z Riftu (tajné manévry)	
+patrula	cs	Hlídka (potyčka malých týmů)	
+reactii	cs	Rozkazy a reakce (potyčka s reakcemi)	
+ordine	cs	Bojový řád (pěchota, kostky rozkazů)	
+gridiron	cs	Gridiron (fantazijní tahový sport)	
+focare	cs	Ohniska nákazy (kooperativní, nemoci na mapě, partner AI)	
+strajile	cs	Strážci Zeleného hvozdu (kooperativní obrana, karty sil)	
+farul	cs	Přízračný maják (kooperativní dedukce s vizuálními stopami)	
+cenusii	cs	Šedá noc (kooperativní přežití na mřížce)	
+cripta	cs	Krypta zvonů (taktické dobrodružství s akčními kartami)	
+lupii	cs	Vlci z Hârtopu (skryté role, stůl = boti)	
+santinela	cs	Strážci majáku (týmové mise, skryté role)	
+consiliul	cs	Rada kupců (volby a zákony, skryté role)	
+valea	cs	Suché údolí (westernový souboj, skryté role)	
+hruba	cs	Poutníci kobkami (příšery a poklady, stůl = boti)	
+apus	cs	Říše v soumraku (dobývání s upadajícími národy)	
+fulger	cs	Blesk (společný symbol, simulovaný časovač)	
+roade	cs	Podzimní sklizeň (zelenina a výměny, stůl = boti)	
+tcg_evo	cs	Sběratelské karty: evoluce a energie (Stvoření polí)	
+tcg_zone	cs	Sběratelské karty: příšery v zónách a pasti (Hranice mlhy)	
+tcg_lant	cs	Sběratelské karty: pitch, řetěz a výbava (Ocelové řetězy)	
+tcg_cerneala	cs	Sběratelské karty: inkoust, úkoly a výzvy (Příběhy z inkoustu)	
+spionii	cs	Slovní špióni (mřížka 5×5)	
+povestitor	cs	Vypravěč (karty se symboly, 2 hráči)	
+gura	cs	Vesnické drby (doplň větu)	
+treicai	cs	Tři cesty (řekni, ukaž, nakresli)	
+oprite	cs	Zakázaná slova (popisuj bez zakázaných slov)	
+schita	cs	Skica (symbolická kresba)	
+dictionar	cs	Živý slovník (vysvětluj ve spěchu)	
+impostor	cs	Podvodník v mřížce (4 místa)	
+cuvantunic	cs	Jediné slovo (nápovědy, které se ruší)	
+mosia	cs	Panství (role, plantáže a budovy)	
+gospodaria	cs	Statek (rozmísťování dělníků a farma)	
+cetatuia	cs	Pevnůstka (dělníci na cestě budov, hrad)	
+taramuri	cs	Říše (terraformace a rituální dráhy)	
+furnale	cs	Vysoké pece (síť spojení a průmyslů)	
+reverdire	cs	Znovuzelenání (původní varianta)	
+salina	cs	Solivar (původní varianta)	
+catun	cs	Osada (původní varianta)	
+solzi	cs	Šupiny (původní varianta)	
+poieni	cs	Paseky (původní varianta)	
+epoci	cs	Epochy (původní varianta)	
+tinuturi	cs	Kraje (původní varianta)	
+rezervatia	cs	Rezervace (původní varianta)	
+hotar	cs	Hranice (původní varianta)	
+codru	cs	Nezkrotný les (asymetrická válka, původní varianta)	
+sideral	cs	Hvězdná koruna (kompaktní 4X, původní varianta)	
+ceasornic	cs	Hodiny z Mlžného údolí (dedukce s vypravěčem, stůl = roboti)	
+coroana	cs	Cesta ke koruně (dobrodružství na kruzích, člověk proti robotům)	
+coridor	cs	Koridor (závod pěšců se zdmi)	
+drum	cs	Cesta z kamenů (5×5, hromádky)	
+tripierd	cs	Tři prohrávají (hexagonální)	
+konane	cs	Konane (havajská dáma)	
+fanorona	cs	Fanorona (Madagaskar)	
+tigri	cs	Tygři a kozy (Nepál)	
+surakarta	cs	Surakarta (Jáva)	
+hasami	cs	Hasami šógi (Japonsko)	
+puncte	cs	Tečky a čtverečky (5×5)	
+strapungere	cs	Průlom (8×8)	
+izolare	cs	Izolace (7×7)	
+rotire	cs	Pět otočením (6×6)	
+coloane	cs	Sloupce (dáma ve věžích)	
+bile	cs	Kuličky na šestiúhelnících (5 na stranu)	
+patru	cs	Čtyři vlastnosti (daný kámen)	
+cupe	cs	Vnořené kalíšky (4×4)	
+poliedre	cs	Mnohostěny (duo, 14×14)	
+impletitura	cs	Spleť (rovnováha na koberci s barevnými kruhy)	
+cursa_probelor	cs	Závod zkoušek (rodinná hra s minizkouškami, 2–4 hráči)	
+itinerar	cs	Velký itinerář (turistická desková hra)	
+turnul_zorilor	cs	Věž zlomených úsvitů (kooperativní dobrodružství, hrdinná fantasy)	Mechanika zkoušky: d20 + modifikátor ≥ práh. Původní kooperativní dobrodružná varianta: vy dva (P1 a P2; partnerem může být AI) proti AI vypravěči (Game Masterovi), který nepodvádí, v 7–8 scénách v malém grafu (průzkum, zkouška, boj, odpočinek, finální boss). Začněte příkazem alege N (zvolte archetyp). Poté se hrdinové střídají: ir N (jít), atac N (útok), parez (krytí), special [N], bea N (lektvar), cauta (hledat), incearca (zkusit překážku), odihna (odpočinek), cedez (pass). Kostky jsou veřejné povinné tahy (zaruri, eveniment, maestrul); po neúspěšném hodu můžete refac (přehodit, stojí jednu jednotku zdroje) nebo přijmout. Vítězství (finální boss poražen) = „Player 1 wins“; padnou-li hrdinové nebo vyprší čas = remíza. Konec je povinný tah (sfârșit).
+arhiva_abisala	cs	Propastný archiv (kooperativní dobrodružství, kosmický horor vyšetřovatelů)	Mechanika zkoušky: d100 pod hodnotu dovednosti. Původní kooperativní dobrodružná varianta: vy dva (P1 a P2; partnerem může být AI) proti AI vypravěči (Game Masterovi), který nepodvádí, v 7–8 scénách v malém grafu (průzkum, zkouška, boj, odpočinek, finální boss). Začněte příkazem alege N (zvolte archetyp). Poté se hrdinové střídají: ir N (jít), atac N (útok), parez (krytí), special [N], bea N (lektvar), cauta (hledat), incearca (zkusit překážku), odihna (odpočinek), cedez (pass). Kostky jsou veřejné povinné tahy (zaruri, eveniment, maestrul); po neúspěšném hodu můžete refac (přehodit, stojí jednu jednotku zdroje) nebo přijmout. Vítězství (finální boss poražen) = „Player 1 wins“; padnou-li hrdinové nebo vyprší čas = remíza. Konec je povinný tah (sfârșit).
+ruinele_cartografilor	cs	Ruiny kartografů (kooperativní dobrodružství, výprava do džungle)	
+noapte_de_catifea	cs	Sametová noc (kooperativní dobrodružství, městská fantasy s upíry)	
+padurea_sticlei	cs	Les skleněných očí (kooperativní dobrodružství, temná pohádková fantasy)	
+neon_si_rune	cs	Neon a runy (kooperativní dobrodružství, městský kyber s magií)	
+targul_ciumat	cs	Morový trh (kooperativní dobrodružství, temná fantasy)	
+insula_celor_doua_luni	cs	Ostrov dvou měsíců (kooperativní dobrodružství, klasická fantasy)	
+hotii_din_ceata	cs	Zloději v mlze (kooperativní dobrodružství, loupež v mlžném městě)	
+crucea_de_cenusa	cs	Popelavý kříž (kooperativní dobrodružství, temná apokalypsa)	
+strada_de_otel	cs	Ocelová ulice (kooperativní dobrodružství, pouliční kyberpunk)	Mechanika zkoušky: explodující d10. Původní kooperativní dobrodružná varianta: vy dva (P1 a P2; partnerem může být AI) proti AI vypravěči (Game Masterovi), který nepodvádí, v 7–8 scénách v malém grafu (průzkum, zkouška, boj, odpočinek, finální boss). Začněte příkazem alege N (zvolte archetyp). Poté se hrdinové střídají: ir N (jít), atac N (útok), parez (krytí), special [N], bea N (lektvar), cauta (hledat), incearca (zkusit překážku), odihna (odpočinek), cedez (pass). Kostky jsou veřejné povinné tahy (zaruri, eveniment, maestrul); po neúspěšném hodu můžete refac (přehodit, stojí jednu jednotku zdroje) nebo přijmout. Vítězství (finální boss poražen) = „Player 1 wins“; padnou-li hrdinové nebo vyprší čas = remíza. Konec je povinný tah (sfârșit).
+tinutul_furtunilor	cs	Země živých bouří (kooperativní dobrodružství, pestrá fantasy)	Mechanika zkoušky: d20 + modifikátor ≥ práh. Původní kooperativní dobrodružná varianta: vy dva (P1 a P2; partnerem může být AI) proti AI vypravěči (Game Masterovi), který nepodvádí, v 7–8 scénách v malém grafu (průzkum, zkouška, boj, odpočinek, finální boss). Začněte příkazem alege N (zvolte archetyp). Poté se hrdinové střídají: ir N (jít), atac N (útok), parez (krytí), special [N], bea N (lektvar), cauta (hledat), incearca (zkusit překážku), odihna (odpočinek), cedez (pass). Kostky jsou veřejné povinné tahy (zaruri, eveniment, maestrul); po neúspěšném hodu můžete refac (přehodit, stojí jednu jednotku zdroje) nebo přijmout. Vítězství (finální boss poražen) = „Player 1 wins“; padnou-li hrdinové nebo vyprší čas = remíza. Konec je povinný tah (sfârșit).
+epava_din_inelul_sapte	cs	Vrak z Prstence sedm (kooperativní dobrodružství, space opera)	Mechanika zkoušky: d20 + modifikátor ≥ práh. Původní kooperativní dobrodružná varianta: vy dva (P1 a P2; partnerem může být AI) proti AI vypravěči (Game Masterovi), který nepodvádí, v 7–8 scénách v malém grafu (průzkum, zkouška, boj, odpočinek, finální boss). Začněte příkazem alege N (zvolte archetyp). Poté se hrdinové střídají: ir N (jít), atac N (útok), parez (krytí), special [N], bea N (lektvar), cauta (hledat), incearca (zkusit překážku), odihna (odpočinek), cedez (pass). Kostky jsou veřejné povinné tahy (zaruri, eveniment, maestrul); po neúspěšném hodu můžete refac (přehodit, stojí jednu jednotku zdroje) nebo přijmout. Vítězství (finální boss poražen) = „Player 1 wins“; padnou-li hrdinové nebo vyprší čas = remíza. Konec je povinný tah (sfârșit).
+fiordul_gheatii_negre	cs	Fjord černého ledu (kooperativní dobrodružství, severská fantasy)	
+mlastina_strigoilor	cs	Bažina strigojů (kooperativní dobrodružství, lov příšer)	Mechanika zkoušky: explodující d10. Původní kooperativní dobrodružná varianta: vy dva (P1 a P2; partnerem může být AI) proti AI vypravěči (Game Masterovi), který nepodvádí, v 7–8 scénách v malém grafu (průzkum, zkouška, boj, odpočinek, finální boss). Začněte příkazem alege N (zvolte archetyp). Poté se hrdinové střídají: ir N (jít), atac N (útok), parez (krytí), special [N], bea N (lektvar), cauta (hledat), incearca (zkusit překážku), odihna (odpočinek), cedez (pass). Kostky jsou veřejné povinné tahy (zaruri, eveniment, maestrul); po neúspěšném hodu můžete refac (přehodit, stojí jednu jednotku zdroje) nebo přijmout. Vítězství (finální boss poražen) = „Player 1 wins“; padnou-li hrdinové nebo vyprší čas = remíza. Konec je povinný tah (sfârșit).
+satul_lanternelor	cs	Vesnice zhasnutých luceren (kooperativní dobrodružství, vesnický horor s duchy)	Mechanika zkoušky: d100 pod hodnotu dovednosti. Původní kooperativní dobrodružná varianta: vy dva (P1 a P2; partnerem může být AI) proti AI vypravěči (Game Masterovi), který nepodvádí, v 7–8 scénách v malém grafu (průzkum, zkouška, boj, odpočinek, finální boss). Začněte příkazem alege N (zvolte archetyp). Poté se hrdinové střídají: ir N (jít), atac N (útok), parez (krytí), special [N], bea N (lektvar), cauta (hledat), incearca (zkusit překážku), odihna (odpočinek), cedez (pass). Kostky jsou veřejné povinné tahy (zaruri, eveniment, maestrul); po neúspěšném hodu můžete refac (přehodit, stojí jednu jednotku zdroje) nebo přijmout. Vítězství (finální boss poražen) = „Player 1 wins“; padnou-li hrdinové nebo vyprší čas = remíza. Konec je povinný tah (sfârșit).
+colturi	cs	Rohy (souboj polyomin, 10×10)	
+sah960	cs	Šachy s náhodným začátkem (bez rošády)	
+impingere	cs	Posun na čtvercích (7×7)	
+roiul	cs	Roj (hmyzí dlaždice)	
+terase	cs	Terasy (stavění 5×5)	
+cartimut	cs	Tahy z karet (5×5)	
+sferturi	cs	Čtvrtiny (otáčení 6×6)	
+inele	cs	Prsteny a značky (hex)	
+sase	cs	Šest v řadě (13×13)	
+morpiuri9	cs	Piškvorky v devíti (9×9)	
+drumul_stivelor	cs	Cesta hromádek (5×5)	
+margine	cs	Od okraje (hex 37)	
+izvoare	cs	Prameny (spojené hromádky 7×7)	
+trei_tipuri	cs	Tři druhy (hromádky 6×6)	
+bilinele	cs	Kuličky a prsteny (hex 37 prstenců)	
+animale	cs	Zvířata (minišachy 3×4)	
+iepuri	cs	Králíci a slon (8×8)	
+asalt	cs	Útok (pěšci 7×7)	
+dar4	cs	Darovaný kámen (4×4)	
+piramida	cs	Pyramida (kuličky ve 4 patrech)	
+cuburi	cs	Klouzavé kostky (5×5)	
+culori_pas	cs	Barvy v řadě (věže 8×8)	
+hochei_masa	cs	Stolní hokej (tahový)	
+trenuri	cs	Domino vlaky (2 hráči)	
+marmure	cs	Kuličky (závod se zkratkou)	
+blocaje	cs	Blokády (závod s bloky)	
+zbor	cs	Let (závod se skoky)	
+perechi_duel	cs	Páry v pyramidě (souboj)	
+discuri	cs	Disky (tahový fotbal)	
+armonia	cs	Harmonie květin (7×7)	
+cai_de_curse	cs	Dostihy (dráha o 40 polích)	
+cub2	cs	Kostka 2×2: souboj	
+flipper_duel	cs	Pinball (souboj ve skóre)	
+scuze	cs	Prominutí (závod s kartami)	
+forme6	cs	Tvary a barvy (dlaždice)	
+palate	cs	Paláce (město z mincí)	
+sir5	cs	Pětka v řadě (karty a žetony)	
+kilometri	cs	Kilometry (závod s kartami)	
+camile	cs	Velbloudí dostihy (sázky)	
+tren_jaf	cs	Loupež vlaku (programy)	
+ambuteiaj	cs	Souboj v zácpě (souboj posuvných aut na desce 6×6)	
+banchiza	cs	Ledová kra (tučňáci sbírají ryby na šestiúhelníkovém ledu)	
+balans	cs	Rovnováha kamenů (závaží na trámu)	
+pietre_puzzle	cs	Mozaikové kousky (tvarová skládačka pro dva)	
+firul	cs	Nit světla (dlaždice s cestami na desce 6×6)	
+genial	cs	Důmyslná mozaika (hexové domino v šesti barvách)	
+pelerin	cs	Poutní cesta (cesta se zastávkami po stezce)	
+morcovi	cs	Mrkvový závod (závod se zdrojem energie)	
+rapide	cs	Peřeje (kánoe závodí k vodopádu)	
+vapor	cs	Říční parník (závod s rychlostí a uhlím)	
+lumina	cs	Světlo lesa (stromy vrhající stíny na šestiúhelníkové desce)	
+zgarie_nori	cs	Vysoká čtvrť (většiny mrakodrapů)	
+turnuri_piatra	cs	Kamenné věže (rytíři šplhají na rostoucí hrady)	
+templele	cs	Chrámy v džungli (průzkum a chrámy na mřížce 5×5)	
+caravana	cs	Karavana s kořením (obchod se zbožím mezi dvěma kupci)	
+poteca	cs	Kamenná stezka (pět barevných stoupajících cest)	
+evadare	cs	Útěk z kobky (piráti prchající tunelem)	
+cetate_intrigi	cs	Intriky citadely (výběr rolí a stavba čtvrtí)	
+menajerie	cs	Zvěřinec (vozy se zvířaty a ohrady)	
+tinut_zane	cs	Země víl (cestování s kartami dopravy)	
+postalioni	cs	Poštovní kočáry (stavba doručovacích tras)	
+cazanul	cs	Začarovaný kotel (risk se sáčky přísad)	
+santier	cs	Pyramidová stavba (kameny na lodích k pěti stavbám)	
+marele_bazar	cs	Velký bazar (kupci na mřížce míst)	
+curierii_vraji	cs	Kurýři čarodějnic (statečné nebo zbabělé karty rolí)	
+vamesul	cs	Celník u brány (blafování s kupeckou brašnou)	
+agenti	cs	Tiší agenti (agenti na ulici s tajnými hodnotami)	
+tablou	cs	Skrytá skica (stopy z obrazu)	
+detectiv	cs	Město detektivů (pronásledování podezřelých na mapě)	
+tinuturi_negociate	cs	Vyjednané země (moje cena, tvoje volba)	
+peisaj	cs	Tichá krajina (šestiúhelníkové dlaždice s okraji terénu)	
+cariera	cs	Vysněná kariéra (vzorec úspěchu a kostka)	
+salariu	cs	Výplatní den (rozpočtový závod na tři měsíce)	
+plapuma	cs	Přehoz (záplaty, čas a knoflíky)	
+pisici	cs	Kočky na lodi (kočičí polyomina na lodi)	
+triunghiuri	cs	Číslované trojúhelníky (trojúhelníkové domino)	
+banane	cs	Slovní banány (závod ve slovech z vlastních písmen)	
+turnuri_litere	cs	Písmenné věže (křížovky se skládanými písmeny)	
+lanturi	cs	Hotelové řetězce (fúze a akcie na malé desce)	
+bambuzeria	cs	Bambusová zahrada (zahradník, panda a bambusové cíle)	
+plapuma_cal	cs	Patchworková přikrývka (skládačka s dlaždicemi)	
+poteci_munte	cs	Horské stezky (skládačka s dlaždicemi)	
+poiana_ursului	cs	Medvědí mýtina (skládačka s dlaždicemi)	
+strada_case	cs	Ulice nových domů (skládačka s dlaždicemi)	
+exploratori	cs	Průzkumníci chrámu (skládačka s dlaždicemi)	
+orasul_comun	cs	Společné město (skládačka s dlaždicemi)	
+atlas_pierdut	cs	Ztracený atlas (skládačka s dlaždicemi)	
+parc_dino	cs	Dino park (skládačka s dlaždicemi)	
+asezari_noi	cs	Nová sídla (skládačka s dlaždicemi)	
+curtea_reginei	cs	Dvůr královny (skládačka s dlaždicemi)	
+sat_mic	cs	Malá vesnice (skládačka s dlaždicemi)	
+turnul_cifrelor	cs	Věž čísel (skládačka s dlaždicemi)	
+pavilion_vesel	cs	Veselý pavilon (skládačka s dlaždicemi)	
+oras_straturi	cs	Město ve vrstvách (skládačka s dlaždicemi)	
+padurea_spiridusilor	cs	Les skřítků (skládačka s dlaždicemi)	
+pictura_manastire	cs	Klášterní freska (skládačka s dlaždicemi)	
+vanatorii_campie	cs	Lovci na pláních (skládačka s dlaždicemi)	
+gradina_corali	cs	Korálová zahrada (skládačka s dlaždicemi)	
+duel_giuvaeruri	cs	Souboj klenotů (motor surovin)	
+atelier_mecanisme	cs	Dílna mechanismů (motor surovin)	
+caravana_aromelor	cs	Karavana vůní (motor surovin)	
+golemii_atelier	cs	Golemové z dílny (motor surovin)	
+lampioane_lac	cs	Lampiony na jezeře (motor surovin)	
+rivalii_colonizarii	cs	Rivalové kolonizace (motor surovin)	
+ferma_animalelor	cs	Zvířecí farma (motor surovin)	
+linii_urbane	cs	Městské linky (železniční trasy)	
+cai_continentale	cs	Kontinentální dráhy (železniční trasy)	
+peloton	cs	Peloton (závod s kartami)	
+cursa_motoare	cs	Závod motorů (závod s kartami)	
+fronturi_mari	cs	Velké fronty (válka na mapě)	
+tratat_fragil	cs	Křehká smlouva (válka na mapě)	
+darurile_serii	cs	Dary večera (souboj se skrytými kartami)	
+insule_punti	cs	Ostrovy mostů (mosty mezi ostrovy)	
+pasari_sarma	cs	Ptáci na drátě (sbírání barev)	
+carti_cascada	cs	Karty v kaskádě (závod s kartami)	
+debarcader	cs	Šťastné molo (riskování v přístavu)	
+reteaua_luminii	cs	Světelná síť (energetická ekonomika)	
+poteca_turmelor	cs	Stezka stád (cesta se dobytkem)	
+planete_verzi	cs	Zelené planety (terraformace)	
+targul_marii	cs	Mořský trh (obchod po moři)	
+negustori_port	cs	Přístavní obchodníci	Původní varianta: rozmísťování dělníků. Tahy: pun cod, pas.
+podgoria	cs	Vinařské panství	Původní varianta: rozmísťování dělníků. Tahy: pun cod, pas.
+roata_zilelor	cs	Kolo dnů	Původní varianta: rozmísťování dělníků. Tahy: pun cod, pas.
+vanatorii_mamut	cs	Lovci mamutů	Původní varianta: rozmísťování dělníků. Tahy: pun cod, pas.
+pestera_livezilor	cs	Jeskyně sadů	Původní varianta: rozmísťování dělníků. Tahy: pun cod, pas.
+ospatul_fiordului	cs	Hostina u fjordu	Původní varianta: rozmísťování dělníků. Tahy: pun cod, pas.
+corabii_nord	cs	Dlouhé lodě na sever	Původní varianta: rozmísťování dělníků. Tahy: pun cod, pas.
+mesterii_catedralei	cs	Stavitelé katedrály	Původní varianta: rozmísťování dělníků. Tahy: pun cod, pas.
+cavalerii_hotarului	cs	Rytíři hranic	Původní varianta: rozmísťování dělníků. Tahy: pun cod, pas.
+drumul_matasii	cs	Hedvábná karavana	Původní varianta: rozmísťování dělníků. Tahy: pun cod, pas.
+orasul_piramidelor	cs	Město pyramid	Původní varianta: rozmísťování dělníků. Tahy: pun cod, pas.
+cupolele_abisului	cs	Kupole propasti	Původní varianta: rozmísťování dělníků. Tahy: pun cod, pas.
+barajele	cs	Soupeři přehrad	Původní varianta: rozmísťování dělníků. Tahy: pun cod, pas.
+expeditia_ruinelor	cs	Výprava do ruin	Původní varianta: rozmísťování dělníků. Tahy: pun cod, pas.
+cetatea_mirodeniilor	cs	Pevnost koření	Původní varianta: rozmísťování dělníků. Tahy: pun cod, pas.
+colonii_stelare	cs	Hvězdné kolonie	Původní varianta: budování z tržní nabídky. Tahy: compro i, recolt.
+treptele_civilizatiei	cs	Stupně civilizace	Původní varianta: budování z tržní nabídky. Tahy: compro i, recolt.
+asezarile_imperiului	cs	Sídla říše	Původní varianta: budování z tržní nabídky. Tahy: compro i, recolt, rasez i.
+portul_vechi	cs	Starý přístav	Původní varianta: budování z tržní nabídky. Tahy: compro i, recolt, imprumut.
+targul_mestesugarilor	cs	Trh řemeslníků	Původní varianta: budování z tržní nabídky. Tahy: compro i, recolt.
+castele_pe_rau	cs	Hrady na řece	Původní varianta: pokládání dlaždic na mřížku. Tahy: pune r,c k, pas.
+tara_dintre_fluvii	cs	Země mezi řekami	Původní varianta: pokládání dlaždic na mřížku. Tahy: pune r,c k, pas.
+tara_faraonilor	cs	Země faraonů	Původní varianta: dobývání mapy. Tahy: rec a, mov a>b, all a>b, fin.
+imperii_stelare	cs	Hvězdné říše	Původní varianta: dobývání mapy. Tahy: rec a, mov a>b, all a>b, tec, fin.
+marsul_umbrelor	cs	Pochod stínů	Původní varianta: dobývání mapy. Tahy: rec a, mov a>b, all a>b, fin.
+linia_frontului	cs	Frontová linie	Původní varianta: dobývání mapy. Tahy: rec a, mov a>b, all a>b, fin.
+cronicile_popoarelor	cs	Kroniky národů	Původní varianta: dobývání mapy. Tahy: rec a, mov a>b, all a>b, tec, fin.
+cortina_influentei	cs	Opona vlivu	Původní varianta: vliv na mapě. Tahy: inf n, cup n, fin.
+marile_puteri	cs	Velmoci	Původní varianta: vliv na mapě. Tahy: inf n, cup n, fin.
+calea_ferata_preriei	cs	Železnice prérie	Původní varianta: budování sítě tras. Tahy: inc, tra k, ent n.
+fabrici_si_canale	cs	Mlýny a kanály	Původní varianta: budování sítě tras. Tahy: inc, tra k, ent n.
+liga_orasului	cs	Liga měst	Původní varianta: budování sítě tras. Tahy: inc, cub k.
+navigatorii	cs	Oceánští navigátoři	Původní varianta: budování sítě tras. Tahy: inc, tra k, ent n.
+cap_de_pod	cs	Potyčka o předmostí	Původní varianta: taktická bitva na mřížce. Tahy: mv r,c>r,c, at r,c>r,c, fin.
+legiuni_si_falange	cs	Legie a falangy	Původní varianta: taktická bitva na mřížce. Tahy: mv r,c>r,c, at r,c>r,c, fin.
+flotele_cosmice	cs	Kosmické flotily	Původní varianta: stavba balíčku. Tahy: juc i, cump j, fin.
+drumul_comorii	cs	Cesta za pokladem	Původní varianta: stavba balíčku. Tahy: juc i, cump j, fin.
+hoinarii_pesterii	cs	Poutníci jeskyní	Původní varianta: stavba balíčku. Tahy: juc i, cump j, fin.
+lantul_bufetelor	cs	Řetězec bufetů	Původní varianta: cenový souboj. Tahy: pret p stoc k [rec].
+frontiera_stelara	cs	Hvězdná hranice	Původní varianta: souboj karet vyslanců. Tahy: ata k [+], ras k [+].
+insule_zeii	cs	Ostrovy bohů (dobývání souostroví)	
+lant_dominatie	cs	Řetěz nadvlády (druhy na kruhu zemí)	
+elefanti_alpi	cs	Sloni přes Alpy (asymetrické tažení na hlavní město)	
+reteaua_umbrelor	cs	Síť stínů (ovládání uzlů se spoji)	
+pacea_caravane	cs	Mír karavan (věrnosti koupené zlatem)	
+epoca_coloniilor	cs	Doba kolonií (průzkum a osidlování ostrovů)	
+imperii_lupta	cs	Střet říší (pluky na mapě 4×4)	
+senior_cetati	cs	Pán pevností (rytíři a tvrze)	
+castel_rasarit	cs	Východní hrad (útok na hlavní město)	
+campia_cetei	cs	Pláň mlhy (dva tábory, jediný hrad)	
+marea_disputa	cs	Velký spor (přívrženci a klíčové body)	
+cetati_ascensiune	cs	Vzestup měst (kolonie na mřížce)	
+carari_civilizatie	cs	Stezky civilizace (kmeny napříč ostrovy)	
+calatoria_oracolului	cs	Cesta věštce (dary, cesty a obrácení)	
+forum_imperial	cs	Císařské fórum (rondel akcí)	
+manastirea_harnica	cs	Pilný klášter (výrobní řetězce)	
+cartierele_catedralei	cs	Čtvrti katedrály (údržba a vliv)	
+tesatura_epocilor	cs	Tkanina věků (pokrok napříč pěti érami)	
+cronica_natiunilor	cs	Kronika národů (karty pokroku a jídlo)	
+esente_arcane	cs	Tajemné esence (artefakty a transmutace)	
+orasul_fabricilor	cs	Město továren (průmysl a zboží)	
+companii_coasta	cs	Pobřežní společnosti (obchodní rondel)	
+schimb_stelar	cs	Hvězdná burza (obchod mezi civilizacemi)	
+magnificul_mecena	cs	Velkolepý mecenáš (karty patronátu)	
+paradox_temporal	cs	Časový paradox (rondel s údržbou)	Původní varianta: rondel o 12 polích s údržbou 2 jídla; 3 časové jednotky = 1 bod; jedna přeměna za kolo. Tahy: pon s, cumpar j, conv i, pas, ronda.
+portul_reconstruit	cs	Obnovený přístav (budovy a lodě)	
+soarele_licitat	cs	Vydražené slunce (aukce balíčků)	
+mecenatul_mesterilor	cs	Patronát mistrů (aukce s rozmanitostí)	
+palatul_majoritati	cs	Palác většin (aukce o regiony)	
+castelul_capricios	cs	Vrtošivý hrad (stavitel určuje ceny)	
+duelul_cartilor	cs	Souboj karet (rostoucí balíček)	
+pestera_monstrilor	cs	Jeskyně příšer (vesnice, světlo a tma)	
+cvartet_istet	cs	Chytré kvarteto (čtyři druhy výzev)	
+potrivirea_cuvintelor	cs	Shoda slov (rozhodčí se skrytým vkusem)	
+telefon_desenat	cs	Kreslený telefon (částečné skici a návnady)	
+trei_runde5	cs	Slova ve třech kolech (stejné karty, chudší nápovědy)	
+cadranul_ascuns	cs	Skrytý ciferník (jedna stupnice, různá vnímání)	
+cod_indicii	cs	Kód z nápověd (tajné zprávy a odposlech)	
+noaptea_lupilor	cs	Noc vlků (skryté role za jednu noc)	
+misterul_locatiei	cs	Záhada místa (kdo neví, kde jsme?)	
+vorbe_scurte	cs	Popis na tři slova	
+semne_icoane	cs	Jazyk ikon	
+grunturi	cs	Vybrané chrochtání	
+gesturi_mute	cs	Němá pantomima	
+trei_runde	cs	Stejné karty, tři kola	
+schite_rapide	cs	Rychlé skici	
+crima_din_port	cs	Zločin v přístavu: vyšetřování	
+primarul_si_lupul	cs	Starosta a vlk	
+intrusul_tacut	cs	Tichý vetřelec	
+bentita	cs	Hádanka s páskou na čele	
+povesti_negre	cs	Temné případy	
+indicii_cascada	cs	Nápovědy v kaskádě	
+zece_usi	cs	Deset dveří	
+valul_ideilor	cs	Vlna nápadů	
+categoria_indrazneata	cs	Odvážná kategorie	
+totem_grabit	cs	Spěchající totem	
+palmuta_pe_cuvant	cs	Plácnutí na slovo	
+duel_categorii	cs	Souboj kategorií	
+duelul_argumentelor	cs	Souboj argumentů	
+legenda_potrivita	cs	Vhodný popisek	
+banda_nebuna	cs	Bláznivý komiks	
+favoritul_judecatorului	cs	Soudcův favorit	
+ganduri_impartasite	cs	Sdílené myšlenky	
+obiect_fulger	cs	Bleskový předmět	
+fitilul_cuvintelor	cs	Doutnák slov	
+pariu_pe_cifre	cs	Sázka na čísla	
+provocari_trasnite	cs	Bláznivé výzvy	
+provocarea_mintii	cs	Výzva mysli	
+zaruri_povestit	cs	Kostky pro vyprávění	
+definitii_false	cs	Falešné definice	
+ciocnirea_literelor	cs	Srážka písmen	
+nuanta_ghicita	cs	Uhodnutý odstín	
+camere_fitil	cs	Dvě místnosti, jeden doutnák	
+aruncari_cupe	cs	Hod do kalíšků	
+duel_gloante	cs	Souboj se skrytými kulkami	
+vama_bacsis	cs	Celnice s úplatky	
+gandaci_blufati	cs	Blafovaní švábi	
+bal_masti	cs	Ples vyměněných masek	
+reguli_schimbatoare	cs	Stále se měnící pravidla	
+palat_intrigi	cs	Palácové intriky	
+insula_scufundata	cs	Potápějící se ostrov	Původní varianta: kooperativní hra na mapě proti rostoucím hrozbám. Tahy: mov n, fix n, iau, dau, fin, ev.
+furtuna_de_nisip	cs	Písečná bouře	Původní varianta: kooperativní hra na mapě proti rostoucím hrozbám. Tahy: mov n, fix n, iau, dau, fin, ev.
+focare_si_leacuri	cs	Ohniska a léky	Původní varianta: kooperativní hra na mapě proti rostoucím hrozbám. Tahy: mov n, fix n, iau, dau, fin, ev.
+ceasul_apocalipsei	cs	Hodiny zkázy	Původní varianta: kooperativní hra na mapě proti rostoucím hrozbám. Tahy: mov n, fix n, iau, dau, fin, ev.
+soarecii_din_castel	cs	Myši z hradu	Původní varianta: kooperativní hra na mapě proti rostoucím hrozbám. Tahy: mov n, fix n, iau, dau, fin, ev.
+monstrii_din_sat	cs	Příšery ve vesnici	Původní varianta: kooperativní hra na mapě proti rostoucím hrozbám. Tahy: mov n, fix n, iau, dau, fin, ev.
+labirint_fara_cuvinte	cs	Bludiště beze slov	Původní varianta: kooperativní hra na mapě proti rostoucím hrozbám. Tahy: mov n, fix n, iau, dau, fin, ev.
+naufragiati_pe_insula	cs	Trosečníci na ostrově	Původní varianta: kooperativní hra na mapě proti rostoucím hrozbám. Tahy: mov n, fix n, iau, dau, fin, ev.
+focul_in_bloc	cs	Požár v domě	Původní varianta: kooperativní hra na mapě proti rostoucím hrozbám. Tahy: mov n, fix n, iau, dau, fin, ev.
+asediul_turnului	cs	Obléhání věže	Původní varianta: kooperativní hra na mapě proti rostoucím hrozbám. Tahy: mov n, fix n, iau, dau, fin, ev.
+jaf_in_zgarie_nori	cs	Loupež v mrakodrapu	Původní varianta: kooperativní hra na mapě proti rostoucím hrozbám. Tahy: mov n, fix n, iau, dau, fin, ev.
+aparatorii_orasului	cs	Obránci města	Původní varianta: kooperativní karetní souboj proti balíčku padoucha. Tahy: joc i, fin, odih (doar cu epuizare), ev.
+vrajitorii_din_ruine	cs	Čarodějové z ruin	Původní varianta: kooperativní karetní souboj proti balíčku padoucha. Tahy: joc i, fin, odih (doar cu epuizare), ev.
+gardienii_multiversului	cs	Strážci multivesmíru	Původní varianta: kooperativní karetní souboj proti balíčku padoucha. Tahy: joc i, fin, odih (doar cu epuizare), ev.
+drumul_prin_mlastini	cs	Cesta bažinami	Původní varianta: kooperativní karetní souboj proti balíčku padoucha. Tahy: joc i, fin, odih (doar cu epuizare), ev.
+anchetatori_in_ceata	cs	Vyšetřovatelé v mlze	Původní varianta: kooperativní karetní souboj proti balíčku padoucha. Tahy: joc i, fin, odih (doar cu epuizare), ev.
+lamele_in_pivnita	cs	Čepele ve sklepě	Původní varianta: kooperativní karetní souboj proti balíčku padoucha. Tahy: joc i, fin, odih (doar cu epuizare), ev.
+ger_peste_avanpost	cs	Mráz nad základnou	Původní varianta: kooperativní karetní souboj proti balíčku padoucha. Tahy: joc i, fin, odih (doar cu epuizare), ev.
+conacul_cu_ghicitori	cs	Zámek hádanek	Původní varianta: kooperativní karetní souboj proti balíčku padoucha. Tahy: joc i, fin, odih (doar cu epuizare), ev.
+camera_cu_cifru	cs	Místnost se šifrou	Původní varianta: kooperativní luštění kódů: včas otevřete řetěz zámků. Tahy: cod xyz, ajutor, verific, arata.
+evadare_cu_cartele	cs	Útěk s kartami	Původní varianta: kooperativní luštění kódů: včas otevřete řetěz zámků. Tahy: cod xyz, ajutor, verific, arata.
+dosarul_cu_trei_fire	cs	Spis se třemi vlákny	Původní varianta: kooperativní vyšetřování: včas najděte viníka podle stop. Tahy: viz L, acuz s, indiciu, verific.
+scene_din_patru_anotimpuri	cs	Scény ze čtyř ročních období	Původní varianta: kooperativní vyšetřování: včas najděte viníka podle stop. Tahy: viz L, acuz s, indiciu, verific.
+sincron_numerelor	cs	Čísla v synchronu	Původní varianta: kooperativní hra na tiché načasování: zahrajte skrytá čísla ve vzestupném pořadí. Tahy: joc, astept, nivel.
+cabina_dubla	cs	Dvojitá kabina	Původní varianta: kooperativní hra s kostkami: dva piloti v každém kole vyvažují osu a motory. Tahy: pun 1, pun 2, relanc, zar, rezolv.
+expeditia_levatelor	cs	Výprava za štychy	Původní varianta: kooperativní štychová hra s kartami misí. Tahy: joc <culoare><valoare>, levez.
+tema_in_doi	cs	Téma ve dvou	Původní varianta: kooperativní slovní asociační duet s tajnými klíči. Tahy: ind t n, ghic k, stop, rev.
+transee_tacute	cs	Tiché zákopy	Původní varianta: kooperativní přežití odhazováním karet z ruky beze slov. Tahy: joc i, pas, amenint, trag.
+sala_de_comanda_stelara	cs	Hvězdné velitelství	Původní varianta: kooperativní obrana lodi proti blížícím se hrozbám. Tahy: tras z, scut z, repar, pas, ev.
+lupii_din_ceata	cs	Vlci z mlhy	Původní varianta: dedukce se skrytými rolemi na jednu noc pro dva. Tahy: trag, vad .., fur, pas, somn, zori, voteaza, iert, verifica.
+vampirii_din_ceata	cs	Upíři z mlhy	Původní varianta: dedukce se skrytými rolemi na jednu noc pro dva. Tahy: trag, vad .., bea c, musc, pas, somn, zori, voteaza, iert, verifica.
+axa_inventiilor	cs	Osa vynálezů	Původní varianta: společenská hra s časovou osou: skládejte karty v chronologickém pořadí. Tahy: trag, pun k, verific.
+modelaj_in_tacere	cs	Tiché modelování	Původní varianta: společenská hra: popisujte pravdivými nápovědami, druhý hádá. Tahy: ind A=v, gata, ghic k, verific.
+pictorul_pretins	cs	Domnělý malíř	Původní varianta: společenská hra: popisujte pravdivými nápovědami, druhý hádá. Tahy: ind A=v, gata, ghic k, verific.
+placinta_in_obraz	cs	Koláč do tváře	Původní varianta: společenská hra o štěstí a nervy: vybírejte skryté dobré nebo špatné krabičky. Tahy: alege i, arata, stop.
+minciuna_savoroasa	cs	Chutná lež	Původní varianta: společenská hra na blaf: hádejte skrytou volbu druhého a vsaďte žetony. Tahy: alege f, ghic g s, dezvalui.
+sala_cu_mini_jocuri	cs	Sál s minihrami	Původní varianta: společenská hra, kde nejlepší kartu určuje skryté publikum. Tahy: joc i,j, voteaza.
+cina_cu_suspecti	cs	Večeře s podezřelými	Původní varianta: společenská hra s otázkami ano/ne o skrytém případu, sdílené odpovědi. Tahy: intreb A=v, ghic k, raspuns, verific.
+rebus_in_cadre	cs	Rébus v rámech	Původní varianta: společenská hra s žebříčkem nápověd odkrývaných jednu po druhé. Tahy: mai mult, ghic k, verific.
+satul_stafiilor	cs	Vesnice přízraků	Původní kooperativní varianta: obrana drah (tým proti Hře). atac, zid, ingh, cur, pas
+paznicii_padurii	cs	Strážci lesa	Původní kooperativní varianta: obrana drah (tým proti Hře). atac, zid, ingh, cur, pas
+scutierii_pasului	cs	Zbrojnoši průsmyku	Původní kooperativní varianta: obrana drah (tým proti Hře). atac, zid, ingh, cur, pas
+alarma_nava	cs	Poplach na lodi	Původní kooperativní varianta: obrana drah (tým proti Hře). atac, zid, ingh, cur, pas
+automate_contra_roiului	cs	Automaty proti roji	Původní kooperativní varianta: obrana drah (tým proti Hře). atac, zid, ingh, cur, pas
+temnita_clepsidrei	cs	Žalář přesýpacích hodin	Původní kooperativní varianta: obrana drah (tým proti Hře). atac, zid, ingh, cur, pas
+campionii_urbei	cs	Šampioni města	Původní kooperativní varianta: obrana drah (tým proti Hře). atac, zid, ingh, cur, pas
+academia_vrajilor	cs	Akademie kouzel	Původní kooperativní varianta: obrana drah (tým proti Hře). atac, zid, ingh, cur, pas
+apararea_planetei	cs	Obrana planety	Původní kooperativní varianta: obrana drah (tým proti Hře). atac, zid, ingh, cur, pas
+bastionul_cenusiu	cs	Popelavá bašta	Původní kooperativní varianta: obrana drah (tým proti Hře). atac, zid, ingh, cur, pas
+umbre_peste_cetate	cs	Stíny nad citadelou	Původní kooperativní varianta: obrana drah (tým proti Hře). atac, zid, ingh, cur, pas
+calea_flacarii	cs	Cesta plamene	Původní kooperativní varianta: obrana drah (tým proti Hře). atac, zid, ingh, cur, pas
+temnita_unui_pachet	cs	Kobka z jednoho balíčku	Původní kooperativní varianta: cesta přes setkání s kartami barev. joc, odihna, pas, avans
+hoinarii_cu_zaruri	cs	Poutníci s kostkami	Původní kooperativní varianta: cesta přes setkání s kartami barev. joc, odihna, pas, avans
+eroi_cu_fise	cs	Hrdinové s listy postav	Původní kooperativní varianta: cesta přes setkání s kartami barev. joc, odihna, pas, avans
+tinutul_cetelor	cs	Země band	Původní kooperativní varianta: cesta přes setkání s kartami barev. joc, odihna, pas, avans
+jucariile_curajoase	cs	Stateční hračky	Původní kooperativní varianta: cesta přes setkání s kartami barev. joc, odihna, pas, avans
+conacul_infectat	cs	Nakažený zámek	Původní kooperativní varianta: cesta přes setkání s kartami barev. joc, odihna, pas, avans
+ultima_supravietuitoare	cs	Poslední přeživší	Původní kooperativní varianta: cesta přes setkání s kartami barev. joc, odihna, pas, avans
+cripta_corbilor	cs	Krypta havranů	Původní kooperativní varianta: cesta přes setkání s kartami barev. joc, odihna, pas, avans
+continentul_necunoscut	cs	Neznámý kontinent	Původní kooperativní varianta: cesta přes setkání s kartami barev. joc, odihna, pas, avans
+zeii_adormiti	cs	Spící bohové	Původní kooperativní varianta: cesta přes setkání s kartami barev. joc, odihna, pas, avans
+apele_uitate	cs	Zapomněná moře	Původní kooperativní varianta: cesta přes setkání s kartami barev. joc, odihna, pas, avans
+cantecul_hoinar	cs	Píseň poutníka	Původní kooperativní varianta: cesta přes setkání s kartami barev. joc, odihna, pas, avans
+orasul_cu_ceata	cs	Město v mlze	Původní kooperativní varianta: cesta přes setkání s kartami barev. joc, odihna, pas, avans
+detectivii_magiei	cs	Detektivové magie	Původní kooperativní varianta: cesta přes setkání s kartami barev. joc, odihna, pas, avans
+vasul_pustiit	cs	Zpustošená loď	Původní kooperativní varianta: cesta přes setkání s kartami barev. joc, odihna, pas, avans
+iarna_taberei	cs	Zima v táboře	Původní kooperativní varianta: přežití kolonie a společný projekt. cauta, lucru, ingrij, pas
+neamul_pietrei	cs	Kamenný rod	Původní kooperativní varianta: přežití kolonie a společný projekt. cauta, lucru, ingrij, pas
+insula_apelor_urcate	cs	Ostrov stoupajících vod	Původní kooperativní varianta: přežití kolonie a společný projekt. cauta, lucru, ingrij, pas
+nava_fara_capitan	cs	Loď bez kapitána	Původní kooperativní varianta: přežití kolonie a společný projekt. cauta, lucru, ingrij, pas
+ultimele_animale	cs	Poslední zvířata	Původní kooperativní varianta: přežití kolonie a společný projekt. cauta, lucru, ingrij, pas
+zorii_climei	cs	Úsvit klimatu	Původní kooperativní varianta: přežití kolonie a společný projekt. cauta, lucru, ingrij, pas
+calea_ascunsa	cs	Skrytá cesta	Původní kooperativní varianta: grafová mapa, ohniska nákazy a dodávky. mers, stinge, ia, preda, zbor, pas
+focare_dupa_catastrofa	cs	Ohniska po katastrofě	Původní kooperativní varianta: grafová mapa, ohniska nákazy a dodávky. mers, stinge, ia, preda, zbor, pas
+furtuna_interzisa	cs	Zakázaná bouře	Původní kooperativní varianta: grafová mapa, ohniska nákazy a dodávky. mers, stinge, ia, preda, zbor, pas
+conacul_tradarii	cs	Zámek zrady	Původní varianta: průzkum a poté souboj zrady (2 hráči). explora, revela, av, sprint, lovesc, scut, mers, izbeste
+flota_infiltrata	cs	Infiltrovaná flotila	Původní varianta: průzkum a poté souboj zrady (2 hráči). explora, revela, av, sprint, lovesc, scut, mers, izbeste
+complotul_din_umbra	cs	Spiknutí ze stínu	Původní varianta: průzkum a poté souboj zrady (2 hráči). explora, revela, av, sprint, lovesc, scut, mers, izbeste
+ritualul_adancului	cs	Rituál hlubin	Původní varianta: kooperativní dungeon na mřížce: dva hrdinové mají v tahu několik akcí (pohyb, úder, léčení, pass), zatímco příšery se pohybují a útočí ve své povinné fázi, bez kostek; tým prohrává, padne-li hrdina, a vyhrává splněním mise. Tahy: mers r c, lov r c, vindec, pas.
+sigiliul_batran	cs	Prastaré pečeť	Původní varianta: kooperativní hra s kostkami: hoďte, plňte úkoly dostatečně vysokými kostkami, přehoďte kostky, které úkolu nepomáhají, a tah ukončete, když hrozba stoupne; splňte dost úkolů, než se zaplní stupnice hrozby. Tahy: inch t, refa t, sfarsit.
+ceata_tenebrelor	cs	Družina temnot	Původní varianta: kooperativní dungeon na mřížce: dva hrdinové mají v tahu několik akcí (pohyb, úder, léčení, pass), zatímco příšery se pohybují a útočí ve své povinné fázi, bez kostek; tým prohrává, padne-li hrdina, a vyhrává splněním mise. Tahy: mers r c, lov r c, vindec, pas.
+galeria_prabusita	cs	Zřícená galerie	Původní varianta: kooperativní grafová hra: dva spoluhráči se pohybují mezi místy, snižují rostoucí nebezpečí a provádějí rituály v čistých laboratořích, než hru ukončí ohniska nákazy nebo limit kol. Tahy: mers v, cur, rit, pas.
+ceasul_templului	cs	Hodiny chrámu	Původní varianta: kooperativní hra s kostkami: hoďte, plňte úkoly dostatečně vysokými kostkami, přehoďte kostky, které úkolu nepomáhají, a tah ukončete, když hrozba stoupne; splňte dost úkolů, než se zaplní stupnice hrozby. Tahy: inch t, refa t, sfarsit.
+scrisori_amestecate	cs	Pomíchaná písmena	
+urcus_coboras	cs	Stoupání a klesání	
+paleta_evadarii	cs	Paleta útěku	Původní varianta: kooperativní scénářová hra se zdroji: řada scén je viditelná; platíte žetony a čas, abyste čelili aktuální scéně, obešli ji za cenu morálky nebo si odpočinuli za žeton; po akcích následují nečekané zvraty; splňte dost scén, než dojde čas nebo morálka. Tahy: fac, ocol, odih 1..3.
+ancheta_nocturna	cs	Noční vyšetřování	Původní varianta: kooperativní scénářová hra se zdroji: řada scén je viditelná; platíte žetony a čas, abyste čelili aktuální scéně, obešli ji za cenu morálky nebo si odpočinuli za žeton; po akcích následují nečekané zvraty; splňte dost scén, než dojde čas nebo morálka. Tahy: fac, ocol, odih 1..3.
+tunelul_blocat	cs	Zablokovaný tunel	
+cripta_eroilor	cs	Krypta hrdinů	Původní varianta: kooperativní dungeon na mřížce: dva hrdinové mají v tahu několik akcí (pohyb, úder, léčení, pass), zatímco příšery se pohybují a útočí ve své povinné fázi, bez kostek; tým prohrává, padne-li hrdina, a vyhrává splněním mise. Tahy: mers r c, lov r c, vindec, pas.
+pachetul_aventurierilor	cs	Balíček dobrodruhů	Původní varianta: kooperativní scénářová hra se zdroji: řada scén je viditelná; platíte žetony a čas, abyste čelili aktuální scéně, obešli ji za cenu morálky nebo si odpočinuli za žeton; po akcích následují nečekané zvraty; splňte dost scén, než dojde čas nebo morálka. Tahy: fac, ocol, odih 1..3.
+orasul_asediat	cs	Obležené město	Původní varianta: kooperativní scénářová hra se zdroji: řada scén je viditelná; platíte žetony a čas, abyste čelili aktuální scéně, obešli ji za cenu morálky nebo si odpočinuli za žeton; po akcích následují nečekané zvraty; splňte dost scén, než dojde čas nebo morálka. Tahy: fac, ocol, odih 1..3.
+fisuri_temporale	cs	Časové trhliny	Původní varianta: kooperativní scénářová hra se zdroji: řada scén je viditelná; platíte žetony a čas, abyste čelili aktuální scéně, obešli ji za cenu morálky nebo si odpočinuli za žeton; po akcích následují nečekané zvraty; splňte dost scén, než dojde čas nebo morálka. Tahy: fac, ocol, odih 1..3.
+camera_cu_ghicitori	cs	Místnost s hádankami	Původní varianta: kooperativní scénářová hra se zdroji: řada scén je viditelná; platíte žetony a čas, abyste čelili aktuální scéně, obešli ji za cenu morálky nebo si odpočinuli za žeton; po akcích následují nečekané zvraty; splňte dost scén, než dojde čas nebo morálka. Tahy: fac, ocol, odih 1..3.
+zborul_bufnitelor	cs	Let sov	
+ogrul_pe_urme	cs	Obr na stopě	
+cetele_pustiei	cs	Bandy pustiny	Původní varianta: kooperativní dungeon na mřížce: dva hrdinové mají v tahu několik akcí (pohyb, úder, léčení, pass), zatímco příšery se pohybují a útočí ve své povinné fázi, bez kostek; tým prohrává, padne-li hrdina, a vyhrává splněním mise. Tahy: mers r c, lov r c, vindec, pas.
+tinutul_ceturilor	cs	Země mlh	Původní varianta: kooperativní scénářová hra se zdroji: řada scén je viditelná; platíte žetony a čas, abyste čelili aktuální scéně, obešli ji za cenu morálky nebo si odpočinuli za žeton; po akcích následují nečekané zvraty; splňte dost scén, než dojde čas nebo morálka. Tahy: fac, ocol, odih 1..3.
+garnizoana_cuibului	cs	Posádka v hnízdě	Původní varianta: kooperativní grafová hra: dva spoluhráči se pohybují mezi místy, snižují rostoucí nebezpečí a provádějí rituály v čistých laboratořích, než hru ukončí ohniska nákazy nebo limit kol. Tahy: mers v, cur, rit, pas.
+calatoria_cetei	cs	Cesta družiny	Původní varianta: kooperativní dungeon na mřížce: dva hrdinové mají v tahu několik akcí (pohyb, úder, léčení, pass), zatímco příšery se pohybují a útočí ve své povinné fázi, bez kostek; tým prohrává, padne-li hrdina, a vyhrává splněním mise. Tahy: mers r c, lov r c, vindec, pas.
+vanatorii_de_umbre	cs	Lovci stínů	Původní varianta: kooperativní scénářová hra se zdroji: řada scén je viditelná; platíte žetony a čas, abyste čelili aktuální scéně, obešli ji za cenu morálky nebo si odpočinuli za žeton; po akcích následují nečekané zvraty; splňte dost scén, než dojde čas nebo morálka. Tahy: fac, ocol, odih 1..3.
+focar_zero	cs	Ohnisko nula	Původní varianta: kooperativní grafová hra: dva spoluhráči se pohybují mezi místy, snižují rostoucí nebezpečí a provádějí rituály v čistých laboratořích, než hru ukončí ohniska nákazy nebo limit kol. Tahy: mers v, cur, rit, pas.
+calea_cavalerului	cs	Rytířská cesta	Původní varianta: kooperativní scénářová hra se zdroji: řada scén je viditelná; platíte žetony a čas, abyste čelili aktuální scéně, obešli ji za cenu morálky nebo si odpočinuli za žeton; po akcích následují nečekané zvraty; splňte dost scén, než dojde čas nebo morálka. Tahy: fac, ocol, odih 1..3.
+hotarul_cazut	cs	Padlá hranice	Původní varianta: kooperativní grafová hra: dva spoluhráči se pohybují mezi místy, snižují rostoucí nebezpečí a provádějí rituály v čistých laboratořích, než hru ukončí ohniska nákazy nebo limit kol. Tahy: mers v, cur, rit, pas.
+padurea_juramintelor	cs	Les přísah	Původní varianta: kooperativní dungeon na mřížce: dva hrdinové mají v tahu několik akcí (pohyb, úder, léčení, pass), zatímco příšery se pohybují a útočí ve své povinné fázi, bez kostek; tým prohrává, padne-li hrdina, a vyhrává splněním mise. Tahy: mers r c, lov r c, vindec, pas.
+atu_si_perechi	cs	Trumfy a páry	
+randurile_cu_boi	cs	Řady s voly	
+mana_sigura	cs	Jistá ruka	
+hipopotamii_lacomi	cs	Nenasytní hroši	
+pioni_prinsi	cs	Chycení kolíky	
+cursa_cascavalului	cs	Závod o sýr	
+bilele_in_tub	cs	Kuličky v trubici	
+livada_cu_cirese	cs	Třešňový sad	
+gheata_subtire	cs	Tenký led	
+avionul_hapsan	cs	Chamtivé letadlo	
+livada_si_corbul	cs	Sad a havran	
+gainile_pe_cerc	cs	Slepice v kruhu	
+clopotelul_fructelor	cs	Zvonek ovoce	
+trezirea_reginelor	cs	Probuzení královen	
+gheata_alunecoasa	cs	Kotě na ledě	
+turnul_rinocerului	cs	Papírový mrakodrap	
+turnul_fermei	cs	Věž ze zvířat	
+oua_din_cuib	cs	Vejce z hnízda	
+vulpea_dibace	cs	Mazaná liška	
+plansa_cu_poze	cs	Karta s obrázky	
+memoria_luminilor	cs	Paměť světel	
+catarul_incarcat	cs	Naložený osel	
+butoiasul_corsar	cs	Korzárův soudek	
+piesa_la_timp	cs	Hádanka s přesýpacími hodinami	
+iepuras_galop	cs	Zajíček a díry	
+balansul_cerdacului	cs	Rovnováha verandy	
+gandacelul_adunat	cs	Brouček ze dílků	
+camara_adormita	cs	Ospalá komora	
+piratii_din_golf	cs	Piráti ze zálivu	
+cetatea_si_drumul	cs	Cesta k hradu	
+insula_dragonilor	cs	Ostrov dračích mláďat	
+copii_contra_stafiilor	cs	Děti brání chaloupku	
+labirint_nevazut	cs	Bludiště s neviditelnými stěnami	
+fantoma_de_pe_turn	cs	Přízrak z věže	
+trepte_soaptelor	cs	Schody šepotu	
+stafia_din_castel	cs	Přízrak z hradu	
+soricei_pe_branza	cs	Myšky na sýru	
+stafii_comoara	cs	Přízraky a poklad	
+viermi_in_mar	cs	Červ v jablku	
+fantoma_fugara	cs	Uprchlý přízrak	
+paianjen_pe_fir	cs	Pavouk na niti	
+satul_din_piatra	cs	Vesnice z kamene a dřeva	
+zaruri_grabite	cs	Spěšné kostky	
+pietre_sclipitoare	cs	Třpytivé kameny	
+corabii_din_vale	cs	Lodě z údolí	
+piramida_bolovani	cs	Pyramida z balvanů	
+fantoma_blanda	cs	Mírný přízrak	
+chei_si_usi	cs	Klíče a dveře	8 párů klíčů, zámků, dveří a truhel lícem dolů. Otočíte dvě karty (intorc i, arata); nalezený pár: +1 a pokračujete. Vyhrává nejvíc párů.
+tort_pe_tort	cs	Vrstvený dort	
+insula_cu_furtuni	cs	Ostrov bouří	8 párů ostrovních předmětů a 2 bouře lícem dolů. Nalezený pár: vaše figurka postoupí o 1–3. Bouře vás vrací o 2 pole zpět. První na 15 vyhrává.
+parcul_perechilor	cs	Park párů	
+purcei_cursa_mare	cs	Velký závod selátek	Závod o 26 polích se 3 selátky na hráče. Zvláštní strana kostky vymění vaše nejvíc pokročilé selátko se soupeřovým. Vyhrává, kdo první dovede všechna selátka domů.
+bolizi_oval	cs	Závoďáci na oválu	
+pirat_cernit	cs	Začouzený pirát	
+tapul_sprinten	cs	Hbitý kozel	
+balaur_dinti	cs	Drak s mléčnými zuby	
+corsari_larg	cs	Korzáři na širém moři	
+parame_largate	cs	Povolená lana	
+caiace_nord	cs	Severské kajaky	
+cursa_testoase	cs	Závod želv	
+gandaci_mascati	cs	Maskovaní brouci	
+soricei_cascaval	cs	Myši a sýr	
+vanatori_imagini	cs	Lovci obrázků	
+ricosetul_bilelor	cs	Odraz kuliček	
+catapulta_nucilor	cs	Ořechová katapult	
+furnici_zburdalnice	cs	Hravé mravenci	
+fluturi_prinsi	cs	Motýli k chycení	
+leul_frizerie	cs	Lev u holiče	
+vinovat_tainuit	cs	Skrytý viník	
+prieteni_la_ghicit	cs	Přátelé hádají	
+dinti_crocodil	cs	Krokodýlí zuby	
+arbori_poiana	cs	Stromy na mýtině	
+porcusorul_lacom	cs	Nenasytné prasátko	
+hoti_fructe	cs	Zloději ovoce	
+jetoane_cerc	cs	Žetony v kruhu	
+catarare_coloane	cs	Šplh po sloupech	
+viermisori_gratar	cs	Červíci na grilu	
+randuri_colorate	cs	Barevné řady	
+trei_randuri_zar	cs	Tři řady kostek	
+ager_zaruri	cs	Šikula s kostkami	
+dublu_istet	cs	Dvojnásobně chytrý	
+istet_la_cub	cs	Chytrý na třetí	
+monstrii_orasului	cs	Městské příšery	
+duel_prerie	cs	Souboj v prérii	
+eroi_arena	cs	Hrdinové arény	
+fauri_zaruri	cs	Kováři kostek	
+cariere_zaruri	cs	Kamenolomy s kostkami	
+maestri_zar	cs	Mistři kostky	
+sfetnici_cetate	cs	Rádci pevnosti	
+zaruri_cosmice	cs	Kosmické kostky	
+zaruri_asezari	cs	Kostky osad	
+farfurii_zburatoare	cs	Létající talíře	
+verde_galben_rosu	cs	Zelená, žlutá, červená	
+pofta_zarurilor	cs	Chuť na kostky	
+purcei_pe_masa	cs	Prasátka na stole	
+zarul_nebuniei	cs	Kostka šílenství	
+peritorii_coroanei	cs	Nápadníci koruny	
+cifra_cea_mare	cs	Velké číslo	
+zece_la_fel	cs	Deset stejných	
+vartej_de_zaruri	cs	Vír kostek	
+petale_si_spini	cs	Lístky a trny	
+zaruri_in_duel	cs	Kostky v souboji	
+zar_peste_masa	cs	Kostka přes stůl	
+coridorul_incercarilor	cs	Chodba zkoušek	
+bancnote_si_zaruri	cs	Bankovky a kostky	
+satul_de_la_rascruce	cs	Vesnice na křižovatce	
+soarta_e_aruncata	cs	Kostky jsou vrženy	
+bazarul_persan	cs	Perský bazar	
+cetatea_breslelor	cs	Město cechů	
+santierul_orbital	cs	Orbitální loděnice	
+schite_de_constructie	cs	Stavební náčrty	
+tinta_fixata	cs	Pevný cíl	
+popoarele_si_epocile	cs	Národy a epochy	
+baza_stelara	cs	Hvězdná základna	
+orasul_in_crestere	cs	Rostoucí město	
+infirmeria_de_noapte	cs	Noční ošetřovna	
+descalecatorii	cs	Osadníci přistávají	
+colorat_si_barat	cs	Barvit a škrtat	
+harta_cu_cifre	cs	Mapa s čísly	
+vitraliul_zarurilor	cs	Vitráž z kostek	
+drumuri_si_sine	cs	Cesty a koleje	
+eroul_din_zaruri	cs	Hrdina z kostek	
+regele_metropolei	cs	Král metropole	
+ere_si_monumente	cs	Éry a pomníky	
+echipa_de_aventurieri	cs	Družina dobrodruhů	
+oastea_de_zaruri	cs	Armáda z kostek	
+leacul_molimei	cs	Lék proti moru	
+scufundarea_adanca	cs	Hluboký ponor	
+cursa_cuburilor	cs	Závod kostek	
+fitilul_aprins	cs	Zapálený doutnák	
+ur_scurt	cs	Ur s pěti kameny (krátký závod)	
+latrunculi_mic	cs	Malé latrunculi (6×6)	
+rps_scurt	cs	Kámen, nůžky, papír — krátký zápas	
+tarimuri_in_furtuna	cs	Říše v bouři	
+oware	cs	Oware (Ghana)	
+bao	cs	Bao (Bao la Kiswahili)	
+seega	cs	Seega	
+yote	cs	Yote	
+hus	cs	Hus (Namibie)	
+tab	cs	Tâb (Egypt)	
+senet	cs	Senet	
+whot	cs	Whot (nigerijské karty)	
+chkobba	cs	Chkobba (Tunisko)	
+ronda	cs	Ronda (Maroko / Španělsko)	
+shologuti	cs	Sholo Guti (šestnáct vojáků)	
+aadupuli	cs	Aadu Puli Attam (jehňata a tygři)	
+mangala	cs	Mangala (turecká mancala)	
+dama	cs	Dama (turecká dáma)	
+okey	cs	Okey (2 hráči)	
+riichi	cs	Riichi madžong (2 hráči)	
+sicbo	cs	Sic Bo	
+ashtachamma	cs	Ashta Chamma	
+daifugo	cs	Daifugo (Daihinmin)	
+tienlen	cs	Tiến lên	
+bigtwo	cs	Big Two (Pusoy dos)	
+tongits	cs	Tong-its	
+pasur	cs	Pasur	
+hokm	cs	Hokm	
+pisti	cs	Piști	
+courtpiece	cs	Court Piece (Rang, Mendikot)	
+callbreak	cs	Call Break	
+pinochle	cs	Pinochle	
+gin_rummy	cs	Gin rummy	
+crazy_eights	cs	Crazy Eights (Osmičky)	
+pitch	cs	Pitch (Setback)	
+bid_whist	cs	Bid whist (2 hráči)	
+all_fours	cs	All Fours	
+conquian	cs	Conquián	
+chicken_foot	cs	Chicken Foot (domino)	
+bunco	cs	Šest cílů (kostky)	
+farkle	cs	Deset tisíc bodů (kostky)	
+liars_dice	cs	Kostky lháře	
+crokinole	cs	Crokinole	
+chinchon	cs	Chinchón (španělský rummy)	
+burako	cs	Burako (Buraco)	
+escoba	cs	Escoba (Escoba de 15)	
+cuarenta	cs	Cuarenta (Ekvádor)	
+generala	cs	Generala (kostky)	
+parques	cs	Parqués (Kolumbie)	
+fivehundred	cs	Five Hundred (500, dva hráči)	
+pontoon	cs	Pontoon	
+twoup	cs	Two-up (Austrálie)	
+ancora	cs	Kotva a koruna	
+mutorere	cs	Mū tōrere (Nový Zéland)	
+tictactoe	cs	Piškvorky 3×3 (Tic-tac-toe)	Mřížka 3×3; hráči střídavě pokládají X a O. Tři v řadě (řádek, sloupec nebo úhlopříčka) vyhrávají; plná deska je remíza. Tahy: a1…c3.
+ur	cs	Královská hra z Uru	
+crazyhouse	cs	Crazyhouse (šachy s vracením figur)	
+omweso	cs	Omweso	
+twixt	cs	TwixT	
+halma	cs	Halma	
+mahjong_hk	cs	Hongkongský madžong (minimum 3 fan)	
+fia	cs	Fia s postrčením (Fia-med-knuff)	
+tiengow	cs	Tien Gow (Nebe a devět)	
+aceydeucey	cs	Acey-deucey	
+barbilliards	cs	Barový kulečník	
+tabula	cs	Tabula	
+petitschevaux	cs	Malí koníci (Petits chevaux)	
+coganh	cs	Cờ gánh	
+petteia	cs	Petteia	
+morra	cs	Morra (Mora)	
+sanma	cs	Sanma (riichi pro tři, úprava pro dva)	
+flipcup	cs	Flip Cup	
+madgab	cs	Mad Gab	
+pubquiz	cs	Hospodský kvíz	
+oldmaid	cs	Černý Petr (Old Maid)	
+mus	cs	Mus	
+bezique	cs	Bézique	
+twentynine	cs	Dvacet devět (29)	
+tute	cs	Tute	
+sotron	cs	Skákací panák (Hopscotch)	
+duckduckgoose	cs	Duck Duck Goose	
+statuile	cs	Sochy (Statues)	
+conkers	cs	Conkers	
+craps	cs	Craps	
+mexico	cs	Mexico (Mäxchen, Mia)	
+schocken	cs	Schocken	
+passedix	cs	Passe-dix	
+dicebaseball	cs	Kostkový baseball	
+dropdead	cs	Drop Dead	
+dame10	cs	Mezinárodní dáma (10×10)	
+toguz	cs	Toguz Kumalak (Kazachstán)	
+sittuyin	cs	Sittuyin (barmské šachy)	
+gebeta	cs	Gebeta (Etiopie)	
+sprouts	cs	Sprouts (Conway–Paterson)	
+pegsol	cs	Peg solitaire (souboj)	
+shuffleboard	cs	Stolní shuffleboard	
+yatzy	cs	Yatzy (Skandinávie)	
+ceelo	cs	Cee-lo (pouliční kostky)	
+oversevens	cs	Nad a pod sedm	
+skunk	cs	Skunk (kostky)	
+hazard	cs	Hazard (předchůdce craps)	
+howzat	cs	Kostkový kriket (Howzat!)	
+dreidel	cs	Dreidel	
+parimpar	cs	Sudé nebo liché	
+mehen	cs	Mehen (starověký Egypt)	
+cinci_pietricele	cs	Pět kamínků (Jacks)	
+jocuri_ata	cs	Hry se provázkem (kočičí kolébka)	
+skittles	cs	Stolní kuželky	
+doppelkopf	cs	Doppelkopf (2 hráči)	
+tarock	cs	Tarock (2 hráči)	
+sevens	cs	Sedmičky (Sevens)	
+skitgubbe	cs	Skitgubbe	
+ombre	cs	Ombre (L'Hombre)	
+domino9	cs	Kubánské domino (dvojitá devítka)	
+narde	cs	Krátké nardy (Short Nardy)	
+dog	cs	Dog (závod s kartami)	
+toc	cs	Toc (závod s kartami)	
+trictrac	cs	Trictrac (zjednodušený)	
+tangram	cs	Tangram (souboj na mřížce)	
+zipzapzop	cs	Zip Zap Zop	
+wouldyourather	cs	Co bys radši…	
+chinesewhispers	cs	Tichá pošta	
+namethattune	cs	Uhodni melodii	
+babaoarba	cs	Slepá bába	
+capturetheflag	cs	Capture the Flag	
+shut_box	cs	Zavři krabici (Shut the Box)	
+chuck	cs	Šťastná kostka (Chuck-a-luck)	
+bar_dice	cs	Barové kostky (Bar dice)	
+cosmic	cs	Kosmické kostky (podle Cosmic Wimpout)	
+tombola	cs	Tombola (Itálie)	
+pachinko	cs	Pachinko (Japonsko)	
+fan_tan	cs	Fan-Tan (Čína)	
+hanoi	cs	Hanojské věže (Tower of Hanoi)	
+pingpong	cs	Stolní tenis (Ping-pong)	
+hounds	cs	Hounds and Jackals (58 děr)	
+ataxx	cs	Ataxx (7×7)	
+shatranj	cs	Šatrandž (Persie)	
+shashki	cs	Ruská dáma (Šaški)	
+o_an_quan	cs	Ô ăn quan (Vietnam)	
+hypergammon	cs	Hypergammon	
+jacquet	cs	Jacquet (Francie)	
+moultezim	cs	Moultezim (Řecko / Turecko)	
+chu_shogi	cs	Čú šógi (12×12)	
+chowka_bara	cs	Chowka Bara	
+uckers	cs	Uckers	
+mau_mau	cs	Mau-Mau	
+muggins	cs	Muggins (All Fives)	
+schafkopf	cs	Schafkopf (2 hráči)	
+preferans	cs	Preferans (2 hráči)	
+ulti	cs	Ulti (2 hráči)	
+brag	cs	Three Card Brag	
+crossword	cs	Křížovka	
+perquackey	cs	Perquackey	
+ligretto	cs	Ligretto	
+truth_dare	cs	Pravda nebo úkol (Truth or Dare)	
+sticla	cs	Roztočená láhev (Spin the bottle)	
+sardines	cs	Sardinky	
+scaune_muzicale	cs	Židličkový tanec	
+mikado	cs	Mikádo (Pick-up sticks)	
+kick_can	cs	Kopni plechovku (Kick the Can)	
+mingea	cs	Vybíjená (Dodgeball)	
+kalah	cs	Kalah	
+foxgeese	cs	Liška a husy (Fox and Geese)	
+alquerque	cs	Alquerque	
+jungle	cs	Džungle (Dou Shou Qi)	
+chaturanga	cs	Čaturanga (Indie)	
+camelot	cs	Camelot	
+fotbalmasa	cs	Tahový stolní fotbal (Table football)	
+tiddlywinks	cs	Tiddlywinks (tahové)	
+joc15	cs	Hra patnáct (závod)	
+sudoku	cs	Sudoku souboj	
+biliard	cs	Francouzský kulečník (karambol)	
+tavli	cs	Tavli (Portes, Plakoto, Fevga)	
+gulbara	cs	Gul bara (Perský záliv)	
+chinchirorin	cs	Chinchirorin (kostky v misce)	
+shipcrew	cs	Loď, kapitán a posádka	
+beetle	cs	Brouk (Beetle)	
+kismet	cs	Barevné kostky (Kismet)	
+deadmansdice	cs	Mrtvolné kostky (Dead Man's Dice)	
+snap	cs	Snap	
+simon	cs	Simon říká	
+settemezzo	cs	Sette e mezzo (sedm a půl)	
+baccarat	cs	Baccarat (Punto Banco)	
+hangman	cs	Šibenice (Hangman)	
+douazeci	cs	Dvacet otázek	
+ispy	cs	Hádej, co vidím (I Spy)	
+comori	cs	Hon na poklady	
+mima	cs	Pantomima (Charades)	
+crima	cs	Vražda mrknutím (Wink Murder)	
+sheepshead	cs	Sheepshead	
+tysiac	cs	Tysiąc (Tisíc)	
+mariash	cs	Mariáš (český)	
+texas42	cs	Texas 42	Dvouhráčová dominová štychová hra: dražba 30–42, trumf, 42 bodů; první na 4 značky. Tahy: licitez 32, pas, atu 5, pak kámen (např. 6-4).
+pit	cs	Pit	Skryté výměny karet mezi dvěma hráči; roh = všech 6 karet jedné komodity. Tahy: ofer grau 2, dau ovaz, schimb.
+mahjong_am	cs	Americký Mah Jongg	Zjednodušený madžong pro dva: 152 kamenů s žolíky, odkryté pungy, 4 sady + pár nebo sedm párů. Tahy: arunc 5k, pung, pas, mahjong.
+damas	cs	Brazilská dáma (Damas)	
+renju	cs	Renju	
+tablut	cs	Tablut	
+lasca	cs	Lasca	
+ruleta	cs	Ruleta (Roulette)	
+marbles	cs	Kuličky (sudé nebo liché)	
+mahjong_tw	cs	Tchajwanský madžong	
+matador	cs	Matador (domino)	
+bagatelle	cs	Bagatelle	
+salta	cs	Salta	
+chaturaji	cs	Čaturadží	
+sjoelen	cs	Sjoelen	
+nonogram	cs	Nonogram (Picross), souboj	
+snooker	cs	Snooker	
+scattergories	cs	Scattergories	
+nhie	cs	Já ještě nikdy	
+spoons	cs	Lžíce (Spoons)	
+parcel	cs	Pošli balíček (Pass the Parcel)	
+klondike	cs	Solitaire (Klondike), souboj	
+jass	cs	Jass (Schieber)	
+manille	cs	Manille	
+klaverjas	cs	Klaverjas	
+sueca	cs	Sueca	
+coarda	cs	Skákání přes švihadlo (Jump rope)	
+capra	cs	Skákací koza (Leapfrog)	
+kim	cs	Kimova hra (Kim's Game)	
+slapjack	cs	Slapjack	
+chohan	cs	Čo-han (Čo-han bakuči)	
+balut	cs	Balut	
+tali	cs	Hra s kostkami (Tali)	
+crag	cs	Crag	
+bobing	cs	Bo Bing (Pua Tiong Chiu)	
+rps	cs	Kámen, nůžky, papír	
+latrunculi	cs	Latrunculi	
+hnefatafl	cs	Hnefatafl	
+brandubh	cs	Brandubh	
+pente	cs	Pente	
+havannah	cs	Havannah	
+chinese_checkers	cs	Čínská dáma (Chinese Checkers)	
+goose	cs	Hra husa (Game of the Goose)	
+keno	cs	Keno	Každý vybere 5 čísel z 80, pak se vylosuje 20; výplata (vlastní): 2 zásahy = 1, 3 = 3, 4 = 20, 5 = 400 bodů. 5 kol. Tahy: n17, random, extrag.
+sichuan_mahjong	cs	Sečuánský madžong	
+long_nard	cs	Dlouhé nardy (Narde)	
+shove_ha_penny	cs	Shove ha'penny	Postrčte 5 mincí po desce s 9 poli; pole se zabere po 3 mincích; vyhrává, kdo uzavře všech 9 polí. Tahy: p4, f7 (cíl + druh), pak lansez.
+rithmomachia	cs	Rithmomachia	
+pong_hau_kiki	cs	Pong hau k'i	Pong hau k'i (Čína): 5 bodů, každý 2 kameny; krok na sousední prázdný bod; vyhrává, kdo zablokuje soupeře. Tahy: 1-3.
+patolli	cs	Patolli	
+duodecim_scripta	cs	Duodecim scripta	
+jigsaw	cs	Puzzle s dílky (Jigsaw)	
+guobiao	cs	Oficiální čínský madžong (Guobiao)	
+boggle	cs	Boggle	
+kings	cs	Králové (Ring of Fire)	
+celebrity	cs	Celebrity (Fishbowl)	
+pin_the_tail	cs	Připni oslovi ocas	Na poli 7×5 vyberte cíl, nechte se roztočit (náhodná chyba) a připněte ocas: 5 bodů přesně, 3, 2, 1 podle vzdálenosti; 5 kol. Tahy: c3, pak invart.
+war	cs	Válka (War)	
+tressette	cs	Tressette (Itálie)	
+piquet	cs	Piquet (Francie)	Piquet (32 karet): výměna, hlášení (bod, postupky, sady) a 12 štychů; naše vlastní varianta počítání štychů. Tahy: d7h, gata, Ah, urmatoarea.
+batak	cs	Batak (Turecko)	Batak upravený pro 2 hráče (13 karet každý): dražte štychy, vyberte trumf, dražitel musí vzít aspoň tolik, kolik dražil. Tahy: 6, pas, atu h, Ah.
+yaniv	cs	Yaniv (Izrael)	
+ascunselea	cs	Na schovávanou (Hide-and-seek)	
+de_a_prinselea	cs	Honička (Tag)	
+elasticul	cs	Gumička (čínské švihadlo)	
+oina	cs	Oina	
+loto_imagini	cs	Loto s obrázky (Picture lotto)	
+bau_cua	cs	Bầu cua (tykev, krab, ryba)	
+yacht	cs	Yacht	Yacht: 12 kol, až 3 hody 5 kostkami, zápis do 12 kategorií (každá jednou); yacht = pět stejných = 50. Tahy: arunc, tine 3 3 5, scor casa.
+chicago	cs	Chicago (kostky)	
+zara	cs	Zara (hra)	Zara (rekonstrukce): každý vyhlásí číslo 4–17, hodí se třemi kostkami; kdo vyhlásil součet, získá tolik bodů; 10 kol. Tahy: n13, arunc.
+daldos	cs	Daldøs	
+curierii_stelelor	cs	Hvězdní kurýři	
+fisa_fara_clase	cs	List postavy bez povolání	
+runa_si_lama	cs	Runa a čepel	
+saga_in_graba	cs	Spěšná sága	
+aspectul_destinului	cs	Aspekt osudu	
+pustiul_cenusiu	cs	Popelavá pustina	
+hrube_cu_comori	cs	Nory s poklady	
+pivnita_strabuna	cs	Prastarý sklep	
+palnia_mortilor	cs	Nálevka mrtvých	
+nava_fara_raspuns	cs	Loď bez odpovědi	
+faclia_stinsa	cs	Zhasnutá pochodeň	
+mutantii_zonei	cs	Mutanti zóny	
+ceremonia_sabiei	cs	Obřad meče	
+paradoxul_trezit	cs	Probuzený paradox	
+furia_haitei	cs	Zuřivost smečky	
+ordinul_luminii	cs	Řád světla	
+pragul_dificultatii	cs	Práh obtížnosti	
+ruinele_eonilor	cs	Ruiny věků	
+vara_masinilor	cs	Léto strojů	
+padurea_coruptiei	cs	Les zkaženosti	
+iluzia_cenusie	cs	Šedá iluze	
+tinutul_uitat	cs	Zapomněná země	
+cargoul_din_abis	cs	Náklad z propasti	
+carti_si_gloante	cs	Karty a kulky	
+trepte_de_destin	cs	Stupně osudu	
+clona_credincioasa	cs	Věrný klon	
+planul_scapat	cs	Plán, který se vymkl kontrole	
+jurament_si_obstacol	cs	Přísaha a překážka	
+galerii_cu_dubluri	cs	Galerie s dublety	
+cavaler_si_magician	cs	Rytíř a kouzelník	
+tabele_fara_sfarsit	cs	Nekonečné tabulky	
+puncte_nu_clase	cs	Body, ne povolání	
+lupta_cu_pelerine	cs	Boj v pláštích	
+tabara_regelui	cs	Králův tábor	
+spadasinii_marilor	cs	Šermíři moří	
+aurul_solar	cs	Sluneční zlato	
+echipajul_exploratorilor	cs	Posádka průzkumníků	
+inchizitorul_umbrei	cs	Inkvizitor stínu	
+contrabandistii_cetii	cs	Pašeráci mlhy	
+legiunea_in_retragere	cs	Ustupující legie	
+inimi_din_umbra	cs	Srdce ve stínu	
+tineri_cu_pelerine	cs	Mladí hrdinové v pláštích	
+biciclete_si_taine	cs	Kola a tajemství	
+juramant_de_otel	cs	Ocelová přísaha	
+lumina_care_scade	cs	Ubývající světlo	
+turnul_clatinat	cs	Kymácející se věž	
+epoci_sub_lupa	cs	Epochy pod lupou (cesta: ruiny)	
+faclia_din_hornuri	cs	Pochodeň v komínech (cesta: jeskyně)	
+cununa_veacurilor	cs	Koruna věků (souboj: město)	
+genezele_prafului	cs	Geneze prachu (cesta: poušť)	
+luna_in_cioburi	cs	Měsíc v troskách (souboj: noc)	
+tinutul_zimtat	cs	Zubatá země (souboj: hory)	
+cenusa_neuronilor	cs	Popel neuronů (cesta: popel)	
+turneul_celor_trei	cs	Turnaj tří (souboj: město)	
+zmeul_de_cremene	cs	Pazourkový drak (souboj: jeskyně)	
+umbre_pe_lande	cs	Stíny na vřesovištích (cesta: mlha)	
+somnorosii_din_vale	cs	Ospalci z údolí (souboj: noc)	
+prinsi_intre_ceruri	cs	Chyceni mezi nebesy (cesta: chrám)	
+sabatul_de_pe_deal	cs	Sabat na kopci (souboj: les)	
+vizuina_cu_comori	cs	Doupě s poklady (cesta: jeskyně)	
+cimitirul_de_papusi	cs	Hřbitov panenek (souboj: hrobky)	
+umbre_cu_lame	cs	Stíny s čepelemi (souboj: noc)	
+calatorii_cu_ceai	cs	Cestovatelé s čajem (cesta: pláň)	
+pustiul_mutantilor	cs	Pustina mutantů (cesta: poušť)	
+ucenicii_de_otel	cs	Učedníci oceli (souboj: železo)	
+turnul_razvratitilor	cs	Věž buřičů (cesta: věž)	
+coborarea_fara_lumina	cs	Sestup bez světla (cesta: důl)	
+stele_fara_catastif	cs	Hvězdy bez účetní knihy (cesta: hvězdy)	
+zarul_taios	cs	Ostrá kostka (souboj: železo)	
+sania_cu_clopote	cs	Sáně se zvonky (cesta: led)	
+urme_in_ceata_adanca	cs	Stopy v hluboké mlze (cesta: mlha)	
+corbul_de_furtuna	cs	Bouřkový havran (souboj: vítr)	
+pastorii_viei	cs	Pastýři vinice (souboj: vesnice)	
+seniorul_hatisurilor	cs	Pán houštin (cesta: les)	
+otel_si_soapte	cs	Ocel a šepot (souboj: věž)	
+bocetul_vapaii	cs	Nářek plamene (souboj: popel)	
+mana_stanga_cu_pumnal	cs	Levá ruka s dýkou (souboj: město)	
+movila_de_piatra	cs	Kamenná mohyla (cesta: hory)	
+hornul_cu_masinarii	cs	Komín se stroji (cesta: město)	
+povesti_din_han	cs	Příběhy z hostince (souboj: vesnice)	
+agentia_tacuta	cs	Tichá agentura (cesta: noc)	
+epoca_cenusie	cs	Šedá doba (souboj: ruiny)	
+orizont_de_astrolabe	cs	Obzor astrolabů (cesta: hvězdy)	
+faptura_din_fag	cs	Tvor z buku (cesta: les)	
+regimente_pe_cimpie	cs	Pluky na pláni (bitva: pláň)	
+tancuri_in_lan	cs	Tanky v lánu (bitva: vesnice)	
+veacul_regimentelor	cs	Století pluků (bitva: most)	
+trupe_sub_trei_sori	cs	Vojska pod třemi slunci (bitva: hvězdy)	
+bande_in_hrube	cs	Bandy v podzemí (bitva: město)	
+zidul_de_scuturi	cs	Štítová zeď (bitva: pláň)	
+straja_pe_culme	cs	Hlídka na hřebeni (bitva: hory)	
+fratii_dezbinati	cs	Rozdělení bratři (bitva: pevnost)	
+eroi_pe_acoperis	cs	Hrdinové na střeše	
+razboinici_de_fiord	cs	Bojovníci z fjordu	
+osti_pe_o_fila	cs	Armády na jednom listu	
+bande_in_ruine	cs	Bandy v ruinách	
+masinarii_de_abur	cs	Parní stroje	
+strigoi_de_targ	cs	Strigojové z jarmarku	
+giganti_de_otel	cs	Oceloví obři	
+salve_si_baionete	cs	Salvy a bajonety	
+arena_pietrelor	cs	Aréna kamenů	
+chemarea_hoardelor	cs	Volání hord	
+escadre_in_nebuloasa	cs	Eskadry v mlhovině	
+blindate_pe_sosea	cs	Obrněnci na silnici	
+patrule_in_lan	cs	Hlídky v lánu pšenice	
+vrajitori_in_ger	cs	Čarodějové v mrazu	
+bolizi_de_pustiu	cs	Závoďáci pustiny	
+legiuni_si_cohorte	cs	Legie a kohorty	
+falange_si_calarime	cs	Falanga a jízda	
+gardieni_si_corsari	cs	Strážci a korzáři	
+carosate_de_fier	cs	Železné vozy	
+titani_de_ceata	cs	Titáni z mlhy	
+nave_in_deriva	cs	Unášené lodě	
+balada_vitejilor	cs	Balada o udatných	
+echipaj_de_epava	cs	Posádka vraku	
+armate_de_buzunar	cs	Kapesní armády	
+roata_puterilor	cs	Kolo mocností	
+escadrile_de_hartie	cs	Papírové eskadry	
+mersatori_si_pusasi	cs	Chodci a střelci	
+aterizare_peste_oras	cs	Přistání nad městem	
+case_si_ierni	cs	Domy a zimy	
+osti_de_hotar	cs	Pohraniční vojska	
+pusasi_pe_planeta_rosie	cs	Střelci na rudé planetě	
+coridorul_ruinat	cs	Zničená chodba	
+ringul_cu_bila	cs	Ring s míčem	
+domni_si_arcasi	cs	Páni a lučištníci	
+basm_cu_balauri	cs	Pohádka o drácích	
+avioane_in_amurg	cs	Letadla za soumraku	
+torpiloare_in_noapte	cs	Torpédovky v noci	
+corabii_cu_tunuri	cs	Lodě s děly	
+panze_si_ghiulele	cs	Plachty a dělové koule	
+pe_valuri_de_otel	cs	Na ocelových vlnách	
+flote_cu_aburi	cs	Parní flotily	
+flote_in_inel	cs	Flotily v kruhu	
+fregate_in_vid	cs	Fregaty v prázdnotě	
+scuturi_si_raze	cs	Štíty a paprsky	
+orbita_in_flacari	cs	Orbita v plamenech	
+nave_de_expeditie	cs	Expediční lodě	
+ulita_neagra	cs	Černá ulička	
+mingea_de_piele	cs	Kožený míč	
+regate_de_cenusa	cs	Království popela	
+fiare_si_vrajitori	cs	Šelmy a čarodějové	
+cadranul_ostasului	cs	Vojákův ciferník	
+trupe_de_plumb	cs	Olověné jednotky	
+hrube_si_comori	cs	Doupata a poklady	
+inaltimi_cu_eroi	cs	Výšiny s hrdiny	
+lame_si_ghiare	cs	Čepele a drápy	
+strajeri_de_umbra	cs	Strážci šera	
+padure_cu_muschete	cs	Les s mušketami	
+catuse_si_baionete	cs	Patrony a bajonety	
+armata_de_cimpie	cs	Armáda pláně	
+sulite_si_archebuze	cs	Píky a arkebuzy	
+patrula_linia_rosie	cs	Hlídka na červené linii	
+pistoale_in_praf	cs	Pistole v prachu	
+carti_prafuite	cs	Zaprášené karty	
+aventurieri_de_foileton	cs	Dobrodruzi z románů na pokračování	
+clanuri_de_orhidee	cs	Klany orchidejí	
+spada_fara_stapan	cs	Meč bez pána	
+legamant_de_piatra	cs	Kamenný slib	
+armuri_de_abur	cs	Parní zbroj	
+zbor_de_lancii	cs	Let kopí	
+douasprezece_elemente	cs	Dvanáct živlů	
+oastea_cea_mare	cs	Velké vojsko	
+mestesugul_razboiului	cs	Řemeslo války	
+ordine_pe_caroiaj	cs	Rozkazy na mřížce	
+cavaleri_si_pavaze	cs	Rytíři a pavézy	
+maresali_de_fier	cs	Železní maršálové	
+salve_pe_front	cs	Salvy na frontě	
+foc_si_pulbere	cs	Oheň a prach	
+pasi_de_otel	cs	Ocelové kroky	
+escadrila_cerului_rosu	cs	Eskadra rudé oblohy	
+lupta_in_nori	cs	Souboj v oblacích	
+echipajul_ratacit	cs	Zbloudilá posádka	
+planeta_cu_spini	cs	Trnitá planeta	
+zeii_de_lut	cs	Bohové z hlíny	
+asalt_pe_statia_veche	cs	Útok na starou stanici	
+culoare_de_otel	cs	Ocelové chodby	
+pirati_de_hartie	cs	Papíroví piráti	
+evolutia_circuitelor	cs	Evoluce obvodů	
+energia_luptatorilor	cs	Energie bojovníků	
+ceasul_alb_negru	cs	Černobílé hodiny	
+trepte_de_avangarda	cs	Stupně avantgardy	
+doua_arene_o_baza	cs	Dvě arény, jedna základna	
+scuturi_si_mana	cs	Štíty a mana	
+cristale_chemari	cs	Krystaly a vyvolávání	
+duhuri_pirjol	cs	Duchové žáru	
+cursa_prin_retea	cs	Závod sítí	
+chei_chihlimbar	cs	Tři jantarové klíče	
+provincii_de_jad	cs	Nefritové provincie	
+mercenari_stelari	cs	Hvězdní žoldnéři	
+pecetea_magilor	cs	Pečeť mágů	
+biblioteca_umbrelor	cs	Knihovna stínů	
+tinutul_cenusiu	cs	Popelavá země	
+cavaleri_mecanici	cs	Mechaničtí rytíři	
+arena_aliatilor	cs	Aréna spojenců	
+creaturi_necunoscute	cs	Neznámí tvorové	
+sangele_noptii	cs	Krev noci	
+misiuni_dincolo_de_stele	cs	Mise za hvězdami	
+lumea_dintre_lumini	cs	Svět mezi světly	
+drum_peste_munti	cs	Cesta přes hory	
+pumnul_din_umbra	cs	Pěst ze stínu	
+tinuturi_si_vraji	cs	Země a kouzla	
+papusarii_umbrei	cs	Loutkáři ze stínu	
+povesti_din_ceata	cs	Příběhy z mlhy	
+scaunul_cu_colti	cs	Židle s hroty	
+trei_cetati	cs	Tři citadely	
+sase_lumi_in_flacari	cs	Šest světů v plamenech	
+magii_mici	cs	Malí mágové	
+luptatori_cu_aura	cs	Bojovníci s aurou	
+ucenicii_vantului	cs	Učedníci větru	
+cosasii_de_suflete	cs	Žnecí duší	
+tovarasul_din_gong	cs	Společník z gongu	
+zero_contra_infinit	cs	Nula proti nekonečnu	
+duel_fulger	cs	Bleskový souboj	
+domeniul_monstrilor	cs	Říše příšer	
+taramuri_paralele	cs	Paralelní říše	
+cristale_de_aura	cs	Krystaly aury	
+lupta_pe_etape	cs	Boj po etapách	
+eroi_contra_raufacatori	cs	Hrdinové proti zlosynům	
+roata_anotimpurilor	cs	Kolo ročních období	
+roboti_de_lupta	cs	Bojoví roboti	
+statia_dintre_stele	cs	Stanice mezi hvězdami	
+scoala_de_vraji	cs	Škola kouzel	
+varful_fumegand	cs	Dýmající vrchol	
+cetatile_din_furtuna	cs	Citadely v bouři	
+dragoni_la_hotar	cs	Draci na hranici	
+ucenicii_cenusii	cs	Popelaví učedníci	
+eroi_de_targ	cs	Hrdinové z jarmarku	
+spartura_dintre_lumi	cs	Trhlina mezi světy	
+orasul_prafuit	cs	Zaprášené městečko	
+spargatori_retea	cs	Lamači sítě	
+duelul_puterilor	cs	Souboj sil	
+altarul_sutelor	cs	Oltář stovek	
+straji_ceruri	cs	Strážci nebes	
+haita_furioasa	cs	Zuřivá smečka	
+caravane_nisip	cs	Karavany v písku	
+legiuni_frante	cs	Zlomené legie	
+marginea_nevazuta	cs	Neviditelný okraj	
+imperii_de_stele	cs	Hvězdné říše	
+dosare_sub_sigiliu	cs	Spisy pod pečetí	
+umbre_de_neon	cs	Neonové stíny	
+roiul_si_vanatorii	cs	Roj a lovci	
+corsari_si_amirali	cs	Korzáři a admirálové	
+soapte_din_abis	cs	Šepot z propasti	
+clanuri_de_oaza	cs	Klany oázy	
+cautatorii_de_cripte	cs	Hledači krypt	
+razboinica_de_bronz	cs	Bronzová bojovnice	
+muncile_semizeului	cs	Činy půlboha	
+ucenicii_luminii	cs	Učedníci světla	
+gardiene_de_cristal	cs	Křišťálové strážkyně	
+masini_ceas_zero	cs	Stroje hodiny nula	
+creaturi_de_pixeli	cs	Pixelové bytosti	
+scoala_darurilor	cs	Škola darů	
+vanatoarea_de_noapte	cs	Noční hon	
+cavalerii_stelelor	cs	Rytíři hvězd	
+flotele_in_duel	cs	Flotily v souboji	
+cruciada_de_otel	cs	Ocelová křížová výprava	
+orasel_caraghios	cs	Směšné městečko	
+recif_zburdalnic	cs	Hravý útes	
+turnirul_animalutelor	cs	Turnaj mazlíčků	
+comando_de_elita	cs	Elitní komando	
+fratii_de_carapace	cs	Bratři v krunýřích	
+raid_in_tinuturi_vechi	cs	Nájezd do starých zemí	
+detectivii_spiritelor	cs	Detektivové duchů	
+stapanii_elementelor	cs	Páni živlů	
+cercurile_noptii	cs	Kruhy noci	
+pasi_de_evolutie	cs	Kroky evoluce	
+scena_virtuala	cs	Virtuální jeviště	
+papusile_dorintei	cs	Panenky přání	
+eroi_intre_lumi	cs	Hrdinové mezi světy	
+mituri_si_zei	cs	Mýty a bohové	
+lupta_fuziunii	cs	Boj fúze	

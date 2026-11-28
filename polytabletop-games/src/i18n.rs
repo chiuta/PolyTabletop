@@ -9,7 +9,7 @@ use std::collections::HashMap;
 use std::sync::OnceLock;
 
 /// Embedded files, in override order (later files override earlier ones).
-const FILES: [&str; 48] = [
+const FILES: [&str; 52] = [
     include_str!("../data/i18n/titles_00.tsv"),
     include_str!("../data/i18n/titles_01.tsv"),
     include_str!("../data/i18n/titles_02.tsv"),
@@ -58,6 +58,10 @@ const FILES: [&str; 48] = [
     include_str!("../data/i18n/titles_X_rue.tsv"),
     include_str!("../data/i18n/titles_X_eo.tsv"),
     include_str!("../data/i18n/titles_X_la.tsv"),
+    include_str!("../data/i18n/titles_cs.tsv"),
+    include_str!("../data/i18n/titles_el.tsv"),
+    include_str!("../data/i18n/titles_yi.tsv"),
+    include_str!("../data/i18n/titles_ru.tsv"),
 ];
 
 type Entry = (&'static str, &'static str);
@@ -129,6 +133,15 @@ mod tests {
             "Šach", "Шахмат", "Satranç", "Шахи", "Shahu", "Շախմատ", "Шах", "Šah",
         ];
         for (l, w) in Lang::ALL.into_iter().zip(want) {
+            assert_eq!(title("chess", l), Some(w));
+            assert!(rules("chess", l).unwrap().contains("e2e4"));
+        }
+    }
+
+    #[test]
+    fn chess_title_cs_el_yi_ru() {
+        for (c, w) in [("cs", "Šachy"), ("el", "Σκάκι"), ("yi", "שאָך"), ("ru", "Шахматы")] {
+            let l = Lang::from_code(c).unwrap();
             assert_eq!(title("chess", l), Some(w));
             assert!(rules("chess", l).unwrap().contains("e2e4"));
         }
