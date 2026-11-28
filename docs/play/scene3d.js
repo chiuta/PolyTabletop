@@ -151,7 +151,7 @@ export function createStage3(cv, o) {
     } else if (!st.drag && (st.vel[0] || st.vel[1])) {
       const m = M();
       if (m) setCam(m.cam3_orbit(st.vel[0] * dt, st.vel[1] * dt));
-      const d = Math.pow(0.92, dt / 16);
+      const d = Math.pow(0.88, dt / 16);
       st.vel = [st.vel[0] * d, st.vel[1] * d];
       if (Math.abs(st.vel[0]) + Math.abs(st.vel[1]) < 0.02) st.vel = [0, 0];
     }
@@ -229,7 +229,7 @@ export function createStage3(cv, o) {
       orbit(dx, dy);
       const dt = Math.max(1, e.timeStamp - (p.lt || e.timeStamp - 16));
       p.lt = e.timeStamp; p.lm = now();
-      st.vel = [st.vel[0] * 0.5 + (dx / dt) * 0.5, st.vel[1] * 0.5 + (dy / dt) * 0.5];
+      st.vel = [clamp(st.vel[0] * 0.5 + (dx / dt) * 0.5, -0.6, 0.6), clamp(st.vel[1] * 0.5 + (dy / dt) * 0.5, -0.6, 0.6)];
     }
     e.preventDefault && e.preventDefault();
   });
