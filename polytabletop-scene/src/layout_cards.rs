@@ -41,7 +41,7 @@ pub fn hash(s: &str) -> usize {
     h as usize
 }
 
-fn state_of(cv: &Cv, tok: &str) -> State {
+pub fn state_of(cv: &Cv, tok: &str) -> State {
     if cv.cx.pick.iter().any(|p| p == tok) {
         State::Selected
     } else if cv.cx.last.contains(tok) {
@@ -53,7 +53,7 @@ fn state_of(cv: &Cv, tok: &str) -> State {
     }
 }
 
-fn add_hit(cv: &mut Cv, shape: Shape, tok: &str) {
+pub fn add_hit(cv: &mut Cv, shape: Shape, tok: &str) {
     if !tok.is_empty() && cv.cx.union.contains(tok) {
         cv.claimed.insert(tok.to_string());
         cv.sc.hit(shape, tok, None, tok);
