@@ -37,6 +37,13 @@ jobs:
           targets: wasm32-unknown-unknown
           components: clippy
       - uses: Swatinem/rust-cache@v2
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - name: Teste JS (backend canvas 3D)
+        run: |
+          node --check docs/play/scene3d.js
+          node tools/site/test_scene3d.mjs
       - run: cargo clippy -p polytabletop-web -- -D warnings
       - name: WebAssembly build
         env:
