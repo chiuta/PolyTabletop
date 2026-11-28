@@ -1,0 +1,1201 @@
+# eo: titles and rules (id<TAB>lang<TAB>title<TAB>rules); move tokens kept verbatim; empty rules = Romanian fallback
+chess	eo	Ŝako	Plenaj reguloj: ruko (la reĝo moviĝas du kampojn: e1g1 aŭ e1c1), en passant, promocio (deviga; e7e8q, la sufikso q/r/b/n elektas la pecon), remizo per pato, trifoja ripeto, 50 movoj sen kapto aŭ peonmovo, nesufiĉa materialo. Movoj: e2e4, e7e8q.
+draughts	eo	Damludo (8×8)	Angla damludo 8×8: ordinaraj ŝtonoj moviĝas kaj kaptas nur antaŭen; damo (ŝtono kiu atingas la lastan vicon; tie la movo finiĝas) moviĝas unu paŝon en ĉiuj kvar diagonalaj direktoj. Kapto estas deviga kaj saltoj daŭras kiel eble plej longe. Movoj: c3-d4, c3xe5xg7.
+reversi	eo	Reversio	Metu ŝtonon, kiu ĉirkaŭas kontraŭajn ŝtonojn en rekta linio kaj renversas ilin; Nigra (P1) komencas; venkas kiu havas pli da ŝtonoj fine. Movoj: d3 (la elektita kampo), pass (nur kiam vi ne havas movon).
+connect4	eo	Kvar en vico	Faligu diskojn en kolonojn; kiu unue ligas kvar en vico (horizontale, vertikale aŭ diagonale), venkas. Movoj: 1–7 (la kolumna numero).
+gomoku	eo	Gomoku (15×15)	Kvin aŭ pli en vico venkas; Nigra komencas en la centro. Movoj: h8 (kolonoj a–o, vicoj 1–15).
+hex	eo	Heksa (11×11)	X ligas supron kaj malsupron, O ligas maldekstron kaj dekstron per ĉeno de najbaraj heksagonoj; remizo ne ekzistas, X komencas. Movoj: f6 (kolonoj a–k, vicoj 1–11).
+amazoane	eo	Amazonoj (10×10)	Kvar amazonoj por flanko; vi movas unu kiel ŝakan damon, poste pafas sagon (ankaŭ kiel damo), kiu blokas la kampon; kiu ne povas movi, perdas. Movoj: d1-d5/d8 (de–al/sago).
+linii	eo	Linioj de Ago (8×8)	Vi movas ŝtonon laŭ linio tiom da kampoj, kiom da ŝtonoj estas sur tiu linio; vi povas salti super la proprajn, ne super la kontraŭajn, kaj kaptas surteriĝante sur ili; venkas kiu ligas ĉiujn siajn ŝtonojn en unu grupon (remizo post 300 movoj). Movoj: b1-b3, b1xd3.
+nim	eo	Nimo kun stakoj	Kvar stakoj (3, 4, 5, 6 bastonoj); vi prenas ajnan nombron da bastonoj el unu stako; kiu prenas la lastan bastonon, venkas. Movoj: b3 (litero de stako + nombro).
+morris	eo	Nu-ŝtona muelludo	9 ŝtonoj: metado, poste movado laŭ la linioj; muelo (tri en vico) forigas kontraŭan ŝtonon; kun 3 ŝtonoj vi povas «flugi». Movoj: d1 (metado), a1-a4 (movado); kun muelo oni aldonas la forigitan ŝtonon: g1xb2, a1-a4xb2.
+mancala	eo	Mankalo (Kalaĥo)	6 kavetoj kaj stoko; semado finiĝanta en la stoko = plia movo; fino en propra malplena kaveto = kapto. Movoj: 1–6 (la elektita propra kaveto).
+go	eo	Go (9×9)	Kalkulo laŭ areo (ŝtonoj + teritorio), komio 7,5 por Blanka, simpla ko, memmortigo malpermesita; du pasoj sinsekve finas la ludon. Movoj: e5 (kolonoj a–h kaj j, sen i; vicoj 1–9), pass.
+xiangqi	eo	Ŝanĉio (ĉina ŝako)	9×10, palaco, rivero, kanono kun ekrano, blokebla ĉevalo; la generaloj ne povas stari vizaĝ-al-vizaĝe. Mato aŭ pato = perdo. Movoj: h2e2 (kolonoj a–i, vicoj 0–9).
+shogi	eo	Ŝogio (japana ŝako)	9×9; kaptitaj pecoj revenas sur la tabulon (faligo). Promocio en la zono de la kontraŭulo (deviga, se la peco alie ne havus movon). Neleĝaj faligoj: nifu (du peonoj en kolumno), peono/lanco/ĉevalo sen movo, peono donanta maton. Mato = perdo; 4-a ripeto aŭ 320 duonmovoj = remizo. Movoj: 7g7f, 2b8h+ (promocio), P*5e (faligo).
+dara	eo	Dara (Niĝerio)	Tabulo 5×6, 12 ŝtonoj por ludanto. Fazo 1: alterna metado de ŝtonoj (sen kaptoj). Fazo 2: ortogonalaj unupaŝaj movoj; muelo de ĝuste 3 (vico aŭ kolumno, ne 4) forigas ajnan kontraŭan ŝtonon. Vi perdas kun malpli ol 3 ŝtonoj aŭ kiam blokita; remizo post 100 movoj sen kapto. Movoj: b3, b3-b4, b3-b4xd2 (kolonoj a–f, vicoj 1–5).
+morabaraba	eo	Morabaraba (Sud-Afriko)	Tabulo kiel en Muelludo plus la diagonaloj tra la anguloj (20 «bovinoj»), 12 ŝtonoj. Metado, poste movado laŭ la linioj (kaj diagonaloj); bovino forigas kontraŭan ŝtonon (ne el bovino, se ekzistas alia); kun 3 ŝtonoj vi flugas; malpli ol 3 aŭ bloko = perdo; plena tabulo post metado = remizo. Movoj: d1, a1-b2, c3xg7, a1-d5xg7.
+sungka	eo	Sungka (Filipinoj)	7 kavetoj kaj stoko por ludanto, 7 semoj en ĉiu kaveto. Semado maldekstrume tra la propra stoko, preterpasante la stokon de la kontraŭulo. Lasta semo en la stoko = plia movo; en okupita kaveto = prenu kaj daŭrigu; en propra malplena = kaptu la kontraŭan kavetoj; en malplena kontraŭa = la vico finiĝas. Unu raŭndo, sen «bruligitaj» kavetoj, movoj alterne; kiu havas super 49 en la stoko aŭ pli fine, venkas. Movoj: 1–7 (propra kaveto, de maldekstre dekstren).
+makruk	eo	Makruko (tajlanda ŝako)	8×8: Kun (reĝo), Met (unu diagonala paŝo), Khon (unu diagonala paŝo aŭ antaŭen), ĉevalo, turo; peonoj moviĝas kaj kaptas unu paŝon kaj promociiĝas al Met ĉe la 6-a vico. Neniu ruko. Mato = venko; pato = remizo; sen peonoj, limigita kalkulo (8–64 movoj) = remizo. Movoj: e3e4.
+janggi	eo	Ĝangio (korea ŝako)	9×10, palacoj kun diagonaloj, Ĉo (malsupre) komencas. Ĉaro sur la diagonaloj de la palaco, kanono kiu saltas super ĝuste unu pecon (ne kanonon), blokeblaj ĉevalo kaj elefanto (1 ortogonale + 2 diagonale), soldatoj antaŭen/flanken. Pasi eblas kiam ne en ŝako; mato = perdo; ripeto, 2 pasoj aŭ 150 duonmovoj sen kapto = remizo. Movoj: b2e2, pass.
+popa	eo	Nigra Petro (Popa prostul)	La rumana Nigra Petro: 51 kartoj (sen la kluba damo), paroj estas aŭtomate forĵetataj. Vi alterne tiras karton el la mano de la kontraŭulo, elektitan laŭ pozicio; kiu restas kun la «pastro» (la nepara damo), perdas. Kaŝita informo: vi vidas nur vian manon. Movoj: trage 3, sfarsit.
+pescuit	eo	Fiŝkaptado (Pescuit)	52 kartoj, 7 en mano. Vi petas rangon, kiun vi havas (cer 7); la kontraŭulo devas respondi jes (donas ĉiujn tiujn kartojn) aŭ pescuieste (vi tiras el la stoko; se vi kaptas la petitan rangon, vi petas denove). Kvar samaj kartoj formas aron; venkas kiu havas plej multajn arojn. Kaŝita informo: vi vidas nur vian manon. Movoj: cer K, da, pescuieste.
+treizeci1	eo	Tridek unu (31)	3 kartoj en mano, A=11, figuroj=10; valoro = sumo de la plej bona koloro (tri samaj = 30). Vi tiras (trage) aŭ prenas el la forĵetaĵo (ia), poste forĵetas (arunca 5h), aŭ frapas (bat): la kontraŭulo havas ankoraŭ unu vicon, poste la plej malalta mano perdas vivon (la frapinto sola plej malalta: du). 31 = la kontraŭulo perdas vivon. 3 vivoj. Kaŝita informo: vi vidas nur vian manon. Movoj: trage, ia, bat, arunca Kd, sfarsit.
+casino	eo	Kasino (kaptado)	52 kartoj, 4 sur la tablo, 4 en mano. Vi metas karton (5h) aŭ kaptas (5h x 2c 3d): grupoj de samaj kartoj aŭ kartoj kies sumo estas via (A=1, J/Q/K nur samaj). Punktoj por disdono: kartoj 3, pikoj 1, 10♦ 2, 2♠ 1, asoj 1, balaoj 1; ludo ĝis 11. Sen konstruoj. Kaŝita informo: vi vidas nur vian manon.
+zarpoker	eo	Ĵetkuba pokero	Propra varianto: 7 raŭndoj, 5 ĵetkuboj, ĝis 3 ĵetoj (arunc; tine 3 3 5 aŭ tine -; fin). Pokeraj manoj: kvin samaj > kvaropo > plena domo > vico > triopo > du paroj > paro > nenio. La finita mano de la unua ludanto restas kovrita ĝis la dua finas; la pli bona mano prenas la punkton de la raŭndo.
+septica	eo	Septika	Kartaro de 32 kartoj, 4 en mano. Vi prenas la tablon kun sama valoro kiel la unua karto aŭ kun 7 / 8; vi povas interbati alterne; kiu pasas, perdas la tablon. Dekoj kaj asoj = 1 punkto (entute 8), super 4 venkas. Kaŝita informo: vi vidas nur la manon de Ludanto 1. Movoj: 9h, 7s, pas.
+macao	eo	Makao	52 kartoj, 5 en mano: sekvu koloron aŭ valoron. 2 / 3 sumiĝas (interbatu per alia 2 / 3, alie tiru); 4 preterlasas vicon; 7 taŭgas al ĉio kaj elektas koloron (7h:s); Aso postulas koloron (Ah:d). Sen taŭga karto vi tiras unu. Venkas kiu elĉerpas siajn kartojn (ne per speciala karto). Movoj: 9h, trage, sar, pas.
+domino	eo	Domenoj (duobla seso)	28 domenoj, 7 por ĉiu, la ceteraj en stoko. La plej alta duobla komencas. Metu maldekstre (S) aŭ dekstre (D); sen domeno vi tiras (pesc), kun malplena stoko vi pasas. Venkas kiu finas siajn domenojn (prenas la punktojn de la kontraŭulo) aŭ, en bloko, kiu havas malpli da punktoj. Movoj: 3-4:S, 3-4:D, pesc, pas.
+backgammon	eo	Triktrako	Du ĵetkuboj estas ĵetataj aŭtomate; 15 damoj, stango, elpreno, duoblaĵoj ludiĝas kvarfoje, sen duobliga kubo. Unu paŝo = unu ĵetkubo; oni devas ludi kiel eble plej multajn ĵetkubojn. La numerado estas el la vidpunkto de la movanta ludanto. Movoj: 13/7, bar/22, 3/off.
+ludo	eo	Ludo (Ne koleru)	4 peco, unu ĵetkubo. Per 6 vi eligas pecon el la bazo; 6 = alia ĵeto; surteriĝo sur kontraŭulon sendas lin al la bazo; la celo devas esti atingita precize. Movoj: intră, aŭ la progreso de peco (ekz. 12).
+snakes	eo	Serpentoj kaj ŝtuparoj	Tabulo 1–100; la ĵetkubo estas ĵetata aŭtomate kaj montrata; ŝtuparoj iras supren, serpentoj malsupren; la celo devas esti atingita precize. La sola movo: arunc.
+barbut	eo	Barbut (simpla duelo)	10 ĵetonoj por ĉiu. Veto 1–3; unua ĵeto: 7/11 venkas, 2/3/12 perdas, alie punkto; la kontraŭulo pagas (duobligas) aŭ rezignas; poste la punkto venkas 7. Movoj: pariez 1, arunca, plătesc, las.
+66	eo	Sesdek ses (Santase)	2 ludantoj, 24 kartoj, atuto, anoncoj 20/40, interŝanĝo de la atuta naŭo, fermo de la ludo; 66 punktoj finas la disdonon, matĉo ĝis 7 ludpunktoj. Kaŝita informo: vi vidas nur vian manon (P1) kaj la nombron de la kontraŭaj kartoj. Movoj: 9h, Qs, 10d, Ac, Qh+ (anonco), schimb, inchide, urmatoarea.
+blackjack	eo	Dudek unu (21)	Vi (P1) kontraŭ la disdonanto (P2, tiras ĝis 17): hit / stand / double; blackjack pagas 3:2. Serio de 21 manoj kun veto de 10 el 100 ĵetonoj: vi venkas se vi finas super 100. La paŝoj de la disdonanto estas devigaj movoj: dealer-trage, dealer-sta, decontare.
+rummy	eo	Remio (13 kartoj)	2 ludantoj, 13 kartoj, unu kartaro: vi tiras (stoko aŭ forĵetaĵo) kaj forĵetas; vi fermas kiam la restantaj 13 kartoj formas vicojn kaj arojn (almenaŭ unu vico; aŭtomata aranĝo). Puno = nemelditaj punktoj; matĉo ĝis 101. Movoj: stoc, talon, Ah, 10c, inchide-Ah, urmatoarea.
+poker	eo	Pokero (Texas hold'em, unu kontraŭ unu)	20 manoj, fiksaj blindoj 10/20, 1000 ĵetonoj, fiksa altigo (20 / 40 ekde la turno), maksimume 3 altigoj po raŭndo. Venkas kiu havas pli da ĵetonoj. Movoj: fold, call/check, raise; la disdonaj paŝoj estas devigaj: flop, turn, river, showdown, decontare.
+tcg	eo	Kolekta kartludo (Cindra Lando)	Senerika motoro de kolekta kartludo kun 60 propraj kartoj (rimedoj, estaĵoj, sorĉoj); pretaj kartaroj de 30 kartoj (P1 Citadelo, P2 Ŝtormo), 20 vivoj, 5 kartoj en mano. Vico: tiro (deviga), ĉefa fazo, fin. Unu rimedo po vico (+1 mano). Novaj estaĵoj ne atakas (Haste = jes); ŝlosilvortoj: Flying, Haste, Armor, Poison, First, Guardian. Atako: ataca 1,3; la defendanto elektas alterne bloc N aŭ fara. Malplena kartaro ĉe tiro = perdo. Kaŝita informo: vi vidas nur la manon de P1. Movoj: pesca, joaca 2, joaca 3 e1 (celo: e=malamiko, m=mia, fata), ataca 1,2, bloc 1, fara, fin.
+miniaturi	eo	Heksaj miniaturoj (Cindra Pasejo)	Senerika motoro de miniaturoj sur heksa mapo: 7 propraj unuoj por flanko (Lancistoj, Pafarkistoj, Rajdantoj, Koloso, Katapultoj, Komandanto), tereno (roko blokas vidlinion, arbaro = kovro), ĵetkuboj de trafo kaj savo, moralo (ŝanceliĝo, poste fuĝo). 6 raŭndoj kun alterna aktivigo; 3 celoj (kiu havas pli da figuroj en ≤1 heksoj, gajnas 1 punkton po raŭndo); neniigo de la malamika armeo venkigas. Plena informo; la ĵetkuboj estas ĵetataj ĉe la deviga movo arunca. Movoj: A pas, A>d4, A>d4 xK (movo kaj atako), A xK, arunca.
+mahjong	eo	Maĝongo (Honkongo, 2 ludantoj)	136 kaheloj, 13 en mano, viva muro de 96 kaj morta muro de 14 (kaŝita; vi vidas nur kiom restas). Vi tiras kaj forĵetas; la kontraŭulo povas preni la forĵetaĵon per pung / kong / chi (el ajna forĵetaĵo) aŭ por venki. Venka mano = 4 aroj + paro kaj almenaŭ 1 fan (memtiro, kaŝita mano, ĉiuj vicoj, ĉiuj pungoj, unu koloro, drakoj, ventoj). Neniuj sep paroj / specialaj manoj. Elĉerpita muro = remizo. Movoj: trage, d5m, d Dr, mahjong, pung, kong, chi2m3m, kong5m, pas, trage-moarta.
+hanafuda	eo	Hanafudo (Koj-Koj)	48 floraj kartoj (12 monatoj × 4), 8 en mano kaj 8 sur la tablo; vi kongruigas la monaton: vi devas kapti se vi havas paron (du kandidatoj = vi elektas: 3a:3c, tri = vi prenas ĉiujn). Poste vi renversas karton el la stoko (intoarce) kaj ludas ĝin same. Novaj jakuoj (brilaj, apro-cervo-papilioj, rubandoj, bestoj, simplaj, hanami, cukimi): koi-koi (daŭrigi) aŭ shobu (enspezi; ×2 ĉe 7+ kaj ×2 se la kontraŭulo diris koi-koi). 3 raŭndoj. Movoj: 3b, 3a:3c, intoarce, ia 3c, koi-koi, shobu.
+hwatu	eo	Hvatuo (Go-Stop)	La samaj 48 floraj kartoj; 10 en mano, 8 sur la tablo, 20 en la stoko. Kapti kiel en Hanafudo (3c, 3a:3c, intoarce, ia 3c). Poentado: gwang, godori, hongdan/cheongdan/chodan, tti, yeolkkeut, pi. Ekde 7 punktoj vi elektas stop (enspezi) aŭ go (daŭrigi: +1 por la unuaj du, poste ×2; ×2 por gwang-bak, pi-bak kaj go-bak). Balai la tablon prenas simplan karton de la kontraŭulo. 3 raŭndoj. Sen ppeok/jjok/ttadak.
+karuta	eo	Karuto (deklamo kontraŭ AI, proverboj)	
+doudizhu	eo	Dou diĝu (2 ludantoj)	
+paigow	eo	Paj-gao (ĉinaj domenoj)	
+teenpatti	eo	Tin patti (unu kontraŭ unu)	
+ganjifa	eo	Ganĝifo (preno de stekoj)	
+yut	eo	Jut (Junnori)	
+sugoroku	eo	Sugoroku (vetkuro sur kampoj)	
+chaupar	eo	Ĉaŭpar (kaŭrioj, 2 ludantoj)	
+culori	eo	Koloroj (kolorkartoj kongruaj)	
+mosii	eo	Bienoj (nemoveblaĵa komerco per ĵetkuboj)	
+magistrale	eo	Ĉefaj linioj (itineroj per vagonkartoj)	
+conac	eo	Mistero en la domego (dedukto)	
+insula	eo	La Insulo (koloniigo de rimedoj)	
+mozaic	eo	Mozaiko (kaheloj kun vojoj, kasteloj, monaĥejoj)	
+litere	eo	Literoj (vortoj sur tabulo)	
+faianta	eo	Kaheloj (propra varianto)	
+bresla	eo	Gildo (propra varianto)	
+cristale	eo	Kristaloj (propra varianto)	
+curieri	eo	Kurieroj (propra varianto)	
+fitil	eo	Meĉo (propra varianto)	
+bufet	eo	Bufedo (propra varianto)	
+expeditii	eo	Ekspedicioj	
+artificii	eo	Artfajraĵoj (kunlabora, AI-partnero)	
+orasel	eo	Urbeto (propra varianto)	
+capcana	eo	La Kaptilo (propra varianto)	
+congkak	eo	Kongkako (Malajzio)	
+pallanguzhi	eo	Pallanguĵio (Tamilnado)	
+ayo	eo	Ajo (Ajoajo, jorubaoj)	
+battleship	eo	Mara batalo (10×10)	
+mastermind	eo	Kodrompanto (kun rolinterŝanĝo)	
+memory	eo	Paroj (memorludo)	
+bingo	eo	Bingo (75 pilkoj)	
+loteria	eo	Loterio (bildoj)	
+pachisi	eo	Paĉizio (kaŭria vetkuro)	
+carrom	eo	Karomo (diskreta, sen fiziko)	
+arhipelag	eo	Arĥipelago en flamoj (konkero per ĵetkuboj)	
+roata	eo	Rado de sorto (vivovojo)	
+zaruri5	eo	Kvin ĵetkuboj (13 kategorioj)	
+placute	eo	Kaheletoj (aroj kaj vicoj)	
+turnul	eo	La ŝanceliĝanta turo (bloka turo)	
+cunoastere	eo	Kaliko de scio (demandoj, 6 sektoroj)	
+ceata	eo	Kampo de nebulo (kaŝitaj figuroj, 10×10)	
+umbra	eo	La urba ombro (ĉaso per biletoj)	
+zidurile	eo	La ŝovaj muroj (labirinto kun ŝoveblaj kaheloj)	
+prajituri	eo	Vojo de kukoj (kolora vetkuro)	
+portret	eo	La Mistera portreto (diveni la personon)	
+briscola	eo	Briskolo (Italio)	
+scopa	eo	Skopo (Italio)	
+durak	eo	Durako (Rusio)	
+belote	eo	Belotio (Francio, 2 ludantoj)	
+skat	eo	Skato (2 ludantoj)	
+tarot	eo	Franca taroko (78 kartoj, 2 ludantoj)	
+cribbage	eo	Kribiĝo	
+euchre	eo	Eŭkro (2 ludantoj)	
+inimi	eo	Koroj (evito de punktoj, 2 ludantoj)	
+pica	eo	Piko (licitado kun pikoj kiel atuto, 2 ludantoj)	
+prinde	eo	Kaptu (preciza licitado, 2 ludantoj)	
+whist	eo	Visto (2 ludantoj)	
+tarneeb	eo	Tarnibo (2 ludantoj)	
+baloot	eo	Balutio (2 ludantoj)	
+tablanet	eo	Tablaneto	
+truco	eo	Truko (Argentino)	
+trix	eo	Triksio (2 ludantoj)	
+bridge	eo	Duplikata bridĝo (2 ludantoj)	
+canasta	eo	Kanasto (2 ludantoj, unu maniero)	
+nave	eo	Fendaj eskadroj (sekretaj manovroj)	
+patrula	eo	La Patrolo (interbatalo de malgrandaj trupoj)	
+reactii	eo	Ordonoj kaj reagoj (interbatalo kun reagoj)	
+ordine	eo	Batalordo (infanterio, ordonaj ĵetkuboj)	
+gridiron	eo	Gridirono (fantazia turnbaza sporto)	
+focare	eo	Ekfajroj (kunlabora, malsanoj sur mapo, AI-partnero)	
+strajile	eo	Gardistoj de la Verda Arbaro (kunlabora defendo, povokartoj)	
+farul	eo	La Fantoma Lumturo (kunlabora dedukto kun vidaj indikoj)	
+cenusii	eo	Cindra Nokto (kunlabora travivo sur kradoj)	
+cripta	eo	La Kripto de Sonoriloj (taktika aventuro kun agokartoj)	
+lupii	eo	La Lupoj de Hârtop (kaŝitaj roloj, tablo = robotoj)	
+santinela	eo	Gardistoj de la Lumturo (teamaj misioj, kaŝitaj roloj)	
+consiliul	eo	La Konsilio de Komercistoj (elektoj kaj leĝoj, kaŝitaj roloj)	
+valea	eo	La Seka Valo (vesterna duelo, kaŝitaj roloj)	
+hruba	eo	Vagantoj de la Karcero (monstroj kaj trezoroj, tablo = robotoj)	
+apus	eo	Imperioj de la Sunsubiro (konkero kun malkreskantaj popoloj)	
+fulger	eo	Fulmo (komuna simbolo, simulita tempomezurilo)	
+roade	eo	Aŭtuna rikolto (legomoj kaj komercoj, tablo = robotoj)	
+tcg_evo	eo	Kolektaj kartoj: evoluo kaj energio (Estaĵoj de la Kampo)	
+tcg_zone	eo	Kolektaj kartoj: monstroj en zonoj kaj kaptiloj (Limoj de Nebulo)	
+tcg_lant	eo	Kolektaj kartoj: pitĉo, ĉeno kaj ekipaĵo (Ĉenoj de Ŝtalo)	
+tcg_cerneala	eo	Kolektaj kartoj: inko, serĉoj kaj defioj (Rakontoj en Inko)	
+spionii	eo	Vortaj spionoj (krado 5×5)	
+povestitor	eo	La Rakontisto (simbolkartoj, 2 ludantoj)	
+gura	eo	La Vilaĝa klaĉulo (plenigu la frazon)	
+treicai	eo	Tri vojoj (diri, mimi, desegni)	
+oprite	eo	Malpermesitaj vortoj (priskribu sen malpermesitaj vortoj)	
+schita	eo	Skizo (simbola desegnaĵo)	
+dictionar	eo	Viva vortaro (klarigu rapide)	
+impostor	eo	La Trompanto en la krado (4 sidlokoj)	
+cuvantunic	eo	Unu vorto (indikoj kiuj nuliĝas)	
+mosia	eo	La Bieno (roloj, plantejoj kaj konstruaĵoj)	
+gospodaria	eo	La Farmo (laboristoj kaj bieno)	
+cetatuia	eo	La Citadeleto (laboristoj sur vojo de konstruaĵoj, kastelo)	
+taramuri	eo	Regnoj (terformado kaj ritaj vojoj)	
+furnale	eo	Fornoj (reto de ligoj kaj industrioj)	
+reverdire	eo	Reverdiĝo (propra varianto)	
+salina	eo	Salinejo (propra varianto)	
+catun	eo	Vilaĝeto (propra varianto)	
+solzi	eo	Skvamoj (propra varianto)	
+poieni	eo	Herbejoj (propra varianto)	
+epoci	eo	Epokoj (propra varianto)	
+tinuturi	eo	Landoj (propra varianto)	
+rezervatia	eo	La Rezervejo (propra varianto)	
+hotar	eo	La Limo (propra varianto)	
+codru	eo	La Sovaĝa Arbaro (malsimetria milito, propra varianto)	
+sideral	eo	Stela Krono (kompakta 4X, propra varianto)	
+ceasornic	eo	La Horloĝo de la Nebula Valo (dedukto kun rakontisto, tablo = robotoj)	
+coroana	eo	La Vojo al la Krono (aventuro sur ringoj, homo kontraŭ robotoj)	
+coridor	eo	Koridoro (vetkuro kun muroj)	
+drum	eo	Ŝtona vojo (5×5, stakoj)	
+tripierd	eo	Tri-perdoj (heksagona)	
+konane	eo	Konano (havaja damludo)	
+fanorona	eo	Fanorono (Madagaskaro)	
+tigri	eo	Tigroj kaj kaproj (Nepalo)	
+surakarta	eo	Surakarto (Javo)	
+hasami	eo	Hasami ŝogio (Japanio)	
+puncte	eo	Punktoj kaj skatoloj (5×5)	
+strapungere	eo	Trarompo (8×8)	
+izolare	eo	Izolo (7×7)	
+rotire	eo	Kvin per rotacio (6×6)	
+coloane	eo	Kolonoj (damludo en turoj)	
+bile	eo	Pilkoj sur heksagonoj (5 por flanko)	
+patru	eo	Kvar atributoj (la donita peco)	
+cupe	eo	Nestitaj tasoj (4×4)	
+poliedre	eo	Pluredroj (duopo, 14×14)	
+impletitura	eo	Plekto (ekvilibro sur mato de koloraj cirkloj)	
+cursa_probelor	eo	Provvojo (familia ludo kun miniprovoj, 2–4 ludantoj)	
+itinerar	eo	Granda itinero (turisma tabulludo)	
+turnul_zorilor	eo	La Turo de Rompitaj Taglumoj (kunlabora aventuro, heroa fantazio)	
+arhiva_abisala	eo	La Abisa Arkivo (kunlabora aventuro, kosma hororo de enketistoj)	
+ruinele_cartografilor	eo	La Ruinoj de la Kartografoj (kunlabora aventuro, ĝangala ekspedicio)	
+noapte_de_catifea	eo	Veluda Nokto (kunlabora aventuro, urba fantazio kun vampiroj)	
+padurea_sticlei	eo	La Arbaro de Vitraj Okuloj (kunlabora aventuro, malluma fabelfantazio)	
+neon_si_rune	eo	Neono kaj Runoj (kunlabora aventuro, urba kibero kun magio)	
+targul_ciumat	eo	La Pesta Foiro (kunlabora aventuro, sombra fantazio)	
+insula_celor_doua_luni	eo	La Insulo de Du Lunoj (kunlabora aventuro, klasika fantazio)	
+hotii_din_ceata	eo	Ŝtelistoj en la Nebulo (kunlabora aventuro, rabo en nebula urbo)	
+crucea_de_cenusa	eo	La Cindra Kruco (kunlabora aventuro, sombra apokalipso)	
+strada_de_otel	eo	Ŝtala Strato (kunlabora aventuro, strata ciberpunko)	
+tinutul_furtunilor	eo	La Lando de Vivaj Ŝtormoj (kunlabora aventuro, kolorriĉa fantazio)	
+epava_din_inelul_sapte	eo	La Vrako de Ringo Sep (kunlabora aventuro, spaca opero)	
+fiordul_gheatii_negre	eo	La Fjordo de Nigra Glacio (kunlabora aventuro, norda fantazio)	
+mlastina_strigoilor	eo	La Marĉo de Strigoj (kunlabora aventuro, ĉasado de monstroj)	
+satul_lanternelor	eo	La Vilaĝo de Estingitaj Lanternoj (kunlabora aventuro, vilaĝa hororo kun spiritoj)	
+colturi	eo	Anguloj (duelo de poliominoj, 10×10)	
+sah960	eo	Miksita ŝako (sen ruko)	
+impingere	eo	Pelo de kvadratoj (7×7)	
+roiul	eo	La Svarmo (insektaj kaheloj)	
+terase	eo	Terasoj (konstruado 5×5)	
+cartimut	eo	Movoj per kartoj (5×5)	
+sferturi	eo	Kvadrantoj (rotacio 6×6)	
+inele	eo	Ringoj kaj signoj (heksa)	
+sase	eo	Ses en vico (13×13)	
+morpiuri9	eo	Naŭtabulaj kruc-cirkloj (9×9)	
+drumul_stivelor	eo	Vojo de stakoj (5×5)	
+margine	eo	De la rando (heksa kun 37 ĉeloj)	
+izvoare	eo	Fontoj (konektitaj stakoj 7×7)	
+trei_tipuri	eo	Tri specoj (stakoj 6×6)	
+bilinele	eo	Pilkoj kaj ringoj (heksa kun 37 ringoj)	
+animale	eo	Bestoj (mini-ŝako 3×4)	
+iepuri	eo	Leporoj kaj la Elefanto (8×8)	
+asalt	eo	Atako (peonoj 7×7)	
+dar4	eo	La donita peco (4×4)	
+piramida	eo	Piramido (pilkoj sur 4 niveloj)	
+cuburi	eo	Ŝovaj kuboj (5×5)	
+culori_pas	eo	Ĉeno de koloroj (turoj 8×8)	
+hochei_masa	eo	Tabla hokeo (turnbaza)	
+trenuri	eo	Domenaj trajnoj (2 ludantoj)	
+marmure	eo	Marmoroj (vetkuro kun fuŝvojo)	
+blocaje	eo	Blokoj (vetkuro kun blokoj)	
+zbor	eo	Flugo (vetkuro kun saltoj)	
+perechi_duel	eo	Paroj en piramido (duelo)	
+discuri	eo	Diskoj (turnbaza futbalo)	
+armonia	eo	Harmonio de floroj (7×7)	
+cai_de_curse	eo	Ĉevalvetkuro (vojo de 40 ĉeloj)	
+cub2	eo	Kubo 2×2: duelo	
+flipper_duel	eo	Flipero (poentduelo)	
+scuze	eo	Pardonu (kartvetkuro)	
+forme6	eo	Formoj kaj koloroj (kaheloj)	
+palate	eo	Palacoj (urbo el moneroj)	
+sir5	eo	Vico de kvin (kartoj kaj ĵetonoj)	
+kilometri	eo	Kilometroj (kartvetkuro)	
+camile	eo	Kamelvetkuro (vetoj)	
+tren_jaf	eo	Trajna rabo (programoj)	
+ambuteiaj	eo	Trafikŝtopa duelo (duelo de ŝoveblaj aŭtoj sur 6×6 tabulo)	
+banchiza	eo	Glacikampo (pingvenoj kolektantaj fiŝojn sur heksagona glacio)	
+balans	eo	Ŝtona ekvilibro (pezoj sur trabo)	
+pietre_puzzle	eo	Mozaikaj pecoj (ŝablona enigmo por du ludantoj)	
+firul	eo	Fadeno de Lumo (padaj kaheloj sur 6×6 tabulo)	
+genial	eo	Lerta mozaiko (heksa domeno kun ses koloroj)	
+pelerin	eo	Pilgrima vojo (vojaĝo kun haltoj laŭ vojo)	
+morcovi	eo	Karotvetkuro (kun energia rimedo)	
+rapide	eo	La Torentoj (kanuoj vetkurantaj al la akvofalo)	
+vapor	eo	Rivera vaporŝipo (vetkuro kun rapideco kaj karbo)	
+lumina	eo	Lumo de la arbaro (arboj ĵetantaj ombrojn sur heksa tabulo)	
+zgarie_nori	eo	Alta kvartalo (plimultoj de nubskrapuloj)	
+turnuri_piatra	eo	Ŝtonaj turoj (kavaliroj grimpantaj kreskantajn kastelojn)	
+templele	eo	Ĝanglaj temploj (esplorado kaj temploj sur krado 5×5)	
+caravana	eo	Spickaravano (komercado de varoj de du komercistoj)	
+poteca	eo	Ŝtona vojeto (kvin koloraj supreniĝaj vojoj)	
+evadare	eo	Fuĝo el karcero (piratoj fuĝantaj tra tunelo)	
+cetate_intrigi	eo	Citadelaj intrigoj (elekto de roloj kaj konstruado de kvartaloj)	
+menajerie	eo	La Menaĝerio (bestaj ĉaroj kaj bestejoj)	
+tinut_zane	eo	Lando de Feinoj (vojaĝo kun transportkartoj)	
+postalioni	eo	La Postaj Diliĝencoj (konstruado de livervojoj)	
+cazanul	eo	La Sorĉita Kaldrono (riska ludo kun saketoj de ingrediencoj)	
+santier	eo	Piramidkonstruejo (ŝtonoj sur ŝipoj al kvin konstruejoj)	
+marele_bazar	eo	La Granda Bazaro (komercistoj sur krado de lokoj)	
+curierii_vraji	eo	Sorĉistinaj kurieroj (rolkartoj: kuraĝa aŭ malkuraĝa)	
+vamesul	eo	La Doganisto ĉe la Pordego (blufado kun komercista sako)	
+agenti	eo	La Silentaj Agentoj (agentoj sur strato kun sekretaj valoroj)	
+tablou	eo	La Kaŝita Skizo (indikoj el pentraĵo)	
+detectiv	eo	Detektiva Urbo (sekvado de suspektatoj sur mapo)	
+tinuturi_negociate	eo	Negocitaj Landoj (mia prezo, via elekto)	
+peisaj	eo	Kvieta pejzaĝo (heksaj kaheloj kun terenaj bordoj)	
+cariera	eo	La Revkariero (formulo de sukceso kaj la ĵetkubo)	
+salariu	eo	Salajro (buĝeta vetkuro tra tri monatoj)	
+plapuma	eo	La Litkovrilo (pecoj, tempo kaj butonoj)	
+pisici	eo	La Katoj sur la boato (katoj-poliominoj pakitaj en boato)	
+triunghiuri	eo	Numeritaj triangulo (triangula domeno)	
+banane	eo	Vortaj bananoj (vortvetkuro el propraj literoj)	
+turnuri_litere	eo	Turoj de literoj (krucvortoj kun stakigitaj literoj)	
+lanturi	eo	Hotelĉenoj (kunfandiĝoj kaj akcioj sur malgranda tabulo)	
+bambuzeria	eo	La Bambua Ĝardeno (ĝardenisto, pando kaj bambuaj celoj)	
+plapuma_cal	eo	Pececa litkovrilo (kahelplaca enigmo)	
+poteci_munte	eo	Montaj vojetoj (kahelplaca enigmo)	
+poiana_ursului	eo	Herbejo de la urso (kahelplaca enigmo)	
+strada_case	eo	Strato de Novaj Domoj (kahelplaca enigmo)	
+exploratori	eo	Esploristoj de temploj (kahelplaca enigmo)	
+orasul_comun	eo	La Komuna Urbo (kahelplaca enigmo)	
+atlas_pierdut	eo	La Perdita Atlaso (kahelplaca enigmo)	
+parc_dino	eo	Dinosaŭra Parko (kahelplaca enigmo)	
+asezari_noi	eo	La Novaj Setlejoj (kahelplaca enigmo)	
+curtea_reginei	eo	La Korto de la Reĝino (kahelplaca enigmo)	
+sat_mic	eo	Vilaĝeto (kahelplaca enigmo)	
+turnul_cifrelor	eo	Turo de Ciferoj (kahelplaca enigmo)	
+pavilion_vesel	eo	La Gaja Pavilono (kahelplaca enigmo)	
+oras_straturi	eo	Urbo en tavoloj (kahelplaca enigmo)	
+padurea_spiridusilor	eo	Arbaro de Koboldoj (kahelplaca enigmo)	
+pictura_manastire	eo	La Monaĥeja Fresko (kahelplaca enigmo)	
+vanatorii_campie	eo	Ĉasistoj de la ebenaĵo (kahelplaca enigmo)	
+gradina_corali	eo	Koralĝardeno (kahelplaca enigmo)	
+duel_giuvaeruri	eo	Duelo de juveloj (rimedmaŝino)	
+atelier_mecanisme	eo	La Ĝadgeta Laborejo (rimedmaŝino)	
+caravana_aromelor	eo	La Aroma Karavano (rimedmaŝino)	
+golemii_atelier	eo	Golemoj de la laborejo (rimedmaŝino)	
+lampioane_lac	eo	Lanternoj sur la lago (rimedmaŝino)	
+rivalii_colonizarii	eo	Rivaloj de koloniigo (rimedmaŝino)	
+ferma_animalelor	eo	La Besta Bieno (rimedmaŝino)	
+linii_urbane	eo	Urbaj linioj (fervojaj itineroj)	
+cai_continentale	eo	Kontinentaj fervojoj (fervojaj itineroj)	
+peloton	eo	La Peloto (kartaj vetkuroj)	
+cursa_motoare	eo	Motora vetkuro (kartaj vetkuroj)	
+fronturi_mari	eo	La Grandaj Frontoj (mapa milito)	
+tratat_fragil	eo	La Fragila Traktato (mapa milito)	
+darurile_serii	eo	Donacoj de la vespero (duelo kun kaŝitaj kartoj)	
+insule_punti	eo	Insuloj de pontoj (pontoj inter insuloj)	
+pasari_sarma	eo	Birdoj sur drato (kolorkolektado)	
+carti_cascada	eo	Kaskadaj kartoj (kartvetkuro)	
+debarcader	eo	La Feliĉa Kajo (riska ludo en haveno)	
+reteaua_luminii	eo	La Lumreto (ekonomio de elektroreto)	
+poteca_turmelor	eo	Bovpaŝtovojo (bestovojo)	
+planete_verzi	eo	La Verdaj Planedoj (terformado)	
+targul_marii	eo	La Mara Foiro (mara komerco)	
+negustori_port	eo	Havenaj komercistoj	
+podgoria	eo	La Vinbieno	
+roata_zilelor	eo	Rado de tagoj	
+vanatorii_mamut	eo	Mamutaj ĉasistoj	
+pestera_livezilor	eo	Kaverno de fruktĝardenoj	
+ospatul_fiordului	eo	Fjorda festeno	
+corabii_nord	eo	Longŝipoj norden	
+mesterii_catedralei	eo	Konstruistoj de la katedralo	
+cavalerii_hotarului	eo	Kavaliroj de la limo	
+drumul_matasii	eo	La Silka Karavano	
+orasul_piramidelor	eo	Urbo de piramidoj	
+cupolele_abisului	eo	Kupoloj de la abismo	
+barajele	eo	Rivaloj de digoj	
+expeditia_ruinelor	eo	Ekspedicio al ruinoj	
+cetatea_mirodeniilor	eo	Fortikaĵo de spicoj	
+colonii_stelare	eo	Stelaj kolonioj	
+treptele_civilizatiei	eo	Ŝtupoj de civilizo	
+asezarile_imperiului	eo	Setlejoj de la imperio	
+portul_vechi	eo	La Malnova Haveno	
+targul_mestesugarilor	eo	Foiro de metiistoj	
+castele_pe_rau	eo	Kasteloj sur la rivero	
+tara_dintre_fluvii	eo	Lando inter riveroj	
+tara_faraonilor	eo	Lando de faraonoj	
+imperii_stelare	eo	Stelaj imperioj	
+marsul_umbrelor	eo	Marŝo de ombroj	
+linia_frontului	eo	Fronta linio	
+cronicile_popoarelor	eo	Kronikoj de popoloj	
+cortina_influentei	eo	Kurteno de influo	
+marile_puteri	eo	Grandaj potencoj	
+calea_ferata_preriei	eo	Prerio-fervojo	
+fabrici_si_canale	eo	Muelejoj kaj kanaloj	
+liga_orasului	eo	Ligo de urboj	
+navigatorii	eo	Oceanaj navigistoj	
+cap_de_pod	eo	Interbatalo ĉe ponthaŭpto	
+legiuni_si_falange	eo	Legioj kaj falangoj	
+flotele_cosmice	eo	Kosmaj floto	
+drumul_comorii	eo	Vojo al trezoro	
+hoinarii_pesterii	eo	Vagantoj de la kaverno	
+lantul_bufetelor	eo	Ĉeno de bufedoj	
+frontiera_stelara	eo	Stela landlimo	
+insule_zeii	eo	Insuloj de la Dioj (konkero de arĥipelago)	
+lant_dominatie	eo	Ĉeno de regado (specioj sur ringo de landoj)	
+elefanti_alpi	eo	Elefantoj trans la Alpoj (malsimetria marŝo al la ĉefurbo)	
+reteaua_umbrelor	eo	Reto de ombroj (nodkontrolo laŭ radiala reto)	
+pacea_caravane	eo	Karavana paco (lojaleco aĉetita per oro)	
+epoca_coloniilor	eo	Epoko de kolonioj (esplorado kaj setlado de insuloj)	
+imperii_lupta	eo	Batalo de imperioj (regimentoj sur mapo 4×4)	
+senior_cetati	eo	Sinjoro de fortikaĵoj (kavaliroj kaj fortikaĵoj)	
+castel_rasarit	eo	Orienta kastelo (atako kontraŭ ĉefurbo)	
+campia_cetei	eo	Ebenaĵo de nebulo (du tendaroj, unu kastelo)	
+marea_disputa	eo	La Granda Disputo (sekvantoj kaj ŝlosilaj punktoj)	
+cetati_ascensiune	eo	Altiĝantaj urboj (kolonioj sur krado)	
+carari_civilizatie	eo	Vojetoj de progreso (triboj tra insuloj)	
+calatoria_oracolului	eo	Vojaĝo de la orakolo (donacoj, vojoj kaj konvertoj)	
+forum_imperial	eo	Imperia forumo (agorondelo)	
+manastirea_harnica	eo	La Diligenta Monaĥejo (produktadĉenoj)	
+cartierele_catedralei	eo	Kvartaloj de la katedralo (prizorgado kaj influo)	
+tesatura_epocilor	eo	Teksaĵo de epokoj (progreso tra kvin eraoj)	
+cronica_natiunilor	eo	Kroniko de nacioj (progresokartoj kaj manĝaĵo)	
+esente_arcane	eo	Arkanaj esencoj (artefaktoj kaj transmutacioj)	
+orasul_fabricilor	eo	Fabrika urbo (industrio kaj varoj)	
+companii_coasta	eo	Marbordaj kompanioj (komerca rondelo)	
+schimb_stelar	eo	Stela interŝanĝo (komerco inter civilizoj)	
+magnificul_mecena	eo	La Grandioza Mecenato (patronaj kartoj)	
+paradox_temporal	eo	Tempa paradokso (rondelo kun prizorgado)	
+portul_reconstruit	eo	La Rekonstruita Haveno (konstruaĵoj kaj ŝipoj)	
+soarele_licitat	eo	Aŭkciita suno (aŭkcioj de pakaĵoj)	
+mecenatul_mesterilor	eo	Mecenato de majstroj (aŭkcioj de diverseco)	
+palatul_majoritati	eo	Palaco de plimultoj (aŭkcioj por regionoj)	
+castelul_capricios	eo	La Kaprica Kastelo (konstruisto fiksas prezojn)	
+duelul_cartilor	eo	Karta duelo (kreskanta kartaro)	
+pestera_monstrilor	eo	Kaverno de monstroj (vilaĝo, lumo kaj mallumo)	
+cvartet_istet	eo	Lerta kvarteto (kvar specoj de defioj)	
+potrivirea_cuvintelor	eo	Vortparado (juĝisto kun kaŝitaj gustoj)	
+telefon_desenat	eo	Desegnita telefono (partaj skizoj kaj logaĵoj)	
+trei_runde5	eo	Vortoj en tri raŭndoj (samaj kartoj, malriĉaj indikoj)	
+cadranul_ascuns	eo	Kaŝita ciferdisko (unu skalo, malsamaj percepto)	
+cod_indicii	eo	Indika kodo (sekretaj mesaĝoj kaj kaptado)	
+noaptea_lupilor	eo	Nokto de lupoj (kaŝitaj roloj en unu nokto)	
+misterul_locatiei	eo	Mistero de la loko (kiu ne scias kie ni estas?)	
+vorbe_scurte	eo	Priskribo per tri vortoj	
+semne_icoane	eo	Lingvo de ikonoj	
+grunturi	eo	Elektitaj grunt-sonoj	
+gesturi_mute	eo	Silenta mimo	
+trei_runde	eo	Samaj kartoj, tri raŭndoj	
+schite_rapide	eo	Rapidaj skizoj	
+crima_din_port	eo	Enketo pri krimo en haveno	
+primarul_si_lupul	eo	La Urbestro kaj la Lupo	
+intrusul_tacut	eo	La Silenta Entrudulo	
+bentita	eo	Enigmo kun kapbendo	
+povesti_negre	eo	Mallumaj kazoj	
+indicii_cascada	eo	Kaskadaj indikoj	
+zece_usi	eo	Dek pordoj	
+valul_ideilor	eo	Ondo de ideoj	
+categoria_indrazneata	eo	Aŭdaca kategorio	
+totem_grabit	eo	La Hasta Totemo	
+palmuta_pe_cuvant	eo	Frapo sur vorton	
+duel_categorii	eo	Duelo de kategorioj	
+duelul_argumentelor	eo	Duelo de argumentoj	
+legenda_potrivita	eo	La taŭga surskribo	
+banda_nebuna	eo	Freneza bildstrio	
+favoritul_judecatorului	eo	Favorato de la juĝisto	
+ganduri_impartasite	eo	Komunaj pensoj	
+obiect_fulger	eo	Fulma objekto	
+fitilul_cuvintelor	eo	La vorta meĉo	
+pariu_pe_cifre	eo	Veto pri nombroj	
+provocari_trasnite	eo	Frenezaj defioj	
+provocarea_mintii	eo	Defio por la menso	
+zaruri_povestit	eo	Rakontaj ĵetkuboj	
+definitii_false	eo	Falsaj difinoj	
+ciocnirea_literelor	eo	Kolizio de literoj	
+nuanta_ghicita	eo	Diveninta nuanco	
+camere_fitil	eo	Du ĉambroj, unu meĉo	
+aruncari_cupe	eo	Ĵeto en tasojn	
+duel_gloante	eo	Duelo kun kaŝitaj kugloj	
+vama_bacsis	eo	Doganejo kun trinkmono	
+gandaci_blufati	eo	Blufaj skaraboj	
+bal_masti	eo	Balo de interŝanĝitaj maskoj	
+reguli_schimbatoare	eo	Ĉiam ŝanĝiĝantaj reguloj	
+palat_intrigi	eo	Palaco de intrigoj	
+insula_scufundata	eo	La Sinkanta Insulo	
+furtuna_de_nisip	eo	La Sabla Ŝtormo	
+focare_si_leacuri	eo	Ekfajroj kaj kuraciloj	
+ceasul_apocalipsei	eo	La Horloĝo de la Apokalipso	
+soarecii_din_castel	eo	Musetoj de la fortikaĵo	
+monstrii_din_sat	eo	La Vilaĝaj Monstroj	
+labirint_fara_cuvinte	eo	La Senvorta Labirinto	
+naufragiati_pe_insula	eo	Ŝipfrakitoj sur la insulo	
+focul_in_bloc	eo	Fajro en la bloko	
+asediul_turnului	eo	Sieĝo de la turo	
+jaf_in_zgarie_nori	eo	Rabo de nubskrapulo	
+aparatorii_orasului	eo	Defendantoj de la urbo	
+vrajitorii_din_ruine	eo	Sorĉistoj el ruinoj	
+gardienii_multiversului	eo	Gardistoj de la multuniverso	
+drumul_prin_mlastini	eo	La Vojo tra marĉoj	
+anchetatori_in_ceata	eo	Enketistoj en nebulo	
+lamele_in_pivnita	eo	Klingoj en la kelo	
+ger_peste_avanpost	eo	Frosto super la avanposto	
+conacul_cu_ghicitori	eo	La Domego de Enigmoj	
+camera_cu_cifru	eo	La Ĉambro kun ŝlosilo	
+evadare_cu_cartele	eo	Fuĝo per kartoj	
+dosarul_cu_trei_fire	eo	La Dosiero de Tri Fadenoj	
+scene_din_patru_anotimpuri	eo	Scenoj de kvar sezonoj	
+sincron_numerelor	eo	Sinkronigo de nombroj	
+cabina_dubla	eo	La Duobla Kabino	
+expeditia_levatelor	eo	Ekspedicio de preniroj	
+tema_in_doi	eo	Temo por du	
+transee_tacute	eo	Silentaj tranĉeoj	
+sala_de_comanda_stelara	eo	La Stela Komandoĉambro	
+lupii_din_ceata	eo	Lupoj de la nebulo	
+vampirii_din_ceata	eo	Vampiroj de la nebulo	
+axa_inventiilor	eo	Tempolinio de inventoj	
+modelaj_in_tacere	eo	Silenta modelado	
+pictorul_pretins	eo	La Ŝajniga Pentristo	
+placinta_in_obraz	eo	Torto en la vizaĝon	
+minciuna_savoroasa	eo	La Gusta Mensogo	
+sala_cu_mini_jocuri	eo	Halo de miniludoj	
+cina_cu_suspecti	eo	Vespermanĝo kun suspektatoj	
+rebus_in_cadre	eo	Rebuso en kadroj	
+satul_stafiilor	eo	Vilaĝo de fantomoj	
+paznicii_padurii	eo	Gardistoj de la arbaro	
+scutierii_pasului	eo	Skudistoj de la montpasejo	
+alarma_nava	eo	Ŝipa alarmo	
+automate_contra_roiului	eo	Aŭtomatoj kontraŭ la svarmo	
+temnita_clepsidrei	eo	Karcero de la sablohorloĝo	
+campionii_urbei	eo	Ĉampionoj de la urbo	
+academia_vrajilor	eo	Akademio de sorĉoj	
+apararea_planetei	eo	Defendo de la planedo	
+bastionul_cenusiu	eo	Cindra bastiono	
+umbre_peste_cetate	eo	Ombroj super la citadelo	
+calea_flacarii	eo	Vojo de flamo	
+temnita_unui_pachet	eo	Karcero en unu kartaro	
+hoinarii_cu_zaruri	eo	Vagantoj kun ĵetkuboj	
+eroi_cu_fise	eo	Herooj kun fiŝoj	
+tinutul_cetelor	eo	Lando de bandoj	
+jucariile_curajoase	eo	Kuraĝaj ludiloj	
+conacul_infectat	eo	Infektita domego	
+ultima_supravietuitoare	eo	La Lasta Travivanto	
+cripta_corbilor	eo	Kripto de korvoj	
+continentul_necunoscut	eo	Nekonata kontinento	
+zeii_adormiti	eo	Dormantaj dioj	
+apele_uitate	eo	Forgesitaj maroj	
+cantecul_hoinar	eo	Kanto de la vagabondo	
+orasul_cu_ceata	eo	Urbo de nebulo	
+detectivii_magiei	eo	Detektivoj de magio	
+vasul_pustiit	eo	Ruinigita ŝipo	
+iarna_taberei	eo	Vintro de la tendaro	
+neamul_pietrei	eo	Gento de ŝtono	
+insula_apelor_urcate	eo	Insulo de altiĝantaj akvoj	
+nava_fara_capitan	eo	Ŝipo sen kapitano	
+ultimele_animale	eo	Lastaj bestoj	
+zorii_climei	eo	Tagiĝo de la klimato	
+calea_ascunsa	eo	La Kaŝita Vojo	
+focare_dupa_catastrofa	eo	Ekfajroj post la katastrofo	
+furtuna_interzisa	eo	Malpermesita ŝtormo	
+conacul_tradarii	eo	Domego de perfido	
+flota_infiltrata	eo	Infiltrita floto	
+complotul_din_umbra	eo	Konspiro el la ombro	
+ritualul_adancului	eo	Rito de la profundo	
+sigiliul_batran	eo	La Maljuna Sigelo	
+ceata_tenebrelor	eo	La Malluma Bando	
+galeria_prabusita	eo	La Kolapsinta Galerio	
+ceasul_templului	eo	Horloĝo de la templo	
+scrisori_amestecate	eo	Miksitaj literoj	
+urcus_coboras	eo	Supren kaj malsupren	
+paleta_evadarii	eo	Paletro de fuĝo	
+ancheta_nocturna	eo	Nokta enketo	
+tunelul_blocat	eo	La Blokita Tunelo	
+cripta_eroilor	eo	Kripto de herooj	
+pachetul_aventurierilor	eo	La Kartaro de la Aventuristoj	
+orasul_asediat	eo	La Sieĝita Urbo	
+fisuri_temporale	eo	Tempaj fendoj	
+camera_cu_ghicitori	eo	Ĉambro de enigmoj	
+zborul_bufnitelor	eo	Flugo de strigoj	
+ogrul_pe_urme	eo	Ogro sur la spuro	
+cetele_pustiei	eo	Bandoj de la dezerto	
+tinutul_ceturilor	eo	Lando de nebuloj	
+garnizoana_cuibului	eo	Garnizono de la nesto	
+calatoria_cetei	eo	Vojaĝo de la kompanio	
+vanatorii_de_umbre	eo	Ombroĉasistoj	
+focar_zero	eo	Ekfajro nulo	
+calea_cavalerului	eo	Vojo de la kavaliro	
+hotarul_cazut	eo	La Falinta Limo	
+padurea_juramintelor	eo	Arbaro de ĵuroj	
+atu_si_perechi	eo	Atutoj kaj paroj	
+randurile_cu_boi	eo	Vicoj kun bovoj	
+mana_sigura	eo	La Fidinda Mano	
+hipopotamii_lacomi	eo	La Avidaj Hipopotamoj	
+pioni_prinsi	eo	Kaptitaj ĉevaloj	
+cursa_cascavalului	eo	Ĉasado de fromaĝo	
+bilele_in_tub	eo	Pilketoj en tubo	
+livada_cu_cirese	eo	La Ĉerizkampo	
+gheata_subtire	eo	Maldika glacio	
+avionul_hapsan	eo	La Avida Aviadilo	
+livada_si_corbul	eo	La Fruktĝardeno kaj la Korvo	
+gainile_pe_cerc	eo	Kokinoj en cirklo	
+clopotelul_fructelor	eo	La Fruktosonorileto	
+trezirea_reginelor	eo	Vekiĝo de la reĝinoj	
+gheata_alunecoasa	eo	Katido sur la glacio	
+turnul_rinocerului	eo	Kartona nubskrapulo	
+turnul_fermei	eo	Turo de bestoj	
+oua_din_cuib	eo	Ovoj el la nesto	
+vulpea_dibace	eo	La lerta vulpo	
+plansa_cu_poze	eo	Bildotabulo	
+memoria_luminilor	eo	Memoro de lumoj	
+catarul_incarcat	eo	La ŝarĝita muelo	
+butoiasul_corsar	eo	La Barelo de la Korsaro	
+piesa_la_timp	eo	La Sablohorloĝa Enigmo	
+iepuras_galop	eo	La Leporo kaj la Truoj	
+balansul_cerdacului	eo	Ekvilibro de la verando	
+gandacelul_adunat	eo	La Skarabo el Pecoj	
+camara_adormita	eo	Dormanta provizejo	
+piratii_din_golf	eo	Piratoj de la golfo	
+cetatea_si_drumul	eo	La Vojo al la Kastelo	
+insula_dragonilor	eo	Insulo de drakidoj	
+copii_contra_stafiilor	eo	Infanoj defendas la dometon	
+labirint_nevazut	eo	Labirinto kun nevideblaj muroj	
+fantoma_de_pe_turn	eo	La Fantomo de la Turo	
+trepte_soaptelor	eo	Ŝtuparo de flustroj	
+stafia_din_castel	eo	La Fantomo de la Kastelo	
+soricei_pe_branza	eo	Musetoj sur fromaĝo	
+stafii_comoara	eo	Fantomoj kaj trezoro	
+viermi_in_mar	eo	La Vermo en la Pomo	
+fantoma_fugara	eo	La Forkurinta Fantomo	
+paianjen_pe_fir	eo	Araneo sur fadeno	
+satul_din_piatra	eo	Vilaĝo el ŝtono kaj ligno	
+zaruri_grabite	eo	Rapidaj ĵetkuboj	
+pietre_sclipitoare	eo	La Briletantaj Ŝtonoj	
+corabii_din_vale	eo	Ŝipoj de la valo	
+piramida_bolovani	eo	Piramido de rokoj	
+fantoma_blanda	eo	La Milda Fantomo	
+chei_si_usi	eo	Ŝlosiloj kaj pordoj	
+tort_pe_tort	eo	Torto sur torto	
+insula_cu_furtuni	eo	Insulo de ŝtormoj	
+parcul_perechilor	eo	La Parko de Paroj	
+purcei_cursa_mare	eo	La Granda Vetkuro de Porketoj	
+bolizi_oval	eo	Aŭtoj sur la ovalo	
+pirat_cernit	eo	La Fulgokovrita Piŝto	
+tapul_sprinten	eo	La Facilkuranta Kaprobuko	
+balaur_dinti	eo	La Drako kun Lakteoj Dentoj	
+corsari_larg	eo	Korsaroj en la maro	
+parame_largate	eo	Ŝnuroj lasitaj	
+caiace_nord	eo	Nordaj kajakoj	
+cursa_testoase	eo	Testudvetkuro	
+gandaci_mascati	eo	Maskitaj skaraboj	
+soricei_cascaval	eo	Musetoj kaj fromaĝo	
+vanatori_imagini	eo	Bildoĉasistoj	
+ricosetul_bilelor	eo	Resalto de pilkoj	
+catapulta_nucilor	eo	La Nuksokatapulto	
+furnici_zburdalnice	eo	Petolaj formikoj	
+fluturi_prinsi	eo	Papilioj por kapti	
+leul_frizerie	eo	La Leono ĉe la Barbiro	
+vinovat_tainuit	eo	La Kaŝita Kulpulo	
+prieteni_la_ghicit	eo	Amikoj divenas	
+dinti_crocodil	eo	La Dentoj de la Krokodilo	
+arbori_poiana	eo	Arboj de la herbejo	
+porcusorul_lacom	eo	La Avida Porketo	
+hoti_fructe	eo	Fruktoŝtelistoj	
+jetoane_cerc	eo	Ĵetonoj en cirklo	
+catarare_coloane	eo	Kolona grimpado	
+viermisori_gratar	eo	Vermetoj sur kradrostilo	
+randuri_colorate	eo	Koloraj vicoj	
+trei_randuri_zar	eo	Tri vicoj de ĵetkuboj	
+ager_zaruri	eo	Lerta kun ĵetkuboj	
+dublu_istet	eo	Duoble lerta	
+istet_la_cub	eo	Lerta kubigita	
+monstrii_orasului	eo	Urbaj monstroj	
+duel_prerie	eo	Duelo de la prerio	
+eroi_arena	eo	Herooj de la areno	
+fauri_zaruri	eo	Ĵetkubaj forĝistoj	
+cariere_zaruri	eo	Ĵetkubaj ŝtonminejoj	
+maestri_zar	eo	Majstroj de la ĵetkubo	
+sfetnici_cetate	eo	Konsilistoj de la citadelo	
+zaruri_cosmice	eo	Kosmaj ĵetkuboj	
+zaruri_asezari	eo	Ĵetkuboj de setlejoj	
+farfurii_zburatoare	eo	Fluganta teleroj	
+verde_galben_rosu	eo	Verda, flava, ruĝa	
+pofta_zarurilor	eo	Apetito de ĵetkuboj	
+purcei_pe_masa	eo	Porketoj sur la tablo	
+zarul_nebuniei	eo	Ĵetkubo de frenezo	
+peritorii_coroanei	eo	Svatantoj de la krono	
+cifra_cea_mare	eo	La Granda Cifero	
+zece_la_fel	eo	Dek samaj	
+vartej_de_zaruri	eo	Ĵetkuba kirlo	
+petale_si_spini	eo	Petaloj kaj dornoj	
+zaruri_in_duel	eo	Ĵetkuboj en duelo	
+zar_peste_masa	eo	Ĵetkubo trans la tablo	
+coridorul_incercarilor	eo	Koridoro de provoj	
+bancnote_si_zaruri	eo	Banknotoj kaj ĵetkuboj	
+satul_de_la_rascruce	eo	Vilaĝo ĉe la vojkruco	
+soarta_e_aruncata	eo	La sorto estas ĵetita	
+bazarul_persan	eo	Persa bazaro	
+cetatea_breslelor	eo	Urbo de gildoj	
+santierul_orbital	eo	Orbita ŝipkonstruejo	
+schite_de_constructie	eo	Konstruaj skizoj	
+tinta_fixata	eo	Fiksita celo	
+popoarele_si_epocile	eo	Popoloj kaj epokoj	
+baza_stelara	eo	Stela posteno	
+orasul_in_crestere	eo	Kreskanta urbo	
+infirmeria_de_noapte	eo	Nokta flegejo	
+descalecatorii	eo	La Alteriĝantoj	
+colorat_si_barat	eo	Kolorigi kaj ŝtrikigi	
+harta_cu_cifre	eo	Mapo de nombroj	
+vitraliul_zarurilor	eo	Vitralo de ĵetkuboj	
+drumuri_si_sine	eo	Vojoj kaj reloj	
+eroul_din_zaruri	eo	Heroo el ĵetkuboj	
+regele_metropolei	eo	Reĝo de la metropolo	
+ere_si_monumente	eo	Eraoj kaj monumentoj	
+echipa_de_aventurieri	eo	Teamo de aventuristoj	
+oastea_de_zaruri	eo	Armeo de ĵetkuboj	
+leacul_molimei	eo	Kuraciĝo de la pesto	
+scufundarea_adanca	eo	La profunda plonĝo	
+cursa_cuburilor	eo	Vetkuro de kuboj	
+fitilul_aprins	eo	La ekbrulinta meĉo	
+ur_scurt	eo	Ur, kvin pecoj (mallonga kurso)	
+latrunculi_mic	eo	Malgrandaj latrunkuloj (6×6)	
+rps_scurt	eo	Ŝtono, tondilo, papero — mallonga matĉo	
+tarimuri_in_furtuna	eo	Regnoj en ŝtormo	
+oware	eo	Oware (Ganao)	
+bao	eo	Bao (Bao la Kiswahili)	
+seega	eo	Segao	
+yote	eo	Joto	
+hus	eo	Huso (Namibio)	
+tab	eo	Tab (Egiptio)	
+senet	eo	Seneto	
+whot	eo	Whot (niĝeriaj kartoj)	
+chkobba	eo	Ĉkobo (Tunizio)	
+ronda	eo	Ronda (Maroko / Hispanio)	
+shologuti	eo	Ŝolo guti (Dek ses soldatoj)	
+aadupuli	eo	Adu puli atam (Ŝafidoj kaj tigroj)	
+mangala	eo	Mangala (turka mankalo)	
+dama	eo	Dama (turka damludo)	
+okey	eo	Okejo (2 ludantoj)	
+riichi	eo	Riiĉi-maĝongo (2 ludantoj)	
+sicbo	eo	Sik bo	
+ashtachamma	eo	Aŝta ĉamo	
+daifugo	eo	Dajfugo (Dajhinmin)	
+tienlen	eo	Tiến lên	
+bigtwo	eo	Granda du (Pusoj dos)	
+tongits	eo	Tongits	
+pasur	eo	Pasuro	
+hokm	eo	Hokmo	
+pisti	eo	Pisti	
+courtpiece	eo	Court Piece (Rang, Mendikot)	
+callbreak	eo	Call Break	
+pinochle	eo	Pinoklo	
+gin_rummy	eo	Ĝin-remio	
+crazy_eights	eo	Frenezaj ok	
+pitch	eo	Pitĉo (Setbek)	
+bid_whist	eo	Bid-visto (2 ludantoj)	
+all_fours	eo	Ĉiuj kvar	
+conquian	eo	Konkiano	
+chicken_foot	eo	Kokina piedo (domenoj)	
+bunco	eo	Ses celoj (ĵetkuboj)	
+farkle	eo	Dek mil punktoj (ĵetkuboj)	
+liars_dice	eo	Ĵetkuboj de mensogulo	
+crokinole	eo	Krokolino	
+chinchon	eo	Ĉinĉono (hispana remio)	
+burako	eo	Burako (Buraco)	
+escoba	eo	Eskoba (Eskoba de 15)	
+cuarenta	eo	Kuarenta (Ekvadoro)	
+generala	eo	Ĝenerala (ĵetkuboj)	
+parques	eo	Parkeso (Kolombio)	
+fivehundred	eo	Kvincent (500, du ludantoj)	
+pontoon	eo	Pontono	
+twoup	eo	Tu-ap (Aŭstralio)	
+ancora	eo	Ankro kaj krono	
+mutorere	eo	Mu torere (Nov-Zelando)	
+tictactoe	eo	Kruc-cirklo	
+ur	eo	Reĝa Ludo de Ur	
+crazyhouse	eo	Frenezdomo	
+omweso	eo	Omveso	
+twixt	eo	Twixt	
+halma	eo	Halmo	
+mahjong_hk	eo	Honkonga maĝongo (minimume 3 fan)	
+fia	eo	Fia kun Knuff	
+tiengow	eo	Tien Gow (Ĉielo kaj naŭ)	
+aceydeucey	eo	Aceydeucey	
+barbilliards	eo	Drinkeja bilardo	
+tabula	eo	Tabulo	
+petitschevaux	eo	Ĉevaletoj	
+coganh	eo	Cờ gánh	
+petteia	eo	Petejo	
+morra	eo	Morao	
+sanma	eo	Sanma (riiĉi por tri, adaptita por du)	
+flipcup	eo	Flip Cup	
+madgab	eo	Mad Gab	
+pubquiz	eo	Drinkeja kvizo	
+oldmaid	eo	Nigra Petro	
+mus	eo	Muso	
+bezique	eo	Bezigo	
+twentynine	eo	Dudek naŭ (29)	
+tute	eo	Tuto	
+sotron	eo	Salto-ludo	
+duckduckgoose	eo	Ansero ansero	
+statuile	eo	Statuoj	
+conkers	eo	Konkers	
+craps	eo	Krapso	
+mexico	eo	Meksiko (Mäxchen)	
+schocken	eo	Ŝokeno	
+passedix	eo	Pas-dis	
+dicebaseball	eo	Ĵetkuba basbalo	
+dropdead	eo	Drop Dead	
+dame10	eo	Internacia damludo (10×10)	
+toguz	eo	Toguz kumalak (Kazaĥio)	
+sittuyin	eo	Sitjuino (birma ŝako)	
+gebeta	eo	Gebeta (Etiopio)	
+sprouts	eo	Ĝermoj (Konvej–Paterson)	
+pegsol	eo	Kejla soliteo (duelo)	
+shuffleboard	eo	Tabla ŝufltabulo	
+yatzy	eo	Jacio (Skandinavio)	
+ceelo	eo	Si-lo (stratludo per ĵetkuboj)	
+oversevens	eo	Super kaj sub sep	
+skunk	eo	Skunko	
+hazard	eo	Hazardo (antaŭulo de krapso)	
+howzat	eo	Ĵetkuba kriketo (Howzat!)	
+dreidel	eo	Dreidelo	
+parimpar	eo	Para kaj nepara	
+mehen	eo	Meheno (antikva Egiptio)	
+cinci_pietricele	eo	Kvin ŝtonetoj (Jakso)	
+jocuri_ata	eo	Kata lulilo (fadenfiguroj)	
+skittles	eo	Tabla kegloludo	
+doppelkopf	eo	Dopelkopfo (2 ludantoj)	
+tarock	eo	Taroko (2 ludantoj)	
+sevens	eo	Sepoj (Fan-tan)	
+skitgubbe	eo	Skitgubbe	
+ombre	eo	Ombro (L'Hombre)	
+domino9	eo	Kuba domeno (duobla naŭ)	
+narde	eo	Mallonga nardo	
+dog	eo	Dog (kartvetkuro)	
+toc	eo	Toc (kartvetkuro)	
+trictrac	eo	Triktrako (simpligita)	
+tangram	eo	Tangramo (duelo sur krado)	
+zipzapzop	eo	Zip Zap Zop	
+wouldyourather	eo	Kion vi preferus?	
+chinesewhispers	eo	Ĉina flustrado	
+namethattune	eo	Nomu la melodion	
+babaoarba	eo	Blindula luda	
+capturetheflag	eo	Kapti la flagon	
+shut_box	eo	Fermu la skatolon	
+chuck	eo	Ĉuk-a-luk	
+bar_dice	eo	Drinkejaj ĵetkuboj	
+cosmic	eo	Kosmaj ĵetkuboj (laŭ Cosmic Wimpout)	
+tombola	eo	Tombolo (Italio)	
+pachinko	eo	Paĉinko (Japanio)	
+fan_tan	eo	Fan-tan (Ĉinio)	
+hanoi	eo	Turo de Hanojo	
+pingpong	eo	Tabloteniso (Ping-pongo)	
+hounds	eo	Hundoj kaj ŝakaloj (58 truoj)	
+ataxx	eo	Ataxx (7×7)	
+shatranj	eo	Ŝatranĝo (Persio)	
+shashki	eo	Rusa damludo (Ŝaŝki)	
+o_an_quan	eo	Ô ăn quan (Vjetnamio)	
+hypergammon	eo	Hipergamono	
+jacquet	eo	Ĵaketo (Francio)	
+moultezim	eo	Multezimo (Grekio / Turkio)	
+chu_shogi	eo	Ĉu ŝogio (12×12)	
+chowka_bara	eo	Ĉovka bara	
+uckers	eo	Ukers	
+mau_mau	eo	Mau-Mau	
+muggins	eo	Maginso (Ĉiuj kvin)	
+schafkopf	eo	Ŝafkopfo (2 ludantoj)	
+preferans	eo	Preferanso (2 ludantoj)	
+ulti	eo	Ulti (2 ludantoj)	
+brag	eo	Bragado per tri kartoj	
+crossword	eo	Krucvortenigmo	
+perquackey	eo	Perkvekio	
+ligretto	eo	Ligreto	
+truth_dare	eo	Vero aŭ defio	
+sticla	eo	Turna botelo	
+sardines	eo	Sardinoj	
+scaune_muzicale	eo	Muzikaj seĝoj	
+mikado	eo	Mikado (Elprenado de bastonetoj)	
+kick_can	eo	Piedbatu la skatolon	
+mingea	eo	Pilolud-eviti	
+kalah	eo	Kalaĥo	
+foxgeese	eo	Vulpo kaj anseroj	
+alquerque	eo	Alkerko	
+jungle	eo	Ĝunglo (Dou ŝou ĉi)	
+chaturanga	eo	Ĉaturango (Barato)	
+camelot	eo	Kamelot	
+fotbalmasa	eo	Turnbaza tabla futbalo	
+tiddlywinks	eo	Tidliviŝo (turnbaza)	
+joc15	eo	Puzlo 15 (vetkuro)	
+sudoku	eo	Sudoku-duelo	
+biliard	eo	Franca bilardo (karambolo)	
+tavli	eo	Tavlio (Portes, Plakoto, Fevga)	
+gulbara	eo	Gul bara (Persa Golfo)	
+chinchirorin	eo	Ĉinĉirorino (ĵetkuboj en bovlo)	
+shipcrew	eo	Ŝipo, kapitano kaj skipo	
+beetle	eo	Skarabo	
+kismet	eo	Kismet (koloraj ĵetkuboj)	
+deadmansdice	eo	Ĵetkuboj de mortinto	
+snap	eo	Snap	
+simon	eo	Simon diras	
+settemezzo	eo	Sete e mezo (sep kaj duono)	
+baccarat	eo	Bakarao (Punto banko)	
+hangman	eo	Pendumito	
+douazeci	eo	Dudek demandoj	
+ispy	eo	Mi vidas	
+comori	eo	Trezorserĉado	
+mima	eo	Ŝaradoj	
+crima	eo	Murdo per palpebrumo	
+sheepshead	eo	Ŝafkapo	
+tysiac	eo	Tisiako (Mil)	
+mariash	eo	Marjaŝo (ĉeĥa)	
+texas42	eo	Teksasa 42	
+pit	eo	Pit	
+mahjong_am	eo	Usona maĝongo	
+damas	eo	Brazila damludo (Damas)	
+renju	eo	Renĝuo	
+tablut	eo	Tablut	
+lasca	eo	Laska	
+ruleta	eo	Ruleto	
+marbles	eo	Marmoroj (para aŭ nepara)	
+mahjong_tw	eo	Tajvana maĝongo	
+matador	eo	Matadoro (domenoj)	
+bagatelle	eo	Bagatelo	
+salta	eo	Salto	
+chaturaji	eo	Ĉaturaĝio	
+sjoelen	eo	Ŝulenado	
+nonogram	eo	Nonograma duelo (Pikroso)	
+snooker	eo	Snukero	
+scattergories	eo	Skatergorioj	
+nhie	eo	Mi neniam…	
+spoons	eo	Kuleroj	
+parcel	eo	Pasu la pakaĵon	
+klondike	eo	Duelo de soliteo (Klondiko)	
+jass	eo	Jaso (Ŝibero)	
+manille	eo	Manilo	
+klaverjas	eo	Klaverjaso	
+sueca	eo	Sueko	
+coarda	eo	Ŝnursalto	
+capra	eo	Saltludo super dorson	
+kim	eo	La Ludo de Kim	
+slapjack	eo	Frapo al fanto	
+chohan	eo	Ĉo-han	
+balut	eo	Balut	
+tali	eo	Talioj (Tali)	
+crag	eo	Krago	
+bobing	eo	Bo Bing (Pua Tiong Chiu)	
+rps	eo	Ŝtono, tondilo, papero	
+latrunculi	eo	Latrunkuloj	
+hnefatafl	eo	Hnefatablo	
+brandubh	eo	Brandubo	
+pente	eo	Penteo	
+havannah	eo	Havano	
+chinese_checkers	eo	Ĉina damludo (Sternhalmo)	
+goose	eo	Ludo de la ansero	
+keno	eo	Kenoo	
+sichuan_mahjong	eo	Siĉuana maĝongo	
+long_nard	eo	Longa nardo	
+shove_ha_penny	eo	Ŝovi duonpenco	
+rithmomachia	eo	Ritmomaĥio	
+pong_hau_kiki	eo	Pong hau k'i	
+patolli	eo	Patolo	
+duodecim_scripta	eo	Duodecim scripta	
+jigsaw	eo	Puzlo	
+guobiao	eo	Ĉina oficiala maĝongo (Guobiao)	
+boggle	eo	Bogelo	
+kings	eo	Reĝoj (Fajra ringo)	
+celebrity	eo	Famulo (Fiŝbovlo)	
+pin_the_tail	eo	Alpingli la voston al azeno	
+war	eo	Milito	
+tressette	eo	Tresete	
+piquet	eo	Piketo	
+batak	eo	Batako	
+yaniv	eo	Janivo	
+ascunselea	eo	Kaŝludo	
+de_a_prinselea	eo	Kaptludo	
+elasticul	eo	Ĉina ŝnursalto (gumo)	
+oina	eo	Oina	
+loto_imagini	eo	Bilda loto	
+bau_cua	eo	Bầu cua cá cọp	
+yacht	eo	Jaĥto	
+chicago	eo	Ĉikago (ĵetkuboj)	
+zara	eo	Zaro (ludo)	
+daldos	eo	Daldøs	
+curierii_stelelor	eo	Stelaj kurieroj	
+fisa_fara_clase	eo	La Klasa-malplena Folio	
+runa_si_lama	eo	Runo kaj klingo	
+saga_in_graba	eo	Hasta sagao	
+aspectul_destinului	eo	Aspekto de la destino	
+pustiul_cenusiu	eo	La Cindra Dezerto	
+hrube_cu_comori	eo	Truoj kun trezoroj	
+pivnita_strabuna	eo	La Praavo-Kelo	
+palnia_mortilor	eo	Funelo de la mortintoj	
+nava_fara_raspuns	eo	La Silenta Ŝipo	
+faclia_stinsa	eo	La Estingita Torĉo	
+mutantii_zonei	eo	Mutaciuloj de la Zono	
+ceremonia_sabiei	eo	Ceremonio de la glavo	
+paradoxul_trezit	eo	La Vekita Paradokso	
+furia_haitei	eo	Furioz' de la ĉaso	
+ordinul_luminii	eo	Ordeno de la Lumo	
+pragul_dificultatii	eo	Sojlo de malfacileco	
+ruinele_eonilor	eo	Ruinoj de eonoj	
+vara_masinilor	eo	Somero de maŝinoj	
+padurea_coruptiei	eo	Arbaro de korupto	
+iluzia_cenusie	eo	La Cindra Iluzio	
+tinutul_uitat	eo	La Forgesita Lando	
+cargoul_din_abis	eo	Kargo el la abismo	
+carti_si_gloante	eo	Kartoj kaj kugloj	
+trepte_de_destin	eo	Ŝtupoj de destino	
+clona_credincioasa	eo	La Fidela Klono	
+planul_scapat	eo	La Perdita Plano	
+jurament_si_obstacol	eo	Ĵuro kaj obstaklo	
+galerii_cu_dubluri	eo	Galerioj kun duobloj	
+cavaler_si_magician	eo	Kavaliro kaj magiisto	
+tabele_fara_sfarsit	eo	Senfinaj tabeloj	
+puncte_nu_clase	eo	Punktoj, ne klasoj	
+lupta_cu_pelerine	eo	Batalo de mantelaj	
+tabara_regelui	eo	Tendaro de la reĝo	
+spadasinii_marilor	eo	Spadenistoj de la maroj	
+aurul_solar	eo	Suna oro	
+echipajul_exploratorilor	eo	Skipo de esploristoj	
+inchizitorul_umbrei	eo	La Inkvizitoro de la Ombro	
+contrabandistii_cetii	eo	Kontrabandistoj de la nebulo	
+legiunea_in_retragere	eo	La Retiriĝanta Legio	
+inimi_din_umbra	eo	Koroj en la ombro	
+tineri_cu_pelerine	eo	Junaj herooj en mantelo	
+biciclete_si_taine	eo	Bicikloj kaj sekretoj	
+juramant_de_otel	eo	Ŝtala ĵuro	
+lumina_care_scade	eo	La Malkreskanta Lumo	
+turnul_clatinat	eo	La Ŝanceliĝanta Turo	
+epoci_sub_lupa	eo	Epokoj sub lupeo (marŝo: ruinoj)	
+faclia_din_hornuri	eo	La Torĉo en la Kamenoj (marŝo: kaverno)	
+cununa_veacurilor	eo	Krono de jarcentoj (duelo: urbo)	
+genezele_prafului	eo	Genezoj de polvo (marŝo: dezerto)	
+luna_in_cioburi	eo	La Frakasita Luno (duelo: nokto)	
+tinutul_zimtat	eo	La Dentita Lando (duelo: monto)	
+cenusa_neuronilor	eo	Cindro de neŭronoj (marŝo: cindro)	
+turneul_celor_trei	eo	La Turniro de la Tri (duelo: urbo)	
+zmeul_de_cremene	eo	La Siliĉa Drako (duelo: kaverno)	
+umbre_pe_lande	eo	Ombroj sur la erikejoj (marŝo: nebulo)	
+somnorosii_din_vale	eo	La Dormemuloj de la Valo (duelo: nokto)	
+prinsi_intre_ceruri	eo	Kaptitaj inter ĉieloj (marŝo: templo)	
+sabatul_de_pe_deal	eo	La Sabato sur la Monteto (duelo: arbaro)	
+vizuina_cu_comori	eo	La Trezora Truo (marŝo: kaverno)	
+cimitirul_de_papusi	eo	La Tombejo de Pupoj (duelo: tomboj)	
+umbre_cu_lame	eo	Ombroj kun klingoj (duelo: nokto)	
+calatorii_cu_ceai	eo	Vojaĝantoj kun teo (marŝo: ebenaĵo)	
+pustiul_mutantilor	eo	La Dezerto de la Mutaciuloj (marŝo: dezerto)	
+ucenicii_de_otel	eo	Aprentisoj de ŝtalo (duelo: fero)	
+turnul_razvratitilor	eo	Turo de ribelantoj (marŝo: turo)	
+coborarea_fara_lumina	eo	Malsupreniro sen lumo (marŝo: minejo)	
+stele_fara_catastif	eo	Steloj sen registro (marŝo: steloj)	
+zarul_taios	eo	La Akra Ĵetkubo (duelo: fero)	
+sania_cu_clopote	eo	La Sledo kun Sonoriloj (marŝo: glacio)	
+urme_in_ceata_adanca	eo	Spuroj en la profunda nebulo (marŝo: nebulo)	
+corbul_de_furtuna	eo	La Ŝtorma Korvo (duelo: vento)	
+pastorii_viei	eo	Paŝtistoj de la Vito (duelo: vilaĝo)	
+seniorul_hatisurilor	eo	Sinjoro de la Densaĵoj (marŝo: arbaro)	
+otel_si_soapte	eo	Ŝtalo kaj flustroj (duelo: turo)	
+bocetul_vapaii	eo	Plorkanto de la flamo (duelo: cindro)	
+mana_stanga_cu_pumnal	eo	La Maldekstra Mano kun Ponardo (duelo: urbo)	
+movila_de_piatra	eo	La Ŝtona Tumulo (marŝo: monto)	
+hornul_cu_masinarii	eo	La Kamenego de Maŝinoj (marŝo: urbo)	
+povesti_din_han	eo	Rakontoj el la gastejo (duelo: vilaĝo)	
+agentia_tacuta	eo	La Silenta Agentejo (marŝo: nokto)	
+epoca_cenusie	eo	La Cindra Epoko (duelo: ruinoj)	
+orizont_de_astrolabe	eo	Horizonto de astrolaboj (marŝo: steloj)	
+faptura_din_fag	eo	La Estaĵo el Fago (marŝo: arbaro)	
+regimente_pe_cimpie	eo	Regimentoj sur la ebenaĵo (batalo: ebenaĵo)	
+tancuri_in_lan	eo	Tankoj en la greno (batalo: vilaĝo)	
+veacul_regimentelor	eo	La Epoko de Regimentoj (batalo: ponto)	
+trupe_sub_trei_sori	eo	Trupoj sub tri sunoj (batalo: steloj)	
+bande_in_hrube	eo	Bandoj en la subteraĵo (batalo: urbo)	
+zidul_de_scuturi	eo	Muro de ŝildoj (batalo: ebenaĵo)	
+straja_pe_culme	eo	La Gardo sur la Kresto (batalo: monto)	
+fratii_dezbinati	eo	La Disigitaj Fratoj (batalo: fortikaĵo)	
+eroi_pe_acoperis	eo	Herooj sur la tegmentoj	
+razboinici_de_fiord	eo	Batalistoj de la fjordo	
+osti_pe_o_fila	eo	Armeoj sur unu folio	
+bande_in_ruine	eo	Bandoj en ruinoj	
+masinarii_de_abur	eo	Vaporaj maŝinoj	
+strigoi_de_targ	eo	Fantomoj de la foiro	
+giganti_de_otel	eo	Ŝtalaj gigantoj	
+salve_si_baionete	eo	Salvoj kaj bajonetoj	
+arena_pietrelor	eo	Areno de ŝtonoj	
+chemarea_hoardelor	eo	Voko de hordoj	
+escadre_in_nebuloasa	eo	Eskadroj en la nebulozo	
+blindate_pe_sosea	eo	Blindaĵoj sur la ŝoseo	
+patrule_in_lan	eo	Patroloj en la greno	
+vrajitori_in_ger	eo	Sorĉistoj en frosto	
+bolizi_de_pustiu	eo	Vetkuristoj de la dezerto	
+legiuni_si_cohorte	eo	Legioj kaj kohortoj	
+falange_si_calarime	eo	Falango kaj kavalerio	
+gardieni_si_corsari	eo	Gardistoj kaj korsaroj	
+carosate_de_fier	eo	Feraj ĉaroj	
+titani_de_ceata	eo	Titanoj de nebulo	
+nave_in_deriva	eo	Drivantaj ŝipoj	
+balada_vitejilor	eo	Balado de la bravuloj	
+echipaj_de_epava	eo	Skipo de vrako	
+armate_de_buzunar	eo	Poŝaj armeoj	
+roata_puterilor	eo	La Rado de Potencoj	
+escadrile_de_hartie	eo	Paperaj eskadroj	
+mersatori_si_pusasi	eo	Piedirantoj kaj pafistoj	
+aterizare_peste_oras	eo	Surteriĝo super la urbo	
+case_si_ierni	eo	Domoj kaj vintroj	
+osti_de_hotar	eo	Limaj armeoj	
+pusasi_pe_planeta_rosie	eo	Pafistoj sur la Ruĝa Planedo	
+coridorul_ruinat	eo	La Ruinigita Koridoro	
+ringul_cu_bila	eo	La Pilka Ringo	
+domni_si_arcasi	eo	Sinjoroj kaj pafarkistoj	
+basm_cu_balauri	eo	Fabelo kun drakoj	
+avioane_in_amurg	eo	Aviadiloj en krepusko	
+torpiloare_in_noapte	eo	Torpedoboatoj nokte	
+corabii_cu_tunuri	eo	Ŝipoj kun kanonoj	
+panze_si_ghiulele	eo	Veloj kaj kanonbuloj	
+pe_valuri_de_otel	eo	Sur ondoj de ŝtalo	
+flote_cu_aburi	eo	Vaporaj floto	
+flote_in_inel	eo	Floto en ringo	
+fregate_in_vid	eo	Fregatoj en la vakuo	
+scuturi_si_raze	eo	Ŝildoj kaj radioj	
+orbita_in_flacari	eo	Orbito en flamoj	
+nave_de_expeditie	eo	Ekspediciaj ŝipoj	
+ulita_neagra	eo	Nigra strateto	
+mingea_de_piele	eo	La Ledpilko	
+regate_de_cenusa	eo	Regnoj de cindro	
+fiare_si_vrajitori	eo	Bestoj kaj sorĉistoj	
+cadranul_ostasului	eo	La Ciferdisko de la Soldato	
+trupe_de_plumb	eo	Plumbaj trupoj	
+hrube_si_comori	eo	Kavernoj kaj trezoroj	
+inaltimi_cu_eroi	eo	Altaĵoj kun herooj	
+lame_si_ghiare	eo	Klingoj kaj ungegoj	
+strajeri_de_umbra	eo	Gardistoj de la mallumo	
+padure_cu_muschete	eo	Arbaro kun musketoj	
+catuse_si_baionete	eo	Kartoĉoj kaj bajonetoj	
+armata_de_cimpie	eo	Armeo de la ebenaĵo	
+sulite_si_archebuze	eo	Lanĉoj kaj arkebuzoj	
+patrula_linia_rosie	eo	Patrolo de la Ruĝa Linio	
+pistoale_in_praf	eo	Pistoloj en polvo	
+carti_prafuite	eo	Polvokovritaj kartoj	
+aventurieri_de_foileton	eo	Serialaj aventuristoj	
+clanuri_de_orhidee	eo	Klanoj de orkideoj	
+spada_fara_stapan	eo	La Sinjora-malplena Glavo	
+legamant_de_piatra	eo	Ŝtona ĵuro	
+armuri_de_abur	eo	Vaporaj kirasoj	
+zbor_de_lancii	eo	Flugo de lancoj	
+douasprezece_elemente	eo	Dek du elementoj	
+oastea_cea_mare	eo	La Granda Armeo	
+mestesugul_razboiului	eo	La Metio de Milito	
+ordine_pe_caroiaj	eo	Ordonoj sur krado	
+cavaleri_si_pavaze	eo	Kavaliroj kaj ŝildoj	
+maresali_de_fier	eo	Feraj marŝaloj	
+salve_pe_front	eo	Salvoj ĉe la fronto	
+foc_si_pulbere	eo	Fajro kaj pulvo	
+pasi_de_otel	eo	Ŝtalaj paŝoj	
+escadrila_cerului_rosu	eo	Eskadro de la Ruĝa Ĉielo	
+lupta_in_nori	eo	Aerbatalo en nuboj	
+echipajul_ratacit	eo	La Perdita Skipo	
+planeta_cu_spini	eo	Planedo de dornoj	
+zeii_de_lut	eo	Dioj el argilo	
+asalt_pe_statia_veche	eo	Atako kontraŭ la malnova stacio	
+culoare_de_otel	eo	Ŝtalaj koridoroj	
+pirati_de_hartie	eo	Paperaj piratoj	
+evolutia_circuitelor	eo	Evoluo de cirkvitoj	
+energia_luptatorilor	eo	Energio de batalantoj	
+ceasul_alb_negru	eo	La Blanknigra Horloĝo	
+trepte_de_avangarda	eo	Ŝtupoj de la avangardo	
+doua_arene_o_baza	eo	Du areoj, unu bazo	
+scuturi_si_mana	eo	Ŝildoj kaj manao	
+cristale_chemari	eo	Kristaloj kaj alvokoj	
+duhuri_pirjol	eo	Spiritoj de la flamo	
+cursa_prin_retea	eo	Vetkuro tra la reto	
+chei_chihlimbar	eo	Tri sukcenaj ŝlosiloj	
+provincii_de_jad	eo	Jadaj provincoj	
+mercenari_stelari	eo	Stelaj mercenaroj	
+pecetea_magilor	eo	La Sigelo de la Magiistoj	
+biblioteca_umbrelor	eo	La Biblioteko de Ombroj	
+tinutul_cenusiu	eo	La Cindra Lando	
+cavaleri_mecanici	eo	Mekanikaj kavaliroj	
+arena_aliatilor	eo	Areno de aliancanoj	
+creaturi_necunoscute	eo	Nekonataj estaĵoj	
+sangele_noptii	eo	Sango de la nokto	
+misiuni_dincolo_de_stele	eo	Misioj preter la steloj	
+lumea_dintre_lumini	eo	La Mondo inter Lumoj	
+drum_peste_munti	eo	Vojo trans montojn	
+pumnul_din_umbra	eo	Pugno el la ombro	
+tinuturi_si_vraji	eo	Regnoj kaj sorĉoj	
+papusarii_umbrei	eo	La Pupistoj de la Ombro	
+povesti_din_ceata	eo	Rakontoj el la nebulo	
+scaunul_cu_colti	eo	La Dentoseĝo	
+trei_cetati	eo	La Tri Citadeloj	
+sase_lumi_in_flacari	eo	Ses mondoj en flamoj	
+magii_mici	eo	La Malgrandaj Magiistoj	
+luptatori_cu_aura	eo	Batalantoj kun aŭro	
+ucenicii_vantului	eo	Aprentisoj de la vento	
+cosasii_de_suflete	eo	Falĉistoj de animoj	
+tovarasul_din_gong	eo	La Kunulo de la Gongo	
+zero_contra_infinit	eo	Nulo kontraŭ senfineco	
+duel_fulger	eo	Fulma duelo	
+domeniul_monstrilor	eo	Regno de monstroj	
+taramuri_paralele	eo	Paralelaj regnoj	
+cristale_de_aura	eo	Kristaloj de aŭro	
+lupta_pe_etape	eo	Batalo laŭ etapoj	
+eroi_contra_raufacatori	eo	Herooj kontraŭ malbonfarantoj	
+roata_anotimpurilor	eo	Rado de la sezonoj	
+roboti_de_lupta	eo	La Batalaj Robotoj	
+statia_dintre_stele	eo	La Stacio inter Steloj	
+scoala_de_vraji	eo	La Lernejo de Sorĉoj	
+varful_fumegand	eo	La Fumanta Pinto	
+cetatile_din_furtuna	eo	Citadeloj en ŝtormo	
+dragoni_la_hotar	eo	Drakoj ĉe la limo	
+ucenicii_cenusii	eo	La Cindraj Aprentisoj	
+eroi_de_targ	eo	Herooj de la foiro	
+spartura_dintre_lumi	eo	La Fendo inter Mondoj	
+orasul_prafuit	eo	La Polva Urbeto	
+spargatori_retea	eo	Retorompantoj	
+duelul_puterilor	eo	Duelo de potencoj	
+altarul_sutelor	eo	Altaro de la Cent	
+straji_ceruri	eo	Gardistoj de la ĉieloj	
+haita_furioasa	eo	La Furioza Aro	
+caravane_nisip	eo	Sablaj karavanoj	
+legiuni_frante	eo	Rompitaj legioj	
+marginea_nevazuta	eo	La Nevidebla Rando	
+imperii_de_stele	eo	Stelaj imperioj	
+dosare_sub_sigiliu	eo	Dosieroj sub sigelo	
+umbre_de_neon	eo	Neonaj ombroj	
+roiul_si_vanatorii	eo	La Svarmo kaj la Ĉasistoj	
+corsari_si_amirali	eo	Korsaroj kaj admiraloj	
+soapte_din_abis	eo	Flustroj el la abismo	
+clanuri_de_oaza	eo	Klanoj de la oazo	
+cautatorii_de_cripte	eo	Serĉantoj de kriptoj	
+razboinica_de_bronz	eo	La Bronza Militistino	
+muncile_semizeului	eo	Laboroj de la duondio	
+ucenicii_luminii	eo	Aprentisoj de la lumo	
+gardiene_de_cristal	eo	Kristalaj gardantinoj	
+masini_ceas_zero	eo	Maŝinoj de horo nulo	
+creaturi_de_pixeli	eo	Estaĵoj el bilderoj	
+scoala_darurilor	eo	Lernejo de donacoj	
+vanatoarea_de_noapte	eo	La Nokta Ĉaso	
+cavalerii_stelelor	eo	Kavaliroj de la steloj	
+flotele_in_duel	eo	Floto en duelo	
+cruciada_de_otel	eo	Ŝtala krucmilito	
+orasel_caraghios	eo	La Ridinda Urbeto	
+recif_zburdalnic	eo	Petola rifo	
+turnirul_animalutelor	eo	Turniro de bestetoj	
+comando_de_elita	eo	Elita komandoso	
+fratii_de_carapace	eo	Fratoj en ŝeloj	
+raid_in_tinuturi_vechi	eo	Atako en malnovaj landoj	
+detectivii_spiritelor	eo	Detektivoj de spiritoj	
+stapanii_elementelor	eo	Majstroj de elementoj	
+cercurile_noptii	eo	Cirkloj de la nokto	
+pasi_de_evolutie	eo	Paŝoj de evoluo	
+scena_virtuala	eo	La Virtuala Scenejo	
+papusile_dorintei	eo	Pupoj de deziroj	
+eroi_intre_lumi	eo	Herooj inter mondoj	
+mituri_si_zei	eo	Mitoj kaj dioj	
+lupta_fuziunii	eo	Batalo de fuzio	

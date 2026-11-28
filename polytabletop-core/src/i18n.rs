@@ -30,10 +30,13 @@ pub enum Lang {
     Pl,
     Rmy,
     Sr,
+    Rue,
+    Eo,
+    La,
 }
 
 impl Lang {
-    pub const ALL: [Lang; 20] = [
+    pub const ALL: [Lang; 23] = [
         Lang::En,
         Lang::Ro,
         Lang::Fr,
@@ -54,6 +57,9 @@ impl Lang {
         Lang::Pl,
         Lang::Rmy,
         Lang::Sr,
+        Lang::Rue,
+        Lang::Eo,
+        Lang::La,
     ];
 
     pub fn code(self) -> &'static str {
@@ -78,6 +84,9 @@ impl Lang {
             Lang::Pl => "pl",
             Lang::Rmy => "rmy",
             Lang::Sr => "sr",
+            Lang::Rue => "rue",
+            Lang::Eo => "eo",
+            Lang::La => "la",
         }
     }
 
@@ -103,6 +112,9 @@ impl Lang {
             Lang::Pl => "Polski",
             Lang::Rmy => "Romani čhib",
             Lang::Sr => "Српски",
+            Lang::Rue => "Русиньскый",
+            Lang::Eo => "Esperanto",
+            Lang::La => "Latina",
         }
     }
 

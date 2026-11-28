@@ -1,0 +1,1201 @@
+# la: titles and rules (id<TAB>lang<TAB>title<TAB>rules); move tokens kept verbatim; empty rules = Romanian fallback
+chess	la	Latrunculi scaccorum	Leges plenae: arx (rex duo spatia movetur: e1g1 vel e1c1), captio en passant, promotio (necessaria; e7e8q, suffixum q/r/b/n figuram eligit), par per impasse, ter repetitio, 50 motus sine captione aut motu pedis, materia insufficiens. Motus: e2e4, e7e8q.
+draughts	la	Latrunculi Anglici (8×8)	Latrunculi Anglici 8×8: lapilli ordinarii solum antrorsum moventur et capiunt; rex (lapillus qui ad ultimam seriem pervenit; ibi motus finitur) uno passu in quattuor diagonales directiones movetur. Captio necessaria est et saltus quam longissime pergunt. Motus: c3-d4, c3xe5xg7.
+reversi	la	Reversi	Pone lapillum qui lapillos adversarii in recta linea includat et vertat; Niger (P1) incipit; vincit qui in fine plures lapillos habet. Motus: d3 (spatium electum), pass (solum cum motum non habes).
+connect4	la	Quattuor in ordine	Demitte discos in columnas; qui primus quattuor in ordine coniungit (horizontaliter, verticaliter aut diagonaliter), vincit. Motus: 1–7 (numerus columnae).
+gomoku	la	Gomoku (15×15)	Quinque aut plures in ordine vincunt; Niger in medio incipit. Motus: h8 (columnae a–o, series 1–15).
+hex	la	Hex (11×11)	X summum et imum, O sinistram et dextram per catenam hexagonorum vicinorum coniungit; par non est, X incipit. Motus: f6 (columnae a–k, series 1–11).
+amazoane	la	Amazones (10×10)	Quattuor amazones in parte; unam ut reginam scaccorum moves, deinde sagittam (item ut regina) mittis quae spatium obstruit; qui movere non potest, perdit. Motus: d1-d5/d8 (ex–ad/sagitta).
+linii	la	Lineae Actionis (8×8)	Lapillum per lineam tot spatiis moves quot lapilli in ea linea sunt; tuos transilire potes, non adversarii, et capis in eos descendens; vincit qui omnes suos lapillos in unum globum coniungit (par post 300 motus). Motus: b1-b3, b1xd3.
+nim	la	Nim cum acervis	Quattuor acervi (3, 4, 5, 6 baculorum); quotlibet baculos ex uno acervo capis; qui ultimum baculum capit, vincit. Motus: b3 (littera acervi + numerus).
+morris	la	Merelli novem lapillorum	9 lapilli: positio, deinde motus per lineas; mola (tres in ordine) lapillum adversarii tollit; cum 3 lapillis «volare» potes. Motus: d1 (positio), a1-a4 (motus); cum mola lapillus sublatus additur: g1xb2, a1-a4xb2.
+mancala	la	Mancala (Kalah)	6 foveae et horreum; satio in horreo desinens = alter motus; finis in propria fovea vacua = captio. Motus: 1–6 (fovea propria electa).
+go	la	Go (9×9)	Computatio per aream (lapilli + territorium), komi 7,5 pro Albo, ko simplex, suicidium vetitum; duo pass continui ludum finiunt. Motus: e5 (columnae a–h et j, sine i; series 1–9), pass.
+xiangqi	la	Xiangqi (scacci Sinenses)	9×10, palatium, flumen, tormentum cum umbraculo, equus impedibilis; duces se aspicere non possunt. Mattum aut impasse = clades. Motus: h2e2 (columnae a–i, series 0–9).
+shogi	la	Shogi (scacci Iaponici)	9×9; figurae captae in tabulam redeunt (immissio). Promotio in zona adversarii (necessaria, si figura alioquin motum non haberet). Immissiones illicitae: nifu (duo pedites in columna), pedes/lancea/eques sine motu, pedes mattum dans. Mattum = clades; quarta repetitio aut 320 semimotus = par. Motus: 7g7f, 2b8h+ (promotio), P*5e (immissio).
+dara	la	Dara (Nigeria)	Tabula 5×6, 12 lapilli pro ludente. Phasis 1: lapilli vicissim ponuntur (sine captionibus). Phasis 2: motus orthogonalis uno passu; mola exacte trium (series aut columna, non 4) quemlibet lapillum adversarii tollit. Perdis cum minus quam 3 lapillis aut impeditus; par post 100 motus sine captione. Motus: b3, b3-b4, b3-b4xd2 (columnae a–f, series 1–5).
+morabaraba	la	Morabaraba (Africa Australis)	Tabula ut in Merellis plus diagonales per angulos (20 «vaccae»), 12 lapilli. Positio, deinde motus per lineas (et diagonales); vacca lapillum adversarii tollit (non ex vacca, si alium habet); cum 3 lapillis volas; minus quam 3 aut impedimentum = clades; tabula plena post positionem = par. Motus: d1, a1-b2, c3xg7, a1-d5xg7.
+sungka	la	Sungka (Philippinae)	7 foveae et horreum pro ludente, 7 semina in qualibet fovea. Satio contra horologium per horreum proprium, horreo adversarii omisso. Ultimum semen in horreo = alter motus; in fovea occupata = tolle et perge; in fovea propria vacua = captio foveae oppositae; in fovea adversarii vacua = vices finiuntur. Una ambages, sine foveis «ustis», motus vicissim; qui supra 49 in horreo aut plura in fine habet, vincit. Motus: 1–7 (fovea propria, a sinistra ad dextram).
+makruk	la	Makruk (scacci Thailandici)	8×8: Khun (rex), Met (unus passus diagonalis), Khon (unus passus diagonalis aut antrorsum), eques, turris; pedites uno passu moventur et capiunt et in sexta serie in Met promoventur. Sine arce. Mattum = victoria; impasse = par; sine peditibus, numeratio limitata (8–64 motus) = par. Motus: e3e4.
+janggi	la	Janggi (scacci Coreani)	9×10, palatia cum diagonalibus, Cho (infra) incipit. Currus in diagonalibus palatii, tormentum quod exacte unam figuram transilit (non tormentum), eques et elephans impedibiles (1 orthogonaliter + 2 diagonaliter), milites antrorsum/in latus. Pass licet cum in scacco non es; mattum = clades; repetitio, 2 pass aut 150 semimotus sine captione = par. Motus: b2e2, pass.
+popa	la	Virgo vetula (Popa prostul)	Virgo vetula Romanica: 51 chartae (sine regina fustium), paria sponte reiciuntur. Vicissim chartam ex manu adversarii capitis, loco electam; cui «sacerdos» (regina sine pari) remanet, perdit. Informatio occulta: tuam solam manum vides. Motus: trage 3, sfarsit.
+pescuit	la	Piscatio (Pescuit)	52 chartae, 7 in manu. Gradum petis quem habes (cer 7); adversarius respondere debet ita (omnes illas chartas dat) aut pescuieste (ex acervo capis; si gradum petitum capis, iterum petis). Quattuor chartae pares copulam faciunt; vincit qui plurimas copulas habet. Informatio occulta: tuam solam manum vides. Motus: cer K, da, pescuieste.
+treizeci1	la	Triginta unus (31)	3 chartae in manu, A=11, figurae=10; valor = summa optimae sortis (tres pares = 30). Trahis (trage) aut sumis ex reiectis (ia), deinde reicis (arunca 5h), aut pulsas (bat): adversarius adhuc unam vicem habet, deinde manus infima vitam amittit (pulsator solus infimus: duas). 31 = adversarius vitam amittit. 3 vitae. Informatio occulta: tuam solam manum vides. Motus: trage, ia, bat, arunca Kd, sfarsit.
+casino	la	Casino (captio)	52 chartae, 4 in mensa, 4 in manu. Chartam ponis (5h) aut capis (5h x 2c 3d): globi chartarum parium aut chartae quae summam tuam efficiunt (A=1, J/Q/K solum pares). Puncta per distributionem: chartae 3, pala 1, 10♦ 2, 2♠ 1, asses 1, verriculae 1; ludus ad 11. Sine aedificiis. Informatio occulta: tuam solam manum vides.
+zarpoker	la	Poker talorum	Varians propria: 7 ambages, 5 tali, usque ad 3 iactus (arunc; tine 3 3 5 aut tine -; fin). Manus poker: quinque pares > quattuor pares > domus plena > series > tres pares > duo paria > par > nihil. Manus finita primi ludentis tecta manet donec secundus finiat; melior manus punctum ambages capit.
+septica	la	Septica	Fasciculus 32 chartarum, 4 in manu. Mensam capis eodem valore ac prima charta aut 7 / 8; vicissim intercidere potes; qui pass dicit, mensam amittit. Decimae et asses = 1 punctum (summa 8), supra 4 vincit. Informatio occulta: manum Ludentis 1 solam vides. Motus: 9h, 7s, pas.
+macao	la	Macao	52 chartae, 5 in manu: sequere sortem aut valorem. 2 / 3 addunt (intercide alia 2 / 3, alioquin trahe); 4 vicem omittit; 7 omnibus convenit et sortem eligit (7h:s); As sortem postulat. Sine charta apta unam trahis. Vincit qui chartas suas consumit (non charta speciali). Motus: 9h, trage, sar, pas.
+domino	la	Domino (duplex senio)	28 tesserae, 7 cuique, reliquae in acervo. Maximum duplex incipit. Pone a sinistra (S) aut a dextra (D); sine tessera trahis (pesc), acervo vacuo pass dicis. Vincit qui tesseras finit (puncta adversarii capit) aut, in obstructione, qui pauciora puncta habet. Motus: 3-4:S, 3-4:D, pesc, pas.
+backgammon	la	Tabula duodecim	Duo tali sponte iaciuntur; 15 lapilli, vectis, exitus, dupla quater luduntur, sine cubo duplicandi. Unus passus = unus talus; quam plurimos talos ludere debes. Numeratio e parte ludentis moventis. Motus: 13/7, bar/22, 3/off.
+ludo	la	Ludo (Ne irascaris)	4 partes, unus talus. Cum 6 partem e basi educis; 6 = alter iactus; in adversarium descendere eum ad basim remittit; meta exacte attingenda est. Motus: intră, aut progressus partis (e.g. 12).
+snakes	la	Serpentes et scalae	Tabula 1–100; talus sponte iacitur et ostenditur; scalae sursum ducunt, serpentes deorsum; meta exacte attingenda est. Unicus motus: arunc.
+barbut	la	Barbut (certamen simplex)	10 tesserae cuique. Sponsio 1–3; primus iactus: 7/11 vincit, 2/3/12 perdit, alioquin punctum; adversarius solvit (duplicat) aut cedit; deinde punctum septem vincit. Motus: pariez 1, arunca, plătesc, las.
+66	la	Sexaginta sex (Santase)	2 ludentes, 24 chartae, triumphus, denuntiationes 20/40, permutatio novenae triumphalis, clausura ludi; 66 puncta distributionem finiunt, certamen ad 7 puncta ludi. Informatio occulta: manum tuam solam vides (P1) et numerum chartarum adversarii. Motus: 9h, Qs, 10d, Ac, Qh+ (denuntiatio), schimb, inchide, urmatoarea.
+blackjack	la	Viginti unus (21)	Tu (P1) contra distributorem (P2, trahit usque ad 17): hit / stand / double; blackjack 3:2 solvit. Series 21 manuum cum sponsione 10 ex 100 tesseris: vincis si supra 100 finis. Gradus distributoris sunt motus necessarii: dealer-trage, dealer-sta, decontare.
+rummy	la	Rummy (13 chartae)	2 ludentes, 13 chartae, unus fasciculus: trahis (acervus aut reiecta) et reicis; claudis cum reliquae 13 chartae series et copulas efficiunt (minimum una series; dispositio sponte). Poena = puncta non coniuncta; certamen ad 101. Motus: stoc, talon, Ah, 10c, inchide-Ah, urmatoarea.
+poker	la	Poker (Texas hold'em, singuli)	20 distributiones, caeci fixi 10/20, 1000 tesserae, incrementum fixum (20 / 40 a turn), maxime 3 incrementa per ambages. Vincit qui plures tesseras habet. Motus: fold, call/check, raise; gradus distributionis necessarii: flop, turn, river, showdown, decontare.
+tcg	la	Ludus chartarum collectivus (Terra Cinerea)	Machina generica ludi chartarum collectivarum cum 60 chartis propriis (opes, creaturae, incantamenta); fasciculi parati 30 chartarum (P1 Arx, P2 Tempestas), 20 vitae, 5 chartae in manu. Vicis: tractio (necessaria), phasis principalis, fin. Una ops per vicem (+1 mana). Creaturae novae non oppugnant (Haste = sic); verba clavis: Flying, Haste, Armor, Poison, First, Guardian. Oppugnatio: ataca 1,3; defensor vicissim eligit bloc N aut fara. Fasciculus vacuus in tractione = clades. Informatio occulta: manum P1 solam vides. Motus: pesca, joaca 2, joaca 3 e1 (scopus: e=hostis, m=meus, fata), ataca 1,2, bloc 1, fara, fin.
+miniaturi	la	Miniaturae hexagonales (Angustiae Cinereae)	Machina generica miniaturarum in tabula hexagonali: 7 unitates propriae in parte (Hastati, Sagittarii, Equites, Colossus, Catapultae, Dux), terra (saxum aspectum impedit, silva = tegmen), tali ictus et salutis, animus (vacillatio, deinde fuga). 6 ambages cum activatione alterna; 3 proposita (qui plures figuras in ≤1 hexagono habet, 1 punctum per ambages capit); exercitus hostium deletus vincit. Informatio plena; tali in motu necessario arunca iaciuntur. Motus: A pas, A>d4, A>d4 xK (motus et oppugnatio), A xK, arunca.
+mahjong	la	Mahjong (Hongcongum, 2 ludentes)	136 tesserae, 13 in manu, murus vivus 96 et mortuus 14 (occultus; solum quot supersint vides). Trahis et reicis; adversarius reiectum capere potest per pung / kong / chi (ex quavis reiecta) aut ad vincendum. Manus victrix = 4 copulae + par et minimum 1 fan (tractio propria, manus clausa, omnes series, omnes pung, una sors, dracones, venti). Sine septem paribus / manibus specialibus. Murus exhaustus = par. Motus: trage, d5m, d Dr, mahjong, pung, kong, chi2m3m, kong5m, pas, trage-moarta.
+hanafuda	la	Hanafuda (Koi-Koi)	48 chartae florum (12 menses × 4), 8 in manu et 8 in mensa; mensem copulas: capere debes si par habes (duo candidati = eligis: 3a:3c, tres = omnes capis). Deinde chartam ex acervo vertis (intoarce) et eodem modo ludis. Novae yaku (lucentes, aper-cervus-papiliones, taeniae, animalia, simplices, hanami, tsukimi): koi-koi (pergere) aut shobu (colligere; ×2 ad 7+ et ×2 si adversarius koi-koi dixit). 3 ambages. Motus: 3b, 3a:3c, intoarce, ia 3c, koi-koi, shobu.
+hwatu	la	Hwatu (Go-Stop)	Eaedem 48 chartae florum; 10 in manu, 8 in mensa, 20 in acervo. Capere ut in Hanafuda (3c, 3a:3c, intoarce, ia 3c). Puncta: gwang, godori, hongdan/cheongdan/chodan, tti, yeolkkeut, pi. Ab 7 punctis eligis stop (colligere) aut go (pergere: +1 pro duobus primis, deinde ×2; ×2 pro gwang-bak, pi-bak et go-bak). Mensa purgata chartam simplicem ab adversario capit. 3 ambages. Sine ppeok/jjok/ttadak.
+karuta	la	Karuta (recitatio contra IA, proverbia)	
+doudizhu	la	Dou dizhu (2 ludentes)	
+paigow	la	Pai Gow (domino Sinicum)	
+teenpatti	la	Teen Patti (singuli)	
+ganjifa	la	Ganjifa (ludus captionum)	
+yut	la	Yut (Yunnori)	
+sugoroku	la	Sugoroku (cursus in quadratis)	
+chaupar	la	Chaupar (cypraeae, 2 ludentes)	
+culori	la	Colores (chartae coloratae)	
+mosii	la	Praedia (commercium praediorum talis)	
+magistrale	la	Viae principales (itinera cum chartis vehiculorum)	
+conac	la	Mysterium in villa (deductio)	
+insula	la	Insula (colonizatio opum)	
+mozaic	la	Tessellatum (tesserae cum viis, castellis, monasteriis)	
+litere	la	Litterae (verba in tabula)	
+faianta	la	Tegulae fictiles (varians proprium)	
+bresla	la	Collegium (varians proprium)	
+cristale	la	Crystalla (varians proprium)	
+curieri	la	Tabellarii (varians proprium)	
+fitil	la	Fomes (varians proprium)	
+bufet	la	Abacus cibarius (varians proprium)	
+expeditii	la	Expeditiones	
+artificii	la	Ignes artificiales (cooperativus, socius IA)	
+orasel	la	Oppidulum (varians proprium)	
+capcana	la	Muscipulum (varians proprium)	
+congkak	la	Congkak (Malaesia)	
+pallanguzhi	la	Pallanguzhi (Tamil Nadu)	
+ayo	la	Ayo (Ayoayo, Yoruba)	
+battleship	la	Pugna navalis (10×10)	
+mastermind	la	Decryptor codicis (cum permutatione partium)	
+memory	la	Paria (ludus memoriae)	
+bingo	la	Bingo (75 pilae)	
+loteria	la	Lotaria (imagines)	
+pachisi	la	Pachisi (cursus cum cypraeis)	
+carrom	la	Carrom (discretus, sine physica)	
+arhipelag	la	Archipelagus in flammis (expugnatio talis)	
+roata	la	Rota fati (cursus vitae)	
+zaruri5	la	Quinque tali (13 categoriae)	
+placute	la	Tesserae (series et ordines)	
+turnul	la	Turris vacillans (turris e laterculis)	
+cunoastere	la	Calix scientiae (quaestiones, 6 sectores)	
+ceata	la	Campus nebulae (figurae occultae, 10×10)	
+umbra	la	Umbra urbis (venatio cum tesseris)	
+zidurile	la	Muri mobiles (labyrinthus cum tesseris mobilibus)	
+prajituri	la	Via crustulorum (cursus colorum)	
+portret	la	Imago arcana (coniectura personae)	
+briscola	la	Briscola (Italia)	
+scopa	la	Scopa (Italia)	
+durak	la	Durak (Russia)	
+belote	la	Belote (Gallia, 2 ludentes)	
+skat	la	Skat (2 ludentes)	
+tarot	la	Tarot Gallicum (78 chartae, 2 ludentes)	
+cribbage	la	Cribbage	
+euchre	la	Euchre (2 ludentes)	
+inimi	la	Corda (vitatio punctorum, 2 ludentes)	
+pica	la	Pala (licitatio cum palis triumphalibus, 2 ludentes)	
+prinde	la	Captio (licitatio exacta, 2 ludentes)	
+whist	la	Whist (2 ludentes)	
+tarneeb	la	Tarneeb (2 ludentes)	
+baloot	la	Baloot (2 ludentes)	
+tablanet	la	Tablanet	
+truco	la	Truco (Argentina)	
+trix	la	Trix (2 ludentes)	
+bridge	la	Pons duplicatus (2 ludentes)	
+canasta	la	Canasta (2 ludentes, una manus)	
+nave	la	Turmae rimae (manoeuvrae occultae)	
+patrula	la	Excubiae (certamen parvarum manuum)	
+reactii	la	Iussa et reactiones (certamen cum reactionibus)	
+ordine	la	Ordo pugnae (pedites, tali iussorum)	
+gridiron	la	Gridiron (lusus fabulosus per vices)	
+focare	la	Foci (cooperativus, morbi in tabula, socius IA)	
+strajile	la	Custodes Silvae Viridis (defensio cooperativa, chartae virium)	
+farul	la	Pharus Larvalis (deductio cooperativa cum indiciis visibilibus)	
+cenusii	la	Nox Cinerea (superstitio cooperativa in cancellis)	
+cripta	la	Crypta Tintinnabulorum (aventura tactica cum chartis actionum)	
+lupii	la	Lupi Hârtopenses (partes occultae, mensa = automata)	
+santinela	la	Custodes Phari (missiones manuum, partes occultae)	
+consiliul	la	Consilium mercatorum (comitia et leges, partes occultae)	
+valea	la	Vallis arida (certamen occidentale, partes occultae)	
+hruba	la	Erratores Carceris (monstra et thesauri, mensa = automata)	
+apus	la	Imperia Occasus (expugnatio cum populis cadentibus)	
+fulger	la	Fulmen (signum commune, horologium simulatum)	
+roade	la	Messis autumnalis (olera et commercia, mensa = automata)	
+tcg_evo	la	Chartae collectivae: evolutio et energia (Creaturae Campi)	
+tcg_zone	la	Chartae collectivae: monstra in zonis et muscipula (Fines Nebulae)	
+tcg_lant	la	Chartae collectivae: pitch, catena et instrumenta (Catenae Chalybis)	
+tcg_cerneala	la	Chartae collectivae: atramentum, quaestus et provocationes (Fabulae in Atramento)	
+spionii	la	Exploratores verborum (cancelli 5×5)	
+povestitor	la	Narrator (chartae symbolorum, 2 ludentes)	
+gura	la	Garrula vici (comple sententiam)	
+treicai	la	Tres viae (dic, imitare, pinge)	
+oprite	la	Verba vetita (describe sine verbis vetitis)	
+schita	la	Adumbratio (pictura symbolica)	
+dictionar	la	Lexicon vivum (explica celeriter)	
+impostor	la	Impostor in cancellis (4 sedes)	
+cuvantunic	la	Unum verbum (indicia quae se delent)	
+mosia	la	Praedium (partes, plantationes et aedificia)	
+gospodaria	la	Villa rustica (operarii collocati et fundus)	
+cetatuia	la	Arcula (operarii in via aedificiorum, castellum)	
+taramuri	la	Regna (terraformatio et viae rituales)	
+furnale	la	Fornaces (rete nexuum et industriarum)	
+reverdire	la	Reviridatio (varians proprium)	
+salina	la	Salina (varians proprium)	
+catun	la	Pagus (varians proprium)	
+solzi	la	Squamae (varians proprium)	
+poieni	la	Prata silvestria (varians proprium)	
+epoci	la	Aetates (varians proprium)	
+tinuturi	la	Terrae (varians proprium)	
+rezervatia	la	Reservatio (varians proprium)	
+hotar	la	Limes (varians proprium)	
+codru	la	Silva indomita (bellum asymmetricum, varians proprium)	
+sideral	la	Corona sideralis (4X compactus, varians proprium)	
+ceasornic	la	Horologium Vallis Nebulosae (deductio cum narratore, mensa = automata)	
+coroana	la	Via ad Coronam (aventura in anulis, homo contra automata)	
+coridor	la	Corridorium (cursus cum muris)	
+drum	la	Via lapidum (5×5, acervi)	
+tripierd	la	Tria-damna (hexagonalis)	
+konane	la	Konane (latrunculi Hawaiiani)	
+fanorona	la	Fanorona (Madagascaria)	
+tigri	la	Tigres et caprae (Nepalia)	
+surakarta	la	Surakarta (Iava)	
+hasami	la	Hasami Shogi (Iaponia)	
+puncte	la	Puncta et quadrata (5×5)	
+strapungere	la	Perruptio (8×8)	
+izolare	la	Segregatio (7×7)	
+rotire	la	Quinque cum rotatione (6×6)	
+coloane	la	Columnae (latrunculi in turribus)	
+bile	la	Globuli in hexagonis (5 in singulis partibus)	
+patru	la	Quattuor notae (pars data)	
+cupe	la	Calices inclusi (4×4)	
+poliedre	la	Polyhedra (duo, 14×14)	
+impletitura	la	Implicatio (aequilibrium in strato circulorum coloratorum)	
+cursa_probelor	la	Cursus probationum (ludus familiaris cum probationibus parvis, 2–4 ludentes)	
+itinerar	la	Itinerarium magnum (ludus tabularius touristicus)	
+turnul_zorilor	la	Turris auroris fractarum (aventura cooperativa, phantasia heroica)	
+arhiva_abisala	la	Tabularium abyssale (aventura cooperativa, horror cosmicus inquisitorum)	
+ruinele_cartografilor	la	Ruinae cartographorum (aventura cooperativa, expeditio in silvis tropicis)	
+noapte_de_catifea	la	Nox holoserica (aventura cooperativa, phantasia urbana cum vampiris)	
+padurea_sticlei	la	Silva oculorum vitreorum (aventura cooperativa, phantasia fabularis obscura)	
+neon_si_rune	la	Neon et runae (aventura cooperativa, cyber urbanus cum magia)	
+targul_ciumat	la	Nundinae pestilentes (aventura cooperativa, phantasia atra)	
+insula_celor_doua_luni	la	Insula duarum lunarum (aventura cooperativa, phantasia classica)	
+hotii_din_ceata	la	Fures e nebula (aventura cooperativa, furtum in urbe nebulosa)	
+crucea_de_cenusa	la	Crux cinerea (aventura cooperativa, apocalypsis atra)	
+strada_de_otel	la	Via chalybea (aventura cooperativa, cyberpunk viarum)	
+tinutul_furtunilor	la	Terra tempestatum vivarum (aventura cooperativa, phantasia versicolor)	
+epava_din_inelul_sapte	la	Naufragium anuli septimi (aventura cooperativa, opera spatialis)	
+fiordul_gheatii_negre	la	Fiordum glaciei nigrae (aventura cooperativa, phantasia septentrionalis)	
+mlastina_strigoilor	la	Palus strigoiorum (aventura cooperativa, venatio monstrorum)	
+satul_lanternelor	la	Vicus lanternarum exstinctarum (aventura cooperativa, horror rusticus cum spiritibus)	
+colturi	la	Anguli (certamen polyominorum, 10×10)	
+sah960	la	Scacci permixti (sine arce)	
+impingere	la	Impulsus quadratorum (7×7)	
+roiul	la	Examen (tesserae insectorum)	
+terase	la	Terrae gradatae (aedificatio 5×5)	
+cartimut	la	Motus chartarum (5×5)	
+sferturi	la	Quadrantes (rotatio 6×6)	
+inele	la	Anuli et signa (hexagonalis)	
+sase	la	Sex in ordine (13×13)	
+morpiuri9	la	Tabulae novem tic-tac-toe (9×9)	
+drumul_stivelor	la	Via acervorum (5×5)	
+margine	la	Ab ora (hexagonalis 37 cellularum)	
+izvoare	la	Fontes (acervi coniuncti 7×7)	
+trei_tipuri	la	Tria genera (acervi 6×6)	
+bilinele	la	Globuli et anuli (hexagonalis 37 anulorum)	
+animale	la	Animalia (mini-scacci 3×4)	
+iepuri	la	Lepores et Elephantus (8×8)	
+asalt	la	Impetus (pedites 7×7)	
+dar4	la	Pars donata (4×4)	
+piramida	la	Pyramis (globuli in 4 gradibus)	
+cuburi	la	Cubi mobiles (5×5)	
+culori_pas	la	Catena colorum (turres 8×8)	
+hochei_masa	la	Hocheia mensalis (per vices)	
+trenuri	la	Tramites dominorum (2 ludentes)	
+marmure	la	Globuli marmorei (cursus cum compendio)	
+blocaje	la	Obstacula (cursus cum impedimentis)	
+zbor	la	Volatus (cursus cum saltibus)	
+perechi_duel	la	Paria in pyramide (certamen)	
+discuri	la	Disci (pedifollis per vices)	
+armonia	la	Concordia florum (7×7)	
+cai_de_curse	la	Certamen equorum (via 40 cellularum)	
+cub2	la	Cubus 2×2: certamen	
+flipper_duel	la	Pinball (certamen punctorum)	
+scuze	la	Venia (cursus chartarum)	
+forme6	la	Formae et colores (tesserae)	
+palate	la	Palatia (urbs nummorum)	
+sir5	la	Series quinque (chartae et tesserae)	
+kilometri	la	Chiliometra (cursus chartarum)	
+camile	la	Cursus camelorum (sponsiones)	
+tren_jaf	la	Raptus tramitis (programmata)	
+ambuteiaj	la	Certamen congestionis (certamen autocinetorum mobilium in tabula 6×6)	
+banchiza	la	Glacies fluitans (pinguini pisces colligentes in glacie hexagonali)	
+balans	la	Aequilibrium lapidum (pondera in trabe)	
+pietre_puzzle	la	Lapilli tessellati (aenigma formarum duorum ludentium)	
+firul	la	Filum lucis (tesserae viae in tabula 6×6)	
+genial	la	Tessellatum ingeniosum (domino hexagonale cum sex coloribus)	
+pelerin	la	Via peregrini (iter cum stationibus)	
+morcovi	la	Cursus dauci (cum ope energiae)	
+rapide	la	Rapidae (lintres ad cataractam certantes)	
+vapor	la	Navis fluvialis vaporaria (cursus cum celeritate et carbone)	
+lumina	la	Lux silvae (arbores umbras iacientes in tabula hexagonali)	
+zgarie_nori	la	Regio alta (maiores partes caelum-tangentium)	
+turnuri_piatra	la	Turres lapideae (equites ascendentes castella crescentia)	
+templele	la	Templa silvarum (exploratio et templa in cancellis 5×5)	
+caravana	la	Caravana aromatum (commercium mercium duorum mercatorum)	
+poteca	la	Semita lapidea (quinque viae coloratae ascendentes)	
+evadare	la	Fuga e carcere (piratae per cuniculum fugientes)	
+cetate_intrigi	la	Insidiae arcis (delectus partium et aedificatio regionum)	
+menajerie	la	Ferarium (plaustra animalium et saepta)	
+tinut_zane	la	Terra Fatarum (iter cum chartis vehiculorum)	
+postalioni	la	Raedae postales (aedificatio viarum tradendarum)	
+cazanul	la	Cortina enchantata (ludus periculosus cum saccis ingredientium)	
+santier	la	Opus pyramidum (lapides in navibus ad quinque loca)	
+marele_bazar	la	Bazar magnum (mercatores in cancellis locorum)	
+curierii_vraji	la	Tabellarii veneficarum (chartae partium: fortes vel timidi)	
+vamesul	la	Portitor portae (fallacia cum sacco mercatoris)	
+agenti	la	Agentes taciti (agentes in via cum valoribus occultis)	
+tablou	la	Adumbratio occulta (indicia ex pictura)	
+detectiv	la	Urbs detectivorum (investigatio suspectorum in tabula)	
+tinuturi_negociate	la	Terrae negotiatae (pretium meum, electio tua)	
+peisaj	la	Prospectus quietus (tesserae hexagonales cum marginibus terrae)	
+cariera	la	Cursus honorum somniorum (formula successus et talus)	
+salariu	la	Stipendium (cursus rationarii per tres menses)	
+plapuma	la	Stragulum (panni, tempus et globuli)	
+pisici	la	Feles in navi (polyomina felium in navigio)	
+triunghiuri	la	Trianguli numerati (domino triangulare)	
+banane	la	Banana verborum (cursus verborum ex litteris propriis)	
+turnuri_litere	la	Turres litterarum (cruciverba cum litteris congestis)	
+lanturi	la	Catenae deversoriorum (coniunctiones et partes in tabula parva)	
+bambuzeria	la	Hortus bambusarum (hortulanus, panda et proposita bambusarum)	
+plapuma_cal	la	Stragulum centonicum (aenigma tesserarum)	
+poteci_munte	la	Semitae montanae (aenigma tesserarum)	
+poiana_ursului	la	Pratum ursi (aenigma tesserarum)	
+strada_case	la	Via novarum domorum (aenigma tesserarum)	
+exploratori	la	Exploratores templorum (aenigma tesserarum)	
+orasul_comun	la	Urbs communis (aenigma tesserarum)	
+atlas_pierdut	la	Atlas perditus (aenigma tesserarum)	
+parc_dino	la	Hortus dinosaurorum (aenigma tesserarum)	
+asezari_noi	la	Coloniae novae (aenigma tesserarum)	
+curtea_reginei	la	Aula reginae (aenigma tesserarum)	
+sat_mic	la	Vicus parvus (aenigma tesserarum)	
+turnul_cifrelor	la	Turris numerorum (aenigma tesserarum)	
+pavilion_vesel	la	Tabernaculum hilare (aenigma tesserarum)	
+oras_straturi	la	Urbs in stratis (aenigma tesserarum)	
+padurea_spiridusilor	la	Silva geniorum (aenigma tesserarum)	
+pictura_manastire	la	Pictura monasterii (aenigma tesserarum)	
+vanatorii_campie	la	Venatores campi (aenigma tesserarum)	
+gradina_corali	la	Hortus corallorum (aenigma tesserarum)	
+duel_giuvaeruri	la	Certamen gemmarum (machina opum)	
+atelier_mecanisme	la	Officina machinarum (machina opum)	
+caravana_aromelor	la	Caravana odorum (machina opum)	
+golemii_atelier	la	Golemi officinae (machina opum)	
+lampioane_lac	la	Lucernae in lacu (machina opum)	
+rivalii_colonizarii	la	Aemuli coloniae (machina opum)	
+ferma_animalelor	la	Fundus animalium (machina opum)	
+linii_urbane	la	Lineae urbanae (itinera ferriviaria)	
+cai_continentale	la	Viae ferratae continentales (itinera ferriviaria)	
+peloton	la	Agmen (cursus chartarum)	
+cursa_motoare	la	Cursus machinarum (cursus chartarum)	
+fronturi_mari	la	Acies magnae (bellum in tabula)	
+tratat_fragil	la	Foedus fragile (bellum in tabula)	
+darurile_serii	la	Dona vesperis (certamen cum chartis occultis)	
+insule_punti	la	Insulae pontium (pontes inter insulas)	
+pasari_sarma	la	Aves in filo (collectio colorum)	
+carti_cascada	la	Chartae cataractae (cursus chartarum)	
+debarcader	la	Crepido felix (periculum in portu)	
+reteaua_luminii	la	Rete lucis (oeconomia retis electricae)	
+poteca_turmelor	la	Semita gregum (iter pecoris)	
+planete_verzi	la	Planetae virides (terraformatio)	
+targul_marii	la	Nundinae maris (commercium maritimum)	
+negustori_port	la	Mercatores portus	
+podgoria	la	Praedium vineae	
+roata_zilelor	la	Rota dierum	
+vanatorii_mamut	la	Venatores mammuthorum	
+pestera_livezilor	la	Spelunca pomariorum	
+ospatul_fiordului	la	Convivium fiordi	
+corabii_nord	la	Naves longae septentrionem versus	
+mesterii_catedralei	la	Aedificatores cathedralis	
+cavalerii_hotarului	la	Equites limitis	
+drumul_matasii	la	Caravana sericae	
+orasul_piramidelor	la	Urbs pyramidum	
+cupolele_abisului	la	Tholi abyssi	
+barajele	la	Aemuli molium	
+expeditia_ruinelor	la	Expeditio ad ruinas	
+cetatea_mirodeniilor	la	Arx aromatum	
+colonii_stelare	la	Coloniae stellares	
+treptele_civilizatiei	la	Gradus civilizationis	
+asezarile_imperiului	la	Coloniae imperii	
+portul_vechi	la	Portus vetus	
+targul_mestesugarilor	la	Nundinae artificum	
+castele_pe_rau	la	Castella in flumine	
+tara_dintre_fluvii	la	Terra inter flumina	
+tara_faraonilor	la	Terra pharaonum	
+imperii_stelare	la	Imperia stellaria	
+marsul_umbrelor	la	Iter umbrarum	
+linia_frontului	la	Acies prima	
+cronicile_popoarelor	la	Chronica populorum	
+cortina_influentei	la	Velum influentiae	
+marile_puteri	la	Magnae potentiae	
+calea_ferata_preriei	la	Via ferrata pratorum	
+fabrici_si_canale	la	Molendina et canales	
+liga_orasului	la	Foedus urbium	
+navigatorii	la	Navigatores oceani	
+cap_de_pod	la	Certamen in capite pontis	
+legiuni_si_falange	la	Legiones et phalanges	
+flotele_cosmice	la	Classes cosmicae	
+drumul_comorii	la	Via thesauri	
+hoinarii_pesterii	la	Erratores speluncae	
+lantul_bufetelor	la	Catena cauponarum	
+frontiera_stelara	la	Limes stellaris	
+insule_zeii	la	Insulae deorum (expugnatio archipelagi)	
+lant_dominatie	la	Catena dominationis (species in anulo terrarum)	
+elefanti_alpi	la	Elephanti trans Alpes (iter asymmetricum ad caput)	
+reteaua_umbrelor	la	Rete umbrarum (imperium nodorum in forma stellae)	
+pacea_caravane	la	Pax caravanarum (fides auro empta)	
+epoca_coloniilor	la	Aetas coloniarum (exploratio et incolonizatio insularum)	
+imperii_lupta	la	Pugna imperiorum (cohortes in tabula 4×4)	
+senior_cetati	la	Dominus arcium (equites et munimenta)	
+castel_rasarit	la	Castellum orientale (impetus in caput)	
+campia_cetei	la	Campus nebulae (duo castra, unum castellum)	
+marea_disputa	la	Magna controversia (sectatores et loca clavis)	
+cetati_ascensiune	la	Urbes ascendentes (coloniae in cancellis)	
+carari_civilizatie	la	Semitae progressus (tribus per insulas)	
+calatoria_oracolului	la	Iter oraculi (dona, viae et conversiones)	
+forum_imperial	la	Forum imperiale (rotula actionum)	
+manastirea_harnica	la	Monasterium industrium (catenae productionis)	
+cartierele_catedralei	la	Regiones cathedralis (sustentatio et influentia)	
+tesatura_epocilor	la	Textura aetatum (progressus per quinque aetates)	
+cronica_natiunilor	la	Chronica nationum (chartae progressus et cibus)	
+esente_arcane	la	Essentiae arcanae (artefacta et transmutationes)	
+orasul_fabricilor	la	Urbs officinarum (industria et merces)	
+companii_coasta	la	Societates litorales (rotula commercii)	
+schimb_stelar	la	Commutatio stellaris (commercium inter civilizationes)	
+magnificul_mecena	la	Maecenas magnificus (chartae patrocinii)	
+paradox_temporal	la	Paradoxum temporis (rotula cum sustentatione)	
+portul_reconstruit	la	Portus restitutus (aedificia et naves)	
+soarele_licitat	la	Sol licitatus (auctiones fasciculorum)	
+mecenatul_mesterilor	la	Patrocinium magistrorum (auctiones varietatis)	
+palatul_majoritati	la	Palatium maiorum partium (auctiones pro regionibus)	
+castelul_capricios	la	Castellum capriciosum (aedificator pretia statuit)	
+duelul_cartilor	la	Certamen chartarum (fasciculus crescens)	
+pestera_monstrilor	la	Spelunca monstrorum (vicus, lux et tenebrae)	
+cvartet_istet	la	Quartetum ingeniosum (quattuor genera provocationum)	
+potrivirea_cuvintelor	la	Concordia verborum (iudex cum gustibus occultis)	
+telefon_desenat	la	Telephonum pictum (adumbrationes partiales et illecebrae)	
+trei_runde5	la	Verba in tribus rotis (eaedem chartae, indicia pauperiora)	
+cadranul_ascuns	la	Index occultus (una scala, perceptiones variae)	
+cod_indicii	la	Codex indiciorum (nuntii arcani et interceptio)	
+noaptea_lupilor	la	Nox luporum (partes occultae in una nocte)	
+misterul_locatiei	la	Mysterium loci (quis nescit ubi simus?)	
+vorbe_scurte	la	Descriptio tribus verbis	
+semne_icoane	la	Lingua iconum	
+grunturi	la	Grunnitus selecti	
+gesturi_mute	la	Mimus tacitus	
+trei_runde	la	Eaedem chartae, tres rotae	
+schite_rapide	la	Adumbrationes celeres	
+crima_din_port	la	Inquisitio sceleris in portu	
+primarul_si_lupul	la	Magistratus et lupus	
+intrusul_tacut	la	Intrusor tacitus	
+bentita	la	Aenigma cum vitta	
+povesti_negre	la	Casus obscuri	
+indicii_cascada	la	Indicia cataracta	
+zece_usi	la	Decem ostia	
+valul_ideilor	la	Unda idearum	
+categoria_indrazneata	la	Categoria audax	
+totem_grabit	la	Totem festinatum	
+palmuta_pe_cuvant	la	Alapa in verbo	
+duel_categorii	la	Certamen categoriarum	
+duelul_argumentelor	la	Certamen argumentorum	
+legenda_potrivita	la	Inscriptio apta	
+banda_nebuna	la	Fabula picta insana	
+favoritul_judecatorului	la	Gratus iudicis	
+ganduri_impartasite	la	Cogitationes communes	
+obiect_fulger	la	Obiectum fulmineum	
+fitilul_cuvintelor	la	Fomes verborum	
+pariu_pe_cifre	la	Sponsio de numeris	
+provocari_trasnite	la	Provocationes insolitae	
+provocarea_mintii	la	Provocatio mentis	
+zaruri_povestit	la	Tali narrandi	
+definitii_false	la	Definitiones falsae	
+ciocnirea_literelor	la	Conflictus litterarum	
+nuanta_ghicita	la	Color divinatus	
+camere_fitil	la	Duae cellae, unus fomes	
+aruncari_cupe	la	Iactus in calices	
+duel_gloante	la	Certamen cum glandibus occultis	
+vama_bacsis	la	Portorium cum donis	
+gandaci_blufati	la	Scarabaei fallaces	
+bal_masti	la	Saltatio personarum mutatarum	
+reguli_schimbatoare	la	Regulae mutabiles	
+palat_intrigi	la	Palatium insidiarum	
+insula_scufundata	la	Insula submersa	
+furtuna_de_nisip	la	Tempestas arenae	
+focare_si_leacuri	la	Foci et remedia	
+ceasul_apocalipsei	la	Horologium apocalypsis	
+soarecii_din_castel	la	Mures arcis	
+monstrii_din_sat	la	Monstra vici	
+labirint_fara_cuvinte	la	Labyrinthus sine verbis	
+naufragiati_pe_insula	la	Naufragi in insula	
+focul_in_bloc	la	Ignis in aedificio	
+asediul_turnului	la	Obsidio turris	
+jaf_in_zgarie_nori	la	Latrocinium in caelo-tangente	
+aparatorii_orasului	la	Defensores urbis	
+vrajitorii_din_ruine	la	Magi ruinarum	
+gardienii_multiversului	la	Custodes multiversi	
+drumul_prin_mlastini	la	Via per paludes	
+anchetatori_in_ceata	la	Inquisitores in nebula	
+lamele_in_pivnita	la	Gladii in cella	
+ger_peste_avanpost	la	Gelu super stationem	
+conacul_cu_ghicitori	la	Villa aenigmatum	
+camera_cu_cifru	la	Cella cum cifris	
+evadare_cu_cartele	la	Fuga cum chartis	
+dosarul_cu_trei_fire	la	Acta trium filorum	
+scene_din_patru_anotimpuri	la	Scaenae quattuor anni temporum	
+sincron_numerelor	la	Synchronia numerorum	
+cabina_dubla	la	Cabina duplex	
+expeditia_levatelor	la	Expeditio captionum	
+tema_in_doi	la	Thema duorum	
+transee_tacute	la	Fossae tacitae	
+sala_de_comanda_stelara	la	Aula imperii stellaris	
+lupii_din_ceata	la	Lupi nebulae	
+vampirii_din_ceata	la	Vampiri nebulae	
+axa_inventiilor	la	Linea inventorum	
+modelaj_in_tacere	la	Fictio tacita	
+pictorul_pretins	la	Pictor simulatus	
+placinta_in_obraz	la	Placenta in faciem	
+minciuna_savoroasa	la	Mendacium sapidum	
+sala_cu_mini_jocuri	la	Aula parvorum ludorum	
+cina_cu_suspecti	la	Cena cum suspectis	
+rebus_in_cadre	la	Aenigma pictum in tabulis	
+satul_stafiilor	la	Vicus larvarum	
+paznicii_padurii	la	Custodes silvae	
+scutierii_pasului	la	Armigeri angustiarum	
+alarma_nava	la	Alarma navis	
+automate_contra_roiului	la	Automata contra examen	
+temnita_clepsidrei	la	Carcer clepsydrae	
+campionii_urbei	la	Victores urbis	
+academia_vrajilor	la	Academia veneficiorum	
+apararea_planetei	la	Defensio planetae	
+bastionul_cenusiu	la	Propugnaculum cinereum	
+umbre_peste_cetate	la	Umbrae super arcem	
+calea_flacarii	la	Via flammae	
+temnita_unui_pachet	la	Carcer in uno fasciculo	
+hoinarii_cu_zaruri	la	Erratores cum talis	
+eroi_cu_fise	la	Heroes cum schedulis	
+tinutul_cetelor	la	Terra manuum	
+jucariile_curajoase	la	Ludibria fortia	
+conacul_infectat	la	Villa infecta	
+ultima_supravietuitoare	la	Ultima superstes	
+cripta_corbilor	la	Crypta corvorum	
+continentul_necunoscut	la	Continens ignotus	
+zeii_adormiti	la	Dei dormientes	
+apele_uitate	la	Aquae oblitae	
+cantecul_hoinar	la	Carmen erraticum	
+orasul_cu_ceata	la	Urbs nebulosa	
+detectivii_magiei	la	Detectivi magiae	
+vasul_pustiit	la	Navis vastata	
+iarna_taberei	la	Hiems castrorum	
+neamul_pietrei	la	Gens lapidis	
+insula_apelor_urcate	la	Insula aquarum crescentium	
+nava_fara_capitan	la	Navis sine duce	
+ultimele_animale	la	Ultima animalia	
+zorii_climei	la	Aurora climatis	
+calea_ascunsa	la	Via occulta	
+focare_dupa_catastrofa	la	Foci post calamitatem	
+furtuna_interzisa	la	Tempestas vetita	
+conacul_tradarii	la	Villa proditionis	
+flota_infiltrata	la	Classis infiltrata	
+complotul_din_umbra	la	Coniuratio ex umbra	
+ritualul_adancului	la	Ritus profundi	
+sigiliul_batran	la	Sigillum vetus	
+ceata_tenebrelor	la	Manus tenebrarum	
+galeria_prabusita	la	Porticus collapsa	
+ceasul_templului	la	Horologium templi	
+scrisori_amestecate	la	Litterae permixtae	
+urcus_coboras	la	Ascende et descende	
+paleta_evadarii	la	Pigmentum fugae	
+ancheta_nocturna	la	Inquisitio nocturna	
+tunelul_blocat	la	Cuniculus obstructus	
+cripta_eroilor	la	Crypta heroum	
+pachetul_aventurierilor	la	Fasciculus aventuriorum	
+orasul_asediat	la	Urbs obsessa	
+fisuri_temporale	la	Rimae temporales	
+camera_cu_ghicitori	la	Cella aenigmatum	
+zborul_bufnitelor	la	Volatus noctuarum	
+ogrul_pe_urme	la	Ogrus in vestigiis	
+cetele_pustiei	la	Manus solitudinis	
+tinutul_ceturilor	la	Terra nebularum	
+garnizoana_cuibului	la	Praesidium nidi	
+calatoria_cetei	la	Iter societatis	
+vanatorii_de_umbre	la	Venatores umbrarum	
+focar_zero	la	Focus nullus	
+calea_cavalerului	la	Via equitis	
+hotarul_cazut	la	Limes lapsus	
+padurea_juramintelor	la	Silva iuramentorum	
+atu_si_perechi	la	Triumphi et paria	
+randurile_cu_boi	la	Ordines cum bobus	
+mana_sigura	la	Manus firma	
+hipopotamii_lacomi	la	Hippopotami avidi	
+pioni_prinsi	la	Pali capti	
+cursa_cascavalului	la	Cursus casei	
+bilele_in_tub	la	Globuli in tubo	
+livada_cu_cirese	la	Pomarium cerasorum	
+gheata_subtire	la	Glacies tenuis	
+avionul_hapsan	la	Aeroplanum vorax	
+livada_si_corbul	la	Pomarium et corvus	
+gainile_pe_cerc	la	Gallinae in circulo	
+clopotelul_fructelor	la	Tintinnabulum fructuum	
+trezirea_reginelor	la	Excitatio reginarum	
+gheata_alunecoasa	la	Felis in glacie	
+turnul_rinocerului	la	Turris rhinocerotis	
+turnul_fermei	la	Turris animalium	
+oua_din_cuib	la	Ova ex nido	
+vulpea_dibace	la	Vulpes callida	
+plansa_cu_poze	la	Tabula cum imaginibus	
+memoria_luminilor	la	Memoria luminum	
+catarul_incarcat	la	Mulus onustus	
+butoiasul_corsar	la	Dolium piratae	
+piesa_la_timp	la	Aenigma clepsydrae	
+iepuras_galop	la	Lepusculus et foramina	
+balansul_cerdacului	la	Aequilibrium podii	
+gandacelul_adunat	la	Scarabaeus ex partibus	
+camara_adormita	la	Cella dormiens	
+piratii_din_golf	la	Piratae sinus	
+cetatea_si_drumul	la	Via ad castellum	
+insula_dragonilor	la	Insula draconum parvorum	
+copii_contra_stafiilor	la	Pueri contra larvas	
+labirint_nevazut	la	Labyrinthus cum muris invisibilibus	
+fantoma_de_pe_turn	la	Larva turris	
+trepte_soaptelor	la	Gradus susurrorum	
+stafia_din_castel	la	Larva castelli	
+soricei_pe_branza	la	Mures in caseo	
+stafii_comoara	la	Larvae et thesaurus	
+viermi_in_mar	la	Vermis in malo	
+fantoma_fugara	la	Larva fugitiva	
+paianjen_pe_fir	la	Aranea in filo	
+satul_din_piatra	la	Vicus lapidis et ligni	
+zaruri_grabite	la	Tali festinati	
+pietre_sclipitoare	la	Lapilli scintillantes	
+corabii_din_vale	la	Naves vallis	
+piramida_bolovani	la	Pyramis saxorum	
+fantoma_blanda	la	Larva mitis	
+chei_si_usi	la	Claves et ostia	
+tort_pe_tort	la	Placenta super placentam	
+insula_cu_furtuni	la	Insula tempestatum	
+parcul_perechilor	la	Hortus parium	
+purcei_cursa_mare	la	Magnus cursus porcellorum	
+bolizi_oval	la	Currus in ovali	
+pirat_cernit	la	Pirata fuligine tinctus	
+tapul_sprinten	la	Hircus agilis	
+balaur_dinti	la	Draco dentibus lacteis	
+corsari_larg	la	Piratae in alto	
+parame_largate	la	Funes soluti	
+caiace_nord	la	Lintres septentrionales	
+cursa_testoase	la	Cursus testudinum	
+gandaci_mascati	la	Scarabaei personati	
+soricei_cascaval	la	Mures et caseus	
+vanatori_imagini	la	Venatores imaginum	
+ricosetul_bilelor	la	Resultatio globulorum	
+catapulta_nucilor	la	Catapulta nucum	
+furnici_zburdalnice	la	Formicae lasciviae	
+fluturi_prinsi	la	Papiliones capiendi	
+leul_frizerie	la	Leo in tonstrina	
+vinovat_tainuit	la	Reus occultus	
+prieteni_la_ghicit	la	Amici coniectantes	
+dinti_crocodil	la	Dentes crocodili	
+arbori_poiana	la	Arbores pratorum	
+porcusorul_lacom	la	Porcellus avidus	
+hoti_fructe	la	Fures fructuum	
+jetoane_cerc	la	Tesserae in circulo	
+catarare_coloane	la	Ascensus columnarum	
+viermisori_gratar	la	Vermiculi in craticula	
+randuri_colorate	la	Ordines colorati	
+trei_randuri_zar	la	Tres ordines talorum	
+ager_zaruri	la	Peritus talorum	
+dublu_istet	la	Bis callidus	
+istet_la_cub	la	Callidus cubicatus	
+monstrii_orasului	la	Monstra urbis	
+duel_prerie	la	Certamen pratorum	
+eroi_arena	la	Heroes arenae	
+fauri_zaruri	la	Fabri talorum	
+cariere_zaruri	la	Lapicidinae talorum	
+maestri_zar	la	Magistri tali	
+sfetnici_cetate	la	Consiliarii arcis	
+zaruri_cosmice	la	Tali cosmici	
+zaruri_asezari	la	Tali coloniarum	
+farfurii_zburatoare	la	Disci volantes	
+verde_galben_rosu	la	Viridis, flavus, ruber	
+pofta_zarurilor	la	Aviditas talorum	
+purcei_pe_masa	la	Porcelli in mensa	
+zarul_nebuniei	la	Talus insaniae	
+peritorii_coroanei	la	Proci coronae	
+cifra_cea_mare	la	Numerus magnus	
+zece_la_fel	la	Decem pares	
+vartej_de_zaruri	la	Vortex talorum	
+petale_si_spini	la	Petala et spinae	
+zaruri_in_duel	la	Tali in certamine	
+zar_peste_masa	la	Talus trans mensam	
+coridorul_incercarilor	la	Corridorium probationum	
+bancnote_si_zaruri	la	Nummi chartacei et tali	
+satul_de_la_rascruce	la	Vicus ad biviam	
+soarta_e_aruncata	la	Alea iacta est	
+bazarul_persan	la	Bazar Persicum	
+cetatea_breslelor	la	Urbs collegiorum	
+santierul_orbital	la	Navalia orbitalia	
+schite_de_constructie	la	Adumbrationes aedificii	
+tinta_fixata	la	Scopus fixus	
+popoarele_si_epocile	la	Populi et aetates	
+baza_stelara	la	Statio stellaris	
+orasul_in_crestere	la	Urbs crescens	
+infirmeria_de_noapte	la	Valetudinarium nocturnum	
+descalecatorii	la	Conditores	
+colorat_si_barat	la	Pingere et delere	
+harta_cu_cifre	la	Tabula numerorum	
+vitraliul_zarurilor	la	Vitrum pictum talorum	
+drumuri_si_sine	la	Viae et ferrata	
+eroul_din_zaruri	la	Heros e talis	
+regele_metropolei	la	Rex metropolis	
+ere_si_monumente	la	Aetates et monumenta	
+echipa_de_aventurieri	la	Manus aventuriorum	
+oastea_de_zaruri	la	Exercitus talorum	
+leacul_molimei	la	Remedium pestis	
+scufundarea_adanca	la	Immersio profunda	
+cursa_cuburilor	la	Cursus cuborum	
+fitilul_aprins	la	Fomes accensus	
+ur_scurt	la	Ur, quinque partes (cursus brevis)	
+latrunculi_mic	la	Latrunculi parvi (6×6)	
+rps_scurt	la	Lapis, forfex, charta — certamen breve	
+tarimuri_in_furtuna	la	Regna in tempestate	
+oware	la	Oware (Ghana)	
+bao	la	Bao (Bao la Kiswahili)	
+seega	la	Seega	
+yote	la	Yote	
+hus	la	Hus (Namibia)	
+tab	la	Tâb (Aegyptus)	
+senet	la	Senet	
+whot	la	Whot (chartae Nigerianae)	
+chkobba	la	Chkobba (Tunisia)	
+ronda	la	Ronda (Mauretania / Hispania)	
+shologuti	la	Sholo Guti (Sedecim milites)	
+aadupuli	la	Aadu Puli Attam (Agni et tigres)	
+mangala	la	Mangala (mancala Turcica)	
+dama	la	Dama (latrunculi Turcici)	
+okey	la	Okey (2 ludentes)	
+riichi	la	Mahjong Riichi (2 ludentes)	
+sicbo	la	Sic Bo	
+ashtachamma	la	Ashta Chamma	
+daifugo	la	Daifugo (Daihinmin)	
+tienlen	la	Tiến lên	
+bigtwo	la	Duo Magnum (Pusoy dos)	
+tongits	la	Tong-its	
+pasur	la	Pasur	
+hokm	la	Hokm	
+pisti	la	Piști	
+courtpiece	la	Court Piece (Rang, Mendikot)	
+callbreak	la	Call Break	
+pinochle	la	Pinochle	
+gin_rummy	la	Gin rummy	
+crazy_eights	la	Octo insani	
+pitch	la	Pitch (Setback)	
+bid_whist	la	Bid Whist (2 ludentes)	
+all_fours	la	Omnes quattuor	
+conquian	la	Conquian	
+chicken_foot	la	Pes pulli (domino)	
+bunco	la	Sex scopi (tali)	
+farkle	la	Decem milia puncta (tali)	
+liars_dice	la	Tali mendacis	
+crokinole	la	Crokinole	
+chinchon	la	Chinchón (rummy Hispanicum)	
+burako	la	Burako (Buraco)	
+escoba	la	Escoba (Escoba de 15)	
+cuarenta	la	Cuarenta (Aequatoria)	
+generala	la	Generala (tali)	
+parques	la	Parqués (Columbia)	
+fivehundred	la	Quingenti (500, duo ludentes)	
+pontoon	la	Pontoon	
+twoup	la	Two-up (Australia)	
+ancora	la	Ancora et corona	
+mutorere	la	Mū tōrere (Nova Zelandia)	
+tictactoe	la	Tic-tac-toe	
+ur	la	Ludus Regius Ur	
+crazyhouse	la	Crazyhouse	
+omweso	la	Omweso	
+twixt	la	TwixT	
+halma	la	Halma	
+mahjong_hk	la	Mahjong Hongcongense (minimum 3 fan)	
+fia	la	Fia cum Knuff	
+tiengow	la	Tien Gow (Caelum et novem)	
+aceydeucey	la	Acey-deucey	
+barbilliards	la	Billiardum cauponarum	
+tabula	la	Tabula	
+petitschevaux	la	Equuli	
+coganh	la	Cờ gánh	
+petteia	la	Petteia	
+morra	la	Morra	
+sanma	la	Sanma (riichi trium, accommodatio duorum)	
+flipcup	la	Flip Cup	
+madgab	la	Mad Gab	
+pubquiz	la	Quaestiones cauponae	
+oldmaid	la	Virgo vetula	
+mus	la	Mus	
+bezique	la	Bézique	
+twentynine	la	Viginti novem (29)	
+tute	la	Tute	
+sotron	la	Ludus saltatorius	
+duckduckgoose	la	Anas anas anser	
+statuile	la	Statuae	
+conkers	la	Conkers	
+craps	la	Craps	
+mexico	la	Mexico (Mäxchen)	
+schocken	la	Schocken	
+passedix	la	Passe-dix	
+dicebaseball	la	Baseball talorum	
+dropdead	la	Drop Dead	
+dame10	la	Latrunculi Internationales (10×10)	
+toguz	la	Toguz Kumalak (Kazachstania)	
+sittuyin	la	Sittuyin (scacci Birmani)	
+gebeta	la	Gebeta (Aethiopia)	
+sprouts	la	Germina (Conway–Paterson)	
+pegsol	la	Solitarius paxillorum (certamen)	
+shuffleboard	la	Shuffleboard mensalis	
+yatzy	la	Yatzy (Scandinavia)	
+ceelo	la	Cee-lo (tali viarum)	
+oversevens	la	Supra et infra septem	
+skunk	la	Skunk	
+hazard	la	Hazard (progenitor crapsi)	
+howzat	la	Cricket talorum (Howzat!)	
+dreidel	la	Dreidel	
+parimpar	la	Par impar	
+mehen	la	Mehen (Aegyptus antiqua)	
+cinci_pietricele	la	Quinque lapilli (Jacks)	
+jocuri_ata	la	Cunae felis (figurae fili)	
+skittles	la	Conuli mensales	
+doppelkopf	la	Doppelkopf (2 ludentes)	
+tarock	la	Tarock (2 ludentes)	
+sevens	la	Septem (Fan Tan)	
+skitgubbe	la	Skitgubbe	
+ombre	la	Ombre (L'Hombre)	
+domino9	la	Domino Cubanum (duplex novenarius)	
+narde	la	Nardae breves	
+dog	la	Dog (cursus chartarum)	
+toc	la	Toc (cursus chartarum)	
+trictrac	la	Trictrac (simplificatum)	
+tangram	la	Tangram (certamen in cancellis)	
+zipzapzop	la	Zip Zap Zop	
+wouldyourather	la	Quid mavis?	
+chinesewhispers	la	Susurri Sinici	
+namethattune	la	Nomina melodiam	
+babaoarba	la	Musca aenea	
+capturetheflag	la	Vexillum capere	
+shut_box	la	Claude arcam	
+chuck	la	Chuck-a-luck	
+bar_dice	la	Tali cauponae	
+cosmic	la	Tali cosmici (ex Cosmic Wimpout)	
+tombola	la	Tombola (Italia)	
+pachinko	la	Pachinko (Iaponia)	
+fan_tan	la	Fan-Tan (Sina)	
+hanoi	la	Turris Hanoiana	
+pingpong	la	Tennis mensalis (Ping-pong)	
+hounds	la	Canes et thoes (58 foramina)	
+ataxx	la	Ataxx (7×7)	
+shatranj	la	Shatranj (Persia)	
+shashki	la	Latrunculi Russici (Shashki)	
+o_an_quan	la	Ô ăn quan (Vietnamia)	
+hypergammon	la	Hypergammon	
+jacquet	la	Jacquet (Gallia)	
+moultezim	la	Moultezim (Graecia / Turcia)	
+chu_shogi	la	Chu Shogi (12×12)	
+chowka_bara	la	Chowka Bara	
+uckers	la	Uckers	
+mau_mau	la	Mau-Mau	
+muggins	la	Muggins (Omnes quinque)	
+schafkopf	la	Schafkopf (2 ludentes)	
+preferans	la	Preferans (2 ludentes)	
+ulti	la	Ulti (2 ludentes)	
+brag	la	Brag trium chartarum	
+crossword	la	Cruciverbum	
+perquackey	la	Perquackey	
+ligretto	la	Ligretto	
+truth_dare	la	Veritas aut ausus	
+sticla	la	Rotatio ampullae	
+sardines	la	Sardinae	
+scaune_muzicale	la	Sellae musicae	
+mikado	la	Mikado (Stipites eligendi)	
+kick_can	la	Pulsa canistrum	
+mingea	la	Pila vitanda	
+kalah	la	Kalah	
+foxgeese	la	Vulpes et anseres	
+alquerque	la	Alquerque	
+jungle	la	Silva (Dou Shou Qi)	
+chaturanga	la	Chaturanga (India)	
+camelot	la	Camelot	
+fotbalmasa	la	Pedifollis mensalis per vices	
+tiddlywinks	la	Tiddlywinks (per vices)	
+joc15	la	Aenigma 15 (cursus)	
+sudoku	la	Certamen Sudoku	
+biliard	la	Billiardum Gallicum (carambola)	
+tavli	la	Tavli (Portes, Plakoto, Fevga)	
+gulbara	la	Gul bara (Sinus Persicus)	
+chinchirorin	la	Chinchirorin (tali in patera)	
+shipcrew	la	Navis, dux et nautae	
+beetle	la	Scarabaeus	
+kismet	la	Kismet (tali colorati)	
+deadmansdice	la	Tali mortui	
+snap	la	Snap	
+simon	la	Simon dicit	
+settemezzo	la	Sette e mezzo (septem et dimidium)	
+baccarat	la	Baccarat (Punto Banco)	
+hangman	la	Laqueus	
+douazeci	la	Viginti quaestiones	
+ispy	la	Video	
+comori	la	Quaestio thesauri	
+mima	la	Mimica	
+crima	la	Caedes nutu	
+sheepshead	la	Sheepshead	
+tysiac	la	Tysiac (Mille)	
+mariash	la	Marias (Bohemicum)	
+texas42	la	Texas 42	
+pit	la	Pit	
+mahjong_am	la	Mahjong Americanum	
+damas	la	Latrunculi Brasiliani (Damas)	
+renju	la	Renju	
+tablut	la	Tablut	
+lasca	la	Lasca	
+ruleta	la	Rota fortunae	
+marbles	la	Globuli (par impar)	
+mahjong_tw	la	Mahjong Taiwanense	
+matador	la	Matador (domino)	
+bagatelle	la	Bagatelle	
+salta	la	Salta	
+chaturaji	la	Chaturaji	
+sjoelen	la	Sjoelen	
+nonogram	la	Certamen Nonogram (Picross)	
+snooker	la	Snooker	
+scattergories	la	Scattergories	
+nhie	la	Numquam feci	
+spoons	la	Cochlearia	
+parcel	la	Fasciculum trade	
+klondike	la	Certamen solitarii (Klondike)	
+jass	la	Jass (Schieber)	
+manille	la	Manille	
+klaverjas	la	Klaverjas	
+sueca	la	Sueca	
+coarda	la	Saltus funis	
+capra	la	Saltus super tergum	
+kim	la	Ludus Kim	
+slapjack	la	Alapa servi	
+chohan	la	Cho-han	
+balut	la	Balut	
+tali	la	Tali (astragali)	
+crag	la	Crag	
+bobing	la	Bo Bing (Pua Tiong Chiu)	
+rps	la	Lapis, forfex, charta	
+latrunculi	la	Latrunculi	
+hnefatafl	la	Hnefatafl	
+brandubh	la	Brandubh	
+pente	la	Pente	
+havannah	la	Havannah	
+chinese_checkers	la	Latrunculi Sinici (Sternhalma)	
+goose	la	Ludus anseris	
+keno	la	Keno	
+sichuan_mahjong	la	Mahjong Sichuanense	
+long_nard	la	Nardae longae	
+shove_ha_penny	la	Shove ha'penny	
+rithmomachia	la	Rithmomachia	
+pong_hau_kiki	la	Pong hau k'i	
+patolli	la	Patolli	
+duodecim_scripta	la	Duodecim scripta	
+jigsaw	la	Tessellae fractae	
+guobiao	la	Mahjong Sinicum officiale (Guobiao)	
+boggle	la	Boggle	
+kings	la	Reges (Anulus ignis)	
+celebrity	la	Celebritas (Patera piscium)	
+pin_the_tail	la	Cauda asino affigenda	
+war	la	Bellum	
+tressette	la	Tressette	
+piquet	la	Piquet	
+batak	la	Batak	
+yaniv	la	Yaniv	
+ascunselea	la	Latebrae	
+de_a_prinselea	la	Captio	
+elasticul	la	Funis elasticus	
+oina	la	Oină	
+loto_imagini	la	Lotto imaginum	
+bau_cua	la	Bầu cua cá cọp	
+yacht	la	Yacht	
+chicago	la	Chicago (tali)	
+zara	la	Zara (ludus)	
+daldos	la	Daldøs	
+curierii_stelelor	la	Tabellarii stellarum	
+fisa_fara_clase	la	Charta sine classibus	
+runa_si_lama	la	Runa et gladius	
+saga_in_graba	la	Saga festinata	
+aspectul_destinului	la	Facies fati	
+pustiul_cenusiu	la	Solitudo cinerea	
+hrube_cu_comori	la	Cavernae cum thesauris	
+pivnita_strabuna	la	Cella avita	
+palnia_mortilor	la	Infundibulum mortuorum	
+nava_fara_raspuns	la	Navis tacita	
+faclia_stinsa	la	Fax exstincta	
+mutantii_zonei	la	Mutantes Zonae	
+ceremonia_sabiei	la	Caerimonia gladii	
+paradoxul_trezit	la	Paradoxum excitatum	
+furia_haitei	la	Furor manus	
+ordinul_luminii	la	Ordo lucis	
+pragul_dificultatii	la	Limen difficultatis	
+ruinele_eonilor	la	Ruinae aeonum	
+vara_masinilor	la	Aestas machinarum	
+padurea_coruptiei	la	Silva corruptionis	
+iluzia_cenusie	la	Illusio cinerea	
+tinutul_uitat	la	Terra oblita	
+cargoul_din_abis	la	Navis oneraria ex abysso	
+carti_si_gloante	la	Chartae et glandes	
+trepte_de_destin	la	Gradus fati	
+clona_credincioasa	la	Clonus fidelis	
+planul_scapat	la	Consilium elapsum	
+jurament_si_obstacol	la	Iuramentum et impedimentum	
+galerii_cu_dubluri	la	Porticus cum geminis	
+cavaler_si_magician	la	Eques et magus	
+tabele_fara_sfarsit	la	Tabulae sine fine	
+puncte_nu_clase	la	Puncta, non classes	
+lupta_cu_pelerine	la	Pugna paludamentorum	
+tabara_regelui	la	Castra regis	
+spadasinii_marilor	la	Gladiatores marium	
+aurul_solar	la	Aurum solare	
+echipajul_exploratorilor	la	Nautae exploratorum	
+inchizitorul_umbrei	la	Inquisitor umbrae	
+contrabandistii_cetii	la	Contrabandarii nebulae	
+legiunea_in_retragere	la	Legio recedens	
+inimi_din_umbra	la	Corda in umbra	
+tineri_cu_pelerine	la	Iuvenes cum paludamentis	
+biciclete_si_taine	la	Birotae et arcana	
+juramant_de_otel	la	Iuramentum chalybeum	
+lumina_care_scade	la	Lux decrescens	
+turnul_clatinat	la	Turris vacillans	
+epoci_sub_lupa	la	Aetates sub lente (iter: ruinae)	
+faclia_din_hornuri	la	Fax in caminis (iter: spelunca)	
+cununa_veacurilor	la	Corona saeculorum (certamen: urbs)	
+genezele_prafului	la	Geneses pulveris (iter: desertum)	
+luna_in_cioburi	la	Luna in fragmentis (certamen: nox)	
+tinutul_zimtat	la	Terra serrata (certamen: mons)	
+cenusa_neuronilor	la	Cinis neuronum (iter: cinis)	
+turneul_celor_trei	la	Certamen trium (certamen: urbs)	
+zmeul_de_cremene	la	Draco silicis (certamen: spelunca)	
+umbre_pe_lande	la	Umbrae in ericetis (iter: nebula)	
+somnorosii_din_vale	la	Somnolenti vallis (certamen: nox)	
+prinsi_intre_ceruri	la	Capti inter caelos (iter: templum)	
+sabatul_de_pe_deal	la	Sabbatum in colle (certamen: silva)	
+vizuina_cu_comori	la	Cuniculus cum thesauris (iter: spelunca)	
+cimitirul_de_papusi	la	Coemeterium pupparum (certamen: tumuli)	
+umbre_cu_lame	la	Umbrae cum gladiis (certamen: nox)	
+calatorii_cu_ceai	la	Viatores cum tea (iter: campus)	
+pustiul_mutantilor	la	Solitudo mutantium (iter: desertum)	
+ucenicii_de_otel	la	Discipuli chalybis (certamen: ferrum)	
+turnul_razvratitilor	la	Turris seditiosorum (iter: turris)	
+coborarea_fara_lumina	la	Descensus sine luce (iter: fodina)	
+stele_fara_catastif	la	Stellae sine tabulario (iter: stellae)	
+zarul_taios	la	Talus acutus (certamen: ferrum)	
+sania_cu_clopote	la	Trahea cum tintinnabulis (iter: glacies)	
+urme_in_ceata_adanca	la	Vestigia in nebula alta (iter: nebula)	
+corbul_de_furtuna	la	Corvus tempestatis (certamen: ventus)	
+pastorii_viei	la	Pastores vineae (certamen: vicus)	
+seniorul_hatisurilor	la	Dominus dumetorum (iter: silva)	
+otel_si_soapte	la	Chalybs et susurri (certamen: turris)	
+bocetul_vapaii	la	Lamentatio flammae (certamen: cinis)	
+mana_stanga_cu_pumnal	la	Manus sinistra cum pugione (certamen: urbs)	
+movila_de_piatra	la	Tumulus lapidum (iter: mons)	
+hornul_cu_masinarii	la	Caminus cum machinis (iter: urbs)	
+povesti_din_han	la	Fabulae e deversorio (certamen: vicus)	
+agentia_tacuta	la	Agentia tacita (iter: nox)	
+epoca_cenusie	la	Aetas cinerea (certamen: ruinae)	
+orizont_de_astrolabe	la	Horizon astrolabiorum (iter: stellae)	
+faptura_din_fag	la	Creatura ex fago (iter: silva)	
+regimente_pe_cimpie	la	Cohortes in campo (pugna: campus)	
+tancuri_in_lan	la	Tanci in segete (pugna: vicus)	
+veacul_regimentelor	la	Saeculum cohortium (pugna: pons)	
+trupe_sub_trei_sori	la	Copiae sub tribus solibus (pugna: stellae)	
+bande_in_hrube	la	Manus in hypogeo (pugna: urbs)	
+zidul_de_scuturi	la	Murus scutorum (pugna: campus)	
+straja_pe_culme	la	Custodia in iugo (pugna: mons)	
+fratii_dezbinati	la	Fratres divisi (pugna: arx)	
+eroi_pe_acoperis	la	Heroes in tectis	
+razboinici_de_fiord	la	Bellatores fiordi	
+osti_pe_o_fila	la	Exercitus in una charta	
+bande_in_ruine	la	Manus in ruinis	
+masinarii_de_abur	la	Machinae vaporis	
+strigoi_de_targ	la	Larvae nundinarum	
+giganti_de_otel	la	Gigantes chalybei	
+salve_si_baionete	la	Salvae et sicae	
+arena_pietrelor	la	Arena lapidum	
+chemarea_hoardelor	la	Vocatio hordarum	
+escadre_in_nebuloasa	la	Turmae in nebula	
+blindate_pe_sosea	la	Currus loricati in via	
+patrule_in_lan	la	Excubiae in segete	
+vrajitori_in_ger	la	Magi in gelu	
+bolizi_de_pustiu	la	Currus solitudinis	
+legiuni_si_cohorte	la	Legiones et cohortes	
+falange_si_calarime	la	Phalanx et equitatus	
+gardieni_si_corsari	la	Custodes et piratae	
+carosate_de_fier	la	Currus ferrei	
+titani_de_ceata	la	Titanes nebulae	
+nave_in_deriva	la	Naves in aestu	
+balada_vitejilor	la	Cantilena fortium	
+echipaj_de_epava	la	Nautae naufragii	
+armate_de_buzunar	la	Exercitus sacculares	
+roata_puterilor	la	Rota potentiarum	
+escadrile_de_hartie	la	Turmae chartaceae	
+mersatori_si_pusasi	la	Ambulantes et sclopetarii	
+aterizare_peste_oras	la	Descensus super urbem	
+case_si_ierni	la	Domus et hiemes	
+osti_de_hotar	la	Exercitus limitis	
+pusasi_pe_planeta_rosie	la	Sclopetarii in planeta rubra	
+coridorul_ruinat	la	Corridorium ruinosum	
+ringul_cu_bila	la	Anulus cum globo	
+domni_si_arcasi	la	Domini et sagittarii	
+basm_cu_balauri	la	Fabula cum draconibus	
+avioane_in_amurg	la	Aeroplana in crepusculo	
+torpiloare_in_noapte	la	Naves torpedarias nocte	
+corabii_cu_tunuri	la	Naves cum tormentis	
+panze_si_ghiulele	la	Vela et glandes	
+pe_valuri_de_otel	la	In fluctibus chalybis	
+flote_cu_aburi	la	Classes vaporariae	
+flote_in_inel	la	Classes in anulo	
+fregate_in_vid	la	Fregatae in vacuo	
+scuturi_si_raze	la	Scuta et radii	
+orbita_in_flacari	la	Orbita in flammis	
+nave_de_expeditie	la	Naves expeditionis	
+ulita_neagra	la	Angiportus niger	
+mingea_de_piele	la	Pila coriacea	
+regate_de_cenusa	la	Regna cineris	
+fiare_si_vrajitori	la	Ferae et magi	
+cadranul_ostasului	la	Index militis	
+trupe_de_plumb	la	Copiae plumbeae	
+hrube_si_comori	la	Cavernae et thesauri	
+inaltimi_cu_eroi	la	Altitudines cum heroibus	
+lame_si_ghiare	la	Gladii et ungues	
+strajeri_de_umbra	la	Custodes tenebrarum	
+padure_cu_muschete	la	Silva cum sclopetis	
+catuse_si_baionete	la	Cartucia et sicae	
+armata_de_cimpie	la	Exercitus campi	
+sulite_si_archebuze	la	Hastae et arcubusia	
+patrula_linia_rosie	la	Excubiae lineae rubrae	
+pistoale_in_praf	la	Sclopeta in pulvere	
+carti_prafuite	la	Chartae pulverulentae	
+aventurieri_de_foileton	la	Aventurii feuilletoni	
+clanuri_de_orhidee	la	Gentes orchidearum	
+spada_fara_stapan	la	Gladius sine domino	
+legamant_de_piatra	la	Foedus lapideum	
+armuri_de_abur	la	Loricae vaporis	
+zbor_de_lancii	la	Volatus lanceorum	
+douasprezece_elemente	la	Duodecim elementa	
+oastea_cea_mare	la	Exercitus magnus	
+mestesugul_razboiului	la	Ars belli	
+ordine_pe_caroiaj	la	Iussa in cancellis	
+cavaleri_si_pavaze	la	Equites et scuta	
+maresali_de_fier	la	Marescalli ferrei	
+salve_pe_front	la	Salvae in acie	
+foc_si_pulbere	la	Ignis et pulvis	
+pasi_de_otel	la	Gressus chalybei	
+escadrila_cerului_rosu	la	Turma caeli rubri	
+lupta_in_nori	la	Pugna in nubibus	
+echipajul_ratacit	la	Nautae errantes	
+planeta_cu_spini	la	Planeta spinosa	
+zeii_de_lut	la	Dei fictiles	
+asalt_pe_statia_veche	la	Impetus in stationem veterem	
+culoare_de_otel	la	Corridoria chalybea	
+pirati_de_hartie	la	Piratae chartacei	
+evolutia_circuitelor	la	Evolutio circuituum	
+energia_luptatorilor	la	Energia pugnantium	
+ceasul_alb_negru	la	Horologium album et nigrum	
+trepte_de_avangarda	la	Gradus antecursorum	
+doua_arene_o_baza	la	Duae arenae, una basis	
+scuturi_si_mana	la	Scuta et mana	
+cristale_chemari	la	Crystalla et vocationes	
+duhuri_pirjol	la	Spiritus incendii	
+cursa_prin_retea	la	Cursus per rete	
+chei_chihlimbar	la	Tres claves electrinae	
+provincii_de_jad	la	Provinciae nephriticae	
+mercenari_stelari	la	Mercennarii stellares	
+pecetea_magilor	la	Sigillum magorum	
+biblioteca_umbrelor	la	Bibliotheca umbrarum	
+tinutul_cenusiu	la	Terra cinerea	
+cavaleri_mecanici	la	Equites mechanici	
+arena_aliatilor	la	Arena sociorum	
+creaturi_necunoscute	la	Creaturae ignotae	
+sangele_noptii	la	Sanguis noctis	
+misiuni_dincolo_de_stele	la	Missiones ultra stellas	
+lumea_dintre_lumini	la	Mundus inter lumina	
+drum_peste_munti	la	Via trans montes	
+pumnul_din_umbra	la	Pugnus ex umbra	
+tinuturi_si_vraji	la	Terrae et incantamenta	
+papusarii_umbrei	la	Puppetarii umbrae	
+povesti_din_ceata	la	Fabulae ex nebula	
+scaunul_cu_colti	la	Sella dentata	
+trei_cetati	la	Tres arces	
+sase_lumi_in_flacari	la	Sex mundi in flammis	
+magii_mici	la	Magi parvi	
+luptatori_cu_aura	la	Pugnatores cum aura	
+ucenicii_vantului	la	Discipuli venti	
+cosasii_de_suflete	la	Messores animarum	
+tovarasul_din_gong	la	Socius gongi	
+zero_contra_infinit	la	Nihil contra infinitum	
+duel_fulger	la	Certamen fulmineum	
+domeniul_monstrilor	la	Dominium monstrorum	
+taramuri_paralele	la	Regna parallela	
+cristale_de_aura	la	Crystalla aurae	
+lupta_pe_etape	la	Pugna per gradus	
+eroi_contra_raufacatori	la	Heroes contra malefactores	
+roata_anotimpurilor	la	Rota anni temporum	
+roboti_de_lupta	la	Automata pugnantia	
+statia_dintre_stele	la	Statio inter stellas	
+scoala_de_vraji	la	Schola veneficiorum	
+varful_fumegand	la	Culmen fumans	
+cetatile_din_furtuna	la	Arces in tempestate	
+dragoni_la_hotar	la	Dracones in limite	
+ucenicii_cenusii	la	Discipuli cinerei	
+eroi_de_targ	la	Heroes nundinarum	
+spartura_dintre_lumi	la	Rima inter mundos	
+orasul_prafuit	la	Oppidum pulverulentum	
+spargatori_retea	la	Perfractores retis	
+duelul_puterilor	la	Certamen potentiarum	
+altarul_sutelor	la	Altare centurum	
+straji_ceruri	la	Custodes caelorum	
+haita_furioasa	la	Grex furens	
+caravane_nisip	la	Caravanae arenae	
+legiuni_frante	la	Legiones fractae	
+marginea_nevazuta	la	Margo invisibilis	
+imperii_de_stele	la	Imperia stellarum	
+dosare_sub_sigiliu	la	Acta sub sigillo	
+umbre_de_neon	la	Umbrae neon	
+roiul_si_vanatorii	la	Examen et venatores	
+corsari_si_amirali	la	Piratae et praefecti classis	
+soapte_din_abis	la	Susurri ex abysso	
+clanuri_de_oaza	la	Gentes oasis	
+cautatorii_de_cripte	la	Quaesitores cryptarum	
+razboinica_de_bronz	la	Bellatrix aenea	
+muncile_semizeului	la	Labores semidei	
+ucenicii_luminii	la	Discipuli lucis	
+gardiene_de_cristal	la	Custodes crystallinae	
+masini_ceas_zero	la	Machinae horae nullae	
+creaturi_de_pixeli	la	Creaturae pixelorum	
+scoala_darurilor	la	Schola donorum	
+vanatoarea_de_noapte	la	Venatio nocturna	
+cavalerii_stelelor	la	Equites stellarum	
+flotele_in_duel	la	Classes in certamine	
+cruciada_de_otel	la	Crux chalybea	
+orasel_caraghios	la	Oppidulum ridiculum	
+recif_zburdalnic	la	Scopulus lascivus	
+turnirul_animalutelor	la	Certamen animalium	
+comando_de_elita	la	Manus electa	
+fratii_de_carapace	la	Fratres in testis	
+raid_in_tinuturi_vechi	la	Incursio in terras veteres	
+detectivii_spiritelor	la	Detectivi spirituum	
+stapanii_elementelor	la	Domini elementorum	
+cercurile_noptii	la	Circuli noctis	
+pasi_de_evolutie	la	Gradus evolutionis	
+scena_virtuala	la	Scaena virtualis	
+papusile_dorintei	la	Puppae desideriorum	
+eroi_intre_lumi	la	Heroes inter mundos	
+mituri_si_zei	la	Mythi et dei	
+lupta_fuziunii	la	Pugna fusionis	

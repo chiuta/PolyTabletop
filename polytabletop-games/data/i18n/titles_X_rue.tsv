@@ -1,0 +1,1201 @@
+# rue: titles and rules (id<TAB>lang<TAB>title<TAB>rules); move tokens kept verbatim; empty rules = Romanian fallback
+chess	rue	Шахы	Повны правила: рокада (король ідё о два поля: e1g1 або e1c1), взятя мимоходом, промоція (обовязкова; e7e8q, приросток q/r/b/n выбераt фіґуру), нічия през пат, трикратне повторіня, 50 ходів без взятя або ходу пішака, недостаточный матеріал. Ходы: e2e4, e7e8q.
+draughts	rue	Дамы (8×8)	Англійскы дамы 8×8: звычайны камінї ходят і беруть лем вперед; дама (камінь, што дойде до остатнёго рядка; там хід кінчіт ся) ходит на єдно поле в штирёх діаґоналных напрямках. Взятя обовязкове, скокы продовжуют ся як далеко ся дасть. Ходы: c3-d4, c3xe5xg7.
+reversi	rue	Реверзі	Положь камінь, што обгорне супротівникові камінї в рівній лінії і перевернё їх; Чорны (P1) почінают; выграє, хто мать на конци більше каменїв. Ходы: d3 (выбране поле), pass (лем коли ня маш ходу).
+connect4	rue	Штири в рядку	Пускай кружкы до стовпців; хто першый злучіт штири в рядку (горизонтално, вертікално або діаґонално), выграє. Ходы: 1–7 (чісло стовпця).
+gomoku	rue	Ґомоку (15×15)	Пять або більше в рядку выграє; Чорны почінают в серединї. Ходы: h8 (стовпцї a–o, рядкы 1–15).
+hex	rue	Гекс (11×11)	X злучат верх і діл, O злучат левый і правый бік ланцюгом сусідных шестираннїв; нічиї ня є, X почінат. Ходы: f6 (стовпцї a–k, рядкы 1–11).
+amazoane	rue	Амазонкы (10×10)	Штири амазонкы на бік; єдну двигаш як шаховоу королеву, потім выстрелиш стрілу (теж як королева), што заблокує поле; хто ня годен ходити, програв. Ходы: d1-d5/d8 (з–до/стріла).
+linii	rue	Лінії акції (8×8)	Двигаш камінь по лінії о стілько полей, кілько каменїв є на той лінії; можеш скочити через свої, ня через суперникові, і берешь, коли станеш на чужий; выграє, хто злучіт вшыткы свої камінї в єдну ґрупу (нічия по 300 ходах). Ходы: b1-b3, b1xd3.
+nim	rue	Нім з кыпками	Штири кыпкы (3, 4, 5, 6 палочок); берешь будь-кілько палочок з єдной кыпкы; хто возьме остатню палочку, выграє. Ходы: b3 (буква кыпкы + чісло).
+morris	rue	Мілын девятёх каменів	9 каменїв: ставліня, потім рух по лінїях; мілын (три в рядку) здойме суперникув камінь; з 3 каменями можеш «літати». Ходы: d1 (ставліня), a1-a4 (рух); з мілыном додає ся здойманый камінь: g1xb2, a1-a4xb2.
+mancala	rue	Манкала (Калах)	6 дірок і склад; сіяня, што кінчіт ся в складї = ище єден хід; кінець в своій порожній дірцї = взятя. Ходы: 1–6 (выбрана своя діра).
+go	rue	Ґо (9×9)	Рахунок по території (камінї + територія), коми 7,5 для Білых, простый ко, самовбыйство заборонене; два паси підряд кінчат ґру. Ходы: e5 (стовпцї a–h і j, без i; рядкы 1–9), pass.
+xiangqi	rue	Сяньці (чінскы шахы)	9×10, палац, ріка, гармата з екраном, кінь, што ся дасть заблокувати; генералы ня мож стояти проти себе. Мат або пат = програш. Ходы: h2e2 (стовпцї a–i, рядкы 0–9).
+shogi	rue	Шоґі (японскы шахы)	9×9; взяты фіґуры вертают ся на дошку (вкладаня). Промоція в зонї суперника (обовязкова, коли фіґура іначе ня мала бы ходу). Нелеґальны вкладаня: нифу (два пішакы в стовпцю), пішак/спис/кінь без ходу, пішак што дає мат. Мат = програш; 4-те повторіня або 320 півходів = нічия. Ходы: 7g7f, 2b8h+ (промоція), P*5e (вкладаня).
+dara	rue	Дара (Ніґерія)	Дошка 5×6, 12 каменїв на ґравця. Фаза 1: ставліня каменїв наперемінь (без взятя). Фаза 2: рух на єдно поле ортоґонално; мілын точно з 3 (рядок або стовпець, не 4) здойме будь-якый суперникув камінь. Програш при менше як 3 камінях або заблокованю; нічия по 100 ходах без взятя. Ходы: b3, b3-b4, b3-b4xd2 (стовпцї a–f, рядкы 1–5).
+morabaraba	rue	Морабараба (Южна Африка)	Дошка як в Мілыну плюс діаґоналі через куткы (20 «корів»), 12 каменїв. Ставліня, потім рух по лінїях (і діаґоналях); корова здойме суперникув камінь (ня з корови, коли має іншый); з 3 каменями летиш; менше як 3 або заблокованя = програш; повна дошка по ставліню = нічия. Ходы: d1, a1-b2, c3xg7, a1-d5xg7.
+sungka	rue	Сунґка (Філіпіны)	7 дірок і склад на ґравця, по 7 зерен в кождій дірцї. Сіяня проти годинкового ходу через свій склад, суперників склад ся минат. Остатне зерно в складї = ище єден хід; в зайнятій дірцї = забрати і далше; в своій порожній = взятя протилежной дірки; в порожній суперниковій = хід кінчіт ся. Єден раунд, без «спаленых» дірок, ходы по черзї; хто мать на кінци в складї над 49 або більше, выграє. Ходы: 1–7 (своя діра, зліва направо).
+makruk	rue	Макрук (тайскы шахы)	8×8: Кхун (король), Мет (єден діаґоналный крок), Кхон (єден діаґоналный крок або вперед), кінь, вежа; пішакы ходят і беруть о єдно поле і на 6-ім рядку промуют в Мет. Без рокады. Мат = побіда; пат = нічия; без пішаків, обмежене рахованя (8–64 ходы) = нічия. Ходы: e3e4.
+janggi	rue	Джанґі (корейскы шахы)	9×10, палаци з діаґоналями, Чо (долу) почінат. Колесница на діаґоналях палацу, гармата, што скаче через рівно єдну фіґуру (ня гармату), кінь і слон, што ся дают заблокувати (1 ортоґонално + 2 діаґонално), воякы вперед/на бок. Пас дозволеный, коли ня маш шаху; мат = програш; повторіня, 2 пасы або 150 півходів без взятя = нічия. Ходы: b2e2, pass.
+popa	rue	Старый дівка (Popa prostul)	Румунскый Стара панна: 51 карта (без чирвеной дамы), пары відкладают ся автоматічно. Берете наперемінь карту з руки суперника, выбрану позіцією; кому остане «піп» (дама без пары), програє. Скрыта інформація: видиш лем свою руку. Ходы: trage 3, sfarsit.
+pescuit	rue	Ловіня рыбы (Pescuit)	52 карты, 7 в руцї. Просиш ранґу, што маш (cer 7); суперник мусит одповісти да (дасть ті вшыткы тоты карты) або pescuieste (берешь зо склада; як зловиш ранґу, што сь просив, просиш знову). Штири однаковы карты творят набор; выграє, хто мать найбільше наборів. Скрыта інформація: видиш лем свою руку. Ходы: cer K, da, pescuieste.
+treizeci1	rue	Трицять єдна (31)	3 карты в руцї, A=11, фіґуры=10; вартость = сума найлішой масті (три однакы = 30). Берешь (trage) або беш з одкладу (ia), потім одкладаш (arunca 5h), або стукаш (bat): суперник мать ище єден хід, потім найнижша рука страцат житя (стукач, што сам найнижший: два). 31 = суперник страцат житя. 3 житя. Скрыта інформація: видиш лем свою руку. Ходы: trage, ia, bat, arunca Kd, sfarsit.
+casino	rue	Касіно (береня карт)	52 карты, 4 на столї, 4 в руцї. Кладеш карту (5h) або берешь (5h x 2c 3d): ґрупы однаковых карт або карты, што в суммі дают твою (A=1, J/Q/K лем однакы). Бады за роздачу: карты 3, піки 1, 10♦ 2, 2♠ 1, тузы 1, чісткы 1; ґра до 11. Без будованя. Скрыта інформація: видиш лем свою руку.
+zarpoker	rue	Покер з кісткамі	Власный варіант: 7 раундів, 5 кісток, до 3 хвырків (arunc; tine 3 3 5 або tine -; fin). Покерны руки: пять однакых > каре > фул гаус > стріт > трійка > дві пары > пара > нич. Закончена рука першого ґравця остає прикрыта, аж другый скінчіт; лішша рука берё бод раунду.
+septica	rue	Септіка	Колода 32 карт, 4 в руцї. Берешь стіл тою самою вартостёв як перша карта або 7 / 8; можеш перебити по черзї; хто спасує, страцат стіл. Десятки і тузы = 1 бод (разом 8), над 4 выграє. Скрыта інформація: видиш лем руку Ґравця 1. Ходы: 9h, 7s, pas.
+macao	rue	Макао	52 карты, 5 в руцї: слїд масть або вартость. 2 / 3 ся сумуют (перебиеш іншою 2 / 3, інакше беш карты); 4 пропускат хід; 7 пасує на вшытко і выберат масть (7h:s); Туз жадат масть (Ah:d). Без придатной карты берешь єдну. Выграє, хто выбавит ся з карт (ня спеціалном картою). Ходы: 9h, trage, sar, pas.
+domino	rue	Доміно (двойка-шістка)	28 камінців, по 7 кождому, остатні склад. Найвысша двойка почінат. Кладеш злїва (S) або справа (D); без камінця берешь (pesc), при порожнім складї пасуєш. Выграє, хто скінчіт камінцї (берё суперниковы бады) або, при блоку, хто мать менше бодів. Ходы: 3-4:S, 3-4:D, pesc, pas.
+backgammon	rue	Тріктрак	Дві кісткы хвыряют ся автоматічно; 15 шашок, бар, выведеня, двойкы грают ся штырикрат, без кубика удвоїня. Єден крок = єдна кісточка; мусиш зограти яко найбільше кісток. Нумерація з погляду ґравця на ходї. Ходы: 13/7, bar/22, 3/off.
+ludo	rue	Людо (Не гнівай ся)	4 фіґуры, єдна кість. На 6 выводиш фіґуру з бази; 6 = ище єден хвырок; станути на суперника посылат го до бази; ціль мусит быти досягнута точно. Ходы: intră, або поступ фіґуры (напр. 12).
+snakes	rue	Гадякы і драбины	Дошка 1–100; кість ся хвыряє автоматічно і показує; драбины ведуть наверх, гадякы вдолину; ціль мусит быти досягнута точно. Єдиный хід: arunc.
+barbut	rue	Барбут (простый двобой)	По 10 жетонів. Ставка 1–3; першый хвырок: 7/11 выграє, 2/3/12 програє, інакше бод; суперник платит (подвоює) або складат; потім бод побіджат 7. Ходы: pariez 1, arunca, plătesc, las.
+66	rue	Шістьдесят шість (Сантасе)	2 ґравцї, 24 карты, трумф, оголошеня 20/40, обмін трумфовой девятки, закрытя ґры; 66 бодів кінчіт роздачу, матч до 7 бодів ґры. Скрыта інформація: видиш лем свою руку (P1) і чісло суперникових карт. Ходы: 9h, Qs, 10d, Ac, Qh+ (оголошеня), schimb, inchide, urmatoarea.
+blackjack	rue	Блекджек (21)	Ты (P1) проти дилера (P2, берё до 17): hit / stand / double; блекджек платит 3:2. Серія 21 роздач зо ставкою 10 зо 100 жетонів: выграєш, як скінчіш над 100. Кроки дилера суть обовязковы ходы: dealer-trage, dealer-sta, decontare.
+rummy	rue	Рамі (13 карт)	2 ґравцї, 13 карт, єдна колода: берешь (склад або одклад) і одкладаш; закрываш, коли остатні 13 карт творят шеренґы і наборы (мінімум єдна шеренґа; автоматічне уложіня). Штраф = бады без злучіня; матч до 101. Ходы: stoc, talon, Ah, 10c, inchide-Ah, urmatoarea.
+poker	rue	Покер (Texas hold'em, 1 проти 1)	20 роздач, фіксованы блайнды 10/20, 1000 жетонів, фіксоване підвышіня (20 / 40 од терну), най 3 підвышіня за раунд. Выграє, хто мать більше жетонів. Ходы: fold, call/check, raise; роздача — обовязковы кроки: flop, turn, river, showdown, decontare.
+tcg	rue	Збераня карт (Попеляста Країна)	Ґенерічный двигатель ґры в збераня карт з 60 власныма картами (засоби, істоты, чары); готовы колоды по 30 карт (P1 Цитадела, P2 Буря), 20 житя, 5 карт в руцї. Хід: берёш (обовязково), головна фаза, fin. Єден засіб на хід (+1 мана). Нові істоты ня атакуют (Haste = ай); ключовы слова: Flying, Haste, Armor, Poison, First, Guardian. Атака: ataca 1,3; обороняючий выберат по черзї bloc N або fara. Порожня колода при берёню = програш. Скрыта інформація: видиш лем руку P1. Ходы: pesca, joaca 2, joaca 3 e1 (цїль: e=ворог, m=мій, fata), ataca 1,2, bloc 1, fara, fin.
+miniaturi	rue	Гексові мініатуры (Попеляста Пересмык)	Ґенерічный двигатель мініатюр на гексовій мапі: 7 власных єдиниць на бік (Копейникы, Лучникы, Конникы, Колос, Катапульты, Командир), терен (скала блокує вид, лїс = укрытя), кісткы трафу і ухылу, моральность (хвиюваня, потім утёк). 6 раундів зо змінным активованём; 3 цїлї (хто мать більше фіґур в ≤1 гексі, берё 1 бод за раунд); знищіня ворожого войска выграє. Повна інформація; кісткы хвыряют ся при обовязковім ході arunca. Ходы: A pas, A>d4, A>d4 xK (рух і атака), A xK, arunca.
+mahjong	rue	Маджонґ (Гонконґ, 2 ґравцї)	136 плиток, 13 в руцї, жыва стіна 96 і мертва 14 (скрыта; видиш лем кілько остало). Берешь і одкладаш; суперник може взяти одклад з pung / kong / chi (з будь-якого одкладу) або на выграш. Выграна рука = 4 набор + пара і мінімум 1 фан (самобраня, закрыта рука, вшыткы шеренґы, вшыткы пунґы, єдна масть, драконы, вітры). Без семи пар / особливых рук. Вычерпана стіна = нічия. Ходы: trage, d5m, d Dr, mahjong, pung, kong, chi2m3m, kong5m, pas, trage-moarta.
+hanafuda	rue	Ганафуда (Кої-Кої)	48 карт цвітів (12 місяцїв × 4), 8 в руцї і 8 на столї; спарюєш місяць: мусиш брати, як маш пару (два кандідаты = выбераш: 3a:3c, три = беш вшыткы). Потім перевернеш карту зо склада (intoarce) і зограєш так само. Нові яку (світлы, кабан-олень-метелики, стужкы, звірята, звычайны, ханамі, цукімі): koi-koi (продовжити) або shobu (забрати; ×2 при 7+ і ×2 коли суперник повів koi-koi). 3 раунды. Ходы: 3b, 3a:3c, intoarce, ia 3c, koi-koi, shobu.
+hwatu	rue	Хвату (Ґо-Стоп)	Тоты самы 48 карт цвітів; 10 в руцї, 8 на столї, 20 в складї. Берешь як в Ганафуді (3c, 3a:3c, intoarce, ia 3c). Бады: ґван, ґодорі, хондан/чонґдан/чодан, тті, єлькет, пі. Од 7 бодів выберашь stop (забрати) або go (продовжити: +1 за первы два, потім ×2; ×2 за ґван-бак, пі-бак і ґо-бак). Чістка стола бере звычайну карту од суперника. 3 раунды. Без ппеок/чжок/ттадак.
+karuta	rue	Карута (рецітація проти ШІ, приповідкы)	
+doudizhu	rue	Доу діджу (2 ґравцї)	
+paigow	rue	Пай ґао (чінске доміно)	
+teenpatti	rue	Тін патті (1 проти 1)	
+ganjifa	rue	Ґанджіфа (карты на взятя)	
+yut	rue	Ют (Юннорі)	
+sugoroku	rue	Суґороку (перегонкы на полях)	
+chaupar	rue	Чаупар (кавры, 2 ґравцї)	
+culori	rue	Фарбы (спаровані фарбны карты)	
+mosii	rue	Маєткы (торг з нерухомостями на кісткы)	
+magistrale	rue	Головны лінії (траса з вагонами)	
+conac	rue	Таємство на дворі (дедукція)	
+insula	rue	Островь (колонізація засобів)	
+mozaic	rue	Мозаїка (плиткы з дорогами, замками, манастырями)	
+litere	rue	Букві (слова на дошці)	
+faianta	rue	Кахлі (власный варіант)	
+bresla	rue	Цех (власный варіант)	
+cristale	rue	Крышталі (власный варіант)	
+curieri	rue	Куріры (власный варіант)	
+fitil	rue	Запальник (власный варіант)	
+bufet	rue	Бюфет (власный варіант)	
+expeditii	rue	Експедіції	
+artificii	rue	Огнёвы фаєрверкы (кооператівна, партнер ШІ)	
+orasel	rue	Малый містечко (власный варіант)	
+capcana	rue	Пастка (власный варіант)	
+congkak	rue	Конґкак (Малайзія)	
+pallanguzhi	rue	Паллангужі (Тамілнаду)	
+ayo	rue	Айо (Айоайо, Йоруба)	
+battleship	rue	Морьска бытка (10×10)	
+mastermind	rue	Розшифровач кодів (зо зміном ролей)	
+memory	rue	Пары (ґра на памят)	
+bingo	rue	Бінґо (75 куль)	
+loteria	rue	Лотерія (образкы)	
+pachisi	rue	Пачісі (перегонкы з кавров)	
+carrom	rue	Карром (дискретный, без фізікы)	
+arhipelag	rue	Архіпелаґ в огні (завоёваня з кісткамі)	
+roata	rue	Колесо долї (ход жывота)	
+zaruri5	rue	Пять кісток (13 катеґорій)	
+placute	rue	Плиточкы (серії і шеренґы)	
+turnul	rue	Хвиюча вежа (вежа з блоків)	
+cunoastere	rue	Чаша знаня (питаня, 6 клинів)	
+ceata	rue	Поле млы (скрыты фіґуры, 10×10)	
+umbra	rue	Тінь міста (гоня з квиткамі)	
+zidurile	rue	Рушаючі ся стены (лабіринт з посувныма плиткамы)	
+prajituri	rue	Дорога пляцків (перегонкы фарб)	
+portret	rue	Таємный портрет (вгадни особу)	
+briscola	rue	Бріскола (Італія)	
+scopa	rue	Скопа (Італія)	
+durak	rue	Дурак (Росія)	
+belote	rue	Белот (Франція, 2 ґравцї)	
+skat	rue	Скат (2 ґравцї)	
+tarot	rue	Французскый тарот (78 карт, 2 ґравцї)	
+cribbage	rue	Крібеџ	
+euchre	rue	Юкер (2 ґравцї)	
+inimi	rue	Сердця (уникане пунктів, 2 ґравцї)	
+pica	rue	Пікы (лічітація з пікамі як трумфом, 2 ґравцї)	
+prinde	rue	Хыть (точна лічітація, 2 ґравцї)	
+whist	rue	Віст (2 ґравцї)	
+tarneeb	rue	Тарніб (2 ґравцї)	
+baloot	rue	Балут (2 ґравцї)	
+tablanet	rue	Табланет	
+truco	rue	Труко (Арґентіна)	
+trix	rue	Тріх (2 ґравцї)	
+bridge	rue	Дуплікат бридж (2 ґравцї)	
+canasta	rue	Канаста (2 ґравцї, єдна ґра)	
+nave	rue	Ескадры розколу (тайны маневры)	
+patrula	rue	Патруль (сутычка малых ґруп)	
+reactii	rue	Приказы і реакції (сутычка з реакціями)	
+ordine	rue	Порядок бою (піхота, кісткы приказів)	
+gridiron	rue	Ґрідайрон (фантастічный тяговый шпорт)	
+focare	rue	Огнiska (кооператівна, хворобы на мапі, партнер ШІ)	
+strajile	rue	Сторожі Зеленого Лісу (кооператівна оборона, карты сил)	
+farul	rue	Мара-Маяк (кооператівна дедукція з візуальныма ознакамі)	
+cenusii	rue	Попеляста Ніч (кооператівне выжытя на сітці)	
+cripta	rue	Крипта Дзвонів (тактічна пригода з картами дїй)	
+lupii	rue	Вовкы з Гартопа (скрыты ролі, стіл = боты)	
+santinela	rue	Сторожі Маяка (тімны місії, скрыты ролі)	
+consiliul	rue	Рада купцїв (выборы і законы, скрыты ролі)	
+valea	rue	Сухый долина (вестерн дуель, скрыты ролі)	
+hruba	rue	Блуканці Підземля (потвóры і скарбы, стіл = боты)	
+apus	rue	Імперії Заходу (завоёваня з упадаючыма народами)	
+fulger	rue	Блискавка (общый знак, симулованый таймер)	
+roade	rue	Осїньскы жнива (зелёнина і торг, стіл = боты)	
+tcg_evo	rue	Збераня карт: еволуція і енерґія (Творы Поля)	
+tcg_zone	rue	Збераня карт: потвóры в зонах і пастки (Границї Млы)	
+tcg_lant	rue	Збераня карт: пітч, ланцюг і выряд (Ланцюгы Стали)	
+tcg_cerneala	rue	Збераня карт: чорнило, квесты і выклыкы (Росповіды в чорнилї)	
+spionii	rue	Шпіоны слів (сітка 5×5)	
+povestitor	rue	Росповідач (карты символів, 2 ґравцї)	
+gura	rue	Сельска бабска (доповни речіня)	
+treicai	rue	Три способы (повісти, показати, нарисовати)	
+oprite	rue	Заборонены слова (опиши без заборонених слів)	
+schita	rue	Скіца (символічный рисунок)	
+dictionar	rue	Жывый словник (поясни скоро)	
+impostor	rue	Облудник в сітці (4 місця)	
+cuvantunic	rue	Єдно слово (підказкы, што ся знищуют)	
+mosia	rue	Маєток (ролі, плантації і будовы)	
+gospodaria	rue	Господарство (розміщаня робітників і фарма)	
+cetatuia	rue	Малый Цитадела (робітникы на дорозї будов, замок)	
+taramuri	rue	Краї (террафоромованя і ритуальны шляхы)	
+furnale	rue	Печі (сіть звьязків і промыслів)	
+reverdire	rue	Озелененя (власный варіант)	
+salina	rue	Солеварня (власный варіант)	
+catun	rue	Село (власный варіант)	
+solzi	rue	Лускы (власный варіант)	
+poieni	rue	Поляны (власный варіант)	
+epoci	rue	Епохы (власный варіант)	
+tinuturi	rue	Землї (власный варіант)	
+rezervatia	rue	Резерват (власный варіант)	
+hotar	rue	Границя (власный варіант)	
+codru	rue	Некротена Хащі (асіметрічна война, власный варіант)	
+sideral	rue	Зьвёздна Корона (компактна 4X, власный варіант)	
+ceasornic	rue	Годиннык Млістой Долины (дедукція з росповідачом, стіл = роботы)	
+coroana	rue	Дорога до Корон (пригода на кружках, чоловік проти роботів)	
+coridor	rue	Коридор (перегонкы з мурамы)	
+drum	rue	Каменна дорога (5×5, стосы)	
+tripierd	rue	Три-страты (шестираннык)	
+konane	rue	Конане (гавайскы дамы)	
+fanorona	rue	Фанорона (Мадаґаскар)	
+tigri	rue	Тіґры і козы (Непал)	
+surakarta	rue	Сураката (Ява)	
+hasami	rue	Хасамі шоґі (Японія)	
+puncte	rue	Точкы і квадраты (5×5)	
+strapungere	rue	Прорыв (8×8)	
+izolare	rue	Ізоляція (7×7)	
+rotire	rue	Пять з обертаням (6×6)	
+coloane	rue	Стовпы (дамы у вежах)	
+bile	rue	Кулькы на шестираннях (5 на бік)	
+patru	rue	Штири признакы (даный фіґурка)	
+cupe	rue	Вложены чашы (4×4)	
+poliedre	rue	Многостенникы (дуо, 14×14)	
+impletitura	rue	Сплет (рівновага на коврику з кружками)	
+cursa_probelor	rue	Дорога проб (родинна ґра з мини-пробами, 2–4 ґравцї)	
+itinerar	rue	Великый маршрут (турістічна дошкова ґра)	
+turnul_zorilor	rue	Вежа Зломаных Світанків (кооператівна пригода, героічна фантазія)	
+arhiva_abisala	rue	Бездонный Архів (кооператівна пригода, космічный жах слідчіх)	
+ruinele_cartografilor	rue	Руїны Картоґрафів (кооператівна пригода, експедіція в джунґлї)	
+noapte_de_catifea	rue	Аксамітна Ніч (кооператівна пригода, місьска фантазія з вампірамі)	
+padurea_sticlei	rue	Лїс Скляных Очей (кооператівна пригода, темна казкова фантазія)	
+neon_si_rune	rue	Неон і Руны (кооператівна пригода, місьскый кібер з маґіёв)	
+targul_ciumat	rue	Моровый Торг (кооператівна пригода, мрачна фантазія)	
+insula_celor_doua_luni	rue	Остров Двох Місяцїв (кооператівна пригода, класічна фантазія)	
+hotii_din_ceata	rue	Злодії з Млы (кооператівна пригода, крадїж в млістім місті)	
+crucea_de_cenusa	rue	Попелястый Хрест (кооператівна пригода, мрачна апокаліпса)	
+strada_de_otel	rue	Стальна Улиця (кооператівна пригода, уличный кіберпанк)	
+tinutul_furtunilor	rue	Край Живых Бурь (кооператівна пригода, барвиста фантазія)	
+epava_din_inelul_sapte	rue	Розбітый Корабль Кружка Седем (кооператівна пригода, космічна опера)	
+fiordul_gheatii_negre	rue	Фіорд Чорного Льду (кооператівна пригода, північна фантазія)	
+mlastina_strigoilor	rue	Болото Стріґоїв (кооператівна пригода, лов на потворы)	
+satul_lanternelor	rue	Село Погашеных Ліхтарь (кооператівна пригода, сельскый жах з духами)	
+colturi	rue	Куткы (дуель поліомін, 10×10)	
+sah960	rue	Шахы з переміханым початком (без рокады)	
+impingere	rue	Посув квадратів (7×7)	
+roiul	rue	Рій (плиткы комах)	
+terase	rue	Террасы (будованя 5×5)	
+cartimut	rue	Хід картами (5×5)	
+sferturi	rue	Квадранты (обертаня 6×6)	
+inele	rue	Кружкы і значкы (гекс)	
+sase	rue	Шість в рядку (13×13)	
+morpiuri9	rue	Девять дошок хрестикы-нулики (9×9)	
+drumul_stivelor	rue	Дорога стосів (5×5)	
+margine	rue	Од краю (гекс з 37 клітин)	
+izvoare	rue	Жрідла (злучены стосы 7×7)	
+trei_tipuri	rue	Три роды (стосы 6×6)	
+bilinele	rue	Кулькы і кружкы (гекс з 37 кружків)	
+animale	rue	Звіры (міні-шахы 3×4)	
+iepuri	rue	Зайці і Слон (8×8)	
+asalt	rue	Штурм (пішакы 7×7)	
+dar4	rue	Даный фіґурка (4×4)	
+piramida	rue	Піраміда (кулі на 4 рівнях)	
+cuburi	rue	Рушаючі ся кубы (5×5)	
+culori_pas	rue	Ланцюг фарб (вежі 8×8)	
+hochei_masa	rue	Столовый гокей (по ходах)	
+trenuri	rue	Доміновы потяґы (2 ґравцї)	
+marmure	rue	Кулькы (перегонкы зо скороченём)	
+blocaje	rue	Блокады (перегонкы з блокамы)	
+zbor	rue	Лет (перегонкы зо скокамы)	
+perechi_duel	rue	Пары в пірамідї (дуель)	
+discuri	rue	Дискы (футбол по ходах)	
+armonia	rue	Гармонія цвітів (7×7)	
+cai_de_curse	rue	Скачкы (траса з 40 клітин)	
+cub2	rue	Кубик 2×2: дуель	
+flipper_duel	rue	Флиппер (дуель на бады)	
+scuze	rue	Перепрашам (перегонкы з картамы)	
+forme6	rue	Формы і фарбы (плиткы)	
+palate	rue	Палаты (місто з монет)	
+sir5	rue	Шеренґа пяти (карты і жетоны)	
+kilometri	rue	Кілометры (перегонкы з картамы)	
+camile	rue	Перегонкы верблюдів (ставкы)	
+tren_jaf	rue	Рабунок потяґа (проґрамы)	
+ambuteiaj	rue	Дуель заторів (дуель автів зо посувом на дошцї 6×6)	
+banchiza	rue	Крыга (пінґвіны збераючі рыбы на шестираннім льодї)	
+balans	rue	Рівновага каменів (тягары на балцї)	
+pietre_puzzle	rue	Мозаїчны каменї (головоломка двох ґравцїв)	
+firul	rue	Нить Світла (плиткы шляху на дошцї 6×6)	
+genial	rue	Хытрый мозаїка (гекс-доміно з шістёма фарбамі)	
+pelerin	rue	Дорога прочан (подорож з припынкамі)	
+morcovi	rue	Перегонкы морквы (зо засобом енерґії)	
+rapide	rue	Пороґы (кано в перегонках до водопаду)	
+vapor	rue	Рычный парохід (перегонкы з скоростёв і углём)	
+lumina	rue	Світло лісу (дерева, што кидают тіні, на гексовій дошцї)	
+zgarie_nori	rue	Высокый квартал (більшости хмарочосів)	
+turnuri_piatra	rue	Камінны вежі (рыцарі лізуть на росучі замкы)	
+templele	rue	Храмы джунґлї (досліджованя і храмы на сітці 5×5)	
+caravana	rue	Караван коріня (торг товарами двох купцїв)	
+poteca	rue	Каменна стежка (пять фарбных стежок угору)	
+evadare	rue	Утёк з підземля (пірати утікаючі через тунель)	
+cetate_intrigi	rue	Інтриґы цитаделы (выбор ролей і будова кварталів)	
+menajerie	rue	Звіринець (возы зо звірамы і выгонкы)	
+tinut_zane	rue	Край Вил (подорож з картамы транспорту)	
+postalioni	rue	Поштовы повозы (будова доручных траc)	
+cazanul	rue	Зачарованый Казан (ризикованя з мішочками складників)	
+santier	rue	Будова Пірамід (камінь на кораблях до пяти будовиськ)	
+marele_bazar	rue	Великый Базар (купцї на сітці місць)	
+curierii_vraji	rue	Курірі Чарівниць (карты ролей: одвага або страх)	
+vamesul	rue	Митник з Брамы (блуф з купецькым мішком)	
+agenti	rue	Мовчазны агенты (агенты на улици зо тайными значеняма)	
+tablou	rue	Скрытый нарис (підказкы з образа)	
+detectiv	rue	Місто детектівів (слїджіня підозрілых на мапі)	
+tinuturi_negociate	rue	Договорены краї (моя цїна, твій выбор)	
+peisaj	rue	Тихый краєвид (гексовы плиткы з краямы терену)	
+cariera	rue	Кар'єра мрій (формула успіху і кісткы)	
+salariu	rue	Платня (перегонкы бюджету через три місяцї)	
+plapuma	rue	Ковдра (латкы, час і ґузікы)	
+pisici	rue	Котї на кораблї (поліоміна котів у лодї)	
+triunghiuri	rue	Нумерованы трикутникы (трикутне доміно)	
+banane	rue	Словны бананы (перегонкы слів зо своіх букв)	
+turnuri_litere	rue	Вежі букв (кросворды зо стосованыма букваме)	
+lanturi	rue	Готельны сіті (злучіня і акції на малій дошцї)	
+bambuzeria	rue	Бамбусовый сад (ґардинарь, панда і цїлї з бамбусу)	
+plapuma_cal	rue	Латаный ковдра (головоломка з плиток)	
+poteci_munte	rue	Горскы стежкы (головоломка з плиток)	
+poiana_ursului	rue	Поляна медведя (головоломка з плиток)	
+strada_case	rue	Улиця Нових Домів (головоломка з плиток)	
+exploratori	rue	Дослідникы храмів (головоломка з плиток)	
+orasul_comun	rue	Общий город (головоломка з плиток)	
+atlas_pierdut	rue	Страчений Атлас (головоломка з плиток)	
+parc_dino	rue	Парк динозаврів (головоломка з плиток)	
+asezari_noi	rue	Нові осады (головоломка з плиток)	
+curtea_reginei	rue	Двір королевы (головоломка з плиток)	
+sat_mic	rue	Малый село (головоломка з плиток)	
+turnul_cifrelor	rue	Вежа чісел (головоломка з плиток)	
+pavilion_vesel	rue	Веселый павільйон (головоломка з плиток)	
+oras_straturi	rue	Місто в верствах (головоломка з плиток)	
+padurea_spiridusilor	rue	Лїс духів (головоломка з плиток)	
+pictura_manastire	rue	Фреска манастыря (головоломка з плиток)	
+vanatorii_campie	rue	Ловці рівнины (головоломка з плиток)	
+gradina_corali	rue	Коралёвый сад (головоломка з плиток)	
+duel_giuvaeruri	rue	Дуель клейнотів (двигатель засобів)	
+atelier_mecanisme	rue	Майстерня механізмів (двигатель засобів)	
+caravana_aromelor	rue	Караван пахощів (двигатель засобів)	
+golemii_atelier	rue	Ґолемы майстерні (двигатель засобів)	
+lampioane_lac	rue	Ліхтарі на озері (двигатель засобів)	
+rivalii_colonizarii	rue	Суперникы колонізації (двигатель засобів)	
+ferma_animalelor	rue	Звірьска ферма (двигатель засобів)	
+linii_urbane	rue	Місьскы лінії (желїзничны траси)	
+cai_continentale	rue	Континентальны желїзницї (желїзничны траси)	
+peloton	rue	Пелотон (карточны перегонкы)	
+cursa_motoare	rue	Перегонкы моторів (карточны перегонкы)	
+fronturi_mari	rue	Великы фронты (война на мапі)	
+tratat_fragil	rue	Крихкый договір (война на мапі)	
+darurile_serii	rue	Дары вечора (дуель зо схованыма картамы)	
+insule_punti	rue	Острови мостів (мосты між островами)	
+pasari_sarma	rue	Птахы на дроті (збераня фарб)	
+carti_cascada	rue	Каскадны карты (карточны перегонкы)	
+debarcader	rue	Щасливый причал (ризик в пристани)	
+reteaua_luminii	rue	Сіть Світла (економіка електросіти)	
+poteca_turmelor	rue	Стежка стад (стежка худобы)	
+planete_verzi	rue	Зелены планеты (террафоромованя)	
+targul_marii	rue	Морьскый торг (морьска торговля)	
+negustori_port	rue	Купцї пристани	
+podgoria	rue	Маєток виноградника	
+roata_zilelor	rue	Колесо днів	
+vanatorii_mamut	rue	Ловці мамутів	
+pestera_livezilor	rue	Печера садів	
+ospatul_fiordului	rue	Фіордова гостина	
+corabii_nord	rue	Кораблі на північ	
+mesterii_catedralei	rue	Будівничі собору	
+cavalerii_hotarului	rue	Рыцарі границї	
+drumul_matasii	rue	Шовковый караван	
+orasul_piramidelor	rue	Місто пірамід	
+cupolele_abisului	rue	Куполы безодні	
+barajele	rue	Суперникы греблі	
+expeditia_ruinelor	rue	Експедіція до руін	
+cetatea_mirodeniilor	rue	Крепость коріня	
+colonii_stelare	rue	Зьвёздны колонії	
+treptele_civilizatiei	rue	Ступенї цівілізації	
+asezarile_imperiului	rue	Осады імперії	
+portul_vechi	rue	Старый порт	
+targul_mestesugarilor	rue	Ярмарок ремеселників	
+castele_pe_rau	rue	Замкы на річці	
+tara_dintre_fluvii	rue	Край між ріками	
+tara_faraonilor	rue	Край фараонів	
+imperii_stelare	rue	Зьвёздны імперії	
+marsul_umbrelor	rue	Марш тіней	
+linia_frontului	rue	Лінія фронту	
+cronicile_popoarelor	rue	Хроніка народів	
+cortina_influentei	rue	Заслона впливу	
+marile_puteri	rue	Великы державы	
+calea_ferata_preriei	rue	Прерійна желїзниця	
+fabrici_si_canale	rue	Млынкы і каналы	
+liga_orasului	rue	Лїга міст	
+navigatorii	rue	Морьскы навіґаторы	
+cap_de_pod	rue	Сутычка на плацдармі	
+legiuni_si_falange	rue	Леґіоны і фаланґы	
+flotele_cosmice	rue	Космічны флоты	
+drumul_comorii	rue	Дорога до скарбу	
+hoinarii_pesterii	rue	Блуканці пещеры	
+lantul_bufetelor	rue	Сіть бюфетів	
+frontiera_stelara	rue	Зьвёздна границя	
+insule_zeii	rue	Острови Богів (завоёваня архіпелаґа)	
+lant_dominatie	rue	Ланцюг панованя (роды на кружку земель)	
+elefanti_alpi	rue	Слоны над Альпамі (асіметрічный марш на столицю)	
+reteaua_umbrelor	rue	Сіть тіней (контроль вузлів на зьвёздї)	
+pacea_caravane	rue	Мир караванів (лояльности куплены золотом)	
+epoca_coloniilor	rue	Епоха колоній (досліджованя і засїдлёваня островів)	
+imperii_lupta	rue	Бытка імперій (полкы на мапі 4×4)	
+senior_cetati	rue	Пан цитаделей (рыцарі і твердыні)	
+castel_rasarit	rue	Східный замок (штурм столицї)	
+campia_cetei	rue	Рівнина млы (два табори, єден замок)	
+marea_disputa	rue	Великый спор (прихыльникы і ключовы точкы)	
+cetati_ascensiune	rue	Містá в рості (колонії на сітці)	
+carari_civilizatie	rue	Стежкы поступу (племена по островах)	
+calatoria_oracolului	rue	Подорож оракула (дары, дорогы і навернёваня)	
+forum_imperial	rue	Імперськый форум (ронделя дїй)	
+manastirea_harnica	rue	Працьовитый манастырь (ланцюгы выробы)	
+cartierele_catedralei	rue	Кварталы собору (удержаня і вплыв)	
+tesatura_epocilor	rue	Тканина епох (поступ через пять ер)	
+cronica_natiunilor	rue	Хроніка народів (карты поступу і їда)	
+esente_arcane	rue	Тайны есенції (артефакты і трансмутації)	
+orasul_fabricilor	rue	Місто фабрик (індустрія і товары)	
+companii_coasta	rue	Береґовы компаніі (рондель торговлї)	
+schimb_stelar	rue	Зьвёздна біржа (торг між цівілізаціями)	
+magnificul_mecena	rue	Великолепный меценат (карты патронату)	
+paradox_temporal	rue	Часовый парадокс (рондель з удержаням)	
+portul_reconstruit	rue	Перебудованый порт (будовы і кораблі)	
+soarele_licitat	rue	Продане сонце (аукції пакетів)	
+mecenatul_mesterilor	rue	Патронат майстрів (аукції ріжноросту)	
+palatul_majoritati	rue	Палата більшостей (ауцкії за ренґіоны)	
+castelul_capricios	rue	Капрічный замок (будівничій ставить цїны)	
+duelul_cartilor	rue	Дуель карт (росучий колода)	
+pestera_monstrilor	rue	Печера потворів (село, світло і темнота)	
+cvartet_istet	rue	Хытрый квартет (штири роды выкликів)	
+potrivirea_cuvintelor	rue	Спарёваня слів (суддя зо скрытыма смакамі)	
+telefon_desenat	rue	Нарисованый телефон (частковы скіцы і манкі)	
+trei_runde5	rue	Слова в трьох раундах (тоты самы карты, бідніші підказкы)	
+cadranul_ascuns	rue	Скрытый циферблат (єдна шкала, ріжны сприятя)	
+cod_indicii	rue	Код підказок (тайны повідомлёваня і перехват)	
+noaptea_lupilor	rue	Ніч вовків (скрыты ролі в єдній ночі)	
+misterul_locatiei	rue	Таємство місця (хто не знає, де сме?)	
+vorbe_scurte	rue	Опис трьома словами	
+semne_icoane	rue	Мова іконок	
+grunturi	rue	Выбраны ґрунты	
+gesturi_mute	rue	Німа мімика	
+trei_runde	rue	Тоты самы карты, три раунды	
+schite_rapide	rue	Скоры скіцы	
+crima_din_port	rue	Слїдство злочину в пристани	
+primarul_si_lupul	rue	Староста і вовк	
+intrusul_tacut	rue	Тихый нєпроханый гість	
+bentita	rue	Загадка з пов'язкою	
+povesti_negre	rue	Чорны росповіды	
+indicii_cascada	rue	Каскадны підказкы	
+zece_usi	rue	Десять дверей	
+valul_ideilor	rue	Хвиля ідей	
+categoria_indrazneata	rue	Одважна катеґорія	
+totem_grabit	rue	Скоропоспішный тотем	
+palmuta_pe_cuvant	rue	Лопнутя на слово	
+duel_categorii	rue	Дуель катеґорій	
+duelul_argumentelor	rue	Дуель арґументів	
+legenda_potrivita	rue	Придатный підпис	
+banda_nebuna	rue	Шалены комікс	
+favoritul_judecatorului	rue	Фаворіт судцї	
+ganduri_impartasite	rue	Подїлены думкы	
+obiect_fulger	rue	Предмет-блискавка	
+fitilul_cuvintelor	rue	Запальник слів	
+pariu_pe_cifre	rue	Заклад на чісла	
+provocari_trasnite	rue	Дивны выклыкы	
+provocarea_mintii	rue	Выклык для розуму	
+zaruri_povestit	rue	Кісткы для росповіданя	
+definitii_false	rue	Фальшывы дефініції	
+ciocnirea_literelor	rue	Зіткнутя букв	
+nuanta_ghicita	rue	Вгаданый відтінок	
+camere_fitil	rue	Два покоі, єден запальник	
+aruncari_cupe	rue	Кидане в чашы	
+duel_gloante	rue	Дуель зо скрытыма кулями	
+vama_bacsis	rue	Мито з хабарями	
+gandaci_blufati	rue	Блуфуючі жуки	
+bal_masti	rue	Баль підмінёваных масок	
+reguli_schimbatoare	rue	Пливкы правила	
+palat_intrigi	rue	Палац інтриґ	
+insula_scufundata	rue	Потопляючый остров	
+furtuna_de_nisip	rue	Пісочна буря	
+focare_si_leacuri	rue	Огнiska і лїкы	
+ceasul_apocalipsei	rue	Годинник апокаліпсы	
+soarecii_din_castel	rue	Мышкы з твердыні	
+monstrii_din_sat	rue	Потвóры з села	
+labirint_fara_cuvinte	rue	Лабіринт без слів	
+naufragiati_pe_insula	rue	Розбітники на островї	
+focul_in_bloc	rue	Пожар в блоку	
+asediul_turnului	rue	Облога вежі	
+jaf_in_zgarie_nori	rue	Рабунок хмарочоса	
+aparatorii_orasului	rue	Оборонцї міста	
+vrajitorii_din_ruine	rue	Чарівникы з руїн	
+gardienii_multiversului	rue	Сторожі мультіверса	
+drumul_prin_mlastini	rue	Дорога через болота	
+anchetatori_in_ceata	rue	Слідчі в мглі	
+lamele_in_pivnita	rue	Клинкы в пивници	
+ger_peste_avanpost	rue	Мороз над застаавом	
+conacul_cu_ghicitori	rue	Двір загадок	
+camera_cu_cifru	rue	Покій з шифром	
+evadare_cu_cartele	rue	Утёк з картками	
+dosarul_cu_trei_fire	rue	Дело з трёх ниток	
+scene_din_patru_anotimpuri	rue	Сцены зо штирёх порів року	
+sincron_numerelor	rue	Чісла в синхронї	
+cabina_dubla	rue	Подвійна кабіна	
+expeditia_levatelor	rue	Експедіція взяток	
+tema_in_doi	rue	Тема на двох	
+transee_tacute	rue	Мовчазны траншеї	
+sala_de_comanda_stelara	rue	Командна зала Зьвёзд	
+lupii_din_ceata	rue	Вовкы з млы	
+vampirii_din_ceata	rue	Вампіры з млы	
+axa_inventiilor	rue	Вісь выновів	
+modelaj_in_tacere	rue	Мовчазне ліпліня	
+pictorul_pretins	rue	Удаваный маляр	
+placinta_in_obraz	rue	Пляцок в обличя	
+minciuna_savoroasa	rue	Смачна неправда	
+sala_cu_mini_jocuri	rue	Зала з мінііграми	
+cina_cu_suspecti	rue	Вечеря з підозрілыма	
+rebus_in_cadre	rue	Ребус в рамцях	
+satul_stafiilor	rue	Село привидів	
+paznicii_padurii	rue	Сторожі лїса	
+scutierii_pasului	rue	Зброєносці пересмыку	
+alarma_nava	rue	Тревога на кораблї	
+automate_contra_roiului	rue	Автоматы проти роя	
+temnita_clepsidrei	rue	Темниця клепсідры	
+campionii_urbei	rue	Чемпіоны міста	
+academia_vrajilor	rue	Академія чар	
+apararea_planetei	rue	Оборона планеты	
+bastionul_cenusiu	rue	Попелястый бастіон	
+umbre_peste_cetate	rue	Тіни над цитаделёв	
+calea_flacarii	rue	Дорога полумёня	
+temnita_unui_pachet	rue	Підземля в єднім пакеті	
+hoinarii_cu_zaruri	rue	Блуканці з кісткамі	
+eroi_cu_fise	rue	Героі з картками	
+tinutul_cetelor	rue	Край ватаг	
+jucariile_curajoase	rue	Одважны іграшкы	
+conacul_infectat	rue	Заразеный двір	
+ultima_supravietuitoare	rue	Остатня выжывша	
+cripta_corbilor	rue	Крипта воронів	
+continentul_necunoscut	rue	Незнамый континент	
+zeii_adormiti	rue	Заспаны Боги	
+apele_uitate	rue	Забыты воды	
+cantecul_hoinar	rue	Піснь блукальця	
+orasul_cu_ceata	rue	Місто в мглї	
+detectivii_magiei	rue	Детективы маґії	
+vasul_pustiit	rue	Спустошеный корабль	
+iarna_taberei	rue	Зима табора	
+neamul_pietrei	rue	Рід каменя	
+insula_apelor_urcate	rue	Остров росучіх вод	
+nava_fara_capitan	rue	Корабль без капітана	
+ultimele_animale	rue	Остатнї звірята	
+zorii_climei	rue	Світанок клімату	
+calea_ascunsa	rue	Скрытый шлях	
+focare_dupa_catastrofa	rue	Огнiска по катастрофї	
+furtuna_interzisa	rue	Заборонена буря	
+conacul_tradarii	rue	Двір зради	
+flota_infiltrata	rue	Інфільтрованый флот	
+complotul_din_umbra	rue	Змова з тіни	
+ritualul_adancului	rue	Ритуал глубины	
+sigiliul_batran	rue	Старэча печать	
+ceata_tenebrelor	rue	Ватага темноты	
+galeria_prabusita	rue	Завалена галерея	
+ceasul_templului	rue	Годинник храму	
+scrisori_amestecate	rue	Змішаны листы	
+urcus_coboras	rue	Лізу й злїзаю	
+paleta_evadarii	rue	Палета утёка	
+ancheta_nocturna	rue	Нічне слїдство	
+tunelul_blocat	rue	Заблокованый тунель	
+cripta_eroilor	rue	Крипта героїв	
+pachetul_aventurierilor	rue	Пакет авантурників	
+orasul_asediat	rue	Облегене місто	
+fisuri_temporale	rue	Часовы трещины	
+camera_cu_ghicitori	rue	Покій загадок	
+zborul_bufnitelor	rue	Лет сов	
+ogrul_pe_urme	rue	Огр на слїду	
+cetele_pustiei	rue	Ватагы пустыни	
+tinutul_ceturilor	rue	Край мглы	
+garnizoana_cuibului	rue	Залога гнізда	
+calatoria_cetei	rue	Подорож ватаги	
+vanatorii_de_umbre	rue	Ловці тіней	
+focar_zero	rue	Огнiско нуль	
+calea_cavalerului	rue	Дорога рыцаря	
+hotarul_cazut	rue	Упавша границя	
+padurea_juramintelor	rue	Лїс присяг	
+atu_si_perechi	rue	Трумфы і пары	
+randurile_cu_boi	rue	Рядкы з волами	
+mana_sigura	rue	Певна рука	
+hipopotamii_lacomi	rue	Ненасытны бегемоты	
+pioni_prinsi	rue	Ловлены пішакы	
+cursa_cascavalului	rue	Перегонкы за сыром	
+bilele_in_tub	rue	Кулькы в трубцї	
+livada_cu_cirese	rue	Садок черешень	
+gheata_subtire	rue	Тонкый лёд	
+avionul_hapsan	rue	Ненасытный лїтак	
+livada_si_corbul	rue	Сад і крук	
+gainile_pe_cerc	rue	Курочкы в кругу	
+clopotelul_fructelor	rue	Дзвінок овоців	
+trezirea_reginelor	rue	Збудженя королев	
+gheata_alunecoasa	rue	Котик на льодї	
+turnul_rinocerului	rue	Картонова хмарочоса	
+turnul_fermei	rue	Вежа звірят	
+oua_din_cuib	rue	Яйця з гнізда	
+vulpea_dibace	rue	Хытра лїска	
+plansa_cu_poze	rue	Дошка з образкамы	
+memoria_luminilor	rue	Памят світел	
+catarul_incarcat	rue	Навантажена мула	
+butoiasul_corsar	rue	Бочівка корсара	
+piesa_la_timp	rue	Головоломка з клепсідрою	
+iepuras_galop	rue	Заєць і дірки	
+balansul_cerdacului	rue	Рівновага ґанку	
+gandacelul_adunat	rue	Жучок зо складових	
+camara_adormita	rue	Заспана комора	
+piratii_din_golf	rue	Пірати затокы	
+cetatea_si_drumul	rue	Дорога до замку	
+insula_dragonilor	rue	Остров дракончиків	
+copii_contra_stafiilor	rue	Діти обороняют хатину	
+labirint_nevazut	rue	Лабіринт з невидимыма стенами	
+fantoma_de_pe_turn	rue	Мара з вежі	
+trepte_soaptelor	rue	Ступенї шептів	
+stafia_din_castel	rue	Привид замку	
+soricei_pe_branza	rue	Мышкы на сырі	
+stafii_comoara	rue	Привиды і скарб	
+viermi_in_mar	rue	Червак в яблуку	
+fantoma_fugara	rue	Утікаючый привид	
+paianjen_pe_fir	rue	Павук на ниточцї	
+satul_din_piatra	rue	Село з каменя і дерева	
+zaruri_grabite	rue	Поспішны кісткы	
+pietre_sclipitoare	rue	Іскристы каменї	
+corabii_din_vale	rue	Кораблі з долины	
+piramida_bolovani	rue	Піраміда валунів	
+fantoma_blanda	rue	Лагідный привид	
+chei_si_usi	rue	Ключі і двері	
+tort_pe_tort	rue	Торт на торт	
+insula_cu_furtuni	rue	Остров бурь	
+parcul_perechilor	rue	Парк пар	
+purcei_cursa_mare	rue	Великы перегонкы поросят	
+bolizi_oval	rue	Болідь на овалї	
+pirat_cernit	rue	Закопчений пірат	
+tapul_sprinten	rue	Прудкый козёл	
+balaur_dinti	rue	Дракон з молочныма зубами	
+corsari_larg	rue	Корсары на морю	
+parame_largate	rue	Відпущены канаты	
+caiace_nord	rue	Каякы з півночы	
+cursa_testoase	rue	Перегонкы жабурок	
+gandaci_mascati	rue	Масковані жуки	
+soricei_cascaval	rue	Мышкы і сыр	
+vanatori_imagini	rue	Ловці образів	
+ricosetul_bilelor	rue	Рікошет куль	
+catapulta_nucilor	rue	Катапульта оріхів	
+furnici_zburdalnice	rue	Скоцькы мурашкы	
+fluturi_prinsi	rue	Метелики на лов	
+leul_frizerie	rue	Лев в фризїрни	
+vinovat_tainuit	rue	Скрытый винник	
+prieteni_la_ghicit	rue	Приятелї вгадуют	
+dinti_crocodil	rue	Зубы крокодила	
+arbori_poiana	rue	Дерева на полянї	
+porcusorul_lacom	rue	Ненасытне порося	
+hoti_fructe	rue	Злодії овоців	
+jetoane_cerc	rue	Жетоны в кругу	
+catarare_coloane	rue	Лізіня по стовпах	
+viermisori_gratar	rue	Червячкы на грилю	
+randuri_colorate	rue	Барвны рядкы	
+trei_randuri_zar	rue	Три рядкы кісток	
+ager_zaruri	rue	Прудкый з кісткамі	
+dublu_istet	rue	Двічі хытрый	
+istet_la_cub	rue	Хытрый на куб	
+monstrii_orasului	rue	Потвóры міста	
+duel_prerie	rue	Дуель прерії	
+eroi_arena	rue	Героі арены	
+fauri_zaruri	rue	Ковалї кісток	
+cariere_zaruri	rue	Кариеры кісток	
+maestri_zar	rue	Майстры кісткы	
+sfetnici_cetate	rue	Радникы цитаделы	
+zaruri_cosmice	rue	Космічны кісткы	
+zaruri_asezari	rue	Кісткы осад	
+farfurii_zburatoare	rue	Летючі тарёлкы	
+verde_galben_rosu	rue	Зелена, жолта, червена	
+pofta_zarurilor	rue	Охота кісток	
+purcei_pe_masa	rue	Поросята на столї	
+zarul_nebuniei	rue	Кость шалу	
+peritorii_coroanei	rue	Просячі корон	
+cifra_cea_mare	rue	Велика цифра	
+zece_la_fel	rue	Десять однаковых	
+vartej_de_zaruri	rue	Вир кісток	
+petale_si_spini	rue	Пелюсткы і шыпкы	
+zaruri_in_duel	rue	Кісткы в дуелї	
+zar_peste_masa	rue	Кость через стіл	
+coridorul_incercarilor	rue	Коридор проб	
+bancnote_si_zaruri	rue	Банкноты і кісткы	
+satul_de_la_rascruce	rue	Село на роздорожю	
+soarta_e_aruncata	rue	Жребій кинутый	
+bazarul_persan	rue	Перськый базар	
+cetatea_breslelor	rue	Місто цехів	
+santierul_orbital	rue	Орбітальна верф	
+schite_de_constructie	rue	Будівельны скіцы	
+tinta_fixata	rue	Фіксована мета	
+popoarele_si_epocile	rue	Народы і епохы	
+baza_stelara	rue	Зьвёздна застава	
+orasul_in_crestere	rue	Росучі місто	
+infirmeria_de_noapte	rue	Нічна лічніця	
+descalecatorii	rue	Основателї	
+colorat_si_barat	rue	Барвны і перечеркнуте	
+harta_cu_cifre	rue	Мапа з чіслами	
+vitraliul_zarurilor	rue	Вітраж кісток	
+drumuri_si_sine	rue	Дорогы і шыны	
+eroul_din_zaruri	rue	Героя з кісток	
+regele_metropolei	rue	Король метрополіі	
+ere_si_monumente	rue	Еры і пам'ятникы	
+echipa_de_aventurieri	rue	Ватага авантурників	
+oastea_de_zaruri	rue	Войско з кісток	
+leacul_molimei	rue	Лїк од морови	
+scufundarea_adanca	rue	Глубоке пірнаня	
+cursa_cuburilor	rue	Перегонкы кубів	
+fitilul_aprins	rue	Запалений запальник	
+ur_scurt	rue	Ур, пять фіґур (коротка гонка)	
+latrunculi_mic	rue	Малы латрункулї (6×6)	
+rps_scurt	rue	Камінь, ножицї, папір — короткый матч	
+tarimuri_in_furtuna	rue	Краї в бурї	
+oware	rue	Оваре (Ґана)	
+bao	rue	Бао (Бао ла Кісуахілі)	
+seega	rue	Сіґа	
+yote	rue	Йоте	
+hus	rue	Гус (Намібія)	
+tab	rue	Таб (Єґипет)	
+senet	rue	Сенет	
+whot	rue	Вот (нігерійскы карты)	
+chkobba	rue	Чкобба (Туніс)	
+ronda	rue	Ронда (Марокко / Іспанія)	
+shologuti	rue	Шолу ґуті (Шістьнадцять воякув)	
+aadupuli	rue	Аду пулі аттам (Ягнята і тіґры)	
+mangala	rue	Мангала (турецька манкала)	
+dama	rue	Дама (турецькы дамы)	
+okey	rue	Окей (2 ґравцї)	
+riichi	rue	Ріічі маджонґ (2 ґравцї)	
+sicbo	rue	Сік бо	
+ashtachamma	rue	Ашта чамма	
+daifugo	rue	Дайфуґо (Дайхінмін)	
+tienlen	rue	Тьєн лєн	
+bigtwo	rue	Великы два (Пусой дос)	
+tongits	rue	Тонґітс	
+pasur	rue	Пасур	
+hokm	rue	Хокм	
+pisti	rue	Пішті	
+courtpiece	rue	Корт піс (Ранґ, Мендікот)	
+callbreak	rue	Кол брейк	
+pinochle	rue	Піноклі	
+gin_rummy	rue	Джин рамі	
+crazy_eights	rue	Шалена осьмірка	
+pitch	rue	Пітч (Сетбек)	
+bid_whist	rue	Бід віст (2 ґравцї)	
+all_fours	rue	Вшыткы штыри	
+conquian	rue	Конкіан	
+chicken_foot	rue	Курача нога (доміно)	
+bunco	rue	Шість цїлей (кісткы)	
+farkle	rue	Десять тисяч бодів (кісткы)	
+liars_dice	rue	Кісткы брехуна	
+crokinole	rue	Кроколіно	
+chinchon	rue	Чінчон (іспанскый рамі)	
+burako	rue	Бурако (Буракo)	
+escoba	rue	Ескоба (Ескоба де 15)	
+cuarenta	rue	Куаренте (Еквадор)	
+generala	rue	Хенерала (кісткы)	
+parques	rue	Паркес (Колумбія)	
+fivehundred	rue	Пятьсто (500, два ґравцї)	
+pontoon	rue	Понтун	
+twoup	rue	Ту-ап (Австралія)	
+ancora	rue	Якір і корона	
+mutorere	rue	Му торере (Нова Зеландія)	
+tictactoe	rue	Хрестикы-нулики	
+ur	rue	Королёвска ґра Ур	
+crazyhouse	rue	Крейзіхаус	
+omweso	rue	Омвесо	
+twixt	rue	Твікст	
+halma	rue	Гальма	
+mahjong_hk	rue	Гонконґскый маджонґ (мінімум 3 фан)	
+fia	rue	Фіа з кнуфом	
+tiengow	rue	Тієн ґоу (Небо і девять)	
+aceydeucey	rue	Ейсі-дьюсі	
+barbilliards	rue	Барбільярд	
+tabula	rue	Табула	
+petitschevaux	rue	Малы кони	
+coganh	rue	Ко ґань	
+petteia	rue	Петтейя	
+morra	rue	Морра	
+sanma	rue	Санма (ріічі на трьох, адаптація на двох)	
+flipcup	rue	Фліп кап	
+madgab	rue	Мед ґаб	
+pubquiz	rue	Паб-квіз	
+oldmaid	rue	Стара панна	
+mus	rue	Мус	
+bezique	rue	Безік	
+twentynine	rue	Двадцять девять (29)	
+tute	rue	Туте	
+sotron	rue	Класы (стрибаня)	
+duckduckgoose	rue	Качка-качка-ґуска	
+statuile	rue	Статуї	
+conkers	rue	Конкерс (кашты на шнурку)	
+craps	rue	Крепс	
+mexico	rue	Мексіко (Мехшен)	
+schocken	rue	Шоккен	
+passedix	rue	Пас-дис	
+dicebaseball	rue	Кісткы бейсбол	
+dropdead	rue	Дроп дед	
+dame10	rue	Міжнародны дамы (10×10)	
+toguz	rue	Тоґуз кумалак (Казахстан)	
+sittuyin	rue	Сіттуйін (бірманскы шахы)	
+gebeta	rue	Ґебета (Ефіопія)	
+sprouts	rue	Росткы (Конвей–Патерсон)	
+pegsol	rue	Солітер зо штыфтами (дуель)	
+shuffleboard	rue	Столовый шафлборд	
+yatzy	rue	Яцы (Скандінавія)	
+ceelo	rue	Сі-ло (уличны кісткы)	
+oversevens	rue	Над і під сім	
+skunk	rue	Скунс	
+hazard	rue	Хазард (предок крепса)	
+howzat	rue	Кісткы крікет (Хауз зат!)	
+dreidel	rue	Дрейдл	
+parimpar	rue	Пара-непара	
+mehen	rue	Мехен (старовіковый Єґипет)	
+cinci_pietricele	rue	Пять каміньчіків (Джекс)	
+jocuri_ata	rue	Колыска для кота (фіґуры з ниток)	
+skittles	rue	Столовы кеглї	
+doppelkopf	rue	Доппелькопф (2 ґравцї)	
+tarock	rue	Тарок (2 ґравцї)	
+sevens	rue	Сімкы (Фан-тан)	
+skitgubbe	rue	Скітґубе	
+ombre	rue	Омбр (Л'омбр)	
+domino9	rue	Кубинске доміно (двойка-девятка)	
+narde	rue	Коротке нарды	
+dog	rue	Дог (картова гонка)	
+toc	rue	Ток (картова гонка)	
+trictrac	rue	Трік-трак (спрощеный)	
+tangram	rue	Танґрам (дуель на сітцї)	
+zipzapzop	rue	Зіп Зап Зоп	
+wouldyourather	rue	Што бы сь волів?	
+chinesewhispers	rue	Чінскы шепоты	
+namethattune	rue	Вгадай мелодію	
+babaoarba	rue	Сліпа баба	
+capturetheflag	rue	Здобыти прапор	
+shut_box	rue	Закрый скринку	
+chuck	rue	Чак-а-лак	
+bar_dice	rue	Барові кісткы	
+cosmic	rue	Космічны кісткы (по Cosmic Wimpout)	
+tombola	rue	Томбола (Італія)	
+pachinko	rue	Пачінко (Японія)	
+fan_tan	rue	Фан-тан (Чіна)	
+hanoi	rue	Ганойска вежа	
+pingpong	rue	Столовый теніс (Пінґ-понґ)	
+hounds	rue	Псы і шакалы (58 дірок)	
+ataxx	rue	Атакс (7×7)	
+shatranj	rue	Шатрандж (Перша)	
+shashki	rue	Російскы дамы (Шашкі)	
+o_an_quan	rue	Ô ăn quan (В'єтнам)	
+hypergammon	rue	Гіперґаммон	
+jacquet	rue	Жаке (Франція)	
+moultezim	rue	Мултезим (Ґрецька / Турція)	
+chu_shogi	rue	Чу шоґі (12×12)	
+chowka_bara	rue	Човка бара	
+uckers	rue	Акерс	
+mau_mau	rue	Мау-Мау	
+muggins	rue	Маґінс (Вшыткы пять)	
+schafkopf	rue	Шафкопф (2 ґравцї)	
+preferans	rue	Преферанс (2 ґравцї)	
+ulti	rue	Ульті (2 ґравцї)	
+brag	rue	Бреґ на три карты	
+crossword	rue	Кросворд	
+perquackey	rue	Перквекі	
+ligretto	rue	Лігретто	
+truth_dare	rue	Правда або выклык	
+sticla	rue	Крутячка з пляшков	
+sardines	rue	Сардінкы	
+scaune_muzicale	rue	Музычны стільцї	
+mikado	rue	Мікадо (Збераня паличок)	
+kick_can	rue	Штурхни пушку	
+mingea	rue	Баляшка (Дуджбол)	
+kalah	rue	Калах	
+foxgeese	rue	Лїска і ґусі	
+alquerque	rue	Алькерк	
+jungle	rue	Джуґлї (Доу шоу ці)	
+chaturanga	rue	Чатуранґа (Індія)	
+camelot	rue	Камелот	
+fotbalmasa	rue	Столовый футбол по ходах	
+tiddlywinks	rue	Тіддлівінкс (по ходах)	
+joc15	rue	Головоломка 15 (перегонкы)	
+sudoku	rue	Дуель судоку	
+biliard	rue	Французскый більярд (карамболь)	
+tavli	rue	Тавлі (Портес, Плакото, Февґа)	
+gulbara	rue	Ґул бара (Перськый залив)	
+chinchirorin	rue	Чінчіроріні (кісткы в мисцї)	
+shipcrew	rue	Корабль, капітан і екіпаж	
+beetle	rue	Жук	
+kismet	rue	Кісмет (барвны кісткы)	
+deadmansdice	rue	Кісткы мертвого	
+snap	rue	Снап	
+simon	rue	Сімон каже	
+settemezzo	rue	Сетте е меццо (сім з половиною)	
+baccarat	rue	Баккара (Пунто банко)	
+hangman	rue	Шыбениця	
+douazeci	rue	Двадцять питань	
+ispy	rue	Я бачу	
+comori	rue	Пошукы скарбу	
+mima	rue	Шарады	
+crima	rue	Вбійство мигнутём	
+sheepshead	rue	Шіпсгед	
+tysiac	rue	Тысяч (Тисячка)	
+mariash	rue	Мариаш (чеськый)	
+texas42	rue	Техас 42	
+pit	rue	Піт	
+mahjong_am	rue	Амерічскый маджонґ	
+damas	rue	Бразілскы дамы (Дамас)	
+renju	rue	Реню	
+tablut	rue	Таблут	
+lasca	rue	Ласка	
+ruleta	rue	Рулетка	
+marbles	rue	Кулькы (пара або непара)	
+mahjong_tw	rue	Тайванскый маджонґ	
+matador	rue	Матадор (доміно)	
+bagatelle	rue	Баґатель	
+salta	rue	Салта	
+chaturaji	rue	Чатураджі	
+sjoelen	rue	Сюлен	
+nonogram	rue	Дуель номоґрам (Пікрос)	
+snooker	rue	Снукер	
+scattergories	rue	Скеттерґоріс	
+nhie	rue	Я ніколи не...	
+spoons	rue	Ложкы	
+parcel	rue	Передай пакунок	
+klondike	rue	Дуель Клондайк (пасьянс)	
+jass	rue	Яс (Шібер)	
+manille	rue	Манілья	
+klaverjas	rue	Клаверяс	
+sueca	rue	Суека	
+coarda	rue	Скакалка	
+capra	rue	Скачка через хырбет	
+kim	rue	Ґра Кіма	
+slapjack	rue	Слеп-джек	
+chohan	rue	Чо-хан	
+balut	rue	Балут	
+tali	rue	Кісточкы (Талі)	
+crag	rue	Креґ	
+bobing	rue	Бо бінґ (Пуа тьон чю)	
+rps	rue	Камінь, ножицї, папір	
+latrunculi	rue	Латрункулї	
+hnefatafl	rue	Гнефатафл	
+brandubh	rue	Брандуб	
+pente	rue	Пенте	
+havannah	rue	Гавана	
+chinese_checkers	rue	Чінскы шашкы (Штернгальма)	
+goose	rue	Ґра в ґуску	
+keno	rue	Кено	
+sichuan_mahjong	rue	Сичуаньскый маджонґ	
+long_nard	rue	Довгы нарды	
+shove_ha_penny	rue	Шов гапені	
+rithmomachia	rue	Ритмомахія	
+pong_hau_kiki	rue	Понґ гау кі	
+patolli	rue	Патоллі	
+duodecim_scripta	rue	Дуодецім скріпта	
+jigsaw	rue	Пазл	
+guobiao	rue	Чінскый офіційный маджонґ (Ґобяо)	
+boggle	rue	Боґґл	
+kings	rue	Королї (Огнёвый кружок)	
+celebrity	rue	Селебріті (Рыбацка миска)	
+pin_the_tail	rue	Прикріпи хвіст ослу	
+war	rue	Война	
+tressette	rue	Трессетте	
+piquet	rue	Піке	
+batak	rue	Батак	
+yaniv	rue	Янів	
+ascunselea	rue	Хованка	
+de_a_prinselea	rue	Ґоня	
+elasticul	rue	Чінска скакалка (гумка)	
+oina	rue	Оіна	
+loto_imagini	rue	Лото з образків	
+bau_cua	rue	Бау куа ка коп	
+yacht	rue	Яхта	
+chicago	rue	Чікаґо (кісткы)	
+zara	rue	Зара (ґра)	
+daldos	rue	Далдьос	
+curierii_stelelor	rue	Курірі Зьвёзд	
+fisa_fara_clase	rue	Картка без класів	
+runa_si_lama	rue	Руна і клинок	
+saga_in_graba	rue	Поспішна сага	
+aspectul_destinului	rue	Лик долї	
+pustiul_cenusiu	rue	Попеляста пустеля	
+hrube_cu_comori	rue	Нори зо скарбамі	
+pivnita_strabuna	rue	Дідовска пивниця	
+palnia_mortilor	rue	Лійка мертвых	
+nava_fara_raspuns	rue	Німий корабль	
+faclia_stinsa	rue	Погашена факля	
+mutantii_zonei	rue	Мутантів Зоны	
+ceremonia_sabiei	rue	Церемонія меча	
+paradoxul_trezit	rue	Збуджений парадокс	
+furia_haitei	rue	Гнів ватаги	
+ordinul_luminii	rue	Орден Світла	
+pragul_dificultatii	rue	Порог трудности	
+ruinele_eonilor	rue	Руїны еонів	
+vara_masinilor	rue	Лїто машин	
+padurea_coruptiei	rue	Лїс зіпсованя	
+iluzia_cenusie	rue	Попеляста ілюзія	
+tinutul_uitat	rue	Забытый край	
+cargoul_din_abis	rue	Вантаж з безодні	
+carti_si_gloante	rue	Карты і кулі	
+trepte_de_destin	rue	Ступенї долї	
+clona_credincioasa	rue	Вірна клона	
+planul_scapat	rue	Выпущеный плян	
+jurament_si_obstacol	rue	Присяга і перешкода	
+galerii_cu_dubluri	rue	Галереї з двійниками	
+cavaler_si_magician	rue	Рыцар і маґ	
+tabele_fara_sfarsit	rue	Безконечны таблицї	
+puncte_nu_clase	rue	Бады, не класы	
+lupta_cu_pelerine	rue	Бытка плащів	
+tabara_regelui	rue	Табор короля	
+spadasinii_marilor	rue	Мечникы морїв	
+aurul_solar	rue	Сонячне золото	
+echipajul_exploratorilor	rue	Екіпаж дослідників	
+inchizitorul_umbrei	rue	Інквізітор тіни	
+contrabandistii_cetii	rue	Контрабандісты млы	
+legiunea_in_retragere	rue	Леґіон на одступі	
+inimi_din_umbra	rue	Серця з тіни	
+tineri_cu_pelerine	rue	Молоды героі в плащах	
+biciclete_si_taine	rue	Бісіклі і таємства	
+juramant_de_otel	rue	Присяга зо сталі	
+lumina_care_scade	rue	Світло што гасне	
+turnul_clatinat	rue	Хвиюча ся вежа	
+epoci_sub_lupa	rue	Епохы під лупу (похід: руїны)	
+faclia_din_hornuri	rue	Факля в коміні (похід: печера)	
+cununa_veacurilor	rue	Вінок віків (дуель: місто)	
+genezele_prafului	rue	Ґенеза порох (похід: пустыня)	
+luna_in_cioburi	rue	Розбитый місяць (дуель: ніч)	
+tinutul_zimtat	rue	Зубатый край (дуель: гора)	
+cenusa_neuronilor	rue	Попіл нейронів (похід: попіл)	
+turneul_celor_trei	rue	Турнір троїх (дуель: місто)	
+zmeul_de_cremene	rue	Кремінный дракон (дуель: печера)	
+umbre_pe_lande	rue	Тіни на пустках (похід: мла)	
+somnorosii_din_vale	rue	Сонливцї з долины (дуель: ніч)	
+prinsi_intre_ceruri	rue	Пійманы межи небами (похід: храм)	
+sabatul_de_pe_deal	rue	Шабаш на горбі (дуель: лїс)	
+vizuina_cu_comori	rue	Нора зо скарбамі (похід: печера)	
+cimitirul_de_papusi	rue	Цвинтар ляльок (дуель: гробы)	
+umbre_cu_lame	rue	Тіни з клинками (дуель: ніч)	
+calatorii_cu_ceai	rue	Мандровникы з чаём (похід: рівнина)	
+pustiul_mutantilor	rue	Пустка мутантів (похід: пустыня)	
+ucenicii_de_otel	rue	Ученикы зо сталі (дуель: желізо)	
+turnul_razvratitilor	rue	Вежа бунтарів (похід: вежа)	
+coborarea_fara_lumina	rue	Спуск без світла (похід: копальня)	
+stele_fara_catastif	rue	Зьвёзды без реєстра (похід: зьвёзды)	
+zarul_taios	rue	Острый кубик (дуель: желізо)	
+sania_cu_clopote	rue	Санкы з дзвіночками (похід: лёд)	
+urme_in_ceata_adanca	rue	Слїды в глубокій мглї (похід: мла)	
+corbul_de_furtuna	rue	Крук бурї (дуель: вітер)	
+pastorii_viei	rue	Пастырі виноградника (дуель: село)	
+seniorul_hatisurilor	rue	Пан гущавин (похід: лїс)	
+otel_si_soapte	rue	Сталь і шепоты (дуель: вежа)	
+bocetul_vapaii	rue	Плач полумёня (дуель: попіл)	
+mana_stanga_cu_pumnal	rue	Лїва рука з кинджалом (дуель: місто)	
+movila_de_piatra	rue	Горб з камінёв (похід: гора)	
+hornul_cu_masinarii	rue	Комін з машинамы (похід: місто)	
+povesti_din_han	rue	Росповідї з корчмы (дуель: село)	
+agentia_tacuta	rue	Мовчазна аґенція (похід: ніч)	
+epoca_cenusie	rue	Попеляста епоха (дуель: руїны)	
+orizont_de_astrolabe	rue	Горизонт астролябій (похід: зьвёзды)	
+faptura_din_fag	rue	Істота з бука (похід: лїс)	
+regimente_pe_cimpie	rue	Полкы на рівнинї (бытка: рівнина)	
+tancuri_in_lan	rue	Танкы в лану (бытка: село)	
+veacul_regimentelor	rue	Вік полків (бытка: міст)	
+trupe_sub_trei_sori	rue	Войска під трёма сонцями (бытка: зьвёзды)	
+bande_in_hrube	rue	Банды в підземлях (бытка: місто)	
+zidul_de_scuturi	rue	Стіна щітів (бытка: рівнина)	
+straja_pe_culme	rue	Стража на хребті (бытка: гора)	
+fratii_dezbinati	rue	Роздвоєны братя (бытка: твердыня)	
+eroi_pe_acoperis	rue	Героі на дахах	
+razboinici_de_fiord	rue	Войовникы фіорду	
+osti_pe_o_fila	rue	Войска на єдній картцї	
+bande_in_ruine	rue	Банды в руїнах	
+masinarii_de_abur	rue	Парові машины	
+strigoi_de_targ	rue	Привиды ярмарку	
+giganti_de_otel	rue	Стальны ґіґанты	
+salve_si_baionete	rue	Салвы і штыкы	
+arena_pietrelor	rue	Арена каменїв	
+chemarea_hoardelor	rue	Клич орд	
+escadre_in_nebuloasa	rue	Ескадры в мґлавині	
+blindate_pe_sosea	rue	Бронь на шоссе	
+patrule_in_lan	rue	Патрулї в лану	
+vrajitori_in_ger	rue	Чарівникы в морозї	
+bolizi_de_pustiu	rue	Болїды пустки	
+legiuni_si_cohorte	rue	Леґіоны і когорты	
+falange_si_calarime	rue	Фаланґа і конніца	
+gardieni_si_corsari	rue	Сторожі і корсары	
+carosate_de_fier	rue	Желізны колесницї	
+titani_de_ceata	rue	Тітаны мґлы	
+nave_in_deriva	rue	Кораблі на дрейфі	
+balada_vitejilor	rue	Балада одважных	
+echipaj_de_epava	rue	Екіпаж розбитка	
+armate_de_buzunar	rue	Кишеньковы армії	
+roata_puterilor	rue	Колесо сил	
+escadrile_de_hartie	rue	Паперовы ескадрилї	
+mersatori_si_pusasi	rue	Ходакы і стрільцї	
+aterizare_peste_oras	rue	Выслїдя над містом	
+case_si_ierni	rue	Хыжі і зимы	
+osti_de_hotar	rue	Войска границї	
+pusasi_pe_planeta_rosie	rue	Стрільцї на Червенй планетї	
+coridorul_ruinat	rue	Зруйнованый коридор	
+ringul_cu_bila	rue	Ринґ з кулёв	
+domni_si_arcasi	rue	Паны і лучникы	
+basm_cu_balauri	rue	Казка з драконами	
+avioane_in_amurg	rue	Лїтакы в смеркнутю	
+torpiloare_in_noapte	rue	Торпедны човны в ночи	
+corabii_cu_tunuri	rue	Кораблі з даламы	
+panze_si_ghiulele	rue	Плахты і ядра	
+pe_valuri_de_otel	rue	На хвилях зо сталі	
+flote_cu_aburi	rue	Парові флоты	
+flote_in_inel	rue	Флоты в кружку	
+fregate_in_vid	rue	Фреґаты в порожнечі	
+scuturi_si_raze	rue	Щіты і промінї	
+orbita_in_flacari	rue	Орбіта в огні	
+nave_de_expeditie	rue	Кораблі експедіції	
+ulita_neagra	rue	Чорна уличка	
+mingea_de_piele	rue	Шкіряна баля	
+regate_de_cenusa	rue	Королевства попелу	
+fiare_si_vrajitori	rue	Звіры і чарівникы	
+cadranul_ostasului	rue	Циферблат воякa	
+trupe_de_plumb	rue	Олов'яны войска	
+hrube_si_comori	rue	Нори і скарбы	
+inaltimi_cu_eroi	rue	Высоты з героями	
+lame_si_ghiare	rue	Клинкы і кігті	
+strajeri_de_umbra	rue	Сторожі темноты	
+padure_cu_muschete	rue	Лїс з мушкетамы	
+catuse_si_baionete	rue	Патроны і штыкы	
+armata_de_cimpie	rue	Армія рівнины	
+sulite_si_archebuze	rue	Списы і аркебузы	
+patrula_linia_rosie	rue	Патруль Червеной лінії	
+pistoale_in_praf	rue	Пістолї в пылу	
+carti_prafuite	rue	Запыленны карты	
+aventurieri_de_foileton	rue	Авантурникы фелетону	
+clanuri_de_orhidee	rue	Роды орхідей	
+spada_fara_stapan	rue	Меч без пана	
+legamant_de_piatra	rue	Присяга каменя	
+armuri_de_abur	rue	Парова зброя	
+zbor_de_lancii	rue	Лет списів	
+douasprezece_elemente	rue	Дванадцять елементів	
+oastea_cea_mare	rue	Велике войско	
+mestesugul_razboiului	rue	Ремесло войны	
+ordine_pe_caroiaj	rue	Приказы на сітцї	
+cavaleri_si_pavaze	rue	Рыцарі і щіты	
+maresali_de_fier	rue	Желізны маршалы	
+salve_pe_front	rue	Салвы на фронтї	
+foc_si_pulbere	rue	Огонь і порох	
+pasi_de_otel	rue	Стальны кроки	
+escadrila_cerului_rosu	rue	Ескадрилья Червеного неба	
+lupta_in_nori	rue	Бытка в хмарах	
+echipajul_ratacit	rue	Заблудженый екіпаж	
+planeta_cu_spini	rue	Планета з шыпками	
+zeii_de_lut	rue	Боги з глины	
+asalt_pe_statia_veche	rue	Штурм старой станції	
+culoare_de_otel	rue	Стальны коридоры	
+pirati_de_hartie	rue	Паперовы пірати	
+evolutia_circuitelor	rue	Еволюція схем	
+energia_luptatorilor	rue	Енергія бойовників	
+ceasul_alb_negru	rue	Біло-чорный годинник	
+trepte_de_avangarda	rue	Ступенї авангарды	
+doua_arene_o_baza	rue	Дві арены, єдна база	
+scuturi_si_mana	rue	Щіты і мана	
+cristale_chemari	rue	Крышталі і покликы	
+duhuri_pirjol	rue	Духы полумёня	
+cursa_prin_retea	rue	Перегонкы через сіть	
+chei_chihlimbar	rue	Три бурштыновы ключі	
+provincii_de_jad	rue	Нефритовы провінції	
+mercenari_stelari	rue	Зьвёздны наёмникы	
+pecetea_magilor	rue	Печать магів	
+biblioteca_umbrelor	rue	Бібліотека тіней	
+tinutul_cenusiu	rue	Попеляста земля	
+cavaleri_mecanici	rue	Механічны рыцарі	
+arena_aliatilor	rue	Арена союзників	
+creaturi_necunoscute	rue	Незнамы істоты	
+sangele_noptii	rue	Кров ночі	
+misiuni_dincolo_de_stele	rue	Місії за зьвёздами	
+lumea_dintre_lumini	rue	Світ межи світлами	
+drum_peste_munti	rue	Дорога через гори	
+pumnul_din_umbra	rue	Кулак з тіни	
+tinuturi_si_vraji	rue	Краї і чары	
+papusarii_umbrei	rue	Лялькары тіни	
+povesti_din_ceata	rue	Росповідї з млы	
+scaunul_cu_colti	rue	Крісло з зубамы	
+trei_cetati	rue	Три цитаделї	
+sase_lumi_in_flacari	rue	Шість світів в огні	
+magii_mici	rue	Малы маґы	
+luptatori_cu_aura	rue	Бойовникы з аурою	
+ucenicii_vantului	rue	Ученикы вітру	
+cosasii_de_suflete	rue	Косарї душ	
+tovarasul_din_gong	rue	Товариш з ґонґа	
+zero_contra_infinit	rue	Нуль проти безконечности	
+duel_fulger	rue	Блискавична дуель	
+domeniul_monstrilor	rue	Володіня потворів	
+taramuri_paralele	rue	Паралельны світы	
+cristale_de_aura	rue	Крышталі ауры	
+lupta_pe_etape	rue	Бытка по етапах	
+eroi_contra_raufacatori	rue	Героі проти злочынцїв	
+roata_anotimpurilor	rue	Колесо порів року	
+roboti_de_lupta	rue	Бойовы роботы	
+statia_dintre_stele	rue	Станція межи зьвёздами	
+scoala_de_vraji	rue	Школа чар	
+varful_fumegand	rue	Дымящый верх	
+cetatile_din_furtuna	rue	Цитаделї в бурї	
+dragoni_la_hotar	rue	Драконы на границї	
+ucenicii_cenusii	rue	Попелястї ученикы	
+eroi_de_targ	rue	Героі ярмарку	
+spartura_dintre_lumi	rue	Розлом межи світами	
+orasul_prafuit	rue	Запыленый город	
+spargatori_retea	rue	Зломщікы сітї	
+duelul_puterilor	rue	Дуель сил	
+altarul_sutelor	rue	Олтар сотень	
+straji_ceruri	rue	Сторожі небес	
+haita_furioasa	rue	Розъярена ватага	
+caravane_nisip	rue	Піскові каравані	
+legiuni_frante	rue	Розбиты леґіоны	
+marginea_nevazuta	rue	Невидный край	
+imperii_de_stele	rue	Зьвёздны імперії	
+dosare_sub_sigiliu	rue	Дела під печатём	
+umbre_de_neon	rue	Неонны тіні	
+roiul_si_vanatorii	rue	Рій і ловці	
+corsari_si_amirali	rue	Корсары і адміралы	
+soapte_din_abis	rue	Шепоты з безодні	
+clanuri_de_oaza	rue	Роды оазы	
+cautatorii_de_cripte	rue	Шукачі крипт	
+razboinica_de_bronz	rue	Воїтелька з бронзы	
+muncile_semizeului	rue	Труды півбога	
+ucenicii_luminii	rue	Ученикы світла	
+gardiene_de_cristal	rue	Крышталёвы стражнички	
+masini_ceas_zero	rue	Машины годины нуль	
+creaturi_de_pixeli	rue	Істоты з пікселів	
+scoala_darurilor	rue	Школа дарів	
+vanatoarea_de_noapte	rue	Нічный лов	
+cavalerii_stelelor	rue	Рыцарі зьвёзд	
+flotele_in_duel	rue	Флоты в дуелї	
+cruciada_de_otel	rue	Стальна кросада	
+orasel_caraghios	rue	Смішне містечко	
+recif_zburdalnic	rue	Грайливый рифа	
+turnirul_animalutelor	rue	Турнір звірят	
+comando_de_elita	rue	Елітный командо	
+fratii_de_carapace	rue	Братя в панцерях	
+raid_in_tinuturi_vechi	rue	Набіг на старых землях	
+detectivii_spiritelor	rue	Детективы духів	
+stapanii_elementelor	rue	Пановникы елементів	
+cercurile_noptii	rue	Кружкы ночі	
+pasi_de_evolutie	rue	Кроки еволюції	
+scena_virtuala	rue	Віртуальна сцена	
+papusile_dorintei	rue	Ляльки бажань	
+eroi_intre_lumi	rue	Героі межи світами	
+mituri_si_zei	rue	Мітологія і боги	
+lupta_fuziunii	rue	Бытка фузії	
