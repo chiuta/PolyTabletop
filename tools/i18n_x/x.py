@@ -18,7 +18,8 @@ import sys,os,re,glob,collections,json
 W=os.environ.get('W','/tmp/i18n_x')
 REPO=os.path.abspath(os.path.join(os.path.dirname(__file__),'../..'))
 D=REPO+'/polytabletop-games/data/i18n/'
-MOVES={'mk':'Потези:','pl':'Posunięcia:','rmy':'Mutări:','sr':'Потези:','rue':'Ходы:'}
+MOVES={'mk':'Потези:','pl':'Posunięcia:','rmy':'Mutări:','sr':'Потези:','rue':'Ходы:','sk':'Ťahy:','tr':'Hamleler:'}
+def outf(lang): return D+(f'titles_{lang}.tsv' if lang in ('sk','tr') else f'titles_X_{lang}.tsv')
 def load_src():
     en={};order=[]
     for f in sorted(glob.glob(D+'titles_[0-9A-Z]*.tsv')):
@@ -91,13 +92,13 @@ def build(lang):
             if i in old: rows.append((i,)+old[i])
             continue
         rows.append((i,tt,' '.join(parts)))
-    with open(D+f'titles_X_{lang}.tsv','w',encoding='utf8') as o:
-        o.write(f'# X_{lang}: titles and rules ({lang}), id<TAB>lang<TAB>title<TAB>rules\n')
+    with open(outf(lang),'w',encoding='utf8') as o:
+        o.write(f'# {lang}: titles and rules ({lang}), id<TAB>lang<TAB>title<TAB>rules\n')
         for i,t,r in rows: o.write(f'{i}\t{lang}\t{t}\t{r}\n')
     print(lang,'games written',len(rows),'/',len(g))
 def validate(lang):
     order,en=load_src();rows={};bad=0;sus=0
-    for l in open(D+f'titles_X_{lang}.tsv',encoding='utf8'):
+    for l in open(outf(lang),encoding='utf8'):
         l=l.rstrip('\n')
         if not l or l[0]=='#':continue
         p=l.split('\t')
