@@ -232,22 +232,22 @@ fn hand(cv: &mut Cv, label: &str, slots: &[Slot], x0: f32, inner: f32, design: u
 
 fn opponent(cv: &mut Cv, label: &str, n: usize, x0: f32, inner: f32, design: u8) {
     let who = who_of(label);
+    chip(cv, x0, cv.y, &short_label(label), who);
+    cv.y += 24.0;
     let cw = if cv.w < 480.0 { 30.0 } else { 38.0 };
     let ch = cw * 1.42;
-    let avail = inner - 150.0;
+    let avail = inner - 56.0;
     let shown = n.min(((avail - cw) / 5.0).floor().max(1.0) as usize + 1).min(40);
     let step = if shown > 1 { ((avail - cw) / (shown as f32 - 1.0)).min(cw * 0.5).max(5.0) } else { cw };
     let span = cw + step * (shown as f32 - 1.0).max(0.0);
-    let w = chip(cv, x0, cv.y, &short_label(label), who);
-    let sx = x0 + inner / 2.0 - span / 2.0 + 20.0;
-    let sx = sx.max(x0 + w + 10.0);
+    let sx = x0 + (inner - span - 46.0) / 2.0;
     for i in 0..shown {
-        art::back(&mut cv.sc, sx + i as f32 * step, cv.y + 4.0, cw, ch, design, State::Normal, cv.cx.th);
+        art::back(&mut cv.sc, sx + i as f32 * step, cv.y, cw, ch, design, State::Normal, cv.cx.th);
     }
-    let bx = sx + span + 12.0;
-    cv.sc.rect_s(bx, cv.y + ch / 2.0 - 4.0, 34.0, 22.0, 11.0, Paint::Solid(Color(0, 0, 0, 90)), Stroke { color: Color::hex(0xe0b24a), w: 1.0 }, 0.0);
-    cv.sc.text(bx + 17.0, cv.y + ch / 2.0 + 7.0, &format!("×{n}"), 12.0, CREAM, Align::Center, true);
-    cv.y += ch + 14.0;
+    let bx = sx + span + 10.0;
+    cv.sc.rect_s(bx, cv.y + ch / 2.0 - 11.0, 36.0, 22.0, 11.0, Paint::Solid(Color(0, 0, 0, 90)), Stroke { color: Color::hex(0xe0b24a), w: 1.0 }, 0.0);
+    cv.sc.text(bx + 18.0, cv.y + ch / 2.0, &format!("×{n}"), 12.0, CREAM, Align::Center, true);
+    cv.y += ch + 12.0;
 }
 
 fn center(cv: &mut Cv, groups: &[Group], x0: f32, inner: f32, design: u8) {
@@ -549,4 +549,85 @@ fn domino_table(cv: &mut Cv, rows: &[Row], render: &str) {
     let mid = "domino";
     insert_mat(cv, start, bx, by, bw, bh, mid);
     cv.y += 10.0;
+}
+
+// ───────────────────────── Hanafuda / Hwatu ─────────────────────────
+
+/// Cărți-floare (`3d[Cireș simplă, 1]`): bandă colorată după punctaj, luna și floarea.
+pub fn flower_table(cv: &mut Cv, render: &str, legal: &[String]) -> (String, Vec<String>) {
+    let mut handled: Vec<String> = vec![];
+    let th = cv.cx.th;
+    let mut rest: Vec<&str> = vec![];
+    let mut groups: Vec<(String, Vec<(String, String, u32)>)> = vec![];
+    for (i, l) in render.lines().enumerate() {
+        let t = l.trim();
+        let Some((lab, body)) = t.split_once(": ") else {
+            if i > 0 {
+                rest.push(l);
+            }
+            continue;
+        };
+        let mut cs = vec![];
+        let mut s = body;
+        while let Some(o) = s.find('[') {
+            let tok = s[..o].trim().rsplit(' ').next().unwrap_or("").to_string();
+            let Some(c) = s[o..].find(']') else { break };
+            let inner = &s[o + 1..o + c];
+            let (nm, pts) = inner.rsplit_once(',').unwrap_or((inner, "1"));
+            if tok.chars().next().is_some_and(|c| c.is_ascii_digit()) {
+                cs.push((tok, nm.trim().to_string(), pts.trim().parse().unwrap_or(1)));
+            }
+            s = &s[o + c + 1..];
+        }
+        if cs.is_empty() {
+            rest.push(l);
+        } else {
+            groups.push((lab.to_string(), cs));
+        }
+    }
+    let x0 = M + 14.0;
+    let inner = cv.w - 2.0 * M - 28.0;
+    let start = cv.sc.items.len();
+    let top = cv.y;
+    cv.y += 14.0;
+    for (lab, cs) in &groups {
+        cv.sc.text(x0 + 3.0, cv.y + 7.0, &short_label(lab), 11.0, CREAM.a(215), Align::Left, true);
+        cv.y += 16.0;
+        let cw = if inner < 340.0 { 44.0 } else { 54.0 };
+        let ch = cw * 1.5;
+        let step = if cs.len() > 1 { ((inner - cw) / (cs.len() as f32 - 1.0)).clamp(cw * 0.5, cw * 1.08) } else { cw };
+        let per = (((inner - cw) / step).floor() as usize + 1).max(1);
+        for (i, (tok, name, pts)) in cs.iter().enumerate() {
+            let (c, r) = (i % per, i / per);
+            let x = x0 + c as f32 * step;
+            let y = cv.y + r as f32 * (ch * 0.6);
+            let tint = match pts {
+                20 => Color::hex(0xd9a21f),
+                10 => Color::hex(0x2f8a7a),
+                5 => Color::hex(0xc8352b),
+                _ => Color::hex(0x7a8a6a),
+            };
+            let st = state_of(cv, tok);
+            let month: String = tok.chars().take_while(|c| c.is_ascii_digit()).collect();
+            art::generic(&mut cv.sc, x, y + if matches!(st, State::Hint | State::Selected) { -6.0 } else { 0.0 }, cw, ch, &month, tint, st, th);
+            let yy = y + if matches!(st, State::Hint | State::Selected) { -6.0 } else { 0.0 };
+            let nm: String = name.split_whitespace().next().unwrap_or("").chars().take(7).collect();
+            cv.sc.text(x + cw / 2.0, yy + ch * 0.78, &nm, (cw * 0.19).max(8.0), Color::hex(0x3a2f20), Align::Center, false);
+            cv.sc.text(x + cw / 2.0, yy + ch * 0.9, &format!("{pts}p"), (cw * 0.2).max(8.0), tint.darken(0.2), Align::Center, true);
+            let last = c + 1 == per.min(cs.len() - r * per);
+            let shape = Shape::Rect(x, yy, if last { cw } else { step }, ch);
+            if legal.contains(tok) {
+                cv.sc.hit(shape, "", Some(tok.clone()), tok.clone());
+                handled.push(tok.clone());
+            } else {
+                add_hit(cv, shape, tok);
+            }
+        }
+        let rows = cs.len().div_ceil(per);
+        cv.y += ch + (rows.saturating_sub(1)) as f32 * ch * 0.6 + 12.0;
+    }
+    let (bx, by, bw, bh) = (M, top, cv.w - 2.0 * M, cv.y - top);
+    insert_mat(cv, start, bx, by, bw, bh, "hanafuda");
+    cv.y += 10.0;
+    (rest.join("\n"), handled)
 }

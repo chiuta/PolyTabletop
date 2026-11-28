@@ -8,7 +8,7 @@ use std::collections::{HashMap, HashSet};
 
 /// Jocurile tratate aici (după id).
 pub fn handles(id: &str) -> bool {
-    matches!(id, "conac" | "crossword" | "litere" | "perquackey" | "hangman")
+    matches!(id, "conac" | "crossword" | "litere" | "perquackey" | "hangman" | "hanafuda" | "hwatu")
 }
 
 /// Desenează jocul; întoarce restul textului (necosumat) și mutările tratate.
@@ -19,6 +19,7 @@ pub fn draw(cv: &mut Cv, id: &str, render: &str, legal: &[String]) -> (String, V
         "litere" => litere(cv, render),
         "perquackey" => perquackey(cv, render),
         "hangman" => hangman(cv, render, legal),
+        "hanafuda" | "hwatu" => crate::layout_cards::flower_table(cv, render, legal),
         _ => (render.to_string(), vec![]),
     }
 }
