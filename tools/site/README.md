@@ -11,3 +11,11 @@ Ordinea de generare:
 `python3 -I tools/site/gen_site.py` rulează pașii 3 și 4. Verificări: `python3 -I tools/site/check_site.py` și `node tools/site/test_i18n.js`.
 
 Traducerile de interfață sunt în `ui_i18n.py` (8 limbi), iar originile și observațiile din clasamente în `data/origins.json`; nu au fost revizuite de vorbitori nativi.
+
+## Tutoriale „Explained simply” (ELI5 / ELI10)
+
+- Date: `tools/data/tutorial/part_*.tsv` (id, level, step, snap, ro, en) și, opțional, `tr_<lang>.tsv` (id, level, step, text); încărcate de `tutorial_data.py` (fallback pe engleză).
+- Imagini: `cargo run -p polytabletop-scene --example tutorial_snaps` (din rădăcină; env cargo ca în CI) scrie `docs/jocuri/img/<id>/s0..s3.svg` (≤ 45 KB fiecare, determinist).
+- Pagini: `python3 -I tools/site/gen_pages.py` (secțiunea `#tu`, `docs/jocuri/tut/<id>.json` pentru limbile non-en, imagini în sitemap).
+- Player: `python3 -I tools/site/gen_tutorial_json.py` → `docs/play/tutorials.json` + `docs/play/tut_<lang>.json`.
+- Verificare: `python3 -I tools/site/check_site.py` (limita paginii: 80 000 B).

@@ -35,6 +35,13 @@ body.hc{--bg:#000;--pn:#0a0a0a;--fg:#fff;--dim:#e0e0e0;--ac:#ffe14d;--bd:#fff}bo
 button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
 @media(pointer:coarse){button,select,input{min-height:44px}#list button{min-height:44px}.opts label{min-height:44px}}
 @media(max-width:760px){#list{max-height:34vh}main{padding:.5rem;gap:.6rem}}
+#tutp{margin:.6rem 0}#tutp .row{justify-content:space-between}
+#tutt{display:flex;gap:.4rem}#tutt button[aria-selected=true]{border-color:var(--ac);font-weight:700;box-shadow:inset 0 -3px 0 var(--ac)}
+#tutl{list-style:none;margin:.5rem 0 0;padding:0;display:grid;gap:.8rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,15rem),1fr))}
+#tutl li{border:1px solid var(--bd);border-radius:10px;padding:.5rem;display:flex;flex-direction:column;gap:.4rem;background:var(--bg)}
+#tutl li::before{content:attr(data-n);align-self:flex-start;min-width:1.7rem;height:1.7rem;line-height:1.7rem;text-align:center;border-radius:50%;background:var(--ac);color:#06121c;font-weight:700}
+#tutl img{width:100%;height:auto;max-height:18rem;object-fit:contain;border-radius:6px;background:#fff}#tutl p{margin:0}
+@media print{#tutt,#tutclose{display:none}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 </style>
 </head>
@@ -48,7 +55,9 @@ button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visi
 <div class="row"><h2 id="gtitle" style="margin:0;font-size:1.15rem"></h2></div>
 <div class="row"><label><span id="l_mode"></span> <select id="mode" autocomplete="off"></select></label>
 <label><span id="l_level"></span> <select id="level" autocomplete="off"></select></label>
-<button id="restart" class="pri"></button></div>
+<button id="restart" class="pri"></button>
+<button id="tutbtn" type="button" aria-expanded="false" aria-controls="tutp" hidden></button></div>
+<div id="tutp" class="pn" role="region" aria-labelledby="tutbtn" hidden><div class="row"><div id="tutt" role="group"><button type="button" id="tut5" aria-selected="true" data-lv="eli5"></button><button type="button" id="tut10" aria-selected="false" data-lv="eli10"></button></div><button type="button" id="tutclose"></button></div><ol id="tutl"></ol></div>
 <div class="row"><div id="status" style="flex:1"></div><button id="viewtgl" class="vtg" type="button" aria-pressed="true"></button></div>
 <div class="opts"><label><input type="checkbox" id="o_anim"><span id="l_anim"></span></label><label><input type="checkbox" id="o_hc"><span id="l_hc"></span></label></div>
 <div id="cvw"><canvas id="cv" role="application" tabindex="0" aria-describedby="kbdhint"></canvas><span id="kbdhint" class="sr"></span></div><div id="live" class="sr" role="status" aria-live="polite" aria-atomic="true"></div><div id="choose" hidden></div>
@@ -89,7 +98,7 @@ function ui(){const t=tr();document.documentElement.lang=lang;document.title='Po
 $('q').placeholder=t.search;$('l_mode').textContent=t.mode;$('l_level').textContent=t.level;$('restart').textContent=t.restart;$('go').textContent=t.go;$('mv').placeholder=t.ph;$('l_rules').textContent=t.rules;
 $('mode').innerHTML=[0,1,2].map(i=>`<option value="${i}">${t['m'+i]}</option>`).join('');
 $('level').innerHTML=t.lv.map((l,i)=>`<option value="${i}"${i==1?' selected':''}>${l}</option>`).join('');
-if(!cur)$('welcome').textContent=t.pick;$('home').href='../?lang='+lang;$('l_anim').textContent=t.anim;$('l_hc').textContent=t.hc;$('kbdhint').textContent=t.kbd;$('viewtgl').textContent=gfx?t.txt:t.gfx}
+if(!cur)$('welcome').textContent=t.pick;$('home').href='../?lang='+lang;$('l_anim').textContent=t.anim;$('l_hc').textContent=t.hc;$('kbdhint').textContent=t.kbd;$('viewtgl').textContent=gfx?t.txt:t.gfx;tutUi()}
 $('lang').innerHTML=Object.keys(T).map(l=>`<option value="${l}"${l==lang?' selected':''}>${l.toUpperCase()}</option>`).join('');
 $('lang').onchange=e=>{lang=e.target.value;localStorage.setItem('ptt_lang',lang);ui();loadList();if(cur)select(cur.id,true)};
 function loadList(){games=JSON.parse(W.games_json(lang));renderList()}
@@ -100,7 +109,7 @@ $('list').innerHTML=h||'—'}
 $('q').oninput=renderList;
 $('list').onclick=e=>{const b=e.target.closest('button');if(b)select(b.dataset.id)};
 function select(id,keep){cur=games.find(g=>g.id==id);if(!cur)return;history.replaceState(null,'','?g='+id+'&lang='+lang);
-$('welcome').hidden=true;$('play').hidden=false;$('gtitle').textContent=cur.title;
+$('welcome').hidden=true;$('play').hidden=false;$('gtitle').textContent=cur.title;tutReset();
 $('rules').textContent=W.rules_text(id,lang);start()}
 function start(){stage.reset();const mode=+$('mode').value;W.set_ai(+$('level').value,400);
 M=new W.Match(cur.id,mode,Math.floor(Math.random()*9007199254740991));$('log').textContent='';refresh()}
@@ -148,6 +157,26 @@ async function doMove(m){if(busy||!M)return;const r=M.play(m);if(r.startsWith('!
 $('moves').onclick=e=>{const b=e.target.closest('button');if(b)doMove(b.dataset.m)};
 $('go').onclick=()=>doMove($('mv').value);$('mv').onkeydown=e=>{if(e.key=='Enter')doMove($('mv').value)};
 $('restart').onclick=()=>cur&&start();$('mode').onchange=$('level').onchange=()=>cur&&start();
+// ---- panoul „Cum se joacă” (ELI5 / ELI10): tutorials.json + tut_<lang>.json, încărcate leneș
+let TUI=null,tlv='eli5';const TD={};
+async function tj(f){if(!TD[f]){try{const r=await fetch(f);TD[f]=r.ok?await r.json():{}}catch(e){TD[f]={}}}return TD[f]}
+const tu=()=>(TUI&&(TUI.ui[lang]||TUI.ui.en))||{};
+function tutUi(){const u=tu();$('tutbtn').textContent=u.btn||'';$('tutbtn').hidden=!(TUI&&cur&&TUI.n[cur.id]);$('tutclose').textContent=u.close||'';$('tut5').textContent=u.eli5||'';$('tut10').textContent=u.eli10||'';$('tutt').setAttribute('aria-label',u.tabs||'');if(!$('tutp').hidden)tutRender()}
+function tutReset(){$('tutp').hidden=true;$('tutbtn').setAttribute('aria-expanded','false');tutUi()}
+async function tutRender(){if(!cur)return;const id=cur.id,lv=tlv,lg=lang,u=tu(),ol=$('tutl');
+$('tut5').setAttribute('aria-selected',String(lv==='eli5'));$('tut10').setAttribute('aria-selected',String(lv==='eli10'));
+ol.textContent=u.loading||'';
+const en=await tj('tut_en.json'),lo=lg==='en'?en:await tj('tut_'+lg+'.json');
+if(!cur||cur.id!==id||tlv!==lv||lang!==lg)return;
+const a=(en[id]||{})[lv]||[],b=(lo[id]||{})[lv]||[];
+if(!a.length){ol.textContent=u.none||'';return}
+ol.textContent='';
+a.forEach((r,i)=>{const li=document.createElement('li');li.dataset.n=i+1;const im=document.createElement('img');im.src='../jocuri/img/'+id+'/s'+r[0]+'.svg';im.loading='lazy';im.width=560;im.height=420;im.alt=(u.alt||'').replace('{n}',i+1);
+const p=document.createElement('p');const t=(b[i]&&b[i][1])||r[1];p.textContent=t;if(lg!=='en'&&b[i]&&b[i][1])p.lang=lg;li.append(im,p);ol.appendChild(li)})}
+$('tutbtn').onclick=()=>{const open=$('tutp').hidden;$('tutp').hidden=!open;$('tutbtn').setAttribute('aria-expanded',String(open));if(open){tutRender();$('tutp').scrollIntoView?.({block:'nearest'})}};
+$('tutclose').onclick=()=>{$('tutp').hidden=true;$('tutbtn').setAttribute('aria-expanded','false');$('tutbtn').focus()};
+$('tut5').onclick=()=>{tlv='eli5';tutRender()};$('tut10').onclick=()=>{tlv='eli10';tutRender()};
+fetch('tutorials.json').then(r=>r.ok?r.json():null).then(j=>{TUI=j;tutUi()}).catch(()=>{});
 ui();setGfx(gfx);$('welcome').textContent=tr().load;
 try{W=await import('./pkg/polytabletop_web.js');await W.default();loadList();$('welcome').textContent=tr().pick+' ('+games.length+' '+tr().cnt+')';
 const g=qs.get('g');if(g)select(g)}catch(e){console.error(e);$('welcome').textContent=tr().err}

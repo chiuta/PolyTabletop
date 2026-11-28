@@ -1,0 +1,600 @@
+66	eli5	1	Jogam com cartas e cada um recebe 6. Uma carta do baralho mostra qual é o naipe “rei” (o trunfo).
+66	eli5	2	À vez, cada um põe uma carta. Quem jogar a carta mais forte ganha as duas e fica com elas.
+66	eli5	3	Algumas cartas valem mais pontos, como doces maiores. Apanha as grandes!
+66	eli5	4	Se tiveres o rei e a dama do mesmo naipe, anuncias e ganhas pontos extra.
+66	eli5	5	Quem chegar primeiro aos 66 pontos ganha a ronda. Quem juntar 7 pontos de jogo ganha o desafio todo!
+66	eli10	1	O Sessenta e Seis joga-se a dois com 24 cartas. Cada um tem 6 na mão; uma carta de trunfo virada mostra o naipe do trunfo.
+66	eli10	2	À vez, cada um joga uma carta; ganha a vaza a carta mais alta do naipe jogado ou qualquer trunfo. Depois, cada um tira do monte.
+66	eli10	3	Para jogar, escreve uma carta, por exemplo 9h ou Qs. Com schimb trocas o nove de trunfo pela carta virada.
+66	eli10	4	Anúncio: rei e dama do mesmo naipe valem 20 pontos (40 no trunfo). Joga uma delas com um +, por exemplo Qh+.
+66	eli10	5	Com inchide deixas de tirar do monte; a partir daí tens de assistir ao naipe, se puderes.
+66	eli10	6	Quem juntar 66 pontos termina a mão e marca pontos de jogo. O desafio acaba aos 7 pontos de jogo.
+66	eli10	7	Dica: guarda os trunfos altos para o fim da mão e anuncia os 40 o mais cedo que puderes.
+aadupuli	eli5	1	Tens 15 ovelhinhas e o teu adversário tem 3 tigres esfomeados num triângulo de pontos. As ovelhas querem ficar seguras!
+aadupuli	eli5	2	Primeiro colocas as ovelhas, uma de cada vez, em pontos vazios. Os tigres andam um passo.
+aadupuli	eli5	3	Um tigre pode saltar por cima de uma ovelha e comê-la, se o lugar atrás dela estiver livre. Não deixes uma ovelha sozinha!
+aadupuli	eli5	4	Os tigres ganham se comerem 5 ovelhas. Tu ganhas se os tigres já não se puderem mexer.
+aadupuli	eli10	1	O tabuleiro é um triângulo com 23 pontos. O Jogador 1 tem 15 ovelhas na mão, o Jogador 2 tem 3 tigres em v, a1 e c1.
+aadupuli	eli10	2	As ovelhas jogam primeiro. Enquanto ainda tiveres ovelhas na mão, só podes pôr uma num ponto livre: escreve, por exemplo, b3.
+aadupuli	eli10	3	Depois de todas colocadas, as ovelhas avançam um passo para um ponto vizinho livre: b3-b4.
+aadupuli	eli10	4	Um tigre dá um passo ou salta por cima de uma ovelha vizinha para o ponto livre logo atrás: vxb2. Capturar não é obrigatório.
+aadupuli	eli10	5	Os saltos podem encadear-se; quando quiseres parar de saltar, escreve opreste.
+aadupuli	eli10	6	Os tigres ganham com 5 ovelhas capturadas; as ovelhas ganham se encurralarem todos os tigres. Empate após 120 meias-jogadas sem capturas.
+aadupuli	eli10	7	Dica: mantém as ovelhas em grupos apertados, para o tigre nunca encontrar um lugar livre atrás delas.
+academia_vrajilor	eli5	1	Tu e o teu amigo são feiticeiros aprendizes a guardar uma base com 4 vias. O jogo manda monstros na direção dela.
+academia_vrajilor	eli5	2	Na tua vez fazes 2 coisas. Cada uma é jogar uma carta numerada para acertar no monstro mais próximo.
+academia_vrajilor	eli5	3	Podes congelar uma via para os monstros esperarem uma ronda, ou podes curar a base.
+academia_vrajilor	eli5	4	Se um monstro chegar à base, parte-a. Mantém a base a salvo!
+academia_vrajilor	eli5	5	Ganham se a base aguentar 7 rondas e vencerem o chefe. Perdem se a base cair.
+academia_vrajilor	eli10	1	Jogo cooperativo: a equipa (J1: o Aprendiz e a Aprendiz, 2 ações cada por turno) defende uma base com 10 de vida em 4 vias: biblioteca, estufa, torre, cave.
+academia_vrajilor	eli10	2	O J2 é o Jogo: faz avançar as ameaças pelas vias (jogada forçada eveniment) e traz novas.
+academia_vrajilor	eli10	3	Ação de ataque: atac L k joga a carta k (1-5) e acerta na ameaça mais próxima da via L. A tua personagem pode juntar um bónus.
+academia_vrajilor	eli10	4	ingh L k congela a via L durante uma ronda; cur k dá +2 à base; pas salta a ação.
+academia_vrajilor	eli10	5	As ameaças que chegam à base causam-lhe dano, e algumas das novas vêm mais fortes com o passar do tempo.
+academia_vrajilor	eli10	6	A equipa ganha se segurar a base durante 7 rondas e vencer o chefe; o Jogo ganha se a base cair ou o tempo acabar.
+academia_vrajilor	eli10	7	Dica: acerta primeiro nas ameaças mais próximas e usa o congelar quando chegarem duas ao mesmo tempo.
+aceydeucey	eli5	1	Este é um jogo de corrida com dados e peças. Tens 15 peças que ainda não estão no tabuleiro.
+aceydeucey	eli5	2	Lanças os dados e moves as peças tantas casas quantas os dados mostrarem. As peças entram do lado do adversário.
+aceydeucey	eli5	3	Se saírem 1 e 2, é uma jogada especial de sorte: jogas essa e depois escolhes qualquer dobro para jogar também!
+aceydeucey	eli5	4	Leva todas as tuas peças para casa e tira-as do tabuleiro. Quem o fizer primeiro ganha!
+aceydeucey	eli10	1	Uma variante do gamão: as 15 peças de cada lado começam fora do tabuleiro e entram na casa do adversário.
+aceydeucey	eli10	2	Lanças dois dados; cada dado é uma jogada. Escreve uma entrada como ent-3, um movimento como 5-9 ou uma saída como 20-off.
+aceydeucey	eli10	3	Se saírem 1+2 (acey-deucey), jogas esses valores, depois escolhes qualquer dobro e voltas a lançar.
+aceydeucey	eli10	4	Os dobros dão quatro jogadas: escreve, por exemplo, dublet 4. Podes bloquear um ponto com duas peças tuas.
+aceydeucey	eli10	5	Uma peça sozinha pode ser atingida pelo adversário e tem de voltar a entrar; não é obrigatório voltar a entrar antes de outras jogadas.
+aceydeucey	eli10	6	A saída é exata e só é permitida quando as 15 peças estão na tua casa. Quem tirar todas primeiro ganha.
+aceydeucey	eli10	7	Dica: faz blocos de duas peças para fechar o caminho ao adversário.
+agenti	eli5	1	Seis agentes, de A a F, estão numa rua curta. Tu tens em segredo um número para cada um, e o teu rival tem outros números.
+agenti	eli5	2	À vez, escolhes um agente e avanças com ele 1, 2 ou 3 passos. Nunca digas que número ele tem!
+agenti	eli5	3	Os agentes com o teu número grande valem muito se forem longe. Tenta empurrar esses.
+agenti	eli5	4	Após 24 jogadas somam-se os pontos. Quem tiver mais ganha!
+agenti	eli10	1	6 agentes (A-F) estão numa rua de 10 passos. Cada jogador tem em segredo valores distintos de 0 a 5, um para cada agente.
+agenti	eli10	2	Na tua vez moves qualquer agente 1, 2 ou 3 passos: escreve mut X,k, por exemplo mut C,2.
+agenti	eli10	3	A informação é escondida: só vês os teus valores, não os do rival. As jogadas dele podem dar-te pistas.
+agenti	eli10	4	Qualquer um pode mover qualquer agente, por isso o teu rival também pode empurrar o teu agente valioso ou deixá-lo para trás.
+agenti	eli10	5	Passadas 24 jogadas no total, a tua pontuação é a soma do valor de cada agente vezes a sua posição. Ganha a pontuação mais alta.
+agenti	eli10	6	Dica: move sobretudo agentes de que não tenhas certeza, para não revelares os teus valores altos.
+agentia_tacuta	eli5	1	Escolhes um herói e percorres uma estrada de noite com 6 paragens. Em cada paragem acontece algo.
+agentia_tacuta	eli5	2	Podes lutar, esgueirar-te ou falar. Lanças dados e esperas ter sucessos suficientes.
+agentia_tacuta	eli5	3	Se escolheres o caminho certo, ganhas o prémio inteiro. Se não, ficas com metade ou magoas-te.
+agentia_tacuta	eli5	4	Após 6 paragens, ganha quem tiver mais pontos. Quem acabar a estrada primeiro ganha 3 pontos de bónus!
+agentia_tacuta	eli10	1	Começas com alege k: o Atirador, o Ladrão ou o Negociador. A estrada tem 6 estações; o narrador automático tira um encontro em cada uma.
+agentia_tacuta	eli10	2	O encontro tem uma ameaça, uma recompensa e um ferimento. Escolhe infrunt, furis ou vorbesc; lança d100, com sucesso a partir de 41.
+agentia_tacuta	eli10	3	Precisas de tantos sucessos como a ameaça (±1 conforme o tipo). A abordagem certa dá a recompensa inteira, as outras metade; falhar custa PV.
+agentia_tacuta	eli10	4	A variante com + gasta 1 rațiune por um dado extra; odihnesc cura 2 PV.
+agentia_tacuta	eli10	5	Jogadas especiais: obiect (uma vez por jogo, sucesso garantido) e capcana (1 rațiune, o rival precisa de mais um sucesso).
+agentia_tacuta	eli10	6	O primeiro a terminar ganha +3. Com 0 PV perdes 2 pontos e voltas com metade da vida. Ganha quem tiver mais pontos após 6 estações ou 18 turnos.
+agentia_tacuta	eli10	7	Dica: ajusta a abordagem ao herói; o Ladrão dá-se melhor a esgueirar-se.
+ager_zaruri	eli5	1	Tens 6 dados: cinco coloridos e um branco. O jogo tem 5 zonas onde podes pôr dados.
+ager_zaruri	eli5	2	Lanças todos os dados e escolhes até três. Um dado colorido vai para a sua zona, o branco para onde quiseres.
+ager_zaruri	eli5	3	Os dados mais pequenos do que o que escolheste vão para uma bandeja de prata. Dali, o teu amigo leva um!
+ager_zaruri	eli5	4	Após 6 turnos cada um, somas os pontos das zonas. Mais pontos é vitória.
+ager_zaruri	eli10	1	Seis dados: cinco coloridos e um branco. As zonas são: cruz 1-6, soma com o dado branco, subida com limiares, multiplicador e sequência crescente.
+ager_zaruri	eli10	2	O jogador ativo lança com arunc e depois escolhe até três dados com alege d a (o dado d para a zona a).
+ager_zaruri	eli10	3	Um dado colorido só pode ir para a zona da sua cor; o branco pode ir para qualquer uma.
+ager_zaruri	eli10	4	Os dados mais baixos do que o escolhido deslizam para a bandeja de prata, e o outro jogador escolhe um de lá.
+ager_zaruri	eli10	5	Quando acabares de escolher, escreve gata; pas salta o turno.
+ager_zaruri	eli10	6	Após 6 turnos cada um, contam-se as zonas. Ganha a pontuação mais alta.
+ager_zaruri	eli10	7	Dica: fica primeiro com os dados grandes, mas não deixes bons dados na bandeja para o outro jogador.
+alarma_nava	eli5	1	Estás numa nave espacial com um amigo. Os monstros avançam para a nave por 4 vias. A nave tem 12 de vida.
+alarma_nava	eli5	2	Na tua vez fazes 2 coisas. Com uma carta numerada acertas no monstro mais próximo.
+alarma_nava	eli5	3	Podes levantar uma parede numa via para absorver golpes, ou podes reparar a nave.
+alarma_nava	eli5	4	Ganhas se eliminares 12 monstros. Perdes se a nave cair ou o tempo acabar.
+alarma_nava	eli10	1	Cooperativo: a equipa (J1: o Piloto e a Engenheira, 2 ações cada por turno) defende uma base com 12 de vida em 4 vias: ponte, motores, escudos, armas.
+alarma_nava	eli10	2	O J2 é o Jogo: joga eventos, faz avançar as ameaças e acrescenta novas.
+alarma_nava	eli10	3	atac L k joga a carta k (1-5) e acerta na ameaça mais próxima da via L; a tua personagem pode juntar um bónus.
+alarma_nava	eli10	4	zid L k absorve golpes numa via; cur k dá +2 à base; pas salta a ação.
+alarma_nava	eli10	5	As ameaças que chegam à base causam-lhe dano; algumas das novas são mais fortes mais tarde.
+alarma_nava	eli10	6	A equipa ganha ao eliminar 12 ameaças; o Jogo ganha se a base cair ou o tempo acabar.
+alarma_nava	eli10	7	Dica: mantém uma parede na via mais movimentada e cura a base quando descer abaixo de 5.
+all_fours	eli5	1	Cada jogador recebe 6 cartas. Uma carta virada mostra a cor da dama (o trunfo). Se for um valete, o dador ganha 3 pontos!
+all_fours	eli5	2	O primeiro jogador diz cer (quero uma carta de trunfo nova) ou joc (vamos jogar assim). O dador pode dar um ponto ou trocar.
+all_fours	eli5	3	À vez, pões uma carta na mesa. Ganhas as cartas quando a tua for mais forte.
+all_fours	eli5	4	Há pontos para o trunfo mais alto, o trunfo mais baixo, o valete e o melhor total de cartas. Quem chegar primeiro a 14 ganha!
+all_fours	eli10	1	52 cartas, 6 para cada um; vira-se uma carta de trunfo (um valete virado dá 3 pontos ao dador).
+all_fours	eli10	2	Quem não é dador escolhe cer ou joc. Se pedir, o dador responde dau (dá um ponto) ou schimb (muda o trunfo e depois imparte).
+all_fours	eli10	3	Depois da troca descartas as cartas de que não gostas com dis X, por exemplo dis 9h.
+all_fours	eli10	4	Jogas uma carta escrevendo-a, por exemplo 9h. Tens de assistir ao naipe, se puderes; senão, podes jogar trunfo.
+all_fours	eli10	5	Numa mão ganham-se quatro pontos: High (o trunfo mais alto), Low (o trunfo mais baixo), Jack (o valete de trunfo) e Game (valor das vazas ganhas).
+all_fours	eli10	6	O primeiro a chegar a 14 pontos ganha. Escreve urmatoarea para começar uma nova mão.
+all_fours	eli10	7	Dica: guarda um trunfo pequeno para o Low e não o largues cedo demais.
+alquerque	eli5	1	Num tabuleiro de linhas e pontos, cada jogador tem 12 peças, como botõezinhos. As peças ficam frente a frente.
+alquerque	eli5	2	À vez, moves uma peça um passo ao longo de uma linha para um ponto vazio.
+alquerque	eli5	3	Se puderes saltar por cima de uma peça do rival para um lugar vazio, TENS de o fazer e comê-la!
+alquerque	eli5	4	Ganha quem tirar todas as peças ao rival ou o deixar sem jogadas.
+alquerque	eli10	1	Um tabuleiro 5x5 com diagonais só pelos pontos pares; 12 peças por jogador, com o ponto central vazio no início.
+alquerque	eli10	2	Passo: move uma peça ao longo de uma linha para um ponto vizinho livre, por exemplo b3-c3.
+alquerque	eli10	3	A captura é obrigatória: salta por cima de uma peça inimiga para o lugar livre atrás dela, por exemplo a3xc3.
+alquerque	eli10	4	Os saltos encadeiam-se: a3xc3xe3 significa duas capturas seguidas, se a segunda for possível.
+alquerque	eli10	5	Se não tiveres jogadas, perdes; por isso, às vezes convém bloquear o rival.
+alquerque	eli10	6	Ganhas se capturares todas as peças do adversário ou o bloqueares por completo.
+alquerque	eli10	7	Dica: antes de jogar, vê se isso deixa uma peça exposta a um salto.
+altarul_sutelor	eli5	1	Cada jogador tem um baralho e cinco selos que o protegem. A primeira mão tem 5 cartas.
+altarul_sutelor	eli5	2	Pões uma carta para ganhar energia. Com energia podes chamar combatentes para o campo.
+altarul_sutelor	eli5	3	Os combatentes lutam entre si. Se o caminho estiver livre, atacas diretamente e partes um selo.
+altarul_sutelor	eli5	4	Quando alguém fica sem selos, o golpe seguinte ganha. Ou, após 16 turnos, decide a pontuação!
+altarul_sutelor	eli10	1	Baralhos fixos de 30 cartas (Culto da Vela contra Ordem da Cinza), mão escondida. Começa-se com 5 cartas (o J2 recebe uma a mais). Cada um tem 5 selos.
+altarul_sutelor	eli10	2	No início do turno tiras uma carta (quem não puder tirar perde). Uma vez por turno defines uma fonte: sursa i dá energia +1 (máx. 8).
+altarul_sutelor	eli10	3	Joga uma unidade ou um feitiço com joc i [alvo]; podes ter até 5 unidades. As unidades novas não atacam logo, só com elan.
+altarul_sutelor	eli10	4	atac k alvo: as duas unidades golpeiam-se e o dano desaparece no fim do turno. Um guarda descansado impede um golpe direto; os voadores só podem ser atingidos por voadores.
+altarul_sutelor	eli10	5	Um golpe direto parte 1 selo (2 se o ataque for pelo menos 4). miss k falha, fin termina o turno.
+altarul_sutelor	eli10	6	Sem selos, o golpe direto seguinte ganha. Após 16 turnos cada um, decide a pontuação.
+altarul_sutelor	eli10	7	Dica: deixa um guarda em casa para proteger os teus selos e usa feitiços quando tiveres energia de sobra.
+amazoane	eli5	1	Cada jogador tem 4 amazonas (guerreiras) num tabuleiro grande. Movem-se como a dama no xadrez.
+amazoane	eli5	2	Moves uma amazona e depois ela dispara uma flecha. O sítio onde a flecha cai fica bloqueado para todos!
+amazoane	eli5	3	O tabuleiro enche-se de flechas. Tenta guardar espaço para ti e encurralar o teu rival.
+amazoane	eli5	4	Quem já não conseguir mover uma amazona e disparar uma flecha perde.
+amazoane	eli10	1	Um tabuleiro 10x10, quatro amazonas por jogador. Uma amazona move-se como a dama de xadrez: qualquer distância em linha ou diagonal, sem saltar.
+amazoane	eli10	2	Um turno tem duas partes: move uma amazona e depois dispara uma flecha (também como a dama) a partir da casa nova; essa casa fica bloqueada.
+amazoane	eli10	3	Escreve a jogada como de-para/flecha, por exemplo d1-d5/d8.
+amazoane	eli10	4	As flechas e as amazonas bloqueiam o caminho. O jogo é sobre manter o teu território livre.
+amazoane	eli10	5	Quem ficar sem jogadas (movimento mais flecha) perde.
+amazoane	eli10	6	Dica: tenta cercar uma área grande para ti, e não só encurralar o rival.
+ambuteiaj	eli5	1	Num tabuleiro pequeno há carrinhos de brincar compridos, como um parque de estacionamento cheio. O teu objetivo é uma saída.
+ambuteiaj	eli5	2	À vez, empurras um carro para a frente ou para trás, sem nunca saltar por cima de outros.
+ambuteiaj	eli5	3	Podes mover também os carros do rival, para lhe bloquear o caminho ou para fazeres espaço para ti!
+ambuteiaj	eli5	4	Ganha quem tirar primeiro o seu carro-alvo pela saída.
+ambuteiaj	eli10	1	Um tabuleiro 6x6 com carros de 2-3 casas. O A (J1) sai à direita da linha 3, o B (J2) à esquerda da linha 4.
+ambuteiaj	eli10	2	Na tua vez moves só um carro, qualquer um (incluindo o do adversário), algumas casas: A+2 ou C-1.
+ambuteiaj	eli10	3	Os carros só se movem ao longo do seu comprimento, em linha reta, e não podem passar por outros carros.
+ambuteiaj	eli10	4	Liberta o teu alvo movendo os carros que o bloqueiam, mas não ajudes o rival a fazer o mesmo.
+ambuteiaj	eli10	5	Ganha quem libertar primeiro o seu alvo. Após 120 jogadas, é empate.
+ambuteiaj	eli10	6	Dica: move carros que o bloqueiam a ele e te ajudam a ti ao mesmo tempo.
+ancheta_nocturna	eli5	1	És um detetive de noite. À frente vês uma fila de cenas com mistérios. Tens fichas e tempo.
+ancheta_nocturna	eli5	2	Podes enfrentar uma cena pagando fichas, contorná-la ou descansar.
+ancheta_nocturna	eli5	3	Às vezes acontece algo inesperado depois de agires. Cuida do teu tempo e da tua coragem!
+ancheta_nocturna	eli5	4	Ganhas se resolveres cenas suficientes. Se o tempo ou a coragem acabarem, não chegas ao fim.
+ancheta_nocturna	eli10	1	Cooperativo: a fila de cenas (8 pistas em 13) está visível. Tens tempo 26 e moral 6; as fichas são testemunhas, provas e palpites.
+ancheta_nocturna	eli10	2	Com fac enfrentas a cena atual pagando fichas e tempo.
+ancheta_nocturna	eli10	3	Com ocol contornas a cena à custa de moral; com odih 1, 2 ou 3 descansas para ganhar uma ficha.
+ancheta_nocturna	eli10	4	Depois de cada ação pode acontecer um evento inesperado (uma jogada forçada).
+ancheta_nocturna	eli10	5	Ganhas com o número exigido de cenas resolvidas; se o tempo ou a moral acabarem, é empate.
+ancheta_nocturna	eli10	6	Dica: não contornes demasiadas cenas, a moral cai depressa; descansa quando tiveres tempo.
+anchetatori_in_ceata	eli5	1	Dois investigadores procuram pistas num nevoeiro cerrado. Querem juntar progresso antes que o destino os alcance.
+anchetatori_in_ceata	eli5	2	Em cada turno jogas uma carta: ou ganhas progresso, ou atacas para atrasar o destino.
+anchetatori_in_ceata	eli5	3	O destino sobe devagar até 10. Se lá chegar, perdes.
+anchetatori_in_ceata	eli5	4	Têm 12 rondas. Se o progresso chegar a 7 a tempo, ganham!
+anchetatori_in_ceata	eli10	1	Dois investigadores cooperam: juntar progresso (p) até 7 antes de o destino chegar a 10.
+anchetatori_in_ceata	eli10	2	Os baralhos são pequenos e sem esgotamento, por isso podes planear que cartas tens.
+anchetatori_in_ceata	eli10	3	As cartas de progresso dão p; os ataques reduzem o destino. Escolhe consoante a proximidade de cada escala ao seu limite.
+anchetatori_in_ceata	eli10	4	O destino cresce em cada ronda, por isso não podes dar-te ao luxo de esperar.
+anchetatori_in_ceata	eli10	5	Ganhas se o progresso chegar a 7 antes de o destino chegar a 10, em no máximo 12 rondas.
+anchetatori_in_ceata	eli10	6	Dica: ataca quando o destino passar de 7; até lá, junta progresso.
+ancora	eli5	1	Tens fichas, como dinheiro de brincar. Na mesa há 3 dados com imagens: coroa, âncora, coração, ouros, paus, espadas.
+ancora	eli5	2	Escolhes uma imagem e pões fichas nela. Depois lançam-se os dados.
+ancora	eli5	3	Se a tua imagem sair num dado, recebes as fichas de volta e mais algumas. Se sair em dois dados, recebes ainda mais!
+ancora	eli5	4	Após 12 rondas, ganha quem tiver mais fichas.
+ancora	eli10	1	Três dados com 6 símbolos (coroa, âncora, coração, ouros, paus, espadas), 12 rondas contra a banca.
+ancora	eli10	2	Apostas 5, 10 ou 20 fichas num ou mais símbolos: por exemplo pun ancora 10. Escreve gata quando acabares de apostar.
+ancora	eli10	3	Depois escreve arunc. Por cada dado com o teu símbolo recebes a aposta de volta mais os ganhos.
+ancora	eli10	4	Pagamento: 1 dado com o teu símbolo = 1:1, 2 dados = 2:1, 3 dados = 3:1. Se não sair, perdes a aposta.
+ancora	eli10	5	Após 12 rondas ganha quem tiver mais fichas.
+ancora	eli10	6	Dica: é um jogo de sorte; apostas pequenas em vários símbolos mantêm-te mais tempo no jogo.
+animale	eli5	1	Num tabuleiro pequeno há um leão, uma girafa, um elefante e um pintainho. Cada um move-se à sua maneira.
+animale	eli5	2	À vez, moves um animal. Se parares num animal do rival, comes-lo!
+animale	eli5	3	Os animais que comes ficam na tua mão e podes pô-los de volta em qualquer lugar vazio, como teus.
+animale	eli5	4	Ganhas se comeres o leão do rival ou levares o teu leão ao outro extremo, onde ninguém o consegue atingir.
+animale	eli10	1	Um tabuleiro 3x4. Leão (L, qualquer direção), girafa (G, ortogonal), elefante (E, diagonal), pintainho (P, um passo em frente).
+animale	eli10	2	Joga com de-para, por exemplo b1-b2. Se pararem numa peça inimiga, capturas.
+animale	eli10	3	As peças capturadas vão para a tua mão; largas-as em qualquer casa vazia com G@b2 (por exemplo).
+animale	eli10	4	Um pintainho que chegue à última linha torna-se galo (C), que se move de mais maneiras.
+animale	eli10	5	Ganhas capturando o leão do adversário, ou chegando à última linha com o teu leão numa casa não atacada. Empate após 100 meias-jogadas.
+animale	eli10	6	Dica: não deixes o teu leão ao lado de um animal do rival; uma peça capturada largada como bloqueio pode salvar-te.
+apararea_planetei	eli5	1	O teu planeta tem 5 continentes e uma base. Inimigos do espaço avançam para os continentes.
+apararea_planetei	eli5	2	Tu e o teu amigo jogam 2 coisas por turno: acertar no inimigo mais próximo com uma carta numerada.
+apararea_planetei	eli5	3	Podes erguer uma parede ou congelar um sítio para os inimigos ficarem parados.
+apararea_planetei	eli5	4	Ganhas se eliminares 14 inimigos. Perdes se a base cair.
+apararea_planetei	eli10	1	Cooperativo: a equipa (J1: o Comandante e a Exploradora, 2 ações cada) defende uma base com 11 de vida em 5 vias: América, Europa, Ásia, África, Oceânia.
+apararea_planetei	eli10	2	atac L k joga a carta k (1-5) na via L e acerta na ameaça mais próxima, com o bónus da personagem.
+apararea_planetei	eli10	3	zid L k absorve golpes numa via; ingh L k pára uma via durante uma ronda; pas salta a ação.
+apararea_planetei	eli10	4	O J2 é o Jogo: a jogada forçada eveniment faz avançar as ameaças, e as que chegam causam dano à base.
+apararea_planetei	eli10	5	A equipa ganha ao eliminar 14 ameaças; o Jogo ganha se a base cair ou o tempo acabar.
+apararea_planetei	eli10	6	Dica: dividam as vias entre os dois e congelem a mais perigosa.
+aparatorii_orasului	eli5	1	Dois heróis protegem a cidade de um grande vilão. O vilão tem 22 pontos de vida.
+aparatorii_orasului	eli5	2	Tens 5 cartas à vista. Em cada turno jogas 2: para atacar, defender, curar ou atordoá-lo.
+aparatorii_orasului	eli5	3	O vilão ataca ou faz um plano maléfico; o plano faz subir o destino.
+aparatorii_orasului	eli5	4	Ganhas se o venceres em 14 rondas. Se o destino chegar a 10, ganha ele.
+aparatorii_orasului	eli10	1	Dois heróis com baralhos diferentes combatem um vilão com 22 PV. Tens uma mão de 5 cartas à vista.
+aparatorii_orasului	eli10	2	Em cada turno jogas 2 cartas: ataque (a), defesa (d), cura (h) ou atordoar (s).
+aparatorii_orasului	eli10	3	Atordoar (s) enfraquece o vilão por algum tempo; curar (h) devolve vida; a defesa (d) absorve o golpe dele.
+aparatorii_orasului	eli10	4	O vilão ou ataca ou conspira: conspirar faz subir o destino até 10.
+aparatorii_orasului	eli10	5	Ganhas se o levares a 0 PV em 14 rondas; perdes se o destino chegar a 10 ou os heróis caírem.
+aparatorii_orasului	eli10	6	Dica: atordoa-o antes dos grandes ataques e cura-te quando desceres abaixo de metade.
+apele_uitate	eli5	1	Tu e um amigo são o pirata e o timoneiro de um barco. A viagem tem 6 encontros perigosos.
+apele_uitate	eli5	2	Jogas uma carta: espada, leme ou palavra. A carta certa faz progresso total no encontro.
+apele_uitate	eli5	3	Quando o progresso chega, o encontro cai e cada um tira uma carta extra. Depois aparece o seguinte.
+apele_uitate	eli5	4	No fim há uma grande prova. Se a passarem, ganharam!
+apele_uitate	eli10	1	Cooperativo: o Pirata e o Timoneiro (2 ações cada) superam 6 encontros e uma prova final de força 11. Cada herói tem 8 de vida.
+apele_uitate	eli10	2	As cartas são de 3 tipos (Espada, Leme, Palavra), com valores 1-4: joc k soma o valor inteiro ao progresso se o tipo coincidir, senão metade (arredondada para cima).
+apele_uitate	eli10	3	Quando o progresso chega à força do encontro, este cai e cada herói tira uma carta; avans revela o seguinte.
+apele_uitate	eli10	4	O J2 é o Jogo: eveniment atinge um herói. Após 15 rondas o tempo acaba. pas salta a ação.
+apele_uitate	eli10	5	A equipa ganha ao vencer a prova final; o Jogo ganha se os dois heróis caírem.
+apele_uitate	eli10	6	Dica: guarda boas cartas para a prova final e combina o tipo de carta com o encontro.
+apus	eli5	1	És um povo que quer conquistar terras num mapa. Escolhes um povo com um dom especial.
+apus	eli5	2	Conquistas uma terra vizinha da tua pagando fichas. A última conquista é decidida por um dado.
+apus	eli5	3	No fim do turno recebes moedas pelas tuas terras. Se o teu povo se cansar, deixas que entre em declínio e escolhes outro.
+apus	eli5	4	Após 8 turnos, ganha quem tiver mais moedas.
+apus	eli10	1	Um mapa de 12 terras, 3 jogadores (tu + 2 robôs), 8 turnos. Escolhes uma combinação povo + dom entre 6: a da frente é grátis, as outras custam moedas.
+apus	eli10	2	Escolhe com alege 2 (o número da combinação). Depois cucereste 5 toma a terra número 5 se confinar com a tua.
+apus	eli10	3	Uma terra custa 2, mais 1 se for montanha, mais as fichas do ocupante. A última conquista usa o dado de reforço: zar 7.
+apus	eli10	4	gata termina o turno; continua avança; declin manda o povo cansado para o declínio, para escolheres outro.
+apus	eli10	5	No fim do turno recebes 1 moeda por terra mais bónus. Após 8 turnos, ganha quem tiver mais moedas.
+apus	eli10	6	Dica: entra em declínio quando o teu povo já não conseguir conquistar, para não perderes turnos.
+arbori_poiana	eli5	1	Cada jogador tem um pequeno prado vazio com quadradinhos. Na mesa há rebentos de 4 tipos de árvores.
+arbori_poiana	eli5	2	À vez, escolhes um rebento e plantas num quadrado vazio, de preferência junto de um teu.
+arbori_poiana	eli5	3	Ganhas pontos se tiveres 3 ou mais árvores iguais juntas, ou uma linha com os 4 tipos.
+arbori_poiana	eli5	4	Quando o prado estiver cheio, somam-se os pontos. Quem tiver mais ganha!
+arbori_poiana	eli10	1	Cada jogador planta o seu prado 5x4 com rebentos da oferta comum. Há quatro espécies.
+arbori_poiana	eli10	2	Uma jogada: escolhe um rebento da oferta e uma casa livre. Deve ficar junto de um teu, se possível.
+arbori_poiana	eli10	3	Grupos de pelo menos três árvores da mesma espécie dão pontos.
+arbori_poiana	eli10	4	Linhas ou colunas com as quatro espécies também pontuam.
+arbori_poiana	eli10	5	Quando os dois prados estiverem cheios contam-se os pontos; ganha a pontuação mais alta.
+arbori_poiana	eli10	6	Dica: agrupa a mesma espécie, mas deixa espaço para uma linha com todos os tipos.
+arena_aliatilor	eli5	1	Cada jogador tem um baralho de cartas com combatentes e feitiços, e 7 escudos que o protegem.
+arena_aliatilor	eli5	2	Pões uma carta para ter energia e depois chamas combatentes para o campo.
+arena_aliatilor	eli5	3	Os combatentes lutam. Se acertares diretamente, partes escudos e a carta vai para a mão do outro jogador!
+arena_aliatilor	eli5	4	Quando o adversário ficar sem escudos, o golpe seguinte ganha. Ou a pontuação decide após 16 turnos.
+arena_aliatilor	eli10	1	Baralhos fixos (Equipa do Sol contra Equipa da Lua), mão escondida: 6 cartas (o J2 recebe uma a mais). Quem não puder tirar carta perde.
+arena_aliatilor	eli10	2	Uma vez por turno pões uma carta como fonte (sursa i): energia +1 (máx. 8), mas perdes a carta.
+arena_aliatilor	eli10	3	joc i [alvo] joga uma unidade (máx. 5) ou um feitiço; as unidades têm palavras-chave: Elan, Gardian, Zburător, Lovește primul, Armură, Venin.
+arena_aliatilor	eli10	4	atac k [eN|zN] manda uma unidade lutar (ambas golpeiam, o dano fica). Um golpe direto parte 1 escudo (2 se o ataque for 4+) e dá-o à mão do adversário.
+arena_aliatilor	eli10	5	miss k falha; fin termina o turno. Quem matar uma unidade em combate tira uma carta (reviravolta).
+arena_aliatilor	eli10	6	Sem escudos, um golpe direto ganha. Após 16 turnos cada um, decide a pontuação.
+arena_aliatilor	eli10	7	Dica: deixa um Guardião em casa para proteger os teus escudos.
+arena_pietrelor	eli5	1	Tens figurinhas num tabuleiro de hexágonos. No tabuleiro há casas com uma estrela que dão pontos.
+arena_pietrelor	eli5	2	Na tua vez moves até quatro figuras e deixas que ataquem as figuras do rival.
+arena_pietrelor	eli5	3	Um ataque lança dados. Se resultar, empurra o alvo para longe!
+arena_pietrelor	eli5	4	Segura as casas com estrela e junta 7 pontos, ou tem mais após 8 rondas, e ganhas.
+arena_pietrelor	eli10	1	Um tabuleiro hexagonal 6x6. Unidades (vida/mov./alcance/dados/armadura): Ritualista 2/3/3/2/0; Lutador 3/3/1/3/1; Guarda 3/2/1/2/2.
+arena_pietrelor	eli10	2	Em cada turno podes ativar 4 unidades: cada uma pode mover-se (mv a1>b2) e depois atacar (atq a1>b2). Termina com fin.
+arena_pietrelor	eli10	3	Um ataque lança dados na jogada forçada tira: cada dado acima da armadura fere 1. Flanco: +1 dado se um aliado estiver junto ao alvo.
+arena_pietrelor	eli10	4	Um golpe bem-sucedido empurra o alvo (fere-o mais se não houver espaço). O Lutador (K) empurra.
+arena_pietrelor	eli10	5	No fim do turno seguras os pontos * se tiveres mais unidades à volta do que o adversário.
+arena_pietrelor	eli10	6	Ganhas com 7 pontos ou com mais após 8 rondas.
+arena_pietrelor	eli10	7	Dica: flanqueia com dois aliados e empurra os inimigos para fora das casas com estrela.
+arhipelag	eli5	1	Tens um conjunto de ilhas com soldadinhos, e o teu rival tem outras. Queres tomar as dele.
+arhipelag	eli5	2	Primeiro acrescentas soldados novos às tuas ilhas. Depois podes atacar uma ilha vizinha do rival.
+arhipelag	eli5	3	Num ataque lançam-se dados. Se houver empate, ganha quem defende!
+arhipelag	eli5	4	Ganha quem ficar sozinho no mapa. Ou quem tiver mais ilhas após 70 turnos.
+arhipelag	eli10	1	14 ilhas em 4 regiões com bónus; cada jogador começa com 7 ilhas e 3 exércitos.
+arhipelag	eli10	2	Reforço: pune Fiord põe um exército numa ilha; pune Fiord* põe-nos todos.
+arhipelag	eli10	3	Ataque: ataca Fiord>Prag, depois a jogada forçada arunc: 3 dados contra 2, os empates vão para o defensor. gata atac pára de atacar.
+arhipelag	eli10	4	Podes fazer um movimento de exército muta A>B n; depois gata termina o turno.
+arhipelag	eli10	5	Ganha quem ficar sozinho; após 70 turnos, quem tiver mais ilhas (depois exércitos); um empate é empate.
+arhipelag	eli10	6	Dica: toma uma região inteira pelo bónus e mantém exércitos na fronteira.
+arhiva_abisala	eli5	1	Tu e um amigo (ou o robô) são exploradores num arquivo escuro. Um Mestre de IA é o contador de histórias.
+arhiva_abisala	eli5	2	Escolhe que tipo de herói és. Depois, à vez, andam, lutam ou procuram nas salas.
+arhiva_abisala	eli5	3	Quando tens de conseguir algo, lança-se um dado de 100 faces. Se sair menos do que a tua perícia, passas!
+arhiva_abisala	eli5	4	Vence o mestre final e ganhas. Se todos caírem ou o tempo acabar, é empate.
+arhiva_abisala	eli10	1	Uma aventura cooperativa de 7-8 cenas num pequeno grafo: exploração, prova, combate, descanso, chefe final. Vocês os dois contra o Mestre de IA, que não faz batota.
+arhiva_abisala	eli10	2	Começa com alege N (arquétipo do herói). Depois alternam: ir N (ir), atac N, parez, special [N], bea N, cauta, incearca, odihna, cedez.
+arhiva_abisala	eli10	3	Provas: d100 abaixo da perícia. Os dados são jogadas forçadas públicas (zaruri, eveniment, maestrul).
+arhiva_abisala	eli10	4	Depois de um lançamento falhado podes refac (custa uma unidade de recurso) ou aceitar.
+arhiva_abisala	eli10	5	Vitória (chefe vencido) = ganha o Jogador 1. Heróis caídos ou tempo esgotado = empate. O fim é a jogada forçada sfârșit.
+arhiva_abisala	eli10	6	Dica: descansa antes da cena final e usa refac nas provas importantes.
+armata_de_cimpie	eli5	1	Dois generais têm soldadinhos num campo grande: soldados a pé, cavaleiros, um canhão e um general.
+armata_de_cimpie	eli5	2	Tens algumas ações por turno. Com cada uma moves uma figura ou atacas uma figura inimiga.
+armata_de_cimpie	eli5	3	No campo há pontos +. Se tiveres mais figuras junto deles, são teus.
+armata_de_cimpie	eli5	4	Cada ponto que seguras dá-te um ponto por ronda. Quem chegar a 9 ganha!
+armata_de_cimpie	eli10	1	Um tabuleiro 12x8 de terreno aberto. Cada lado tem 3 Batalhões, 2 de Cavalaria, 1 de Artilharia e 1 General (7 unidades).
+armata_de_cimpie	eli10	2	Pontos de ação = metade das tuas unidades vivas (2-5); cada ação custa 1. Move com m uN d4, ataca com a uN uM.
+armata_de_cimpie	eli10	3	Ataque: 2d6 mais os dados da unidade têm de chegar a 5 mais o alvo; uma diferença de 4 acrescenta um ferimento.
+armata_de_cimpie	eli10	4	Carga (+1 dado após mover 2+ casas), flanco (+1 dado se um aliado estiver junto ao alvo), moral (o choque enfraquece as unidades; r uN restaura-a).
+armata_de_cimpie	eli10	5	Controlas um ponto + se tiveres mais unidades a 1 passo; end termina o turno.
+armata_de_cimpie	eli10	6	Cada ponto seguro dá um ponto por ronda; o primeiro a chegar a 9 ganha. Após 12 rondas decide a pontuação.
+armata_de_cimpie	eli10	7	Dica: mantém o general atrás da linha; ele ajuda as unidades próximas.
+armate_de_buzunar	eli5	1	Cada jogador tem um pequeno exército de bolso: soldados, tanques, canhões e aviões.
+armate_de_buzunar	eli5	2	Na tua vez podes mover até 5 figuras e deixar cada uma disparar uma vez.
+armate_de_buzunar	eli5	3	Um tiro não usa dados: leva a força menos a defesa. Simples e justo!
+armate_de_buzunar	eli5	4	Perde quem perder o exército, ou tiver mais pontos de perda após 12 rondas.
+armate_de_buzunar	eli10	1	Um tabuleiro 11x9. Unidades (vida/mov./alcance/força/armadura): Infantaria 2/2/2/2/1, Tanque 4/4/3/3/2, Artilharia 2/1/6/4/0, Voador 3/7/2/2/0.
+armate_de_buzunar	eli10	2	Em cada turno ativas até 5 unidades; cada uma pode mover-se (mv a1>b2) e depois atacar (atq a1>b2). Termina com fin.
+armate_de_buzunar	eli10	3	Um ataque tem um efeito fixo: força menos armadura (mínimo 1), sem dados.
+armate_de_buzunar	eli10	4	A artilharia (H) não pode atacar depois de se mover; o voador (L) passa por cima de obstáculos.
+armate_de_buzunar	eli10	5	Podes planear com exatidão: sabes de antemão quanto dano causas, por isso escolhe alvos que possam morrer.
+armate_de_buzunar	eli10	6	Ganhas eliminando o exército inimigo ou tendo mais pontos de perda infligidos após 12 rondas (ou 22 pontos).
+armate_de_buzunar	eli10	7	Dica: põe a artilharia atrás dos tanques e deixa a infantaria fazer uma muralha.
+armonia	eli5	1	Tens flores de três tipos: rosa, lótus e orquídea. No início estão na tua mão.
+armonia	eli5	2	À vez, pões uma flor no tabuleiro ou moves uma. As flores vencem-se umas às outras como no pedra-papel-tesoura.
+armonia	eli5	3	Duas flores tuas diferentes na mesma linha, sem nada no meio, formam uma harmonia.
+armonia	eli5	4	Faz uma cadeia de harmonias de um lado do tabuleiro ao outro e ganhas!
+armonia	eli10	1	Um tabuleiro 7x7. Cada jogador tem 3 rosas (t, move 1), 3 lótus (l, até 2) e 3 orquídeas (o, até 3).
+armonia	eli10	2	Um turno: ou colocas uma peça da mão (+t c3) num ponto vazio das tuas duas primeiras linhas ou junto de uma tua, ou moves ortogonalmente sem saltar (c3-c5).
+armonia	eli10	3	A rosa vence o lótus, o lótus vence a orquídea, a orquídea vence a rosa; duas iguais anulam-se.
+armonia	eli10	4	Duas peças tuas diferentes na mesma linha ou coluna, sem nada no meio, formam uma harmonia.
+armonia	eli10	5	Ganhas com uma cadeia de harmonias da coluna a à g (J1) ou da linha 1 à 7 (J2). Empate após 160 meias-jogadas.
+armonia	eli10	6	Dica: tem peças dos três tipos para poderes responder a qualquer ataque.
+armuri_de_abur	eli5	1	Cada jogador tem quatro robôs a vapor num tabuleiro rodeado de muros velhos.
+armuri_de_abur	eli5	2	Tens 3 ações por turno. Com cada uma moves um robô ou atacas um robô do teu rival.
+armuri_de_abur	eli5	3	Podes ficar atrás de um muro para te esconderes. O fogo pode atrasar quem for atingido.
+armuri_de_abur	eli5	4	Ganhas se destruíres todos os robôs do rival!
+armuri_de_abur	eli10	1	Um tabuleiro 9x9 com ruínas (muros e abrigos). Cada lado: 2 Atiradores a Vapor, 1 Andante de Aço, 1 Capitão a Vapor, 1 Granadeiro de Chamas.
+armuri_de_abur	eli10	2	Tens 3 pontos de ação por turno; mover, atacar e ação especial custam 1. Move com m uN d4, ataca com a uN uM; end termina.
+armuri_de_abur	eli10	3	Ataque: 2d6 mais os dados da unidade têm de chegar a 5 mais o alvo; uma diferença de 4 acrescenta um ferimento.
+armuri_de_abur	eli10	4	Imobilização: o fogo à distância atrasa o alvo. Os ataques de área ferem 1 à volta do alvo, até os aliados.
+armuri_de_abur	eli10	5	A armadura reduz um ferimento em 1; os líderes ajudam as unidades próximas.
+armuri_de_abur	eli10	6	Ganhas destruindo todas as unidades inimigas. Após 12 rondas decide a pontuação.
+armuri_de_abur	eli10	7	Dica: mantém as unidades pequenas abrigadas e deixa o Andante de Aço levar os golpes.
+artificii	eli5	1	Tu e o robô fazem fogo de artifício em 5 cores. Cada cor acende-se pela ordem 1, 2, 3, 4, 5.
+artificii	eli5	2	Curioso: vês as cartas do teu amigo, mas não as tuas! Ele vê as tuas.
+artificii	eli5	3	À vez, jogas uma carta, descartas uma ou dás uma pista. Uma pista custa uma ficha.
+artificii	eli5	4	Se falhares 3 vezes, os rastilhos apagam-se e perdes. O objetivo são 20 pontos!
+artificii	eli10	1	Cooperativo: os dois constroem 5 sequências (R G V A W) de 1 a 5. Vês a mão do teu parceiro, não a tua.
+artificii	eli10	2	Um turno: juc N (jogar a carta N), arunc N (descartar, e ganhar +1 pista) ou indiciu R / indiciu 3 (custa 1 das 8 fichas).
+artificii	eli10	3	Uma pista diz ao teu parceiro a cor ou o número das cartas dele, por exemplo todas as cartas vermelhas.
+artificii	eli10	4	Uma carta jogada mal queima um rastilho. 3 rastilhos queimados significam que perdes.
+artificii	eli10	5	Objetivo: 20 pontos. Se a equipa conseguir: ganha o Jogador 1; senão, empate. O fim é a jogada forçada sfârșit.
+artificii	eli10	6	Dica: dá pistas claras e não jogues uma carta sem teres a certeza de que serve.
+aruncari_cupe	eli5	1	Cada jogador tem 6 copos dispostos em triângulo. Queres derrubar os copos do rival com uma bola.
+aruncari_cupe	eli5	2	Na tua vez lanças duas vezes. Primeiro escolhes o copo a que apontas.
+aruncari_cupe	eli5	3	Às vezes acertas, às vezes não. Se acertares duas vezes seguidas, lanças mais uma vez!
+aruncari_cupe	eli5	4	O primeiro a ficar sem copos perde.
+aruncari_cupe	eli10	1	Seis copos em triângulo para cada jogador. Na tua vez lanças duas vezes: tintesc c (escolher o copo c), depois arunc.
+aruncari_cupe	eli10	2	A hipótese de acertar é de 65%, 50% ou 35% conforme a ordem do lançamento, e sobe 10% quando o adversário tem 3 copos ou menos.
+aruncari_cupe	eli10	3	Dois acertos seguidos dão um lançamento extra.
+aruncari_cupe	eli10	4	O resultado do lançamento depende da sorte, por isso não o podes saber de antemão; escolhe o alvo com cuidado.
+aruncari_cupe	eli10	5	Quem ficar primeiro sem copos perde.
+aruncari_cupe	eli10	6	Dica: aponta ao copo do canto para desfazer o triângulo do adversário.
+asalt	eli5	1	Cada jogador tem 14 peões nas duas primeiras linhas do tabuleiro. Querem chegar ao lado oposto.
+asalt	eli5	2	À vez, moves um peão um passo em frente, em linha reta ou na diagonal, para uma casa vazia.
+asalt	eli5	3	Um peão só captura peças na diagonal para a frente. Cuidado para não perderes os teus peões!
+asalt	eli5	4	O primeiro a chegar à última linha do rival ganha!
+asalt	eli10	1	Um tabuleiro 7x7, 14 peões por jogador, nas suas duas primeiras linhas.
+asalt	eli10	2	Um peão avança um passo (em linha reta ou na diagonal) para uma casa vazia: a2-a3.
+asalt	eli10	3	Só se captura na diagonal para a frente: b2xc3.
+asalt	eli10	4	Não se pode capturar em frente, por isso um peão bloqueado de frente pode ser cercado.
+asalt	eli10	5	Ganhas sendo o primeiro a chegar à última linha do adversário ou quando o adversário ficar sem peças.
+asalt	eli10	6	Dica: avança em grupos para poderes cobrir os teus peões na diagonal.
+asalt_pe_statia_veche	eli5	1	Numa estação velha com corredores, uma pequena equipa rebelde defende-se de soldados e de um robô.
+asalt_pe_statia_veche	eli5	2	Tens 3 ações por turno: mover ou atacar com cada figura.
+asalt_pe_statia_veche	eli5	3	No tabuleiro há fichas $. Quem as levar de volta para as suas duas primeiras linhas marca pontos.
+asalt_pe_statia_veche	eli5	4	Quem levar primeiro 3 fichas $ para um lugar seguro ganha! Se não, após 14 rondas ganha quem tiver mais pontos.
+asalt_pe_statia_veche	eli10	1	Um tabuleiro 10x9 com corredores murados. J1: Rebelde de Espingarda, Mecânico da Estação, Franco-atirador. J2: 3 Soldados de Assalto e um Robô Guarda.
+asalt_pe_statia_veche	eli10	2	Tens 3 pontos de ação; mover, atacar ou ação especial custam 1: m uN d4, a uN uM, h uN uM (curar), end.
+asalt_pe_statia_veche	eli10	3	Ataque: 2d6 mais os dados da unidade têm de chegar a 5 mais o alvo; uma diferença de 4 acrescenta um ferimento.
+asalt_pe_statia_veche	eli10	4	Imobilização: o fogo à distância atrasa o alvo; os curandeiros (h) reparam; a armadura corta um ferimento.
+asalt_pe_statia_veche	eli10	5	Leva as fichas $ de volta para as tuas duas primeiras linhas para pontuar.
+asalt_pe_statia_veche	eli10	6	O primeiro a levar 3 fichas $ para um lugar seguro ganha. Após 14 rondas decide a pontuação.
+asalt_pe_statia_veche	eli10	7	Dica: o franco-atirador segura o corredor enquanto o mecânico fica atrás a curar.
+ascunselea	eli5	1	Jogamos às escondidas num pátio com 9 sítios. Um esconde-se, o outro procura.
+ascunselea	eli5	2	Quem se esconde escolhe um sítio em segredo. Quem procura diz onde acha que está.
+ascunselea	eli5	3	Tens 3 tentativas. Recebes uma pista: quente (perto) ou frio (longe).
+ascunselea	eli5	4	Quanto mais depressa encontrares, mais pontos ganhas. Após 4 rondas contam-se.
+ascunselea	eli10	1	Um pátio 3x3, 4 rondas. Quem se esconde escolhe em segredo o esconderijo com ascunde b2.
+ascunselea	eli10	2	Quem procura escreve cauta b2 para verificar um sítio. Tem 3 tentativas.
+ascunselea	eli10	3	Após cada tentativa falhada recebe uma pista de quente ou frio, conforme a proximidade do esconderijo.
+ascunselea	eli10	4	Quanto mais cedo encontrares, mais pontos; se falhares, os pontos vão para quem se escondeu.
+ascunselea	eli10	5	Os papéis trocam à vez. Após 4 rondas ganha quem tiver mais pontos.
+ascunselea	eli10	6	Dica: não te escondas sempre no mesmo sítio; mistura as escolhas.
+asediul_turnului	eli5	1	No meio há uma torre. Os monstros avançam para ela a partir de um anel à volta, passo a passo.
+asediul_turnului	eli5	2	Tu e o teu amigo movem heróis e afastam os monstros que estão perto.
+asediul_turnului	eli5	3	Se um monstro chegar à torre, o destino cresce. Aos 6, perdes.
+asediul_turnului	eli5	4	Mata 8 monstros em 16 rondas e ganhas!
+asediul_turnului	eli10	1	Cooperativo: os monstros aparecem no anel exterior e avançam um passo por ronda em direção à torre (nó 0).
+asediul_turnului	eli10	2	Move o teu herói com mov n (para o nó n), ataca com fix n (mata um monstro na posição atual ou numa vizinha).
+asediul_turnului	eli10	3	fin termina o teu turno, e ev termina a ronda e move os monstros.
+asediul_turnului	eli10	4	Os monstros que chegam à torre fazem subir o seu destino (máx. 6).
+asediul_turnului	eli10	5	Ganhas se matares 8 monstros em 16 rondas; perdes se o destino chegar a 6 ou o tempo acabar.
+asediul_turnului	eli10	6	Dica: fica perto da torre e ataca os monstros antes de chegarem a ela.
+asezari_noi	eli5	1	Tens um tabuleiro pequeno e vazio com 25 quadrados. Na mesa há 3 peças de 4 tipos.
+asezari_noi	eli5	2	Escolhes uma das 3 peças e pões num quadrado. Se houver lugar junto de uma tua, tens de a pôr aí.
+asezari_noi	eli5	3	Tenta pôr peças do mesmo tipo umas ao lado das outras, como uma pequena povoação.
+asezari_noi	eli5	4	Quando o tabuleiro estiver cheio, contamos. Os grupos grandes dão os pontos!
+asezari_noi	eli10	1	Cada jogador enche o seu tabuleiro 5x5 com peças de 4 tipos (A, B, C, D) da oferta comum de 3 peças.
+asezari_noi	eli10	2	Uma jogada: número da oferta e casa, por exemplo 1 b3. Se tiveres uma casa livre junto de uma peça tua, tens de colocar aí.
+asezari_noi	eli10	3	Pontuação: grupos de pelo menos 4 peças iguais dão 2 pontos por peça.
+asezari_noi	eli10	4	As peças A no bordo dão 1 ponto cada.
+asezari_noi	eli10	5	Quando os dois tabuleiros estiverem cheios, ganha a pontuação mais alta.
+asezari_noi	eli10	6	Dica: deixa as peças A nos bordos e junta as outras em blocos grandes.
+asezarile_imperiului	eli5	1	Na mesa há 5 cartas com edifícios, que custam moedas e dão rendimento e pontos.
+asezarile_imperiului	eli5	2	À vez, compras um edifício ou ficas com 3 moedas. Depois da tua jogada recebes o rendimento dos teus edifícios.
+asezarile_imperiului	eli5	3	Podes pagar 2 moedas e arrasar um edifício do rival!
+asezarile_imperiului	eli5	4	Após 14 turnos contam-se os pontos. Ganha quem tiver mais.
+asezarile_imperiului	eli10	1	Um mercado público de 5 cartas com custo, rendimento, pontos e cor; a fila das cartas seguintes é pública.
+asezarile_imperiului	eli10	2	compro i compra a carta i; recolt dá 3 moedas. Após cada jogada recebes o rendimento das tuas cartas.
+asezarile_imperiului	eli10	3	rasez i (2 moedas) destrói uma carta do rival.
+asezarile_imperiului	eli10	4	Tenta comprar cartas das 4 cores: um conjunto completo dá um bónus.
+asezarile_imperiului	eli10	5	Após 14 turnos cada um, pontuação = pontos + 2 por conjunto completo das 4 cores + moedas/4. Ganha a pontuação mais alta.
+asezarile_imperiului	eli10	6	Dica: compra cedo as cartas de rendimento e as cartas de pontos perto do fim.
+ashtachamma	eli5	1	Cada jogador tem 4 peças num tabuleiro de quadrados, como uma corrida em círculo. Os dados são 4 búzios.
+ashtachamma	eli5	2	Lanças os búzios: moves tantos passos quantos mostrarem. A peça dá a volta no sentido contrário ao dos ponteiros do relógio.
+ashtachamma	eli5	3	Podes apanhar a peça do rival parando nela, mas não numa casa com X, onde está a salvo.
+ashtachamma	eli5	4	As peças só entram no centro depois de apanhares uma. Quem levar primeiro as 4 peças ao centro ganha!
+ashtachamma	eli10	1	Um tabuleiro 5x5, 4 peças por jogador, 4 búzios (1-4; todos virados para baixo = 8). Um 4 ou um 8 dá outro lançamento.
+ashtachamma	eli10	2	Escreve arunc e depois escolhe a peça a mover pela sua casa no percurso, por exemplo 7 (ou 7* se capturou). pas salta se não puderes mover.
+ashtachamma	eli10	3	As peças andam no sentido contrário ao dos ponteiros do relógio no anel exterior (16 casas). Só entram no anel interior e no centro depois de uma captura.
+ashtachamma	eli10	4	Casas seguras (X): pontos médios dos lados, cantos e o centro. Duas peças tuas na mesma casa formam um bloco.
+ashtachamma	eli10	5	Uma captura dá outro lançamento. O centro alcança-se com um número exato.
+ashtachamma	eli10	6	Quem levar primeiro todas as peças ao centro ganha.
+ashtachamma	eli10	7	Dica: põe duas peças juntas para não serem apanhadas, e guarda uma captura para entrares.
+aspectul_destinului	eli5	1	Dois heróis, um Espadachim e um Intriguista, constroem a sua fama numa história. Cada um tem 13 pontos de vida.
+aspectul_destinului	eli5	2	No início de uma ronda tira-se um evento. Depois escolhes um ato: atacar, defender, usar uma arte ou descansar.
+aspectul_destinului	eli5	3	Lanças dados com +1, 0 ou -1. Se tiveres azar, podes gastar um pouco de sorte.
+aspectul_destinului	eli5	4	Quem chegar primeiro a 13 de fama ganha. Senão, após 14 rondas decide a fama.
+aspectul_destinului	eli10	1	Mestre automático, 2 jogadores: Espadachim e Intriguista, 13 PV cada. No início de uma ronda o Mestre tira um evento com um d6.
+aspectul_destinului	eli10	2	Escolhe: atac (força, 1/3/5 PV), aparare (guarda 1/2/3), arta (2 foco, cura), odihna (+1 PV, +2 foco) ou tinta (o objetivo).
+aspectul_destinului	eli10	3	A prova: quatro dados +1/0/-1 mais perícia menos dificuldade. 0 = parcial, 1-2 = sucesso, 3+ = excelente, abaixo de 0 = falha. A jogada forçada é tira.
+aspectul_destinului	eli10	4	Depois de lançar podes usar noroc (1 de sorte sobe o grau em 1) ou aceitar.
+aspectul_destinului	eli10	5	tinta dá fama 1/1/2 conforme o resultado. A partir da ronda 11, cada evento custa 1 PV ao herói que está atrás.
+aspectul_destinului	eli10	6	Ganha o primeiro a chegar a 13 de fama; após 14 rondas decide a fama.
+aspectul_destinului	eli10	7	Dica: alterna o descanso com feitos de fama para não ficares sem vida.
+ataxx	eli5	1	Cada jogador tem 2 peças nos cantos, como dois ovos de cores diferentes, num tabuleiro de 7 por 7.
+ataxx	eli5	2	À vez, fazes crescer uma peça nova junto de uma tua, ou saltas com uma por cima de um intervalo.
+ataxx	eli5	3	Qualquer peça do rival junto da casa onde aterras fica da tua cor!
+ataxx	eli5	4	Quando já não houver jogadas possíveis, ganha quem tiver mais peças.
+ataxx	eli10	1	Um tabuleiro 7x7. Dois jogadores, duas peças cada um em cantos opostos.
+ataxx	eli10	2	Clonar: copia uma peça para uma casa livre à distância 1 (a1-b2). Saltar: move a peça 2 casas (a1-c3), deixando o seu lugar vazio.
+ataxx	eli10	3	Depois de qualquer jogada, todas as peças inimigas junto do destino passam a ser tuas.
+ataxx	eli10	4	Se não tiveres jogadas, escreve pas.
+ataxx	eli10	5	O jogo acaba quando o tabuleiro estiver cheio ou ninguém puder jogar; ganha quem tiver mais peças.
+ataxx	eli10	6	Dica: clonar é mais seguro do que saltar, porque não deixa buracos.
+atelier_mecanisme	eli5	1	És um artesão numa oficina. Recolhes pecinhas: vermelhas, verdes, azuis e amarelas.
+atelier_mecanisme	eli5	2	Com as peças compras cartas com máquinas, das 4 cartas que estão na mesa.
+atelier_mecanisme	eli5	3	Cada carta dá pontos, e algumas tornam mais baratas as peças de um tipo.
+atelier_mecanisme	eli5	4	O primeiro a chegar a 12 pontos ganha. Mas só podes ter no máximo 8 peças na mão!
+atelier_mecanisme	eli10	1	Um motor de recursos: recolhes recursos (R, V, A, G) e compras cartas da oferta de 4; as cartas têm custo e pontos.
+atelier_mecanisme	eli10	2	Jogadas: cumpar i (comprar a carta i) ou ia1 x (um recurso à escolha mais um aleatório).
+atelier_mecanisme	eli10	3	Podes ter no máximo 8 recursos; las x descarta um recurso se não puderes fazer mais nada.
+atelier_mecanisme	eli10	4	Algumas cartas dão um desconto permanente num tipo de recurso; tornam as compras futuras mais baratas.
+atelier_mecanisme	eli10	5	O primeiro a chegar a 12 pontos ganha; a ronda termina por igual, e em caso de empate ganha quem tiver menos cartas.
+atelier_mecanisme	eli10	6	Dica: compra primeiro as cartas de desconto e depois as cartas com muitos pontos.
+aterizare_peste_oras	eli5	1	Uma cidade quadrada tem pequenas unidades: um avião, um tanque, soldados e um robô andante.
+aterizare_peste_oras	eli5	2	Cada lado quer levar unidades até ao outro extremo da cidade.
+aterizare_peste_oras	eli5	3	No caminho podes atacar as unidades do rival com dados. Os obstáculos bloqueiam tiros de longe.
+aterizare_peste_oras	eli5	4	Uma unidade que sai pelo outro lado dá 2 pontos. Com 8 pontos ganhas!
+aterizare_peste_oras	eli10	1	Um tabuleiro 9x9. Unidades (vida/mov./alcance/dados/armadura): Avião 3/6/1/1/1, Tanque 4/3/4/3/2, Soldado 2/3/3/2/0, Andante 4/2/3/3/2.
+aterizare_peste_oras	eli10	2	Em cada turno ativas 4 unidades: mv a1>b2 move, atq a1>b2 ataca; fin termina. Um ataque lança dados em tira: cada dado acima da armadura fere 1.
+aterizare_peste_oras	eli10	3	Objetivo: levar unidades até à linha do extremo oposto; saem do jogo e dão 2 pontos cada.
+aterizare_peste_oras	eli10	4	Os obstáculos (#) bloqueiam o fogo à distância. H = não pode atacar depois de mover; L = voador; K = empurra.
+aterizare_peste_oras	eli10	5	Ganha o primeiro a chegar a 8 pontos ou quem tiver mais após 12 rondas.
+aterizare_peste_oras	eli10	6	Dica: manda o voador rápido pontuar e deixa os tanques manterem o caminho livre.
+atlas_pierdut	eli5	1	Tens um tabuleiro vazio com 25 quadrados e 4 tipos de peças de mapa perdido.
+atlas_pierdut	eli5	2	À vez, escolhes uma das 3 peças que estão na mesa e pões onde quiseres no teu tabuleiro.
+atlas_pierdut	eli5	3	Uma linha inteira do mesmo tipo dá muitos pontos. Vizinhos diferentes dão um ponto cada.
+atlas_pierdut	eli5	4	Quando o tabuleiro estiver cheio, somas os pontos. Mais é vitória!
+atlas_pierdut	eli10	1	Cada um enche o seu tabuleiro 5x5 com peças de 4 tipos (A, B, C, D) tiradas à vez da oferta de 3 peças.
+atlas_pierdut	eli10	2	Uma jogada: número da oferta e casa, por exemplo 1 b3. Aqui a peça vai para qualquer casa livre.
+atlas_pierdut	eli10	3	Pontuação: uma linha ou coluna de um só tipo dá 6 pontos.
+atlas_pierdut	eli10	4	Os conjuntos completos (A, B, C, D) dão 3 pontos cada; vizinhos diferentes dão 1 ponto por par.
+atlas_pierdut	eli10	5	Depois de o tabuleiro estar cheio, ganha a pontuação mais alta.
+atlas_pierdut	eli10	6	Dica: planeia linhas inteiras de um só tipo, mas não deixes boas peças na oferta para o adversário.
+atu_si_perechi	eli5	1	Cada jogador tem 13 cartas escondidas. Um naipe e um número são os fortes (trunfo).
+atu_si_perechi	eli5	2	Pões uma carta ou um par de cartas iguais. O outro responde com o mesmo número.
+atu_si_perechi	eli5	3	Quem tiver a carta mais forte ganha e começa a ronda seguinte.
+atu_si_perechi	eli5	4	As cartas 5, 10 e K dão pontos. Quem juntar mais de 50 ganha!
+atu_si_perechi	eli10	1	52 cartas (2 naipes x 13 valores x 2 cópias), um naipe de trunfo e um valor de nível (também trunfo). Uma mão escondida de 13.
+atu_si_perechi	eli10	2	Abres com uma carta (o seu número na mão) ou com um par de cartas iguais: par i ou par i j.
+atu_si_perechi	eli10	3	O outro responde com o mesmo número de cartas e assiste ao naipe jogado, se puder.
+atu_si_perechi	eli10	4	Quem ganha a vaza tira primeiro. trag é a jogada para tirar uma carta.
+atu_si_perechi	eli10	5	Pontos: 5 = 5, 10 = 10, K = 10. Quem tiver mais de 50 ganha.
+atu_si_perechi	eli10	6	Dica: guarda pares de trunfos para ganhar vazas importantes com cartas de pontos.
+aurul_solar	eli5	1	Dois escolhidos, Sol e Lua, lutam com os punhos e poderes. Cada um tem 28 pontos de vida.
+aurul_solar	eli5	2	Primeiro tira-se um evento. Depois escolhes: atacar, defender, usar um feitiço ou descansar.
+aurul_solar	eli5	3	Lanças 2 dados; cada 6 ou mais é um sucesso. Com sorte podes melhorar o resultado.
+aurul_solar	eli5	4	Quando o adversário ficar sem vida, ganhas. Senão, após 20 rondas, ganha quem tiver mais vida.
+aurul_solar	eli10	1	Mestre automático, 2 jogadores: Escolhido do Sol e Escolhida da Lua, 28 PV cada. No início da ronda o Mestre tira um evento com um d6.
+aurul_solar	eli10	2	Escolhe: atac (força, 2/4/6 PV), aparare (guarda 1/2/2), arta (1 foco, feitiço que ignora a guarda: 2 PV) ou odihna (+2 PV, +2 foco).
+aurul_solar	eli10	3	A prova: perícia + 2 dados d6; cada 6+ é um sucesso. Consegues com 1 + dificuldade/3 sucessos; mais 2 é excelente.
+aurul_solar	eli10	4	Depois do lançamento: noroc (1 de sorte sobe o grau em 1) ou aceitar. A jogada forçada é tira.
+aurul_solar	eli10	5	Um sucesso excelente dá uma ação extra, uma vez por turno. A partir da ronda 15, cada evento custa 1 PV ao herói que está atrás.
+aurul_solar	eli10	6	Ganhas quando o adversário chegar a 0 PV; após 20 rondas decidem os PV.
+aurul_solar	eli10	7	Dica: descansa quando estás à frente em foco mas com pouca vida, e ataca quando os dados forem bons.
+automate_contra_roiului	eli5	1	Os teus robôs defendem uma base de um enxame de monstros-insetos que vêm por 3 caminhos: esquerda, centro, direita.
+automate_contra_roiului	eli5	2	Tu e o teu amigo fazem 2 coisas por turno: jogar uma carta numerada para acertar no monstro mais próximo.
+automate_contra_roiului	eli5	3	Podes pôr uma parede num caminho ou curar a base em 2.
+automate_contra_roiului	eli5	4	Segura a base durante 8 rondas e vence o chefe, e ganhas!
+automate_contra_roiului	eli10	1	Cooperativo: o Atirador e a Reparadora (2 ações cada) defendem uma base com 9 de vida em 3 vias: esquerda, centro, direita.
+automate_contra_roiului	eli10	2	atac L k joga a carta k (1-5) na via L e acerta na ameaça mais próxima, com o bónus da tua personagem.
+automate_contra_roiului	eli10	3	zid L k absorve golpes numa via; cur k dá +2 à base; pas salta a ação.
+automate_contra_roiului	eli10	4	O J2 é o Jogo: a jogada forçada eveniment faz avançar as ameaças; as que chegam à base partem-na, e aparecem outras.
+automate_contra_roiului	eli10	5	A equipa ganha se segurar a base durante 8 rondas e vencer o chefe; o Jogo ganha se a base cair ou o tempo acabar.
+automate_contra_roiului	eli10	6	Dica: não gastes as cartas grandes todas de uma vez; guarda algumas para o chefe.
+aventurieri_de_foileton	eli5	1	Como num filme de aventuras, alguns heróis e alguns vilões encontram-se numa cidade em ruínas.
+aventurieri_de_foileton	eli5	2	Tens 3 ações por turno: mover ou atacar com as tuas figuras.
+aventurieri_de_foileton	eli5	3	No tabuleiro há fichas $. Quem as levar para as suas duas primeiras linhas pontua.
+aventurieri_de_foileton	eli5	4	O primeiro a levar 4 fichas ganha. Ou quem tiver mais após 14 rondas.
+aventurieri_de_foileton	eli10	1	Um tabuleiro 8x8 com ruínas. J1: o Herói de Folhetim, o Ajudante Esperto, o Atleta. J2: Assassino de Capa, Explorador Valente, Atleta, Ajudante Esperto.
+aventurieri_de_foileton	eli10	2	3 pontos de ação por turno, cada movimento ou ataque custa 1: m uN d4 move, a uN uM ataca, end termina.
+aventurieri_de_foileton	eli10	3	Ataque: 2d6 mais os dados da unidade têm de chegar a 5 mais o alvo; uma diferença de 4 acrescenta um ferimento.
+aventurieri_de_foileton	eli10	4	Empurrão: 2+ ferimentos em combate corpo a corpo empurram o alvo. Flanco: +1 dado se um aliado estiver junto ao alvo.
+aventurieri_de_foileton	eli10	5	Leva as fichas $ de volta para as tuas duas primeiras linhas.
+aventurieri_de_foileton	eli10	6	O primeiro a chegar a 4 fichas ganha; após 14 rondas decide a pontuação.
+aventurieri_de_foileton	eli10	7	Dica: manda o mais rápido atrás das fichas e deixa os outros protegê-lo.
+avioane_in_amurg	eli5	1	Há aviõezinhos de brincar no céu ao fim da tarde: pequenos caças, grandes bombardeiros e um ás.
+avioane_in_amurg	eli5	2	Na tua vez podes mover e disparar com até 5 aviões.
+avioane_in_amurg	eli5	3	Disparas com dados. Se os dados vencerem a armadura, feres o avião do rival.
+avioane_in_amurg	eli5	4	Ganhas se abateres todos os aviões do rival ou tiveres mais pontos após 10 rondas.
+avioane_in_amurg	eli10	1	Um tabuleiro 10x10. Unidades (vida/mov./alcance/dados/armadura): Caça 2/6/2/2/0, Bombardeiro 4/4/2/3/1, Ás 3/7/3/3/1; todos são voadores (L).
+avioane_in_amurg	eli10	2	Em cada turno ativas 5 unidades: mv a1>b2 move, atq a1>b2 ataca; fin termina.
+avioane_in_amurg	eli10	3	Um ataque lança dados na jogada forçada tira: cada dado acima da armadura fere 1.
+avioane_in_amurg	eli10	4	Os bombardeiros aguentam mais; os caças são rápidos mas frágeis.
+avioane_in_amurg	eli10	5	Ganhas eliminando a força inimiga ou tendo mais pontos de perda após 10 rondas.
+avioane_in_amurg	eli10	6	Dica: ataca o mesmo bombardeiro com vários caças ao mesmo tempo.
+avionul_hapsan	eli5	1	Cada jogador tem 3 galinhas no quintal. Um avião ganancioso voa em círculo e quer roubá-las!
+avionul_hapsan	eli5	2	Antes de o avião chegar a ti, podes enxotá-lo com uma palmada ou esperar.
+avionul_hapsan	eli5	3	A palmada funciona quase sempre, mas não a podes usar duas vezes seguidas.
+avionul_hapsan	eli5	4	Se o avião chegar e a palmada falhar, perdes uma galinha. Ganha quem ainda tiver galinhas no fim.
+avionul_hapsan	eli10	1	Um jogo para crianças, 2 jogadores, 3 galinhas cada. O avião circula por 4 estações; o J1 está na estação 1, o J2 na 3.
+avionul_hapsan	eli10	2	Antes de o avião chegar à tua estação, escolhes lovesc (a palmada) ou asteapt (esperar).
+avionul_hapsan	eli10	3	A palmada resulta 60% das vezes e não podes enxotar dois turnos seguidos.
+avionul_hapsan	eli10	4	zbor (jogada forçada) move o avião para a estação seguinte e decide o resultado.
+avionul_hapsan	eli10	5	Se o avião chegar e a palmada não resultar, perdes uma galinha. Ganha quem ainda tiver galinhas.
+avionul_hapsan	eli10	6	Dica: enxota quando o avião estiver uma estação antes de ti, e depois espera um turno.
+axa_inventiilor	eli5	1	Cada jogador tem uma fila de cartas com invenções, postas pela ordem em que apareceram na história.
+axa_inventiilor	eli5	2	Tiras uma invenção nova. Não vês o ano, por isso adivinhas onde encaixa na fila.
+axa_inventiilor	eli5	3	Depois mostra-se o ano. Se acertaste, a carta fica na tua fila; se não, descartas.
+axa_inventiilor	eli5	4	O primeiro a ter 7 cartas na fila ganha!
+axa_inventiilor	eli10	1	Um jogo de grupo: cada jogador tem uma linha do tempo de invenções por ordem cronológica.
+axa_inventiilor	eli10	2	trag mostra uma invenção (ano escondido). pun k coloca-a na posição k da tua linha do tempo.
+axa_inventiilor	eli10	3	verific revela o ano: se o lugar estava certo, a carta fica; senão, é descartada.
+axa_inventiilor	eli10	4	Usa as invenções da tua fila como pontos de referência: se souberes os anos dos vizinhos, adivinhas mais facilmente.
+axa_inventiilor	eli10	5	O primeiro a chegar a 7 cartas na sua linha do tempo ganha.
+axa_inventiilor	eli10	6	Dica: pensa no século da invenção, não no ano exato.
+ayo	eli5	1	O tabuleiro tem covinhas com 4 sementes em cada uma, como feijões em copos. Cada jogador tem uma fila de 6 covas.
+ayo	eli5	2	Escolhes uma cova tua, pegas em todas as sementes e semeias uma a uma nas covas seguintes, em círculo.
+ayo	eli5	3	Se a última semente cair numa cova vazia tua, ficas com as sementes da cova em frente!
+ayo	eli5	4	O jogo acaba quando já não consegues alimentar o adversário. Ganha quem tiver mais sementes.
+ayo	eli10	1	Um tabuleiro de 2x6 covas, 4 sementes em cada. Escolhes uma cova numerada de 1-6 como jogada.
+ayo	eli10	2	A sementeira vai no sentido contrário ao dos ponteiros do relógio, saltando a cova de partida. Se a última semente cair numa cova ocupada, continuas com as sementes dela (cadeia).
+ayo	eli10	3	Captura: a última semente numa cova vazia tua leva as sementes da cova oposta (sem a última semente).
+ayo	eli10	4	Se o adversário não tiver sementes, tens de o alimentar; se não puderes, o jogo acaba.
+ayo	eli10	5	Ganha quem tiver capturado mais sementes no fim.
+ayo	eli10	6	Dica: mantém uma cova vazia em frente de uma cova rica do rival para a poderes capturar.
+babaoarba	eli5	1	Um jogador é quem procura, de olhos vendados, o outro é quem foge, num tabuleiro de quadrados. Quem procura não vê onde está quem foge.
+babaoarba	eli5	2	Quem procura dá um passo ou tenta agarrar um quadrado ao lado dela.
+babaoarba	eli5	3	Depois de cada ronda, quem procura ouve quente se quem foge está perto, ou frio se está longe.
+babaoarba	eli5	4	Quem procura ganha apanhando quem foge. Quem foge ganha aguentando 30 rondas.
+babaoarba	eli10	1	Um duelo assimétrico num tabuleiro 7x7: o J1 é quem procura, de olhos vendados, o J2 quem foge. A posição de quem foge está escondida de quem procura.
+babaoarba	eli10	2	Quem procura move-se com uma direção (n, s, e, v, ne...) ou fica (sta).
+babaoarba	eli10	3	Ou tenta agarrar uma casa vizinha: prind c4, e depois arat revela o resultado.
+babaoarba	eli10	4	Depois de cada ronda, quem procura ouve uma pista: quente (quem foge está a 2 casas ou menos) ou frio. Quem foge dá um passo.
+babaoarba	eli10	5	Quem procura ganha apanhando quem foge; quem foge ganha sobrevivendo 30 rondas.
+babaoarba	eli10	6	Dica: se foges, muda de direção; se procuras, usa as pistas quente/frio para lhe cortares os caminhos.
+baccarat	eli5	1	Apostas em quem terá melhores cartas: punto, banco ou empate. Tens fichas como dinheiro de brincar.
+baccarat	eli5	2	Escolhes a aposta e quanto, de 1 a 3. Não tiras as cartas, são dadas por ti.
+baccarat	eli5	3	Só conta o último algarismo do total das cartas. 8 ou 9 é um número maravilhoso!
+baccarat	eli5	4	Após 20 mãos, ganha quem tiver mais fichas.
+baccarat	eli10	1	Punto Banco: apostas em punto, banco (paga com 5% de comissão) ou egal (paga 8:1), com 1-3 unidades.
+baccarat	eli10	2	Jogadas: punto N, banco N, egal N, e depois impart para dar as cartas. Por exemplo punto 2.
+baccarat	eli10	3	O total = soma das cartas mod 10; 8-9 chama-se natural. Uma terceira carta tira-se segundo uma tabela fixa.
+baccarat	eli10	4	Não fazes escolhas ao tirar cartas, só na aposta.
+baccarat	eli10	5	Após 20 mãos (coupes), ganha quem tiver mais fichas.
+baccarat	eli10	6	Dica: a aposta no empate paga muito mas raramente sai; a aposta no banco ganha ligeiramente mais vezes.
+backgammon	eli5	1	Cada jogador tem 15 peças num tabuleiro de triângulos. As peças percorrem o caminho até à tua casa.
+backgammon	eli5	2	Os dados rolam sozinhos. Cada dado diz quantos passos uma peça pode dar.
+backgammon	eli5	3	Se acertares numa peça solitária do rival, mandas para a barra e ela tem de voltar a entrar!
+backgammon	eli5	4	Levas todas as peças para casa e tiras do tabuleiro. Quem o fizer primeiro ganha!
+backgammon	eli10	1	Gamão: 15 peças, barra, saída. Dois dados lançados automaticamente; os dobros jogam-se 4 vezes; sem cubo de dobragem.
+backgammon	eli10	2	Um passo = um dado; tens de jogar tantos dados quantos puderes. Jogadas: 13/7 (de ponto para ponto), bar/22 (entrar da barra), 3/off (sair).
+backgammon	eli10	3	A numeração é do ponto de vista de quem joga. Um ponto com 2 ou mais peças tuas está bloqueado para o rival.
+backgammon	eli10	4	Uma peça solitária atingida vai para a barra e tem de voltar a entrar antes de qualquer outra jogada.
+backgammon	eli10	5	Quando todas as peças estiverem na tua casa, tiras-as do tabuleiro. O primeiro a tirar todas ganha.
+backgammon	eli10	6	Dica: mantém as peças aos pares e não deixes peças solitárias perto do rival.
+bagatelle	eli5	1	Uma mesa inclinada com pinos e 9 bolsinhas. Lanças bolas, como num simples jogo de flipper.
+bagatelle	eli5	2	Escolhes onde a bola começa e com que força empurras.
+bagatelle	eli5	3	A bola cai por entre os pinos e acaba numa bolsa. Cada bolsa dá pontos diferentes.
+bagatelle	eli5	4	Cada jogador tem 9 bolas. Ganha quem tiver mais pontos.
+bagatelle	eli10	1	Uma mesa inclinada com pinos e 9 bolsas. Cada jogador tem nove bolas.
+bagatelle	eli10	2	Escolhes a pista de lançamento (1-5) e a força (1-3), e depois lanças: tir 3 2 para a pista 3 com força 2.
+bagatelle	eli10	3	Os tiros fortes vão mais direitos, mas podem saltar da mesa.
+bagatelle	eli10	4	Largas a bola com lansez e deixas o passo forçado fazê-la rolar.
+bagatelle	eli10	5	Quando as bolas acabarem, ganha quem tiver mais pontos.
+bagatelle	eli10	6	Dica: a força 2 é um bom compromisso; a força máxima arrisca a bola.
+bal_masti	eli5	1	Todos usam uma máscara secreta com um papel. Podes espreitar a tua máscara, mas só uma vez.
+bal_masti	eli5	2	Podes trocar de máscara com outro ou fingir que trocas. Ninguém vê a diferença!
+bal_masti	eli5	3	Depois dizes Eu sou o rei! Os outros podem acreditar em ti ou gritar Estás a mentir!
+bal_masti	eli5	4	Quem diz a verdade ganha moedas, quem mente perde. O primeiro a chegar a 10 moedas ganha!
+bal_masti	eli10	1	Cada jogador tem uma máscara (papel) que só vê se olhar: privesc. O primeiro a chegar a 10 moedas ganha.
+bal_masti	eli10	2	schimb e simulez parecem iguais aos outros: podes mesmo trocar ou só fingir.
+bal_masti	eli10	3	rol R anuncia um papel. O outro responde accept ou provoc; depois de provoc vem arata.
+bal_masti	eli10	4	Uma afirmação correta: ficas com o poder do papel e quem acusou perde 2. Uma afirmação falsa: quem afirmou perde 2.
+bal_masti	eli10	5	O primeiro a chegar a 10 moedas ganha.
+bal_masti	eli10	6	Dica: não espreites a máscara com demasiada frequência e não troques sempre; um padrão denuncia-te.
+balada_vitejilor	eli5	1	Um tabuleiro pequeno, com um herói, um bandido, um arqueiro e um menestrel para cada lado.
+balada_vitejilor	eli5	2	Na tua vez moves só 2 figuras. Cada uma move-se e depois pode atacar.
+balada_vitejilor	eli5	3	Um ataque lança dados; um 6 fere em dobro! O menestrel cura os aliados vizinhos.
+balada_vitejilor	eli5	4	Ganhas se derrubares o exército do rival ou tiveres mais pontos após 12 rondas.
+balada_vitejilor	eli10	1	Um tabuleiro 7x7. Unidades (vida/mov./alcance/dados/armadura): Herói 4/3/1/4/1, Bandido 2/4/1/2/0, Arqueiro 1/3/4/2/0, Menestrel 2/3/1/1/0.
+balada_vitejilor	eli10	2	Em cada turno ativas 2 unidades: mv a1>b2 move, atq a1>b2 ataca, fin termina.
+balada_vitejilor	eli10	3	Um ataque lança dados em tira: cada dado acima da armadura fere 1; um 6 fere em dobro.
+balada_vitejilor	eli10	4	Flanco (F): +1 dado se um aliado estiver junto ao alvo. O Menestrel (M) cura os aliados vizinhos.
