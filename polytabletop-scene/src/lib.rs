@@ -17,6 +17,7 @@ pub mod board;
 pub mod cardart;
 pub mod cards;
 pub mod compose;
+pub mod d3;
 pub mod doc;
 pub mod gfx;
 pub mod json;

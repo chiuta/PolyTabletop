@@ -89,6 +89,39 @@ pub struct Match {
     pick: Vec<String>,
     /// ultima scenă construită (pentru `scene_click`)
     scene: Option<sc::Scene>,
+    /// camera 3D (orbită liberă; pan-ul se păstrează aici)
+    cam3: sc::d3::Camera,
+}
+
+impl Match {
+    fn build_scene(&self, width: f32, dark: bool, title: &str) -> sc::Scene {
+        let legal = if self.ai_turn() || self.g.outcome().is_some() {
+            Vec::new()
+        } else {
+            self.g.legal_moves()
+        };
+        let render = self.g.render();
+        let mut inp = sc::Input::new(&self.id, &render, &legal);
+        inp.category = self.cat;
+        inp.title = title;
+        inp.mover_one = self.g.to_move() == Player::One;
+        inp.last_move = self.last.as_deref();
+        inp.pick = &self.pick;
+        inp.dark = dark;
+        inp.width = width;
+        sc::build(&inp)
+    }
+
+    fn cam3_with(&self, yaw: f32, pitch: f32, dist: f32) -> sc::d3::Camera {
+        sc::d3::Camera {
+            yaw,
+            pitch,
+            dist,
+            pan: self.cam3.pan,
+            ..sc::d3::Camera::default()
+        }
+        .sanitized()
+    }
 }
 
 #[wasm_bindgen]
@@ -113,6 +146,7 @@ impl Match {
             last: None,
             pick: Vec::new(),
             scene: None,
+            cam3: sc::d3::Camera::default(),
         })
     }
 
@@ -175,24 +209,100 @@ impl Match {
     /// Scena 2D a stării curente, ca JSON (primitive + zone clicabile).
     /// `width` = lățimea logică disponibilă (px CSS), `dark` = temă întunecată, `title` = titlul localizat.
     pub fn scene_json(&mut self, width: f32, dark: bool, title: &str) -> String {
-        let legal = if self.ai_turn() || self.g.outcome().is_some() {
-            Vec::new()
-        } else {
-            self.g.legal_moves()
-        };
-        let render = self.g.render();
-        let mut inp = sc::Input::new(&self.id, &render, &legal);
-        inp.category = self.cat;
-        inp.title = title;
-        inp.mover_one = self.g.to_move() == Player::One;
-        inp.last_move = self.last.as_deref();
-        inp.pick = &self.pick;
-        inp.dark = dark;
-        inp.width = width;
-        let s = sc::build(&inp);
+        let s = self.build_scene(width, dark, title);
         let j = s.to_json();
         self.scene = Some(s);
         j
+    }
+
+    /// Cadrul 3D al stării curente (JSON compact: `{"w","h","bg","ops"}`, vezi README-ul `polytabletop-scene`).
+    /// `yaw`/`pitch` în radiani (pitch negativ = sub masă), `dist` = multiplicator de zoom (1 = masa încape),
+    /// `time` în secunde (animă piesele selectabile). Pan-ul vine din starea `cam3_*`.
+    #[allow(clippy::too_many_arguments)]
+    pub fn scene3d_json(
+        &mut self,
+        w: f32,
+        h: f32,
+        yaw: f32,
+        pitch: f32,
+        dist: f32,
+        time: f32,
+        dark: bool,
+    ) -> String {
+        let s = self.build_scene(w, dark, "");
+        let cam = self.cam3_with(yaw, pitch, dist);
+        let f = sc::d3::render3(&s, &cam, (w, h), time, dark);
+        self.scene = Some(s);
+        sc::d3::frame_json(&f)
+    }
+
+    /// Click în pixeli `(x, y)` pe cadrul 3D din ultimul `scene3d_json` (aceiași `w, h, yaw, pitch, dist`).
+    /// Răspunsul are forma lui `scene_click`.
+    #[allow(clippy::too_many_arguments)]
+    pub fn scene3d_click(
+        &mut self,
+        x: f32,
+        y: f32,
+        w: f32,
+        h: f32,
+        yaw: f32,
+        pitch: f32,
+        dist: f32,
+    ) -> String {
+        let cam = self.cam3_with(yaw, pitch, dist);
+        let idx = match &self.scene {
+            Some(s) => sc::d3::pick(s, &cam, (w, h), x, y),
+            None => None,
+        };
+        self.scene_click(idx.map(|i| i as u32).unwrap_or(u32::MAX))
+    }
+
+    /// Orbitare liberă a camerei 3D (pixeli de drag); întoarce starea camerei ca JSON.
+    pub fn cam3_orbit(&mut self, dx: f32, dy: f32) -> String {
+        self.cam3.orbit(dx, dy);
+        self.cam3_json()
+    }
+
+    /// Zoom multiplicativ (rotiță / pinch): `f < 1` apropie.
+    pub fn cam3_zoom(&mut self, f: f32) -> String {
+        self.cam3.zoom(f);
+        self.cam3_json()
+    }
+
+    /// Pan din pixeli de drag (click dreapta / două degete) pe un viewport `w × h`.
+    pub fn cam3_pan(&mut self, dx: f32, dy: f32, w: f32, h: f32) -> String {
+        let t = self
+            .scene
+            .as_ref()
+            .map(|s| (s.w, s.h))
+            .unwrap_or((800.0, 600.0));
+        self.cam3.pan_px(dx, dy, t, (w, h));
+        self.cam3_json()
+    }
+
+    /// Dublu-click: revenire la vederea implicită.
+    pub fn cam3_reset(&mut self) -> String {
+        self.cam3.reset();
+        self.cam3_json()
+    }
+
+    /// Vedere de sus (`top = true`) sau de jos (`top = false`).
+    pub fn cam3_preset(&mut self, top: bool) -> String {
+        self.cam3 = if top {
+            sc::d3::Camera::top_down()
+        } else {
+            sc::d3::Camera::bottom_up()
+        };
+        self.cam3_json()
+    }
+
+    /// Starea camerei: `{"yaw","pitch","dist","px","py"}` (de dat înapoi lui `scene3d_json`).
+    pub fn cam3_json(&self) -> String {
+        let c = self.cam3.sanitized();
+        format!(
+            "{{\"yaw\":{},\"pitch\":{},\"dist\":{},\"px\":{},\"py\":{}}}",
+            c.yaw, c.pitch, c.dist, c.pan.0, c.pan.1
+        )
     }
 
     /// Click pe zona `idx` din ultima scenă. Întoarce JSON:
