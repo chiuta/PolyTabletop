@@ -12,10 +12,11 @@ pub mod json;
 pub mod kinds;
 pub mod layout;
 pub mod layout_board;
+pub mod layout_cards;
+pub mod layout_d;
+pub mod layout_dice;
 pub mod layout_games;
 pub mod layout_special;
-pub mod layout_cards;
-pub mod layout_dice;
 pub mod layout_word;
 pub mod markers;
 pub mod pieces;
@@ -107,6 +108,7 @@ pub fn build(inp: &Input) -> Scene {
     let has_title = !inp.title.is_empty();
     // tablă dedicată (geometrie proprie)?
     let mut sheet_handled: Vec<String> = vec![];
+    let mut decor_d = false;
     let special = tk.kind.filter(|k| kinds::handles(*k)).and_then(|k| board::parse(k, inp.render).map(|b| b.with_mover(inp.mover_one)));
     // table recunoscute după id (Sudoku, Bătălia navală, rânduri de gropi)
     let mut by_id: Option<String> = None;
@@ -150,16 +152,25 @@ pub fn build(inp: &Input) -> Scene {
         // strategie: titlu + stare + graf + panouri de jucător dedicate, restul textului generic
         let strat_rest: Option<String> = if fam == "strategy" { Some(layout_strat::pre(&mut cv, inp.render, inp.title, inp.mover_one)) } else { None };
         let sheet = if fam == "dice" { layout_dice::extract_sheet(inp.render) } else { None };
+        let fam_d = layout_d::handles(fam) && tk.spec.is_none();
+        if fam_d && has_title {
+            layout_d::title(&mut cv, fam, inp.title);
+        }
+        let render_d: String = if fam_d { layout_d::pre(&mut cv, fam, inp.render) } else { String::new() };
+        decor_d = fam_d;
         let body: String = match (&strat_rest, &sheet) {
             (Some(r), _) => r.clone(),
             (None, Some(sh)) => sh.rest.clone(),
+            _ if fam_d => render_d.clone(),
             _ => inp.render.to_string(),
         };
         let (parse_title, has_title) = if strat_rest.is_some() { (true, false) } else { (has_title, has_title) };
         let blocks = if strat_rest.is_some() { doc::parse_body(&body) } else { doc::parse(&body, parse_title) };
         let mut cards_done = tk.spec.is_none();
         if has_title {
-            cv.title(inp.title);
+            if !fam_d {
+                cv.title(inp.title);
+            }
             if let Some(sh) = &sheet {
                 sheet_handled = layout_dice::sheet(&mut cv, sh, inp.legal);
             }
@@ -195,6 +206,10 @@ pub fn build(inp: &Input) -> Scene {
     let y = cv.y;
     let mut sc = cv.sc;
     sc.h = (y + 6.0).max(120.0);
+    if decor_d {
+        let dec = layout_d::decor(fam, sc.w, sc.h, &th);
+        sc.items.splice(0..0, dec);
+    }
     sc.family = fam;
     sc.skin = skin;
     sc.legal = inp.legal.to_vec();
