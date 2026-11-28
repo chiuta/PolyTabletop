@@ -357,6 +357,7 @@ fn check_determinism(id: &'static str, make: fn() -> Box<dyn GameObj>) -> Vec<St
     if matches!(
         id,
         "chess"
+            | "tangram"
             | "crazyhouse"
             | "halma"
             | "twixt"
