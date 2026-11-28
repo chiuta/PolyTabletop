@@ -11,6 +11,7 @@ pub mod json;
 pub mod kinds;
 pub mod layout;
 pub mod layout_board;
+pub mod layout_games;
 pub mod layout_special;
 pub mod markers;
 pub mod pieces;
@@ -91,7 +92,25 @@ pub fn build(inp: &Input) -> Scene {
     let has_title = !inp.title.is_empty();
     // tablă dedicată (geometrie proprie)?
     let special = tk.kind.filter(|k| kinds::handles(*k)).and_then(|k| board::parse(k, inp.render).map(|b| b.with_mover(inp.mover_one)));
-    if let Some(b) = special {
+    // table recunoscute după id (Sudoku, Bătălia navală, rânduri de gropi)
+    let mut by_id: Option<String> = None;
+    if special.is_none() && layout_games::handles(inp.id) {
+        let (n0, h0, y0) = (cv.sc.items.len(), cv.sc.hits.len(), cv.y);
+        if has_title {
+            cv.title(inp.title);
+        }
+        by_id = layout_games::draw(&mut cv, inp.id, inp.render, inp.legal);
+        if by_id.is_none() {
+            cv.sc.items.truncate(n0);
+            cv.sc.hits.truncate(h0);
+            cv.y = y0;
+        }
+    }
+    if let Some(foot) = by_id {
+        for blk in doc::parse_body(&foot) {
+            emit(&mut cv, &blk, &tk, &row_labels);
+        }
+    } else if let Some(b) = special {
         if has_title {
             cv.title(inp.title);
         }

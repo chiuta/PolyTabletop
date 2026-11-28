@@ -114,3 +114,22 @@ fn race_footer_has_no_brackets() {
     let txt: String = sc.items.iter().filter_map(|p| if let Prim::Text { s, .. } = p { Some(s.clone()) } else { None }).collect::<Vec<_>>().join("|");
     assert!(!txt.contains('['), "{txt}");
 }
+
+#[test]
+fn id_based_boards_draw_and_sudoku_candidates_play_legal_moves() {
+    for id in ["sudoku", "battleship", "bao", "hus", "omweso", "toguz"] {
+        for (moves, dark, width) in [(0, false, 360.0), (6, true, 900.0)] {
+            let (sc, legal) = scene_for(id, moves, dark, width);
+            assert!(sc.items.len() >= 40, "{id}: {}", sc.items.len());
+            assert!(sc.h < 3000.0, "{id}: înălțime {}", sc.h);
+            let legal_set: HashSet<&String> = legal.iter().collect();
+            for h in &sc.hits {
+                if let Some(m) = &h.mv {
+                    assert!(legal_set.contains(m), "{id}: {m}");
+                }
+            }
+        }
+    }
+    let (sc, _) = scene_for("sudoku", 0, false, 700.0);
+    assert!(sc.hits.iter().filter(|h| h.mv.is_some()).count() > 20, "candidați clicabili");
+}
