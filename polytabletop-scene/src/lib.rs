@@ -1,3 +1,13 @@
+#![allow(
+    clippy::too_many_arguments,
+    clippy::type_complexity,
+    clippy::needless_range_loop,
+    clippy::approx_constant,
+    clippy::manual_clamp,
+    clippy::if_same_then_else,
+    clippy::collapsible_if,
+    clippy::collapsible_else_if
+)]
 //! Scenă 2D independentă de backend pentru PolyTabletop.
 //!
 //! `build(&Input)` transformă textul `render()`, mutările legale și id-ul jocului într-o

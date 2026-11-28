@@ -64,7 +64,7 @@ fn all_games_build_scenes() {
         let (f, _) = table::lookup(p.id, p.category);
         *fams.entry(f).or_default() += 1;
         let mut seed = 0x9E3779B97F4A7C15u64 ^ (n as u64);
-        let mut last: Option<String> = None;
+        let mut last: Option<String>;
         for step in 0..6 {
             let mv = g.legal_moves();
             if mv.is_empty() || g.outcome().is_some() {

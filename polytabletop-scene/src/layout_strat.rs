@@ -226,8 +226,8 @@ pub fn kv_pairs(s: &str) -> Vec<(String, String)> {
     let mut out = vec![];
     for seg in s.split('|') {
         let mut key = String::new();
-        let mut it = seg.split_whitespace().peekable();
-        while let Some(w) = it.next() {
+        let it = seg.split_whitespace().peekable();
+        for w in it {
             let numeric = w
                 .chars()
                 .next()

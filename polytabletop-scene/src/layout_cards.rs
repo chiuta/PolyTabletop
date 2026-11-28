@@ -228,7 +228,7 @@ pub fn piles(render: &str) -> Vec<(String, usize)> {
                 from = at;
                 let rest: String = low[at..].chars().take(14).collect();
                 let num: String = rest
-                    .trim_start_matches(|c: char| c == ':' || c == ' ' || c == '=')
+                    .trim_start_matches([':', ' ', '='])
                     .chars()
                     .take_while(|c| c.is_ascii_digit())
                     .collect();

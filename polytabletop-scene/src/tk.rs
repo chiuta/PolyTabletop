@@ -69,7 +69,7 @@ impl Tk {
         if t.contains(' ') || t.contains('@') {
             let mut toks = Vec::new();
             let mut suf = String::new();
-            for w in t.split(|c: char| c == ' ' || c == '@') {
+            for w in t.split([' ', '@']) {
                 let w = w.trim_matches(|c: char| matches!(c, ',' | ';' | '(' | ')' | '«' | '»'));
                 if w.is_empty() {
                     continue;

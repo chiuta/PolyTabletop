@@ -455,7 +455,7 @@ fn parse_stats(rest: &str) -> Option<Vec<(String, String)>> {
     };
     if segs.len() < 2 {
         let only = segs.first().map(|x| x.trim()).unwrap_or("");
-        let numeric = only.rsplit_once(' ').map_or(false, |(_, v)| {
+        let numeric = only.rsplit_once(' ').is_some_and(|(_, v)| {
             !v.is_empty()
                 && v.chars()
                     .all(|c| c.is_ascii_digit() || matches!(c, '/' | '-' | '+' | '.' | '%'))
@@ -522,7 +522,7 @@ fn numbered_items(rest: &str) -> Option<Vec<Item>> {
     let marks: Vec<(usize, usize, usize)> = {
         let mut out: Vec<(usize, usize, usize)> = Vec::new();
         for m in marks {
-            if out.last().map_or(true, |l| m.2 > l.2) {
+            if out.last().is_none_or(|l| m.2 > l.2) {
                 out.push(m);
             }
         }
@@ -534,11 +534,7 @@ fn numbered_items(rest: &str) -> Option<Vec<Item>> {
     for (k, &(_, e, n)) in marks.iter().enumerate() {
         let end = marks.get(k + 1).map(|m| m.0).unwrap_or(b.len());
         let t: String = b[e..end].iter().collect();
-        let t = t
-            .trim()
-            .trim_end_matches(|c| c == ';' || c == '|')
-            .trim()
-            .to_string();
+        let t = t.trim().trim_end_matches([';', '|']).trim().to_string();
         items.push(Item { n, text: t });
     }
     Some(items)
@@ -601,7 +597,7 @@ fn parse_inner(render: &str, has_title: bool, strip_first: bool) -> Vec<Block> {
                 && (is_art(lines[j])
                     || lines[j].trim_start().starts_with('|')
                     || lines[j].contains('+')
-                    || lines[j].trim().is_empty() == false
+                    || !lines[j].trim().is_empty()
                         && lines[j]
                             .chars()
                             .filter(|c| matches!(c, '|' | '+' | '-' | '/' | '\\'))
@@ -794,10 +790,7 @@ fn classify_seg(line: &str, out: &mut Vec<Block>) {
                             values: vec![d],
                         });
                         // restul liniei rămâne ca stare
-                        let head = line[..ix]
-                            .trim()
-                            .trim_end_matches(|c: char| c == '(' || c == '—' || c == ',')
-                            .trim();
+                        let head = line[..ix].trim().trim_end_matches(['(', '—', ',']).trim();
                         if !head.is_empty() {
                             out.push(Block::Note {
                                 label: String::new(),

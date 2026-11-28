@@ -640,7 +640,7 @@ pub fn inline_dice(text: &str) -> Option<(String, Vec<u8>)> {
     let head = format!("{}{}", &text[..a], &text[b + 1..]);
     let head = head
         .trim()
-        .trim_end_matches(|c: char| matches!(c, ':' | '→' | ';' | ',' | '(' | '-'))
+        .trim_end_matches([':', '→', ';', ',', '(', '-'])
         .trim()
         .to_string();
     Some((head, v))

@@ -151,7 +151,7 @@ fn side_of(s: &str) -> Option<bool> {
 
 fn split_stats(s: &str) -> Vec<(String, String)> {
     let mut out = vec![];
-    for part in s.split(|c| c == '|' || c == '·') {
+    for part in s.split(['|', '·']) {
         let p = part.trim();
         if p.is_empty() {
             continue;
@@ -416,10 +416,7 @@ fn parse_hand_card(id: &str, text: &str) -> HandCard {
             if let Some(ci) = inner.find(':') {
                 desc = inner[ci + 1..].trim().to_string();
             } else {
-                let segs: Vec<&str> = inner
-                    .split(|c| c == ',' || c == ';')
-                    .map(|s| s.trim())
-                    .collect();
+                let segs: Vec<&str> = inner.split([',', ';']).map(|s| s.trim()).collect();
                 let keep: Vec<&str> = segs
                     .into_iter()
                     .filter(|s| {
@@ -553,10 +550,10 @@ pub fn parse(render: &str) -> Model {
                 // nume: paranteză care nu e J1/J2
                 if let (Some(a), Some(b)) = (head.find('('), head.find(')')) {
                     let inner = head[a + 1..b].trim();
-                    if !inner.to_lowercase().starts_with('j') || inner.len() > 2 {
-                        if side_of(inner).is_none() {
-                            s.name = inner.to_string();
-                        }
+                    if (!inner.to_lowercase().starts_with('j') || inner.len() > 2)
+                        && side_of(inner).is_none()
+                    {
+                        s.name = inner.to_string();
                     }
                 }
                 let stats_src = if lh.starts_with("adversar") || lh.starts_with("tu (") {
@@ -1070,7 +1067,7 @@ impl<'a> Cv<'a> {
         let mut py = y0 + 30.0;
         // rezervă pentru titlu pe rândul 1: pastilele încep sub nume
         for (ic, k, v) in &pills {
-            let txt = format!("{v}");
+            let txt = v.to_string();
             let pw = gfx::pill_w(&txt, 11.0);
             if px + pw > right && px > x0 + 66.0 {
                 px = x0 + 66.0;

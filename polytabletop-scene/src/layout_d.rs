@@ -1112,7 +1112,7 @@ fn tracks_of(line: &str) -> Vec<Track> {
     let mut out = Vec::new();
     for (k, v) in kvs(line) {
         if let Some((a, b)) = frac(&v) {
-            if b >= 2.0 && b <= 400.0 {
+            if (2.0..=400.0).contains(&b) {
                 out.push(Track {
                     label: k,
                     v: a,
@@ -1207,7 +1207,7 @@ fn track_panel(cv: &mut Cv, fam: &str, tr: &[Track]) {
         } else {
             th.good
         };
-        let lab = format!("{}", t.label);
+        let lab = t.label.to_string();
         cv.sc.text(
             M + 12.0,
             y,
@@ -1400,7 +1400,7 @@ fn parse_ent(line: &str) -> Option<Ent> {
         }
     }
     // „1. Nume — PV 16, Luptă 4/6, …”
-    let (num, rest) = t.split_once(|c: char| c == '.' || c == ')')?;
+    let (num, rest) = t.split_once(['.', ')'])?;
     if !is_num(num.trim()) {
         return None;
     }
@@ -1559,7 +1559,7 @@ fn hero_cards(cv: &mut Cv, ents: &[Ent]) {
             let x = M + j as f32 * (cw + gap);
             let idx: usize = e.n.parse().unwrap_or(j);
             let base = th.tint(idx % 8);
-            let st = if cv.cx.pick.iter().any(|q| *q == e.n) {
+            let st = if cv.cx.pick.contains(&e.n) {
                 State::Selected
             } else if cv.cx.union.contains(&e.n) {
                 State::Hint
@@ -1633,7 +1633,7 @@ fn hero_cards(cv: &mut Cv, ents: &[Ent]) {
                     cv.sc.text(
                         x + 28.0,
                         sy,
-                        &fit(&format!("{k}"), 12.0, 60.0),
+                        &fit(&k.to_string(), 12.0, 60.0),
                         12.0,
                         p.dim,
                         Align::Left,
@@ -1735,11 +1735,7 @@ fn seat_id(t: &str) -> Option<(String, usize, &str)> {
         let rest: String = low[2..].iter().collect();
         let leak: &str = &t[2..];
         let _ = rest;
-        return Some((
-            format!("J{n}"),
-            n,
-            leak.trim_start_matches(|c: char| c == ':' || c == ' '),
-        ));
+        return Some((format!("J{n}"), n, leak.trim_start_matches([':', ' '])));
     }
     for pre in ["Jucătorul ", "Jucător ", "Jucatorul ", "Jucator "] {
         if let Some(r) = t.strip_prefix(pre) {
@@ -1752,11 +1748,7 @@ fn seat_id(t: &str) -> Option<(String, usize, &str)> {
                         r = &r[i + 1..];
                     }
                 }
-                return Some((
-                    format!("J{n}"),
-                    n,
-                    r.trim_start_matches(|c: char| c == ':' || c == ' '),
-                ));
+                return Some((format!("J{n}"), n, r.trim_start_matches([':', ' '])));
             }
         }
     }
@@ -1882,7 +1874,7 @@ fn seat_cards(cv: &mut Cv, seats: &[Seat], mover: Option<usize>) {
                 .filter(|(_, v)| frac(v).is_none())
                 .take(4)
                 .collect();
-            let rows = (others.len() + 1) / 2;
+            let rows = others.len().div_ceil(2);
             let h = 52.0 + if hp.is_some() { 20.0 } else { 0.0 } + rows as f32 * 22.0;
             ch_max = ch_max.max(h);
             let is_mv = mover == Some(s.idx);
@@ -1903,7 +1895,7 @@ fn seat_cards(cv: &mut Cv, seats: &[Seat], mover: Option<usize>) {
             let nm = if s.name.is_empty() {
                 s.id.clone()
             } else {
-                format!("{}", s.name)
+                s.name.to_string()
             };
             cv.sc.text(
                 x + 54.0,
@@ -2393,7 +2385,7 @@ fn parse_lane(line: &str) -> Option<Lane> {
     if t.len() > 90 {
         return None;
     }
-    let (num, rest) = t.split_once(|c: char| c == '.' || c == ')')?;
+    let (num, rest) = t.split_once(['.', ')'])?;
     if !is_num(num.trim()) {
         return None;
     }
@@ -2456,7 +2448,7 @@ fn race_lanes(cv: &mut Cv, lanes: &[Lane], finish_hint: Option<f32>, fam: &str) 
             .unwrap_or_else(|| lanes.iter().map(|q| q.pos).fold(10.0, f32::max))
             .max(1.0);
         // insignă
-        let st = if cv.cx.pick.iter().any(|q| *q == l.n) {
+        let st = if cv.cx.pick.contains(&l.n) {
             State::Selected
         } else if cv.cx.union.contains(&l.n) {
             State::Hint
@@ -2768,7 +2760,7 @@ fn node_map(cv: &mut Cv, nodes: &[Node]) {
             .map(|(a, b)| if b > 0.0 { a / b } else { 0.0 })
             .unwrap_or(0.0);
         let col = th.good.mix(th.bad, ratio.clamp(0.0, 1.0));
-        let st = if cv.cx.pick.iter().any(|q| *q == key) {
+        let st = if cv.cx.pick.contains(&key) {
             State::Selected
         } else if cv.cx.union.contains(&key) {
             State::Hint

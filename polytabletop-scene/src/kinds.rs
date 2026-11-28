@@ -296,7 +296,7 @@ fn pits(cv: &mut Cv, b: &Board) {
         }
         let (cx, cy) = (x + cs / 2.0, y + cs / 2.0);
         let tok = c.name.clone();
-        let active = b.active_row.map_or(true, |r| c.row == r);
+        let active = b.active_row.is_none_or(|r| c.row == r);
         let st = if active {
             state(cv, &tok)
         } else {
