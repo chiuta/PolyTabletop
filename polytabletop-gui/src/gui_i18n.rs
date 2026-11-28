@@ -250,6 +250,10 @@ pub fn visual_rtl(s: &str) -> String {
 }
 
 fn visual_line(line: &str) -> String {
+    // fără litere de la dreapta la stânga: nimic de reordonat
+    if !line.chars().any(|c| strong(c) == Some(true)) {
+        return line.to_string();
+    }
     // clustere: caracter de bază + semne combinate (U+0591..U+05C7 sunt Mn)
     let mut cl: Vec<(String, Option<bool>)> = Vec::new();
     let mut in_ph = false;
@@ -413,7 +417,8 @@ mod tests {
     fn language_list_is_complete() {
         assert_eq!(Lang::ALL.len(), 27);
         let codes: Vec<_> = Lang::ALL.iter().map(|l| l.code()).collect();
-        let want = "en ro fr it es pt de hu sq hy bg hr cs el yi ru mk pl rmy sr sk tt tr uk rue eo la";
+        let want =
+            "en ro fr it es pt de hu sq hy bg hr cs el yi ru mk pl rmy sr sk tt tr uk rue eo la";
         assert_eq!(codes.join(" "), want);
         let mut u = codes.clone();
         u.sort();
@@ -439,7 +444,11 @@ mod tests {
         for k in keys() {
             for l in [Lang::Sr, Lang::Tt, Lang::Rue] {
                 let t = lookup(k, l).unwrap();
-                assert!(has(t, cyr) || !has(t, |c| c.is_alphabetic()), "{k}/{}", l.code());
+                assert!(
+                    has(t, cyr) || !has(t, |c| c.is_alphabetic()),
+                    "{k}/{}",
+                    l.code()
+                );
             }
             let t = lookup(k, Lang::Rmy).unwrap();
             assert!(!has(t, cyr) && !has(t, heb), "{k}/rmy");

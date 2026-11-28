@@ -415,7 +415,7 @@ for gid, _, cat in games:
           'applicationCategory': 'Game', 'operatingSystem': 'Linux, macOS, Windows', 'inLanguage': 'en', 'isAccessibleForFree': True,
           'description': UI['en']['pg_desc'].format(title=T_en, cat=UI['en']['cat_' + ck]),
           'author': {'@type': 'Person', 'name': 'Alexio'}, 'isPartOf': {'@type': 'WebSite', 'name': 'PolyTabletop', 'url': SITE + '/'}}
-    d = {'id': gid, 'cat': ck, 'GT': {k: all_gt[k] for k in {gid} | ({pv, nx} if len(sib) > 1 else set())}, 'RU': {k: v for k, v in g['rules'].items() if v and (k == 'en' or v != g['rules']['en'])}}
+    d = {'id': gid, 'cat': ck, 'GT': {k: all_gt[k] for k in {gid} | ({pv, nx} if len(sib) > 1 else set())}, 'RU': {k: v for k, v in g['rules'].items() if k in ui_i18n.OLD and v and (k == 'en' or v != g['rules']['en'])}}
     has_lb = 'class="lb-t"' in main
     pjs = PAGE_JS + (LB_JS if has_lb else '') + (TUT_JS if tu_html else '')
     lbk = ('pg_gui_h', 'pg_cli_h', 'lb_dialog', 'lb_close', 'lb_prev', 'lb_next', 'lb_full', 'lb_orig', 'lb_s1', 'lb_s2', 'lb_s3') if has_lb else ()
@@ -423,6 +423,16 @@ for gid, _, cat in games:
                   extra_keys=('pg_title', 'pg_desc', 'cat_' + ck) + lbk + (('tu_h', 'tu_eli5', 'tu_eli10', 'tu_tabs', 'tu_alt') if tu_html else ()), ld=f'<script type="application/ld+json" id="ld">{J(ld)}</script>')
     open(f'{docs}/jocuri/{gid}.html', 'w', encoding='utf8').write(html)
     sizes.append(len(html.encode('utf8')))
+
+# regulile în cele 19 limbi adăugate: un fișier pe limbă, încărcat la cerere (docs/i18n/rules_<cod>.json), ca paginile să rămână sub 80 KB
+os.makedirs(f'{docs}/i18n', exist_ok=True)
+for lg in ui_i18n.NEW:
+    rj = {gid: G[gid]['rules'][lg] for gid in G if G[gid]['rules'][lg] and G[gid]['rules'][lg] != G[gid]['rules']['en']}
+    fp = f'{docs}/i18n/rules_{lg}.json'
+    if rj:
+        open(fp, 'w', encoding='utf8', newline='\n').write(J(rj))
+    elif os.path.exists(fp):
+        os.remove(fp)
 
 # ---------- pagina listă
 inrank = {g for g in pos}

@@ -337,6 +337,9 @@ mod tests {
         assert_eq!(Lang::from_code("xx"), None);
         assert_eq!(Lang::from_code("C"), None);
         assert_eq!(Lang::from_code("deu"), None);
+        assert_eq!(Lang::from_code("rmy"), Some(Lang::Rmy));
+        assert_eq!(Lang::from_code("ru_RU.UTF-8"), Some(Lang::Ru));
+        assert_eq!(Lang::ALL.len(), 27);
     }
 
     #[test]

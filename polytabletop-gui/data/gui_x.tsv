@@ -1443,3 +1443,79 @@ graphics_on	uk	Графіка
 graphics_on	rue	Графіка
 graphics_on	eo	Grafiko
 graphics_on	la	Graphica
+view_3d	sq	Pamje 3D
+view_3d	hy	3D տեսք
+view_3d	bg	3D изглед
+view_3d	hr	3D prikaz
+view_3d	cs	3D pohled
+view_3d	el	Προβολή 3D
+view_3d	yi	3D־אָנקוק
+view_3d	ru	3D-вид
+view_3d	mk	3D приказ
+view_3d	pl	Widok 3D
+view_3d	rmy	3D dikhipen
+view_3d	sr	3D приказ
+view_3d	sk	3D pohľad
+view_3d	tt	3D күренеш
+view_3d	tr	3B görünüm
+view_3d	uk	3D-вигляд
+view_3d	rue	3D вид
+view_3d	eo	3D-vido
+view_3d	la	Aspectus 3D
+view_2d	sq	Pamje 2D
+view_2d	hy	2D տեսք
+view_2d	bg	2D изглед
+view_2d	hr	2D prikaz
+view_2d	cs	2D pohled
+view_2d	el	Προβολή 2D
+view_2d	yi	2D־אָנקוק
+view_2d	ru	2D-вид
+view_2d	mk	2D приказ
+view_2d	pl	Widok 2D
+view_2d	rmy	2D dikhipen
+view_2d	sr	2D приказ
+view_2d	sk	2D pohľad
+view_2d	tt	2D күренеш
+view_2d	tr	2B görünüm
+view_2d	uk	2D-вигляд
+view_2d	rue	2D вид
+view_2d	eo	2D-vido
+view_2d	la	Aspectus 2D
+reset_view	sq	Rivendos pamjen
+reset_view	hy	Վերականգնել տեսքը
+reset_view	bg	Нулиране на изгледа
+reset_view	hr	Vrati prikaz
+reset_view	cs	Obnovit pohled
+reset_view	el	Επαναφορά προβολής
+reset_view	yi	צוריקשטעלן דעם אָנקוק
+reset_view	ru	Сбросить вид
+reset_view	mk	Ресетирај приказ
+reset_view	pl	Resetuj widok
+reset_view	rmy	Paruv palpale o dikhipen
+reset_view	sr	Врати приказ
+reset_view	sk	Obnoviť pohľad
+reset_view	tt	Күренешне торгызу
+reset_view	tr	Görünümü sıfırla
+reset_view	uk	Скинути вигляд
+reset_view	rue	Наставити вид знову
+reset_view	eo	Restarigi la vidon
+reset_view	la	Aspectum restitue
+top_view	sq	Pamje nga sipër
+top_view	hy	Վերևից տեսք
+top_view	bg	Изглед отгоре
+top_view	hr	Prikaz odozgo
+top_view	cs	Pohled shora
+top_view	el	Προβολή από πάνω
+top_view	yi	אָנקוק פֿון אױבן
+top_view	ru	Вид сверху
+top_view	mk	Приказ одозгора
+top_view	pl	Widok z góry
+top_view	rmy	Dikhipen katar opre
+top_view	sr	Приказ одозго
+top_view	sk	Pohľad zhora
+top_view	tt	Өстән күренеш
+top_view	tr	Üstten görünüm
+top_view	uk	Вигляд згори
+top_view	rue	Вид зверьху
+top_view	eo	Supra vido
+top_view	la	Aspectus desuper

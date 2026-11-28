@@ -89,17 +89,22 @@ function apply(l,persist){
   $$("[data-ia]").forEach(e=>{const v=t[e.dataset.ia];if(v)e.setAttribute("aria-label",v)});
   $$("[data-ialt]").forEach(e=>{const v=t[e.dataset.ialt];if(v)e.setAttribute("alt",fmt(v,args(e)))});
   $$("[data-gt]").forEach(e=>{e.textContent=gt(e.dataset.gt)});
-  $$("[data-ru]").forEach(e=>{e.textContent=D.RU[l]||D.RU.en});
+  $$("[data-ru]").forEach(e=>{e.textContent=D.RU[l]||(RUX[l]&&RUX[l][D.id])||D.RU.en});
   $$("a[data-lk]").forEach(a=>{const h=a.getAttribute("href"),p=h.split("#"),b=p[0].split("?")[0];a.href=b+"?lang="+l+(p[1]?"#"+p[1]:"")});
   $("#lang").value=l;
   if(window.pageApply)window.pageApply(l,t,{$,$$,norm,fmt,gt});
   if(persist){store.set("pt-lang",l);const u=new URL(location.href);u.searchParams.set("lang",l);history.replaceState(null,"",u)}
 }
 // the 19 languages added later are loaded on demand from ../i18n/<code>.js (window.PT_I18N)
+const RUX={};   // rules in the 19 later languages: ../i18n/rules_<code>.json, on demand
+function rules(l){
+  if(INL>LANGS.indexOf(l)||l in RUX||!D.RU)return Promise.resolve();
+  return fetch("../i18n/rules_"+l+".json").then(r=>r.ok?r.json():{}).catch(()=>({})).then(j=>{RUX[l]=j});
+}
 function go(l,persist){
-  if(T[l]){apply(l,persist);return}
+  if(T[l]){rules(l).then(()=>apply(l,persist));return}
   const sc=document.createElement("script");sc.src="../i18n/"+l+".js";
-  sc.onload=()=>{const d=window.PT_I18N&&PT_I18N[l];if(d){T[l]=Object.assign({},T.en,d.site);apply(l,persist)}else{$("#lang").value=lang}};
+  sc.onload=()=>{const d=window.PT_I18N&&PT_I18N[l];if(d){T[l]=Object.assign({},T.en,d.site);rules(l).then(()=>apply(l,persist))}else{$("#lang").value=lang}};
   sc.onerror=()=>{$("#lang").value=lang};
   document.head.appendChild(sc);
 }
