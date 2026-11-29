@@ -1,6 +1,10 @@
 # Changelog
 
-## Unreleased
+## v1.1.0
+- 3D interfaces for all 1200 games (egui and browser canvas): free orbit at any angle, zoom, pan, top view, reset (like Monstrarium).
+- 27 languages everywhere: UI, game titles and rules, ELI5/ELI10 tutorials (the 19 added: Albanian, Armenian, Bulgarian, Croatian, Czech, Esperanto, Greek, Latin, Macedonian, Polish, Romani, Rusyn, Russian, Serbian, Slovak, Tatar, Turkish, Ukrainian, Yiddish).
+- Adversarial hardening: network server (handshake deadlines, connection caps, chat rate limit, panic isolation), CLI/RPG overflow and allocation bugs, hostile save/config files, `play` exact-text move matching, site CSP/XSS/service-worker fixes, index.html 1.6 MB -> 0.4 MB.
+- Release builds: fat LTO, stripped binaries, Linux built against glibc 2.31 (works on Ubuntu 20.04+ / Debian 11+), static musl CLI, Windows GUI without console window.
 - 3D camera: a single huge drag jump can no longer throw the camera under the table (per-event orbit clamp, the table is a stop for orbit, inertia and arrow keys; same rules in `Camera::orbit` for the GUI and in `docs/play/scene3d.js`). Non-finite camera/pointer/wheel values are ignored; the default view now auto-fits the table to the viewport (`dist = 1` is computed from the real perspective projection).
 - Adversarial tests: hostile camera/viewport/click numbers on all games (`polytabletop-scene/tests/hostile3d.rs`, `polytabletop-web/tests/hostile_cam.rs`), hostile pointer sequences in `tools/site/test_scene3d.mjs`.
 - i18n: French and Italian rules of 27 games were still English copies and are now translated; Latin look-alike letters inside Cyrillic words (Macedonian, Rusyn, Serbian, Ukrainian, Tatar) fixed; Tatar titles of three Vietnamese games transliterated; the site now ships `rules_hy/tr/tt.json`. New audits: `polytabletop-core/tests/i18n_audit.rs`, `polytabletop-games/tests/i18n_audit.rs`, `tools/site/test_glyphs.js`, GUI Yiddish bidi fuzz.
