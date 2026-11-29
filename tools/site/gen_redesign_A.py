@@ -157,8 +157,8 @@ def esc(s):
 
 
 def row_html():
-    return (f'<li data-v="{V}"><a href="{V}/">Variant {V} “Dock”</a> — quiet, premium, content-first: bottom dock + game sheet on phones, '
-            'rail + drawer on tablets, sidebar + inspector on desktop. Live, runs every game inline (2D/3D).</li>')
+    return (f'<li data-v="{V}"><a href="{V}/"><b>{V} · Dock</b></a> — quiet, premium, content-first: bottom dock + swipe-up game sheet on phones, '
+            'rail + drawer on tablets, sidebar + inspector on desktop; floating glass controls, spring motion, brass on dark wood.</li>')
 
 
 def update_index(docs):
@@ -169,7 +169,7 @@ def update_index(docs):
         if f'<li data-v="{V}">' in t:
             t = re.sub(r'<li data-v="%s">.*?</li>' % V, lambda m: row, t, flags=re.S)
         else:
-            t = t.replace('</ul>', row + '\n</ul>', 1)
+            t = t.replace('<ul>\n', '<ul>\n' + row + '\n', 1)
         w(p, gen_csp.apply(t, 'redesign/index.html'))
         return
     html = f'''<!doctype html>

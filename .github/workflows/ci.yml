@@ -53,6 +53,8 @@ jobs:
           node tools/site/test_i18n.js
           npm install --no-save --prefix /tmp/pp puppeteer-core
           node tools/site/test_browser.mjs
+          python3 -I tools/site/gen_redesign_A.py && git diff --exit-code -- docs/redesign/A docs/redesign/index.html
+          node tools/site/test_redesign_A.mjs
       - run: cargo clippy -p polytabletop-web -- -D warnings
       - name: WebAssembly build
         env:
