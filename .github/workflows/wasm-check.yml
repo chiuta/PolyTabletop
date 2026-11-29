@@ -17,4 +17,7 @@ jobs:
       - run: |
           cd /tmp && mkdir -p pp && cd pp && npm i puppeteer-core >/dev/null 2>&1
           cd "$GITHUB_WORKSPACE" && node tools/wasm/browser_e2e.mjs
-      - run: cd docs/play/pkg && ls -la . && for f in *.wasm; do echo "$f gzip-6: $(gzip -6 -c $f | wc -c)"; done
+      - run: |
+          cd docs/play/pkg
+          ls -la .
+          for f in *.wasm; do echo "$f gzip-6 $(gzip -6 -c $f | wc -c)"; done
