@@ -465,7 +465,7 @@ lm = '2026-11-26'
 def url(path, imgs=()):
     loc = f'{SITE}/{path}'
     alt = '\n'.join(f'    <xhtml:link rel="alternate" hreflang="{l}" href="{loc}?lang={l}"/>' for l in LANGS) + f'\n    <xhtml:link rel="alternate" hreflang="x-default" href="{loc}"/>'
-    if path.endswith('/'):   # pagini de aterizare per limbă (gen_landing.py): alternative = celelalte pagini de aterizare
+    if path == '' or path.endswith('/'):   # pagini de aterizare per limbă (gen_landing.py): alternative = celelalte pagini de aterizare
         loc = f'{SITE}/{path}'
         alt = '\n'.join(f'    <xhtml:link rel="alternate" hreflang="{l}" href="{SITE}/{l}/"/>' for l in LANGS) + f'\n    <xhtml:link rel="alternate" hreflang="x-default" href="{SITE}/"/>'
     im = ''.join(f'\n    <image:image><image:loc>{SITE}/{i}</image:loc></image:image>' for i in imgs)
@@ -474,12 +474,41 @@ paths = ['', 'jocuri/index.html'] + [f'{l}/' for l in LANGS] + [f'jocuri/{gid}.h
 IMGS = {f'jocuri/{gid}.html': [f'jocuri/img/{gid}/s{n}.svg' for n in TU_SNAPS.get(gid, [])] for gid, _, _ in games}
 open(f'{docs}/sitemap.xml', 'w', encoding='utf8').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' + '\n'.join(url(p, IMGS.get(p, ())) for p in paths) + '\n</urlset>\n')
 open(f'{docs}/robots.txt', 'w', encoding='utf8').write('User-agent: *\nAllow: /\n\n# Paginile jocurilor: /jocuri/<id>.html; capturile și clipurile sunt în /media/<id>/ (nu sunt puse în cache de service worker).\nSitemap: https://polytabletop.chiuta.ro/sitemap.xml\n')
-sw = open(f'{docs}/sw.js', encoding='utf8').read() if os.path.exists(f'{docs}/sw.js') else ''
-if sw:
-    sw = re.sub(r'const CACHE = "polytabletop-\d+";', 'const CACHE = "polytabletop-2";', sw)
-    sw = sw.replace('const FILES = ["./", "index.html",', 'const FILES = ["./", "index.html", "jocuri/index.html",', 1) if '"jocuri/index.html"' not in sw else sw
-    if '/media/' not in sw:
-        sw = sw.replace('const key = new URL(r.url).pathname;', 'const key = new URL(r.url).pathname;\n  // capturile și clipurile (docs/media) nu se pun în cache: browserul le cere direct\n  if (key.includes("/media/")) return;', 1)
-        sw = sw.replace('(await caches.match("index.html")) ||', '(r.mode === "navigate" && key.includes("/jocuri/") ? await caches.match("jocuri/index.html") : null) || (await caches.match("index.html")) ||', 1)
-    open(f'{docs}/sw.js', 'w', encoding='utf8').write(sw)
+# ---------- service worker (generat integral; numele cache-ului depinde de conținutul paginilor-cheie, deci fiecare deploy invalidează cache-ul vechi)
+import hashlib
+_h = hashlib.sha1()
+for _f in ('index.html', 'jocuri/index.html', 'play/index.html', 'sitemap.xml'):
+    if os.path.exists(f'{docs}/{_f}'):
+        _h.update(re.sub(rb'<meta http-equiv="Content-Security-Policy"[^>]*>', b'', open(f'{docs}/{_f}', 'rb').read()))   # fără meta CSP: hash-ul nu depinde de ordinea generatoarelor
+SW = """// PolyTabletop service worker (generat de tools/site/gen_pages.py; nu editați manual).
+// Cache-ul e versionat după conținut (@@VER@@): la deploy se creează unul nou, cele vechi se șterg la activare.
+const CACHE = "polytabletop-@@VER@@";
+const FILES = ["./", "index.html", "jocuri/index.html", "play/", "play/scene.js", "play/scene3d.js", "play/scene_fx.js", "manifest.webmanifest", "icon.svg", "icon-192.png", "icon-512.png", "icon-maskable-512.png"];
+const OFFLINE = '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PolyTabletop</title><body style="font:16px system-ui;margin:2rem"><h1>PolyTabletop</h1><p>Offline. Reconnect and reload.</p>';
+self.addEventListener("install", e => {
+  e.waitUntil(caches.open(CACHE).then(c => Promise.all(FILES.map(f => c.add(f).catch(() => {})))).then(() => self.skipWaiting()));
+});
+self.addEventListener("activate", e => {
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+});
+self.addEventListener("fetch", e => {
+  const r = e.request;
+  if (r.method !== "GET" || r.headers.has("range")) return;
+  const url = new URL(r.url);
+  if (url.origin !== location.origin) return;
+  const key = url.pathname;
+  // capturile și clipurile (docs/media) nu se pun în cache: browserul le cere direct
+  if (key.includes("/media/")) return;
+  // network first (updates arrive), cache as the offline fallback; ?lang=xx / ?g=id share the page entry.
+  // Only complete, same-origin, non-redirected 200 responses are stored (no error pages, no partial content).
+  e.respondWith(fetch(r).then(res => {
+    if (res.status === 200 && res.type === "basic" && !res.redirected) {
+      const copy = res.clone();
+      e.waitUntil(caches.open(CACHE).then(c => c.put(key, copy)).catch(() => {}));
+    }
+    return res;
+  }).catch(async () => (await caches.match(key)) || (r.mode === "navigate" && key.includes("/jocuri/") ? await caches.match("jocuri/index.html") : null) || (r.mode === "navigate" ? await caches.match("index.html") : null) || (r.mode === "navigate" ? new Response(OFFLINE, { status: 503, headers: { "Content-Type": "text/html; charset=utf-8" } }) : Response.error())));
+});
+""".replace('@@VER@@', _h.hexdigest()[:10])
+open(f'{docs}/sw.js', 'w', encoding='utf8').write(SW)
 print('pagini', len(sizes), 'max', max(sizes), 'medie', sum(sizes) // len(sizes), 'cu media', nmedia, 'cu tutorial', ntut, 'lista', len(html.encode('utf8')))

@@ -79,7 +79,7 @@ def hero_svg():
     o.append('</svg>')
     return ''.join(o)
 
-out, fromtsv = [], 0
+out, fromtsv, TITLES = [], 0, {}
 for gid, ro, cat in games:
     t = {}
     for lg in LANGS:
@@ -93,9 +93,14 @@ for gid, ro, cat in games:
     d = {'i': gid, 'c': CK[cat], 'en': t['en']}
     for lg in LANGS[1:]:
         if t[lg] != t['en']:
-            d[lg] = t[lg]
+            TITLES.setdefault(lg, {})[gid] = t[lg]
     out.append(d)
 N_GAMES = len(out)
+# titlurile din celelalte 26 de limbi nu mai sunt în index.html (pagina scade cu ~1,2 MB): docs/i18n/titles_<cod>.json + titles_all.json (căutare în orice limbă)
+os.makedirs(f'{root}/docs/i18n', exist_ok=True)
+for lg in LANGS[1:]:
+    open(f'{root}/docs/i18n/titles_{lg}.json', 'w', encoding='utf8', newline='\n').write(json.dumps(TITLES.get(lg, {}), ensure_ascii=False, separators=(',', ':')))
+open(f'{root}/docs/i18n/titles_all.json', 'w', encoding='utf8', newline='\n').write(json.dumps({lg: TITLES.get(lg, {}) for lg in LANGS[1:]}, ensure_ascii=False, separators=(',', ':')))
 assert N_GAMES >= 240, N_GAMES
 js = json.dumps(out, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
 tpl = open(f'{root}/tools/site/template.html', encoding='utf8').read()

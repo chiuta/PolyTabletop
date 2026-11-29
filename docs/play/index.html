@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="ro">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-aB0TWgeRH92G/uh+JC3i3RzZmYkOlQnOCCFC0x1fNmo=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self'; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PolyTabletop — joacă în browser</title>
+<meta name="description" content="PolyTabletop: 1200 table-top games playable in your browser, offline, no account.">
 <style>
 :root{--bg:#14161c;--pn:#1d2029;--fg:#e2e6ee;--dim:#8a93a3;--ac:#7dcdff;--bd:#2c3140;--ok:#7be0a0;--bad:#ff6973}
 @media (prefers-color-scheme:light){:root{--bg:#f4f5f8;--pn:#fff;--fg:#1b1e26;--dim:#5b6475;--ac:#0b6fb8;--bd:#d5d9e2;--ok:#127a3d;--bad:#c0212f}}
@@ -66,6 +66,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visi
 <div id="log"></div><details><summary id="l_rules"></summary><pre id="rules"></pre></details>
 </div></section>
 </main>
+<noscript><p style="padding:1rem">This page needs JavaScript and WebAssembly to run the games. / Pagina are nevoie de JavaScript și WebAssembly. <a href="../">PolyTabletop</a></p></noscript>
 <script type="module">
 import {drawScene,hitAt} from './scene.js';
 import {createStage,hitNear,prefersReducedMotion} from './scene_fx.js';
@@ -100,10 +101,12 @@ de:{d3:"3D-Ansicht",d2:"2D-Ansicht",r3:"Ansicht zurücksetzen",t3:"Ansicht von o
 hu:{d3:"3D nézet",d2:"2D nézet",r3:"Nézet visszaállítása",t3:"Nézet felülről",k3:"3D nézet: húzással forgatható, görgővel vagy csippentéssel nagyítható, jobb gombos húzással vagy két ujjal eltolható, dupla kattintással visszaáll. Billentyűk: nyilak = forgatás, plusz és mínusz = nagyítás, 0 = visszaállítás, T = felülnézet, B = alulnézet.",c3:"Játékasztal (3D nézet)"}};
 for(const l in Y)Object.assign(T[l],Y[l]);
 const $=id=>document.getElementById(id);
+// localStorage can throw (blocked cookies, private mode, sandbox) or hold junk: every access goes through LS
+const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 const qs=new URLSearchParams(location.search);
 // 27 languages: the first 8 are inline (T); the other 19 are loaded on demand from ../i18n/<code>.js
 const ALL=["en", "ro", "fr", "it", "es", "pt", "de", "hu", "sq", "hy", "bg", "hr", "cs", "el", "yi", "ru", "mk", "pl", "rmy", "sr", "sk", "tt", "tr", "uk", "rue", "eo", "la"],NAT={"en": "English", "ro": "Română", "fr": "Français", "it": "Italiano", "es": "Español", "pt": "Português", "de": "Deutsch", "hu": "Magyar", "sq": "Shqip", "hy": "Հայերեն", "bg": "Български", "hr": "Hrvatski", "cs": "Čeština", "el": "Ελληνικά", "yi": "ייִדיש", "ru": "Русский", "mk": "Македонски", "pl": "Polski", "rmy": "Romani čhib", "sr": "Српски", "sk": "Slovenčina", "tt": "Татарча", "tr": "Türkçe", "uk": "Українська", "rue": "Русиньскый", "eo": "Esperanto", "la": "Latina"},RTLS=['yi'];
-let lang=String(qs.get('lang')||localStorage.getItem('ptt_lang')||navigator.language||'en').split(/[-_]/)[0].toLowerCase();
+let lang=String(qs.get('lang')||LS.get('ptt_lang')||navigator.language||'en').split(/[-_]/)[0].toLowerCase();
 if(!ALL.includes(lang))lang='en';
 function addLang(l){const d=window.PT_I18N&&PT_I18N[l];if(T[l])return true;if(!d)return false;const p=d.play;T[l]=Object.assign({},T.en,p,{lv:[p.lv0,p.lv1,p.lv2,p.lv3]});return true}
 function loadLang(l){return new Promise(r=>{if(T[l])return r(true);const s=document.createElement('script');s.src='../i18n/'+l+'.js';s.onload=()=>r(addLang(l));s.onerror=()=>r(false);document.head.appendChild(s)})}
@@ -111,39 +114,39 @@ let W,games=[],cur=null,M=null,busy=false;
 const tr=()=>T[lang];
 function ui(){const t=tr();document.documentElement.lang=lang;document.documentElement.dir=RTLS.includes(lang)?'rtl':'ltr';document.title='PolyTabletop — '+t.t;
 $('q').placeholder=t.search;$('l_mode').textContent=t.mode;$('l_level').textContent=t.level;$('restart').textContent=t.restart;$('go').textContent=t.go;$('mv').placeholder=t.ph;$('l_rules').textContent=t.rules;
-$('mode').innerHTML=[0,1,2].map(i=>`<option value="${i}">${t['m'+i]}</option>`).join('');
-$('level').innerHTML=t.lv.map((l,i)=>`<option value="${i}"${i==1?' selected':''}>${l}</option>`).join('');
+$('mode').innerHTML=[0,1,2].map(i=>`<option value="${i}">${esc(t['m'+i])}</option>`).join('');
+$('level').innerHTML=t.lv.map((l,i)=>`<option value="${i}"${i==1?' selected':''}>${esc(l)}</option>`).join('');
 if(!cur)$('welcome').textContent=t.pick;$('home').href='../?lang='+lang;$('l_anim').textContent=t.anim;$('l_hc').textContent=t.hc;$('kbdhint').textContent=t.kbd;$('viewtgl').textContent=gfx?t.txt:t.gfx;$('kbdhint3').textContent=t.k3;$('v3reset').textContent=t.r3;$('v3top').textContent=t.t3;$('v3tgl').textContent=v3?t.d2:t.d3;if(cur&&gfx&&M)paintScene();tutUi()}
-$('lang').innerHTML=ALL.map(l=>`<option value="${l}"${l==lang?' selected':''}>${NAT[l]}</option>`).join('');
-$('lang').onchange=async e=>{const l=e.target.value;if(!await loadLang(l)){e.target.value=lang;return}lang=l;localStorage.setItem('ptt_lang',lang);ui();loadList();if(cur)select(cur.id,true)};
+$('lang').innerHTML=ALL.map(l=>`<option value="${esc(l)}"${l==lang?' selected':''}>${esc(NAT[l])}</option>`).join('');
+$('lang').onchange=async e=>{const l=e.target.value;if(!await loadLang(l)){e.target.value=lang;return}lang=l;LS.set('ptt_lang',lang);ui();loadList();if(cur)select(cur.id,true)};
 function loadList(){games=JSON.parse(W.games_json(lang));renderList()}
 function renderList(){const f=$('q').value.trim().toLowerCase();const by={};
 for(const g of games){if(f&&!g.title.toLowerCase().includes(f)&&!g.id.includes(f))continue;(by[g.cat]??=[]).push(g)}
-let h='';for(const c of Object.keys(by).sort()){h+=`<div class="cat">${c} (${by[c].length})</div>`;for(const g of by[c].sort((a,b)=>a.title.localeCompare(b.title,lang)))h+=`<button data-id="${g.id}">${g.title.replace(/</g,'&lt;')}</button>`}
+let h='';for(const c of Object.keys(by).sort()){h+=`<div class="cat">${esc(c)} (${by[c].length})</div>`;for(const g of by[c].sort((a,b)=>a.title.localeCompare(b.title,lang)))h+=`<button data-id="${esc(g.id)}">${esc(g.title)}</button>`}
 $('list').innerHTML=h||'—'}
 $('q').oninput=renderList;
 $('list').onclick=e=>{const b=e.target.closest('button');if(b)select(b.dataset.id)};
-function select(id,keep){cur=games.find(g=>g.id==id);if(!cur)return;history.replaceState(null,'','?g='+id+'&lang='+lang);
+function select(id,keep){cur=games.find(g=>g.id==id);if(!cur)return;try{history.replaceState(null,'','?g='+encodeURIComponent(cur.id)+'&lang='+lang)}catch(e){}
 $('welcome').hidden=true;$('play').hidden=false;$('gtitle').textContent=cur.title;tutReset();
 $('rules').textContent=W.rules_text(id,lang);start()}
 function start(){stage.reset();const mode=+$('mode').value;W.set_ai(+$('level').value,400);
 M=new W.Match(cur.id,mode,Math.floor(Math.random()*9007199254740991));$('log').textContent='';refresh()}
-function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;')}
 function log(s){$('log').innerHTML=esc(s)+'<br>'+$('log').innerHTML;announce(s.startsWith('AI: ')?tr().last+' '+s:s.replace('› ',tr().last+' '))}
-const pref=(k,d)=>{const v=localStorage.getItem(k);return v==null?d:v==='1'};
+const pref=(k,d)=>{const v=LS.get(k);return v==='1'?true:v==='0'?false:d};
 let animOn=pref('ptt_anim',!prefersReducedMotion()),hcOn=pref('ptt_hc',matchMedia('(prefers-contrast: more)').matches);
 const stage=createStage($('cv'),{getAnim:()=>animOn,getHc:()=>hcOn,onActivate:i=>activate(i),onFocus:(i,h)=>announce(h.l||h.t||'')});
 function announce(s){$('live').textContent='';setTimeout(()=>{$('live').textContent=s},30)}
 $('o_anim').checked=animOn;$('o_hc').checked=hcOn;document.body.classList.toggle('hc',hcOn);
-$('o_anim').onchange=e=>{animOn=e.target.checked;localStorage.setItem('ptt_anim',animOn?'1':'0')};
-$('o_hc').onchange=e=>{hcOn=e.target.checked;localStorage.setItem('ptt_hc',hcOn?'1':'0');document.body.classList.toggle('hc',hcOn);redrawScene()};
-let S=null,hov=-1,gfx=localStorage.getItem('ptt_gfx')!=='0';
-let v3=false;try{v3=localStorage.getItem('ptt_3d')==='1'}catch(e){}
+$('o_anim').onchange=e=>{animOn=e.target.checked;LS.set('ptt_anim',animOn?'1':'0')};
+$('o_hc').onchange=e=>{hcOn=e.target.checked;LS.set('ptt_hc',hcOn?'1':'0');document.body.classList.toggle('hc',hcOn);redrawScene()};
+let S=null,hov=-1,gfx=LS.get('ptt_gfx')!=='0';
+let v3=LS.get('ptt_3d')==='1';
 const dark=()=>matchMedia('(prefers-color-scheme: dark)').matches;
 const stage3=createStage3($('cv3'),{getMatch:()=>M,getDark:dark,getAnim:()=>animOn,canClick:()=>!!M&&!busy,onResult:r=>result(r,-1),getHeight:w=>Math.max(260,Math.min(Math.round(w*0.75),Math.round(innerHeight*0.8)))});
 function can3(){return !!(W&&W.Match&&W.Match.prototype.scene3d_json)}
 function paint3(){$('cv').hidden=true;$('cv3').hidden=false;$('cv3').setAttribute('aria-label',tr().c3+': '+M.render().split('\n')[0]);stage3.sync();stage3.render()}
-function setV3(on){if(on&&W&&!can3())on=false;v3=on;try{localStorage.setItem('ptt_3d',on?'1':'0')}catch(e){}const t=tr();$('v3tgl').textContent=on?t.d2:t.d3;$('v3tgl').setAttribute('aria-pressed',String(on));$('v3reset').hidden=$('v3top').hidden=!on||!gfx;
+function setV3(on){if(on&&W&&!can3())on=false;v3=on;LS.set('ptt_3d',on?'1':'0');const t=tr();$('v3tgl').textContent=on?t.d2:t.d3;$('v3tgl').setAttribute('aria-pressed',String(on));$('v3reset').hidden=$('v3top').hidden=!on||!gfx;
 if(!on){$('cv3').hidden=true;$('cv').hidden=false;stage3.stop()}if(gfx&&M)paintScene();$('moves').hidden=gfx&&(on||S!=null)}
 $('v3tgl').onclick=()=>setV3(!v3);$('v3reset').onclick=()=>stage3.reset();$('v3top').onclick=()=>stage3.top();
 function paintScene(){if(!M||!gfx){return}if(v3){paint3();return}$('cv').hidden=false;$('cv3').hidden=true;stage3.stop();const cv=$('cv');const w=Math.max(300,Math.min(1100,Math.floor($('cvw').clientWidth||600)));
@@ -151,7 +154,7 @@ try{S=JSON.parse(M.scene_json(w,dark(),cur?cur.title:''))}catch(e){console.error
 const dpr=window.devicePixelRatio||1;cv.width=Math.round(S.w*dpr);cv.height=Math.round(S.h*dpr);cv.style.width=S.w+'px';cv.style.height=S.h+'px';
 cv.setAttribute('aria-label',tr().cvl+': '+M.render().split('\n')[0]);stage.setScene(S)}
 function redrawScene(){if(!S)return;stage.hover=hov;stage.render()}
-function setGfx(on){gfx=on;localStorage.setItem('ptt_gfx',on?'1':'0');const t=tr();$('cvw').hidden=!on;$('board').hidden=on;$('viewtgl').textContent=on?t.txt:t.gfx;$('viewtgl').setAttribute('aria-pressed',on);$('moves').hidden=on&&(v3||S!=null);$('v3reset').hidden=$('v3top').hidden=!(on&&v3);if(on)paintScene()}
+function setGfx(on){gfx=on;LS.set('ptt_gfx',on?'1':'0');const t=tr();$('cvw').hidden=!on;$('board').hidden=on;$('viewtgl').textContent=on?t.txt:t.gfx;$('viewtgl').setAttribute('aria-pressed',on);$('moves').hidden=on&&(v3||S!=null);$('v3reset').hidden=$('v3top').hidden=!(on&&v3);if(on)paintScene()}
 $('viewtgl').onclick=()=>setGfx(!gfx);
 function lpos(e){const r=$('cv').getBoundingClientRect();return[(e.clientX-r.left)*(S.w/r.width),(e.clientY-r.top)*(S.h/r.height)]}
 $('cv').onpointermove=e=>{if(!S)return;const[x,y]=lpos(e);const h=hitAt(S,x,y);if(h!==hov){hov=h;$('cv').style.cursor=h>=0?'pointer':'default';redrawScene()}};

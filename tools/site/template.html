@@ -708,33 +708,33 @@
 <link rel="icon" href="icon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="alternate" hreflang="x-default" href="https://polytabletop.chiuta.ro/">
-<link rel="alternate" hreflang="en" href="https://polytabletop.chiuta.ro/?lang=en">
-<link rel="alternate" hreflang="ro" href="https://polytabletop.chiuta.ro/?lang=ro">
-<link rel="alternate" hreflang="fr" href="https://polytabletop.chiuta.ro/?lang=fr">
-<link rel="alternate" hreflang="it" href="https://polytabletop.chiuta.ro/?lang=it">
-<link rel="alternate" hreflang="es" href="https://polytabletop.chiuta.ro/?lang=es">
-<link rel="alternate" hreflang="pt" href="https://polytabletop.chiuta.ro/?lang=pt">
-<link rel="alternate" hreflang="de" href="https://polytabletop.chiuta.ro/?lang=de">
-<link rel="alternate" hreflang="hu" href="https://polytabletop.chiuta.ro/?lang=hu">
-<link rel="alternate" hreflang="sq" href="https://polytabletop.chiuta.ro/?lang=sq">
-<link rel="alternate" hreflang="hy" href="https://polytabletop.chiuta.ro/?lang=hy">
-<link rel="alternate" hreflang="bg" href="https://polytabletop.chiuta.ro/?lang=bg">
-<link rel="alternate" hreflang="hr" href="https://polytabletop.chiuta.ro/?lang=hr">
-<link rel="alternate" hreflang="cs" href="https://polytabletop.chiuta.ro/?lang=cs">
-<link rel="alternate" hreflang="el" href="https://polytabletop.chiuta.ro/?lang=el">
-<link rel="alternate" hreflang="yi" href="https://polytabletop.chiuta.ro/?lang=yi">
-<link rel="alternate" hreflang="ru" href="https://polytabletop.chiuta.ro/?lang=ru">
-<link rel="alternate" hreflang="mk" href="https://polytabletop.chiuta.ro/?lang=mk">
-<link rel="alternate" hreflang="pl" href="https://polytabletop.chiuta.ro/?lang=pl">
-<link rel="alternate" hreflang="rmy" href="https://polytabletop.chiuta.ro/?lang=rmy">
-<link rel="alternate" hreflang="sr" href="https://polytabletop.chiuta.ro/?lang=sr">
-<link rel="alternate" hreflang="sk" href="https://polytabletop.chiuta.ro/?lang=sk">
-<link rel="alternate" hreflang="tt" href="https://polytabletop.chiuta.ro/?lang=tt">
-<link rel="alternate" hreflang="tr" href="https://polytabletop.chiuta.ro/?lang=tr">
-<link rel="alternate" hreflang="uk" href="https://polytabletop.chiuta.ro/?lang=uk">
-<link rel="alternate" hreflang="rue" href="https://polytabletop.chiuta.ro/?lang=rue">
-<link rel="alternate" hreflang="eo" href="https://polytabletop.chiuta.ro/?lang=eo">
-<link rel="alternate" hreflang="la" href="https://polytabletop.chiuta.ro/?lang=la">
+<link rel="alternate" hreflang="en" href="https://polytabletop.chiuta.ro/en/">
+<link rel="alternate" hreflang="ro" href="https://polytabletop.chiuta.ro/ro/">
+<link rel="alternate" hreflang="fr" href="https://polytabletop.chiuta.ro/fr/">
+<link rel="alternate" hreflang="it" href="https://polytabletop.chiuta.ro/it/">
+<link rel="alternate" hreflang="es" href="https://polytabletop.chiuta.ro/es/">
+<link rel="alternate" hreflang="pt" href="https://polytabletop.chiuta.ro/pt/">
+<link rel="alternate" hreflang="de" href="https://polytabletop.chiuta.ro/de/">
+<link rel="alternate" hreflang="hu" href="https://polytabletop.chiuta.ro/hu/">
+<link rel="alternate" hreflang="sq" href="https://polytabletop.chiuta.ro/sq/">
+<link rel="alternate" hreflang="hy" href="https://polytabletop.chiuta.ro/hy/">
+<link rel="alternate" hreflang="bg" href="https://polytabletop.chiuta.ro/bg/">
+<link rel="alternate" hreflang="hr" href="https://polytabletop.chiuta.ro/hr/">
+<link rel="alternate" hreflang="cs" href="https://polytabletop.chiuta.ro/cs/">
+<link rel="alternate" hreflang="el" href="https://polytabletop.chiuta.ro/el/">
+<link rel="alternate" hreflang="yi" href="https://polytabletop.chiuta.ro/yi/">
+<link rel="alternate" hreflang="ru" href="https://polytabletop.chiuta.ro/ru/">
+<link rel="alternate" hreflang="mk" href="https://polytabletop.chiuta.ro/mk/">
+<link rel="alternate" hreflang="pl" href="https://polytabletop.chiuta.ro/pl/">
+<link rel="alternate" hreflang="rmy" href="https://polytabletop.chiuta.ro/rmy/">
+<link rel="alternate" hreflang="sr" href="https://polytabletop.chiuta.ro/sr/">
+<link rel="alternate" hreflang="sk" href="https://polytabletop.chiuta.ro/sk/">
+<link rel="alternate" hreflang="tt" href="https://polytabletop.chiuta.ro/tt/">
+<link rel="alternate" hreflang="tr" href="https://polytabletop.chiuta.ro/tr/">
+<link rel="alternate" hreflang="uk" href="https://polytabletop.chiuta.ro/uk/">
+<link rel="alternate" hreflang="rue" href="https://polytabletop.chiuta.ro/rue/">
+<link rel="alternate" hreflang="eo" href="https://polytabletop.chiuta.ro/eo/">
+<link rel="alternate" hreflang="la" href="https://polytabletop.chiuta.ro/la/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="PolyTabletop">
 <meta property="og:title" content="PolyTabletop — table games without borders">
@@ -1180,6 +1180,18 @@ function pick(){
 }
 const fmt=(s,o)=>s.replace(/\{(\w+)\}/g,(m,k)=>o[k]);
 function gname(g){return g[lang]||g.en}
+// GAMES holds only id, category and the English title; the other 26 title sets are fetched on demand (i18n/titles_<code>.json, i18n/titles_all.json for cross-language search)
+const TLOAD={};let ALLT=0;
+function afterTitles(){renderList();if(typeof renderRank==="function")renderRank()}
+function loadTitles(l,cb){
+  if(l==="en"||TLOAD[l])return;
+  TLOAD[l]=1;
+  fetch("i18n/titles_"+l+".json").then(r=>r.ok?r.json():{}).catch(()=>({})).then(j=>{if(!j||typeof j!=="object")return;for(const g of GAMES){const v=j[g.i];if(typeof v==="string")g[l]=v}if(lang===l)afterTitles()});
+}
+function loadAllTitles(){
+  if(ALLT)return;ALLT=1;
+  fetch("i18n/titles_all.json").then(r=>r.ok?r.json():{}).catch(()=>({})).then(j=>{if(!j||typeof j!=="object")return;for(const l of LANGS){const m=j[l];if(!m)continue;TLOAD[l]=1;for(const g of GAMES){const v=m[g.i];if(typeof v==="string")g[l]=v}}afterTitles()});
+}
 function renderChips(){
   const box=$("#chips");box.textContent="";
   [["all",T[lang].cat_all]].concat(CATK.map(k=>[k,T[lang]["cat_"+k]])).forEach(([k,l])=>{
@@ -1216,7 +1228,7 @@ function apply(l,persist){
   $("#rk-pages-p").textContent=fmt(t.rk_pages_p,{t:GAMES.length});
   $("#guide").href="https://github.com/chiuta/PolyTabletop/blob/main/docs/INSTALL."+l+".md";
   $("#lang").value=l;
-  renderChips();renderList();renderRank();
+  renderChips();renderList();renderRank();loadTitles(l);
   $$("a[data-lk]").forEach(a=>{const u=a.getAttribute("href").split("?")[0];a.href=u+"?lang="+l});
   if(persist){store.set("pt-lang",l);const u=new URL(location.href);u.searchParams.set("lang",l);history.replaceState(null,"",u)}
 }
@@ -1229,7 +1241,7 @@ function go(l,persist){
   document.head.appendChild(sc);
 }
 $("#lang").addEventListener("change",e=>go(e.target.value,true));
-$("#q").addEventListener("input",renderList);
+$("#q").addEventListener("input",()=>{if($("#q").value.trim())loadAllTitles();renderList()});
 /*RANK_JS*/
 // tema
 const root=document.documentElement,tb=$("#theme");

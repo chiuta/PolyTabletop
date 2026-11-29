@@ -1,0 +1,191 @@
+#!/usr/bin/env python3
+"""Adversarial site checks (offline): link crawl, hreflang reciprocity, sitemap,
+JSON validity, tutorial integrity, lang/dir, alt text, CSP meta, unsafe DOM sinks.
+Usage: python3 -I tools/site/test_site_adv.py [docs_dir]   (exit 1 on any error)"""
+import json, os, re, sys
+from html.parser import HTMLParser
+from urllib.parse import urlsplit, unquote
+from xml.etree import ElementTree as ET
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+DOCS = os.path.abspath(sys.argv[1]) if len(sys.argv) > 1 else os.path.join(ROOT, "docs")
+BASE = "https://polytabletop.chiuta.ro/"
+ERR = []
+def err(m):
+    ERR.append(m)
+
+SKIP_DIRS = {"media"}
+html_files = []
+for dp, dn, fn in os.walk(DOCS):
+    for f in fn:
+        if f.endswith(".html"): html_files.append(os.path.join(dp, f))
+html_files.sort()
+RTL = {"yi"}
+LANGS = ["en","ro","fr","it","es","pt","de","hu","sq","hy","bg","hr","cs","el","yi","ru","mk","pl","rmy","sr","sk","tt","tr","uk","rue","eo","la"]
+
+class P(HTMLParser):
+    def __init__(s):
+        super().__init__(); s.title = ""; s._t = False; s.idl = []; s.refs = []; s.links = []; s.hreflang = {}; s.imgs = []; s.meta = []; s.html = {}; s.ids = set(); s.scripts = []
+    def handle_data(s, d):
+        if s._t: s.title += d
+    def handle_endtag(s, t):
+        if t == "title": s._t = False
+    def handle_starttag(s, t, a):
+        a = dict(a)
+        if t == "title": s._t = True
+        if "id" in a: s.ids.add(a["id"]); s.idl.append(a["id"])
+        for k in ("aria-labelledby", "aria-controls", "aria-describedby"):
+            if a.get(k): s.refs += [(k, x) for x in a[k].split()]
+        if t == "html": s.html = a
+        if t == "a" and a.get("href"): s.links.append(a["href"])
+        if t == "link" and a.get("href"):
+            if a.get("rel") == "alternate" and a.get("hreflang"): s.hreflang[a["hreflang"]] = a["href"]
+            elif a.get("rel") in ("icon", "apple-touch-icon", "manifest", "stylesheet"): s.links.append(a["href"])
+        if t in ("img", "source", "video", "audio") and a.get("src"):
+            s.links.append(a["src"])
+            if t == "img": s.imgs.append(a)
+        if t == "video" and a.get("poster"): s.links.append(a["poster"])
+        if t == "script":
+            if a.get("src"): s.links.append(a["src"])
+        if t == "meta": s.meta.append(a)
+
+def resolve(path, href):
+    u = urlsplit(href)
+    if u.scheme in ("http", "https"):
+        if not (href.startswith(BASE.rstrip("/")) or href.startswith("https://chiuta.github.io/PolyTabletop")): return None
+        p = u.path
+        if href.startswith("https://chiuta.github.io/PolyTabletop"): p = p[len("/PolyTabletop"):]
+        t = os.path.join(DOCS, unquote(p).lstrip("/"))
+    elif u.scheme or href.startswith("//"): return None
+    elif not u.path: return path
+    elif u.path.startswith("/"): t = os.path.join(DOCS, unquote(u.path).lstrip("/"))
+    else: t = os.path.join(os.path.dirname(path), unquote(u.path))
+    t = os.path.normpath(t)
+    if os.path.isdir(t): t = os.path.join(t, "index.html")
+    return t
+
+parsed = {}
+for f in html_files:
+    rel = os.path.relpath(f, DOCS)
+    p = P()
+    try: p.feed(open(f, encoding="utf-8").read())
+    except Exception as e: err(f"{rel}: parse {e}"); continue
+    parsed[f] = p
+    if rel.startswith("media" + os.sep) and False: continue
+    for h in p.links:
+        t = resolve(f, h)
+        if t is None: continue
+        if not os.path.exists(t): err(f"{rel}: broken link {h}"); continue
+        u = urlsplit(h)
+        if u.fragment and t.endswith(".html") and t in parsed and u.fragment not in parsed[t].ids and t == f:
+            err(f"{rel}: missing anchor #{u.fragment}")
+    lang = p.html.get("lang")
+    if not lang: err(f"{rel}: <html> without lang")
+    elif lang.split("-")[0] not in LANGS: err(f"{rel}: bad lang {lang}")
+    d = p.html.get("dir")
+    if lang in RTL and d != "rtl": err(f"{rel}: lang={lang} without dir=rtl")
+    if lang and lang not in RTL and d == "rtl": err(f"{rel}: dir=rtl on ltr language")
+    for im in p.imgs:
+        if "alt" not in im: err(f"{rel}: img without alt {im.get('src')}")
+    if not p.title.strip(): err(f"{rel}: empty <title>")
+    dups = {i for i in p.idl if p.idl.count(i) > 1}
+    if dups: err(f"{rel}: duplicate ids {sorted(dups)[:3]}")
+    for k, x in p.refs:
+        if x not in p.ids: err(f"{rel}: {k} -> missing id {x}")
+    if not rel.startswith("media") and not any(m.get("name") == "description" and m.get("content", "").strip() for m in p.meta):
+        err(f"{rel}: no meta description")
+    mv = [m for m in p.meta if m.get("name") == "viewport"]
+    if not mv: err(f"{rel}: no viewport")
+    if not any(m.get("http-equiv", "").lower() == "content-security-policy" for m in p.meta):
+        err(f"{rel}: no CSP meta")
+
+# hreflang reciprocity: every page with alternates must be listed by each target (self + x-default included)
+def key(h):
+    u = urlsplit(h); return (u.path, u.query)
+for f, p in parsed.items():
+    if len(p.hreflang) < 2: continue
+    rel = os.path.relpath(f, DOCS)
+    langs = [l for l in p.hreflang if l != "x-default"]
+    if sorted(langs) != sorted(LANGS): err(f"{rel}: hreflang set != 27 languages ({len(langs)})")
+    if "x-default" not in p.hreflang: err(f"{rel}: no x-default")
+    for l, h in p.hreflang.items():
+        t = resolve(f, h)
+        if t is None: continue
+        if not os.path.exists(t): err(f"{rel}: hreflang {l} target missing {h}"); continue
+        if t in parsed and t != f:
+            back = parsed[t].hreflang
+            if not back or not any(resolve(t, bh) == f for bh in back.values()):
+                err(f"{rel}: hreflang {l} -> {h} not reciprocal")
+
+# sitemap
+sm = os.path.join(DOCS, "sitemap.xml")
+locs = set()
+if os.path.exists(sm):
+    ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+    root = ET.parse(sm).getroot()
+    for u in root.findall("s:url", ns):
+        loc = u.find("s:loc", ns).text.strip(); locs.add(loc)
+        t = resolve(os.path.join(DOCS, "x"), loc)
+        if t and not os.path.exists(t): err(f"sitemap: 404 {loc}")
+    for im in root.iter("{http://www.google.com/schemas/sitemap-image/1.1}loc"):
+        t = resolve(os.path.join(DOCS, "x"), im.text.strip())
+        if t and not os.path.exists(t): err(f"sitemap: image 404 {im.text}")
+    want = set()
+    for f in html_files:
+        rel = os.path.relpath(f, DOCS).replace(os.sep, "/")
+        if rel.startswith("jocuri/") and rel.count("/") == 1: want.add(BASE + rel)
+    miss = [w for w in want if w not in locs and w[:-len("index.html")] not in locs] if want else []
+    for w in sorted(miss)[:20]: err(f"sitemap: missing page {w}")
+else: err("no sitemap.xml")
+
+# JSON validity
+for dp, dn, fn in os.walk(DOCS):
+    for f in fn:
+        if f.endswith(".json") or f.endswith(".webmanifest"):
+            p = os.path.join(dp, f)
+            try: json.load(open(p, encoding="utf-8"))
+            except Exception as e: err(f"{os.path.relpath(p, DOCS)}: invalid JSON {e}")
+
+# tutorials: all games x 27 languages
+games = sorted(os.path.basename(f)[:-5] for f in html_files if os.path.dirname(f) == os.path.join(DOCS, "jocuri") and not f.endswith("index.html"))
+tdir = os.path.join(DOCS, "play")
+if os.path.exists(os.path.join(tdir, "tutorials.json")):
+    meta = json.load(open(os.path.join(tdir, "tutorials.json"), encoding="utf-8"))
+    for l in LANGS:
+        pth = os.path.join(tdir, f"tut_{l}.json")
+        if not os.path.exists(pth): err(f"missing tut_{l}.json"); continue
+        d = json.load(open(pth, encoding="utf-8"))
+        if l == "en":
+            miss = [g for g in games if g not in d]
+            if miss: err(f"tut_en.json: {len(miss)} games missing e.g. {miss[:3]}")
+        for g, lv in d.items():
+            for k in ("eli5", "eli10"):
+                steps = lv.get(k, [])
+                if l == "en" and not steps: err(f"tut_{l}[{g}].{k} empty")
+                for i, s in enumerate(steps):
+                    if not (isinstance(s, list) and len(s) == 2 and isinstance(s[1], str) and s[1].strip()):
+                        err(f"tut_{l}[{g}].{k}[{i}] malformed"); break
+                    if l == "en":
+                        im = os.path.join(DOCS, "jocuri", "img", g, f"s{s[0]}.svg")
+                        if not os.path.exists(im): err(f"tut image missing {g}/s{s[0]}.svg"); break
+        if l != "en":
+            en = json.load(open(os.path.join(tdir, "tut_en.json"), encoding="utf-8"))
+            for g, lv in d.items():
+                for k in ("eli5", "eli10"):
+                    if k in lv and len(lv[k]) != len(en.get(g, {}).get(k, [])):
+                        err(f"tut_{l}[{g}].{k}: step count differs from en"); break
+
+# unsafe DOM sinks in the browser app: every innerHTML interpolation must go through esc()
+pi = open(os.path.join(DOCS, "play", "index.html"), encoding="utf-8").read()
+for m in re.finditer(r"innerHTML\s*=([^;\n]*)", pi):
+    for v in re.findall(r"\$\{([^}]*)\}", m.group(1)):
+        if not re.match(r"^(esc\(|i\b|l\b|String\(|\d)", v.strip()) and "esc(" not in v:
+            err(f"play/index.html: unescaped ${{{v}}} in innerHTML")
+if "try{" not in pi.split("const qs=")[1][:400]: pass
+
+if ERR:
+    import collections
+    kinds = collections.Counter(re.sub(r"^\S+?: ", "", re.sub(r"[0-9]+", "N", e))[:60] for e in ERR)
+    print("\n".join(ERR[:60])); print("--- by kind:"); [print(f"{n:6d} {k}") for k, n in kinds.most_common(25)]
+    print(f"FAIL: {len(ERR)} errors"); sys.exit(1)
+print(f"OK: {len(html_files)} html pages, {len(locs)} sitemap urls, {len(games)} games")

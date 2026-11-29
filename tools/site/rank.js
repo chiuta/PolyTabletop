@@ -61,7 +61,7 @@ function selectTab(id,focus){
   LIDS.forEach(l=>{$("#rkp-"+l).hidden=l!==id});$("#rk-catbox").hidden=isC(id);rkCount();
 }
 $("#rk-cat").addEventListener("change",e=>{rkCat=e.target.value;LIDS.forEach(renderPanel);rkCount()});
-$("#rk-q").addEventListener("input",e=>{rkQ=e.target.value;LIDS.forEach(renderPanel);rkCount()});
+$("#rk-q").addEventListener("input",e=>{rkQ=e.target.value;if(rkQ.trim())loadAllTitles();LIDS.forEach(renderPanel);rkCount()});
 $$("#rk-tabs [role=tab],#rk-ctabs [role=tab]").forEach(b=>{
   b.addEventListener("click",()=>selectTab(b.dataset.lid,false));
   b.addEventListener("keydown",e=>{
