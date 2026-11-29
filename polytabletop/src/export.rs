@@ -215,7 +215,7 @@ pub fn import_pgn(text: &str) -> Result<(Record, Vec<String>), String> {
 }
 
 fn read(file: &str) -> String {
-    std::fs::read_to_string(file).unwrap_or_else(|e| {
+    crate::record::read_text_capped(file).unwrap_or_else(|e| {
         eprintln!("Nu pot citi {file}: {e}");
         std::process::exit(2)
     })
@@ -262,7 +262,10 @@ pub fn cmd_import_pgn(args: &[String]) {
             }
             match args.windows(2).find(|w| w[0] == "--out") {
                 Some(w) => {
-                    if let Err(e) = std::fs::write(&w[1], rec.to_text()) {
+                    if let Err(e) = crate::record::write_atomic(
+                        std::path::Path::new(&w[1]),
+                        rec.to_text().as_bytes(),
+                    ) {
                         eprintln!("Nu pot scrie {}: {e}", w[1]);
                         std::process::exit(2);
                     }

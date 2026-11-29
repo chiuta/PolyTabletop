@@ -246,7 +246,7 @@ fn cmd_arena(args: &[String]) -> Result<(), String> {
     let p = lookup(args)?;
     let b = budgets(args)?;
     let games = opt_num(args, "--games", 10)? as usize;
-    let threads = opt_num(args, "--threads", default_threads())? as usize;
+    let threads = opt_num(args, "--threads", default_threads())?.min(256) as usize;
     let seed = opt_num(args, "--seed", 1)?;
     let cap = opt_num(args, "--max-plies", 600)?;
     let t0 = Instant::now();
@@ -301,7 +301,7 @@ fn cmd_arena(args: &[String]) -> Result<(), String> {
 }
 
 fn cmd_bench(args: &[String]) -> Result<(), String> {
-    let threads = opt_num(args, "--threads", 1)? as usize;
+    let threads = opt_num(args, "--threads", 1)?.min(256) as usize;
     let seed = opt_num(args, "--seed", 1)?;
     let only = opt(args, "--only");
     let list: Vec<Playable> = playable()
@@ -417,7 +417,7 @@ fn fit_elo(score: &[Vec<f64>], played: &[Vec<f64>]) -> Vec<f64> {
 fn cmd_ladder(args: &[String]) -> Result<(), String> {
     let p = lookup(args)?;
     let games = opt_num(args, "--games", 6)? as usize;
-    let threads = opt_num(args, "--threads", default_threads())? as usize;
+    let threads = opt_num(args, "--threads", default_threads())?.min(256) as usize;
     let seed = opt_num(args, "--seed", 1)?;
     let cap = opt_num(args, "--max-plies", 600)?;
     let n = LADDER.len();

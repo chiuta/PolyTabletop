@@ -61,6 +61,21 @@ impl CheckRequest {
             ..Default::default()
         }
     }
+    /// Largest magnitude of any request field (bounds dice counts and arithmetic).
+    pub const LIMIT: i32 = 10_000;
+
+    /// Copy with every field clamped to `+-LIMIT`: hostile input (`edge=2147483647`)
+    /// can neither allocate gigabytes of dice nor overflow the sums.
+    pub fn clamped(&self) -> CheckRequest {
+        let c = |v: i32| v.clamp(-Self::LIMIT, Self::LIMIT);
+        CheckRequest {
+            rating: c(self.rating),
+            difficulty: c(self.difficulty),
+            edge: c(self.edge),
+            modifier: c(self.modifier),
+            extra: self.extra.iter().take(64).map(|&v| c(v)).collect(),
+        }
+    }
     pub fn edge(mut self, e: i32) -> Self {
         self.edge = e;
         self
@@ -140,6 +155,7 @@ impl CheckSystem for RollOver {
         format!("{} + rating >= difficulty", self.dice)
     }
     fn resolve(&self, req: &CheckRequest, rng: &mut Rng) -> Result<CheckResult, String> {
+        let req = &req.clamped();
         let n = 1 + req.edge.unsigned_abs() as usize;
         let mut nats: Vec<i64> = (0..n).map(|_| self.dice.roll(rng).total).collect();
         nats.sort();
@@ -219,6 +235,7 @@ impl CheckSystem for RollUnder {
         format!("d{} roll-under", self.sides)
     }
     fn resolve(&self, req: &CheckRequest, rng: &mut Rng) -> Result<CheckResult, String> {
+        let req = &req.clamped();
         let step = req.difficulty.max(0) as usize;
         let div = *self
             .step_divisors
@@ -297,6 +314,7 @@ impl CheckSystem for SuccessPool {
         format!("pool of d{} (>= {})", self.sides, self.threshold)
     }
     fn resolve(&self, req: &CheckRequest, rng: &mut Rng) -> Result<CheckResult, String> {
+        let req = &req.clamped();
         let dice = req.rating + req.modifier + req.edge;
         let chance = dice <= 0;
         let n = if chance { 1 } else { dice as usize };
@@ -360,6 +378,7 @@ impl CheckSystem for HighestPool {
         format!("highest of d{} pool", self.sides)
     }
     fn resolve(&self, req: &CheckRequest, rng: &mut Rng) -> Result<CheckResult, String> {
+        let req = &req.clamped();
         let dice = req.rating + req.modifier + req.edge - req.difficulty.max(0);
         let n = if dice <= 0 { 2 } else { dice as usize };
         let rolls: Vec<i32> = (0..n)
@@ -410,6 +429,7 @@ impl CheckSystem for NarrativePool {
         "narrative dice pool".into()
     }
     fn resolve(&self, req: &CheckRequest, rng: &mut Rng) -> Result<CheckResult, String> {
+        let req = &req.clamped();
         let pos = (req.rating + req.modifier + req.edge.max(0)).max(0) as usize;
         let neg = (req.difficulty + (-req.edge).max(0)).max(0) as usize;
         let (mut s, mut a, mut f, mut t) = (0, 0, 0, 0);
@@ -481,6 +501,7 @@ impl CheckSystem for TripleUnder {
         "3d20 against three attributes".into()
     }
     fn resolve(&self, req: &CheckRequest, rng: &mut Rng) -> Result<CheckResult, String> {
+        let req = &req.clamped();
         if req.extra.len() != 3 {
             return Err("sunt necesare exact trei valori de atribut (extra)".into());
         }

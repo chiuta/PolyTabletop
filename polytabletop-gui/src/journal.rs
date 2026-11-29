@@ -8,6 +8,26 @@ use crate::gui_i18n::tr;
 
 pub const MAGIC: &str = "POLYTABLETOP-JURNAL v1";
 
+/// Largest journal file that is loaded (bytes).
+pub const MAX_FILE: u64 = 16 << 20;
+/// Most moves a journal may hold.
+pub const MAX_MOVES: usize = 200_000;
+
+/// Reads a journal file with a size cap (a directory, `/dev/zero` or a 10 GB file is
+/// refused instead of exhausting memory). Invalid UTF-8 is replaced.
+pub fn read_capped(path: &std::path::Path) -> Result<String, String> {
+    use std::io::Read;
+    let f = std::fs::File::open(path).map_err(|e| e.to_string())?;
+    let mut buf = Vec::new();
+    f.take(MAX_FILE + 1)
+        .read_to_end(&mut buf)
+        .map_err(|e| e.to_string())?;
+    if buf.len() as u64 > MAX_FILE {
+        return Err(format!("> {} MiB", MAX_FILE >> 20));
+    }
+    Ok(String::from_utf8_lossy(&buf).into_owned())
+}
+
 /// FNV-1a pe 64 de biți (stabil între versiuni de Rust).
 pub fn fnv(s: &str) -> u64 {
     let mut h: u64 = 0xcbf2_9ce4_8422_2325;
@@ -56,6 +76,7 @@ impl Journal {
     }
 
     pub fn parse(text: &str) -> Result<Journal, String> {
+        let text = text.strip_prefix('\u{feff}').unwrap_or(text);
         let mut lines = text.lines();
         if lines.next().map(str::trim) != Some(MAGIC) {
             return Err(tr("j_bad_magic").into());
@@ -86,6 +107,9 @@ impl Journal {
                     if l.trim() == "---" {
                         section = 2;
                     } else if !l.trim().is_empty() {
+                        if moves.len() >= MAX_MOVES {
+                            return Err(tr("j_incomplete").into());
+                        }
                         moves.push(l.trim().to_string());
                     }
                 }
@@ -133,6 +157,47 @@ mod tests {
     fn rejects_garbage() {
         assert!(Journal::parse("hello").is_err());
         assert!(Journal::parse(&format!("{MAGIC}\njoc: x\n")).is_err());
+    }
+
+    #[test]
+    fn hostile_journals_never_panic() {
+        let good = Journal {
+            game_id: "chess".into(),
+            human: "1".into(),
+            replay: true,
+            check: 7,
+            moves: vec!["e2e4".into()],
+            log: vec!["x".into()],
+        }
+        .to_text();
+        let mut cases: Vec<String> = vec![
+            String::new(),
+            "\u{feff}".into(),
+            format!("\u{feff}{good}"),
+            good.replace("\n", "\r\n"),
+            good.replace("verificare: 0000000000000007", "verificare: zz"),
+            good.replace(
+                "verificare: 0000000000000007",
+                "verificare: ffffffffffffffffff",
+            ),
+            good.replace("joc: chess", "joc: \u{0}\u{1f600}"),
+            format!("{MAGIC}\n"),
+            format!("{MAGIC}\nmutari:\n"),
+            format!(
+                "{MAGIC}\njoc: x\nmutari:\n{}",
+                "e2e4\n".repeat(MAX_MOVES + 5)
+            ),
+        ];
+        for cut in 0..good.len() {
+            if good.is_char_boundary(cut) {
+                cases.push(good[..cut].to_string());
+            }
+        }
+        for c in &cases {
+            let _ = Journal::parse(c);
+        }
+        assert!(read_capped(std::path::Path::new("/nonexistent/j")).is_err());
+        assert!(read_capped(&std::env::temp_dir()).is_err());
     }
 
     #[test]

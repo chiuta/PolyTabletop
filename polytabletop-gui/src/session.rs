@@ -262,8 +262,9 @@ pub fn replay(games: &[Playable], j: &Journal) -> Result<Replayed, String> {
     let mut log = Vec::new();
     for (i, m) in j.moves.iter().enumerate() {
         let me = game.to_move();
-        let t = game
-            .play(m)
+        // A hostile journal must not be able to crash the window through game code.
+        let t = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| game.play(m)))
+            .map_err(|_| trf("replay_rejected", &[&(i + 1).to_string(), m, "panic"]))?
             .map_err(|e| trf("replay_rejected", &[&(i + 1).to_string(), m, &e]))?;
         let line = match j.log.get(i) {
             Some(l) if j.log.len() == j.moves.len() => l.clone(),

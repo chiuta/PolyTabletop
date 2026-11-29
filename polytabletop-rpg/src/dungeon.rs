@@ -77,7 +77,8 @@ impl Dungeon {
             tiles: vec![Tile::Wall; w * h],
             rooms: vec![],
         };
-        let max_rooms = max_rooms.max(1);
+        // 200x100 cannot hold more rooms than this; a huge request would only spin.
+        let max_rooms = max_rooms.clamp(1, 300);
         for _ in 0..max_rooms * 12 {
             if d.rooms.len() >= max_rooms {
                 break;

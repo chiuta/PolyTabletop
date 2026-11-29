@@ -73,7 +73,7 @@ pub fn group_mult(n: usize) -> f64 {
 
 /// Budget for a party (10 points per level per PC, scaled by difficulty).
 pub fn budget(party: u32, level: u32, d: Difficulty) -> f64 {
-    f64::from(party * level * 10 * d.tenths()) / 10.0
+    f64::from(party) * f64::from(level) * f64::from(d.tenths())
 }
 
 /// Adjusted cost of a group of foes (by CR).
@@ -125,7 +125,11 @@ pub fn builtin_foes() -> Vec<Foe> {
 /// Fills the budget with random foes (at most `max_foes`); the result never
 /// exceeds the budget. Returns indices into `pool`.
 pub fn build(pool: &[Foe], budget: f64, max_foes: usize, rng: &mut Rng) -> Vec<usize> {
+    let max_foes = max_foes.min(1000);
     let mut chosen: Vec<usize> = vec![];
+    if pool.is_empty() {
+        return chosen;
+    }
     for _ in 0..max_foes * 4 {
         if chosen.len() >= max_foes {
             break;

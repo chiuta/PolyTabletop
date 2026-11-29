@@ -217,7 +217,7 @@ impl App {
         let p = &self.games[self.sel];
         let j = session::make_journal(p, self.human, &self.moves, &self.log, self.game.as_ref());
         let replay = j.replay;
-        match std::fs::write(&self.path, j.to_text()) {
+        match settings::write_atomic(std::path::Path::new(&self.path), j.to_text().as_bytes()) {
             Ok(()) => {
                 self.info = trf(
                     "saved",
@@ -233,10 +233,10 @@ impl App {
     }
 
     fn load(&mut self) {
-        let text = match std::fs::read_to_string(&self.path) {
+        let text = match journal::read_capped(std::path::Path::new(&self.path)) {
             Ok(t) => t,
             Err(e) => {
-                self.msg = trf("err_read", &[&self.path, &e.to_string()]);
+                self.msg = trf("err_read", &[&self.path, &e]);
                 return;
             }
         };

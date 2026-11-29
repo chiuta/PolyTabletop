@@ -86,7 +86,8 @@ impl Tracker {
         rng: &mut Rng,
     ) -> Result<i32, String> {
         let e = Expr::parse(expr).map_err(|e| e.to_string())?;
-        let v = e.roll(rng).total as i32 + modifier;
+        let t = e.roll(rng).total.clamp(i32::MIN as i64, i32::MAX as i64) as i32;
+        let v = t.saturating_add(modifier);
         self.add(name, v, modifier)?;
         Ok(v)
     }

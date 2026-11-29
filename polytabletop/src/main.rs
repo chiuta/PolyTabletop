@@ -21,7 +21,7 @@ use polytabletop_core::i18n::{self, tr, tr_fmt, Lang};
 use polytabletop_core::rng::Rng;
 use polytabletop_core::{Outcome, Player};
 use polytabletop_games::{catalog, find, playable, Kind};
-use std::io::{self, BufRead, Write};
+use std::io::{self, Write};
 
 fn usage() {
     println!(
@@ -73,8 +73,29 @@ fn init_lang(args: &mut Vec<String>) {
     }
 }
 
+/// Restore the default SIGPIPE action so `polytabletop list | head` ends quietly
+/// instead of panicking in `println!` (Rust ignores SIGPIPE by default).
+#[cfg(unix)]
+fn reset_sigpipe() {
+    extern "C" {
+        fn signal(signum: i32, handler: usize) -> usize;
+    }
+    // SAFETY: plain libc call at startup, before any thread exists; 13 = SIGPIPE, 0 = SIG_DFL.
+    unsafe {
+        signal(13, 0);
+    }
+}
+#[cfg(not(unix))]
+fn reset_sigpipe() {}
+
 fn main() {
-    let mut args: Vec<String> = std::env::args().skip(1).collect();
+    reset_sigpipe();
+    // Arguments that are not valid UTF-8 (possible on Unix) are converted lossily
+    // instead of panicking inside `std::env::args()`.
+    let mut args: Vec<String> = std::env::args_os()
+        .skip(1)
+        .map(|a| a.to_string_lossy().into_owned())
+        .collect();
     init_lang(&mut args);
     match args.first().map(String::as_str) {
         Some("list") => cmd_list(),
@@ -243,7 +264,17 @@ fn cmd_play(args: &[String]) {
         record::Recorder::new(path, r)
     });
     let stdin = io::stdin();
-    let mut lines = stdin.lock().lines();
+    let mut stdin = stdin.lock();
+    // Bounded lines; invalid UTF-8 is replaced instead of ending the game.
+    let mut next_line = move || -> Option<String> {
+        match polytabletop_net::proto::read_line_capped(&mut stdin, 4096) {
+            Ok(polytabletop_net::proto::Line::Text(t)) => Some(t),
+            Ok(polytabletop_net::proto::Line::TooLong | polytabletop_net::proto::Line::BadUtf8) => {
+                Some(String::from("\u{0}invalid"))
+            }
+            _ => None,
+        }
+    };
     let lg = i18n::lang();
     let title = polytabletop_games::i18n::title(p.id, lg).unwrap_or(p.title);
     let rules = polytabletop_games::i18n::rules(p.id, lg).unwrap_or(p.rules);
@@ -264,7 +295,7 @@ fn cmd_play(args: &[String]) {
         if human(who) {
             print!("{}", tr_fmt("play.prompt", &[("n", label)]));
             io::stdout().flush().ok();
-            let Some(Ok(line)) = lines.next() else {
+            let Some(line) = next_line() else {
                 println!();
                 return;
             };

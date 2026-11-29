@@ -19,6 +19,12 @@ impl Journal {
         Journal::default()
     }
     pub fn add(&mut self, kind: &str, text: &str) -> u32 {
+        if self.entries.last().is_some_and(|e| e.seq == u32::MAX) {
+            // A loaded file may end at the largest number: renumber instead of overflowing.
+            for (i, e) in self.entries.iter_mut().enumerate() {
+                e.seq = i as u32 + 1;
+            }
+        }
         let seq = self.entries.last().map_or(1, |e| e.seq + 1);
         let kind = kind.trim();
         self.entries.push(LogEntry {

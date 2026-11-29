@@ -34,3 +34,11 @@ nu se retransmite (ar putea fi privată), clientul primește noul `STATE`. Hands
 `--timeout` secunde (600 implicit) pierde; deconectarea sau excluderea (30 de linii greșite) dă `END aborted`; linii prea
 lungi, UTF-8 invalid, comenzi necunoscute primesc `ERR`; conexiunile în plus primesc `ERR jocul este plin`.
 Codul: `polytabletop/src/net.rs`, `polytabletop/src/proto.rs`; teste: `polytabletop/tests/net_loopback.rs`.
+
+Protecții suplimentare (testate în `polytabletop/tests/adv_net.rs`): handshake-ul are termen absolut (un client care trimite
+un octet pe rând nu ține conexiunea deschisă), cel mult 64 de handshake-uri simultane (8 per adresă IP), coada internă de
+evenimente e mărginită, peste 20 de linii `chat` pe secundă se socotesc greșeli (excludere la 30, ca la liniile invalide), o conexiune
+care nu mai citește (scriere blocată 5 s) abortează jocul, un panic în codul jocului respinge mutarea (poziția se restaurează)
+în loc să oprească serverul, `--timeout` se limitează (fără depășiri de `Instant`). Clientul scoate caracterele de control
+din textul primit (nicio secvență ESC de la un server rău intenționat), încearcă toate adresele rezolvate, nu așteaptă
+HELLO la nesfârșit și trimite `QUIT` când stdin se închide.

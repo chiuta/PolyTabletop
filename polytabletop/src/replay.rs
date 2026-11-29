@@ -38,7 +38,9 @@ pub fn run_with(rec: &Record, on_step: &mut StepFn) -> Result<Report, String> {
     }
     on_step(0, None, game.as_ref());
     for (i, m) in rec.moves.iter().enumerate() {
-        game.play(m)
+        // Game code must never take the replayer down on a hostile transcript.
+        std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| game.play(m)))
+            .map_err(|_| format!("mutarea {} («{m}»): eroare internă a jocului", i + 1))?
             .map_err(|e| format!("mutarea {} («{m}»): {e}", i + 1))?;
         on_step(i + 1, Some(m), game.as_ref());
     }
@@ -61,7 +63,7 @@ pub fn cmd_replay(args: &[String]) {
         std::process::exit(2);
     };
     let step = args.iter().any(|a| a == "--step");
-    let text = std::fs::read_to_string(file).unwrap_or_else(|e| {
+    let text = crate::record::read_text_capped(file).unwrap_or_else(|e| {
         eprintln!("Nu pot citi {file}: {e}");
         std::process::exit(2)
     });

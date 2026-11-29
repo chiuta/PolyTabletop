@@ -16,7 +16,50 @@
 //! ```
 
 use polytabletop_core::{GameObj, Outcome, Player};
-use std::path::PathBuf;
+use std::io::Read;
+use std::path::{Path, PathBuf};
+
+/// Largest transcript / PGN file we read (bytes). Bigger files are refused
+/// instead of being slurped into memory (`/dev/zero`, a 50 GB log...).
+pub const MAX_FILE: u64 = 64 * 1024 * 1024;
+/// Most moves a transcript may declare or contain.
+pub const MAX_MOVES: usize = 1_000_000;
+
+/// Reads a text file with a size cap; invalid UTF-8 is replaced, not fatal.
+pub fn read_text_capped(path: &str) -> Result<String, String> {
+    let f = std::fs::File::open(path).map_err(|e| e.to_string())?;
+    if let Ok(m) = f.metadata() {
+        if m.is_dir() {
+            return Err("este un director".into());
+        }
+    }
+    let mut buf = Vec::new();
+    f.take(MAX_FILE + 1)
+        .read_to_end(&mut buf)
+        .map_err(|e| e.to_string())?;
+    if buf.len() as u64 > MAX_FILE {
+        return Err(format!("fișier prea mare (peste {} MiB)", MAX_FILE >> 20));
+    }
+    Ok(String::from_utf8_lossy(&buf).into_owned())
+}
+
+/// Writes `data` to `path` atomically (temp file + rename), following a symlink
+/// at `path` so that the link itself is preserved.
+pub fn write_atomic(path: &Path, data: &[u8]) -> std::io::Result<()> {
+    let target = match std::fs::canonicalize(path) {
+        Ok(p) => p,
+        Err(_) => path.to_path_buf(),
+    };
+    let name = target
+        .file_name()
+        .map(|n| n.to_string_lossy().into_owned())
+        .unwrap_or_else(|| "out".into());
+    let tmp = target.with_file_name(format!(".{name}.{}.tmp", std::process::id()));
+    std::fs::write(&tmp, data)?;
+    std::fs::rename(&tmp, &target).inspect_err(|_| {
+        let _ = std::fs::remove_file(&tmp);
+    })
+}
 
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Record {
@@ -82,6 +125,7 @@ impl Record {
     }
 
     pub fn parse(text: &str) -> Result<Record, String> {
+        let text = text.strip_prefix('\u{feff}').unwrap_or(text);
         let mut lines = text.lines();
         if lines.next().map(str::trim) != Some("PolyTabletop-RECORD 1") {
             return Err(
@@ -95,6 +139,9 @@ impl Record {
             if in_body {
                 let t = line.trim();
                 if !t.is_empty() {
+                    if rec.moves.len() >= MAX_MOVES {
+                        return Err(format!("prea multe mutări (peste {MAX_MOVES})"));
+                    }
                     rec.moves.push(t.to_string());
                 }
                 continue;
@@ -162,7 +209,7 @@ impl Recorder {
     }
 
     fn flush(&self) {
-        if let Err(e) = std::fs::write(&self.path, self.rec.to_text()) {
+        if let Err(e) = write_atomic(&self.path, self.rec.to_text().as_bytes()) {
             eprintln!("Nu pot scrie transcrierea {}: {e}", self.path.display());
         }
     }

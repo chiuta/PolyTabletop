@@ -7,12 +7,35 @@
 use crate::proto::*;
 use polytabletop_core::rng::Rng;
 use polytabletop_core::{GameObj, Outcome, Player};
-use std::io::{self, BufRead, BufReader, Write};
-use std::net::{TcpListener, TcpStream, ToSocketAddrs};
-use std::sync::atomic::{AtomicBool, Ordering};
+use std::collections::HashMap;
+use std::io::{self, BufRead, BufReader, Read, Write};
+use std::net::{IpAddr, TcpListener, TcpStream, ToSocketAddrs};
+use std::panic::{catch_unwind, AssertUnwindSafe};
+use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
 use std::sync::mpsc::{self, RecvTimeoutError};
-use std::sync::Arc;
+use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
+
+/// Most connections that may be in the HELLO handshake at the same time;
+/// further ones are refused at once (a flood of idle sockets cannot exhaust threads).
+pub const MAX_PENDING_HANDSHAKES: usize = 64;
+/// ... and from a single address, so one host cannot lock everybody else out.
+pub const MAX_PENDING_PER_IP: usize = 8;
+/// Events buffered between the reader threads and the game loop. When full, the
+/// reader blocks and TCP back-pressure slows the sender down (bounded memory).
+const EVENT_QUEUE: usize = 256;
+/// Longest duration we add to an `Instant` (about a year); avoids overflow panics.
+const MAX_SPAN: Duration = Duration::from_secs(365 * 24 * 3600);
+
+/// `now + d`, clamped so that an absurd `d` can never overflow `Instant`.
+fn after(d: Duration) -> Instant {
+    Instant::now() + d.min(MAX_SPAN)
+}
+
+/// Runs `f`, turning a panic inside game code into `Err(())`.
+fn guard<T>(f: impl FnOnce() -> T) -> Result<T, ()> {
+    catch_unwind(AssertUnwindSafe(f)).map_err(|_| ())
+}
 
 /// Receives (viewer, text sent to viewer, render the *other* side would see).
 /// Test hook; `None` in production.
@@ -28,6 +51,9 @@ pub struct ServerCfg {
     pub wait_timeout: Option<Duration>,
     /// Bad lines tolerated per connection before it is dropped.
     pub max_bad: u32,
+    /// Chat lines per second a connection may send; each one above it counts as a bad line.
+    /// (Other commands are request/response and only cost the sender's own time.)
+    pub max_chat_rate: u32,
     pub spy: Option<Spy>,
 }
 
@@ -39,6 +65,7 @@ impl Default for ServerCfg {
             turn_timeout: Duration::from_secs(600),
             wait_timeout: None,
             max_bad: 30,
+            max_chat_rate: 20,
             spy: None,
         }
     }
@@ -51,8 +78,28 @@ pub struct GameResult {
     pub reason: String,
 }
 
+/// Reader that enforces an absolute deadline on the whole handshake (a socket
+/// read timeout alone restarts on every byte, so a slow drip would never expire).
+struct Rd {
+    s: TcpStream,
+    deadline: Option<Instant>,
+}
+
+impl Read for Rd {
+    fn read(&mut self, buf: &mut [u8]) -> io::Result<usize> {
+        if let Some(d) = self.deadline {
+            let rem = d.saturating_duration_since(Instant::now());
+            if rem.is_zero() {
+                return Err(io::ErrorKind::TimedOut.into());
+            }
+            self.s.set_read_timeout(Some(rem))?;
+        }
+        self.s.read(buf)
+    }
+}
+
 enum Ev {
-    Joined(TcpStream, BufReader<TcpStream>),
+    Joined(TcpStream, BufReader<Rd>),
     Line(usize, String),
     Bad(usize, &'static str),
     Eof,
@@ -62,6 +109,38 @@ struct Seat {
     w: TcpStream,
     side: Player,
     bad: u32,
+    /// A write failed or timed out: the peer is gone or not reading.
+    dead: bool,
+    win_start: Instant,
+    win_n: u32,
+}
+
+impl Seat {
+    fn new(w: TcpStream, side: Player) -> Seat {
+        Seat {
+            w,
+            side,
+            bad: 0,
+            dead: false,
+            win_start: Instant::now(),
+            win_n: 0,
+        }
+    }
+    fn send(&mut self, m: &ServerMsg) {
+        if !self.dead && write_server(&mut self.w, m).is_err() {
+            self.dead = true;
+        }
+    }
+    /// Counts one chat line; true when the connection exceeded its rate.
+    fn over_rate(&mut self, max: u32) -> bool {
+        let now = Instant::now();
+        if now.duration_since(self.win_start) >= Duration::from_secs(1) {
+            self.win_start = now;
+            self.win_n = 0;
+        }
+        self.win_n = self.win_n.saturating_add(1);
+        self.win_n > max
+    }
 }
 
 fn num(p: Player) -> u8 {
@@ -72,17 +151,36 @@ fn send(w: &mut TcpStream, m: &ServerMsg) {
     let _ = write_server(w, m);
 }
 
-fn handshake(s: TcpStream, to: Duration, tx: &mpsc::Sender<Ev>) {
-    let _ = s.set_read_timeout(Some(to));
+type PerIp = Arc<Mutex<HashMap<IpAddr, usize>>>;
+
+struct PendingGuard(Arc<AtomicUsize>, PerIp, IpAddr);
+impl Drop for PendingGuard {
+    fn drop(&mut self) {
+        self.0.fetch_sub(1, Ordering::SeqCst);
+        let mut m = self.1.lock().unwrap_or_else(|e| e.into_inner());
+        if let Some(n) = m.get_mut(&self.2) {
+            *n -= 1;
+            if *n == 0 {
+                m.remove(&self.2);
+            }
+        }
+    }
+}
+
+fn handshake(s: TcpStream, to: Duration, tx: &mpsc::SyncSender<Ev>) {
     let _ = s.set_write_timeout(Some(Duration::from_secs(5)));
     let _ = s.set_nodelay(true);
     let Ok(rs) = s.try_clone() else { return };
-    let mut r = BufReader::new(rs);
+    let mut r = BufReader::new(Rd {
+        s: rs,
+        deadline: Some(after(to)),
+    });
     let mut w = s;
     match read_line_capped(&mut r, MAX_LINE) {
         Ok(Line::Text(t)) => match parse_client(&t) {
             Ok(ClientMsg::Hello(v)) if v.split_whitespace().next() == Some(VERSION) => {
                 send(&mut w, &ServerMsg::Hello);
+                r.get_mut().deadline = None;
                 let _ = w.set_read_timeout(None);
                 let _ = tx.send(Ev::Joined(w, r));
                 return;
@@ -98,7 +196,7 @@ fn handshake(s: TcpStream, to: Duration, tx: &mpsc::Sender<Ev>) {
     let _ = w.shutdown(std::net::Shutdown::Both);
 }
 
-fn reader_thread(i: usize, mut r: BufReader<TcpStream>, tx: mpsc::Sender<Ev>) {
+fn reader_thread(i: usize, mut r: BufReader<Rd>, tx: mpsc::SyncSender<Ev>) {
     loop {
         let ev = match read_line_capped(&mut r, MAX_LINE) {
             Ok(Line::Text(t)) => Ev::Line(i, t),
@@ -132,13 +230,19 @@ fn send_states(game: &mut dyn GameObj, seats: &mut [Seat], spy: &mut Option<Spy>
             let other = state_text(game, s.side.other());
             f(s.side, &text, &other);
         }
-        let lines = text
-            .lines()
-            .take(MAX_STATE_LINES)
-            .map(String::from)
-            .collect();
-        send(&mut s.w, &ServerMsg::State { turn, lines });
+        s.send(&ServerMsg::State {
+            turn,
+            lines: state_lines(&text),
+        });
     }
+}
+
+/// Render text as protocol lines: bounded count and length (valid UTF-8 cut).
+fn state_lines(text: &str) -> Vec<String> {
+    text.lines()
+        .take(MAX_STATE_LINES)
+        .map(|l| l.chars().take(8000).collect())
+        .collect()
 }
 
 fn outcome_word(o: Outcome) -> &'static str {
@@ -152,13 +256,10 @@ fn outcome_word(o: Outcome) -> &'static str {
 fn finish(seats: &mut [Seat], outcome: Option<Outcome>, reason: &str) -> GameResult {
     let word = outcome.map(outcome_word).unwrap_or("aborted");
     for s in seats.iter_mut() {
-        send(
-            &mut s.w,
-            &ServerMsg::End {
-                outcome: word.into(),
-                reason: reason.into(),
-            },
-        );
+        s.send(&ServerMsg::End {
+            outcome: word.into(),
+            reason: reason.into(),
+        });
         let _ = s.w.shutdown(std::net::Shutdown::Both);
     }
     GameResult {
@@ -185,18 +286,49 @@ pub fn serve(
         } else {
             Player::Two
         });
-    let (tx, rx) = mpsc::channel::<Ev>();
+    let (tx, rx) = mpsc::sync_channel::<Ev>(EVENT_QUEUE);
     let stop = Arc::new(AtomicBool::new(false));
     listener.set_nonblocking(true)?;
     {
         let (tx, stop, to) = (tx.clone(), stop.clone(), cfg.hello_timeout);
+        let pending = Arc::new(AtomicUsize::new(0));
+        let per_ip: PerIp = Arc::new(Mutex::new(HashMap::new()));
         std::thread::spawn(move || {
             while !stop.load(Ordering::SeqCst) {
                 match listener.accept() {
-                    Ok((s, _)) => {
+                    Ok((mut s, peer)) => {
                         let _ = s.set_nonblocking(false);
-                        let tx = tx.clone();
-                        std::thread::spawn(move || handshake(s, to, &tx));
+                        let ip = peer.ip();
+                        let too_many = {
+                            let mut m = per_ip.lock().unwrap_or_else(|e| e.into_inner());
+                            let n = m.entry(ip).or_insert(0);
+                            if *n >= MAX_PENDING_PER_IP
+                                || pending.load(Ordering::SeqCst) >= MAX_PENDING_HANDSHAKES
+                            {
+                                if *n == 0 {
+                                    m.remove(&ip);
+                                }
+                                true
+                            } else {
+                                *n += 1;
+                                false
+                            }
+                        };
+                        if too_many {
+                            let _ = s.set_write_timeout(Some(Duration::from_millis(200)));
+                            send(&mut s, &ServerMsg::Err("prea multe conexiuni".into()));
+                            continue;
+                        }
+                        pending.fetch_add(1, Ordering::SeqCst);
+                        let (tx, g) = (
+                            tx.clone(),
+                            PendingGuard(pending.clone(), per_ip.clone(), ip),
+                        );
+                        let spawned = std::thread::Builder::new().spawn(move || {
+                            let _g = g;
+                            handshake(s, to, &tx)
+                        });
+                        let _ = spawned; // on failure the guard dropped with the closure
                     }
                     Err(e) if e.kind() == io::ErrorKind::WouldBlock => {
                         std::thread::sleep(Duration::from_millis(20))
@@ -206,35 +338,53 @@ pub fn serve(
             }
         });
     }
-    let r = run(&mut *game, id, seed, host_side, &mut cfg, &rx, &tx);
+    // A panic anywhere in the game loop (game code on hostile input) aborts this
+    // game with an error instead of unwinding through the caller.
+    let r = catch_unwind(AssertUnwindSafe(|| {
+        run(&mut game, id, seed, host_side, &mut cfg, &rx, &tx)
+    }))
+    .unwrap_or(GameResult {
+        outcome: None,
+        reason: "eroare internă".into(),
+    });
     stop.store(true, Ordering::SeqCst);
     Ok(r)
 }
 
+fn abort_dead(seats: &mut [Seat]) -> Option<GameResult> {
+    if seats.iter().any(|s| s.dead) {
+        Some(finish(seats, None, "adversarul nu mai răspunde"))
+    } else {
+        None
+    }
+}
+
 fn run(
-    game: &mut dyn GameObj,
+    game: &mut Box<dyn GameObj>,
     id: &str,
     seed: u64,
     host_side: Player,
     cfg: &mut ServerCfg,
     rx: &mpsc::Receiver<Ev>,
-    tx: &mpsc::Sender<Ev>,
+    tx: &mpsc::SyncSender<Ev>,
 ) -> GameResult {
     let mut seats: Vec<Seat> = Vec::new();
-    let wait_until = cfg.wait_timeout.map(|d| Instant::now() + d);
+    let wait_until = cfg.wait_timeout.map(after);
     // Phase 1: wait for two players.
     while seats.len() < 2 {
         let t = match wait_until {
             Some(u) => u.saturating_duration_since(Instant::now()),
             None => Duration::from_secs(3600),
         };
-        match rx.recv_timeout(t) {
+        let ev = rx.recv_timeout(t);
+        let (i, why) = match ev {
             Ok(Ev::Joined(w, r)) => {
                 let i = seats.len();
                 let side = if i == 0 { host_side } else { host_side.other() };
                 let tx = tx.clone();
                 std::thread::spawn(move || reader_thread(i, r, tx));
-                seats.push(Seat { w, side, bad: 0 });
+                seats.push(Seat::new(w, side));
+                continue;
             }
             Ok(Ev::Line(i, l)) => {
                 let m = match parse_client(&l) {
@@ -244,37 +394,50 @@ fn run(
                     Ok(ClientMsg::Chat(_)) => "încă se așteaptă adversarul".to_string(),
                     _ => "jocul nu a început".to_string(),
                 };
-                send(&mut seats[i].w, &ServerMsg::Err(m));
+                (i, m)
             }
-            Ok(Ev::Bad(i, why)) => send(&mut seats[i].w, &ServerMsg::Err(why.into())),
+            Ok(Ev::Bad(i, why)) => (i, why.to_string()),
             Ok(Ev::Eof) => return finish(&mut seats, None, "jucătorul a plecat înainte de start"),
             Err(RecvTimeoutError::Timeout) => {
                 if wait_until.is_some() {
                     return finish(&mut seats, None, "nimeni nu s-a alăturat la timp");
                 }
+                continue;
             }
             Err(RecvTimeoutError::Disconnected) => {
                 return finish(&mut seats, None, "eroare internă")
             }
+        };
+        if strike(&mut seats[i], cfg.max_bad, &why) {
+            return finish(
+                &mut seats,
+                None,
+                "jucătorul a fost exclus (prea multe erori)",
+            );
+        }
+        if let Some(r) = abort_dead(&mut seats) {
+            return r;
         }
     }
     for s in seats.iter_mut() {
-        send(
-            &mut s.w,
-            &ServerMsg::Start {
-                id: id.into(),
-                seed,
-                side: num(s.side),
-            },
-        );
+        s.send(&ServerMsg::Start {
+            id: id.into(),
+            seed,
+            side: num(s.side),
+        });
     }
-    send_states(game, &mut seats, &mut cfg.spy);
+    if guard(|| send_states(&mut **game, &mut seats, &mut cfg.spy)).is_err() {
+        return finish(&mut seats, None, "eroare internă în joc");
+    }
     if let Some(o) = game.outcome() {
         return finish(&mut seats, Some(o), "terminat");
     }
-    let mut deadline = Instant::now() + cfg.turn_timeout;
+    let mut deadline = after(cfg.turn_timeout);
     // Phase 2: play.
     loop {
+        if let Some(r) = abort_dead(&mut seats) {
+            return r;
+        }
         let ev = match rx.recv_timeout(deadline.saturating_duration_since(Instant::now())) {
             Ok(e) => e,
             Err(RecvTimeoutError::Timeout) => {
@@ -291,6 +454,7 @@ fn run(
         };
         let (i, line) = match ev {
             Ev::Joined(mut w, _) => {
+                let _ = w.set_write_timeout(Some(Duration::from_millis(200)));
                 send(&mut w, &ServerMsg::Err("jocul este plin".into()));
                 let _ = w.shutdown(std::net::Shutdown::Both);
                 continue;
@@ -319,60 +483,78 @@ fn run(
                     );
                 }
             }
-            Ok(ClientMsg::Hello(_)) => send(
-                &mut seats[i].w,
-                &ServerMsg::Err("HELLO a fost deja trimis".into()),
-            ),
+            Ok(ClientMsg::Hello(_)) => {
+                seats[i].send(&ServerMsg::Err("HELLO a fost deja trimis".into()))
+            }
             Ok(ClientMsg::Quit) => return finish(&mut seats, None, "adversarul a plecat"),
             Ok(ClientMsg::Chat(t)) => {
+                if seats[i].over_rate(cfg.max_chat_rate) {
+                    if strike(&mut seats[i], cfg.max_bad, "prea multe mesaje de chat") {
+                        return finish(
+                            &mut seats,
+                            None,
+                            "adversarul a fost exclus (prea multe mesaje)",
+                        );
+                    }
+                    continue;
+                }
                 let o = 1 - i;
-                send(
-                    &mut seats[o].w,
-                    &ServerMsg::Chat {
-                        side: num(me),
-                        text: t,
-                    },
-                );
+                seats[o].send(&ServerMsg::Chat {
+                    side: num(me),
+                    text: t,
+                });
             }
             Ok(ClientMsg::State) => {
                 let turn = num(game.to_move());
-                let lines = state_text(game, me)
-                    .lines()
-                    .take(MAX_STATE_LINES)
-                    .map(String::from)
-                    .collect();
-                send(&mut seats[i].w, &ServerMsg::State { turn, lines });
+                match guard(|| state_text(&mut **game, me)) {
+                    Ok(t) => seats[i].send(&ServerMsg::State {
+                        turn,
+                        lines: state_lines(&t),
+                    }),
+                    Err(()) => return finish(&mut seats, None, "eroare internă în joc"),
+                }
             }
             Ok(ClientMsg::Legal) => {
                 if game.to_move() != me {
-                    send(
-                        &mut seats[i].w,
-                        &ServerMsg::Err("nu este rândul tău".into()),
-                    );
+                    seats[i].send(&ServerMsg::Err("nu este rândul tău".into()));
                 } else {
                     game.set_viewer(Some(me));
-                    let m = game.legal_moves();
-                    send(&mut seats[i].w, &ServerMsg::Legal(m));
+                    match guard(|| game.legal_moves()) {
+                        Ok(m) => seats[i].send(&ServerMsg::Legal(m)),
+                        Err(()) => return finish(&mut seats, None, "eroare internă în joc"),
+                    }
                 }
             }
             Ok(ClientMsg::Move(t)) => {
                 if game.to_move() != me {
-                    send(
-                        &mut seats[i].w,
-                        &ServerMsg::Err("nu este rândul tău".into()),
-                    );
+                    seats[i].send(&ServerMsg::Err("nu este rândul tău".into()));
                     continue;
                 }
                 game.set_viewer(Some(me));
-                match game.play(&t) {
-                    Err(e) => send(&mut seats[i].w, &ServerMsg::Err(e)),
-                    Ok(c) => {
-                        send(&mut seats[i].w, &ServerMsg::Ok(c));
-                        send_states(game, &mut seats, &mut cfg.spy);
+                // Snapshot: if game code panics on this input, the position is restored
+                // and the move is refused (the panic counts as a bad line).
+                let snap = game.clone_box();
+                match guard(|| game.play(&t)) {
+                    Err(()) => {
+                        *game = snap;
+                        if strike(
+                            &mut seats[i],
+                            cfg.max_bad,
+                            "mutare respinsă (eroare internă)",
+                        ) {
+                            return finish(&mut seats, None, "adversarul a fost exclus");
+                        }
+                    }
+                    Ok(Err(e)) => seats[i].send(&ServerMsg::Err(e)),
+                    Ok(Ok(c)) => {
+                        seats[i].send(&ServerMsg::Ok(c));
+                        if guard(|| send_states(&mut **game, &mut seats, &mut cfg.spy)).is_err() {
+                            return finish(&mut seats, None, "eroare internă în joc");
+                        }
                         if let Some(o) = game.outcome() {
                             return finish(&mut seats, Some(o), "terminat");
                         }
-                        deadline = Instant::now() + cfg.turn_timeout;
+                        deadline = after(cfg.turn_timeout);
                     }
                 }
             }
@@ -383,11 +565,19 @@ fn run(
 /// Counts a bad line; true when the connection exceeded its allowance.
 fn strike(s: &mut Seat, max: u32, why: &str) -> bool {
     s.bad += 1;
-    send(&mut s.w, &ServerMsg::Err(why.to_string()));
+    s.send(&ServerMsg::Err(why.to_string()));
     s.bad >= max
 }
 
 // ---------------------------------------------------------------- client
+
+/// Text from the peer, safe to print on a terminal: control characters (ESC
+/// sequences, BEL, ...) are dropped; a server cannot script the client's terminal.
+fn term_safe(s: &str) -> String {
+    s.chars()
+        .filter(|c| !c.is_control() || *c == '\t')
+        .collect()
+}
 
 /// Plays as a terminal client. `input` provides the user's lines; output goes to `out`.
 pub fn run_client<R, W>(addr: &str, input: R, out: &mut W) -> io::Result<GameResult>
@@ -395,18 +585,30 @@ where
     R: BufRead + Send + 'static,
     W: Write,
 {
-    let sock = addr
-        .to_socket_addrs()?
-        .next()
-        .ok_or_else(|| io::Error::new(io::ErrorKind::InvalidInput, "adresă invalidă"))?;
-    let s = TcpStream::connect_timeout(&sock, Duration::from_secs(10))?;
+    // Every resolved address is tried (`localhost` may give ::1 before 127.0.0.1).
+    let mut last = io::Error::new(io::ErrorKind::InvalidInput, "adresă invalidă");
+    let mut conn = None;
+    for sock in addr.to_socket_addrs()? {
+        match TcpStream::connect_timeout(&sock, Duration::from_secs(10)) {
+            Ok(s) => {
+                conn = Some(s);
+                break;
+            }
+            Err(e) => last = e,
+        }
+    }
+    let s = conn.ok_or(last)?;
     let _ = s.set_nodelay(true);
     let mut w = s.try_clone()?;
     let mut r = BufReader::new(s);
     write_client(&mut w, &format!("HELLO {VERSION}"))?;
-    match read_server(&mut r)? {
+    // A server that accepts but never answers must not hang the client forever.
+    let _ = w.set_read_timeout(Some(Duration::from_secs(10)));
+    let hello = read_server(&mut r);
+    let _ = w.set_read_timeout(None);
+    match hello? {
         Some(ServerMsg::Hello) => {}
-        Some(ServerMsg::Err(e)) => return Err(io::Error::other(e)),
+        Some(ServerMsg::Err(e)) => return Err(io::Error::other(clean(&e))),
         _ => {
             return Err(io::Error::new(
                 io::ErrorKind::InvalidData,
@@ -417,14 +619,26 @@ where
     let mut uw = w.try_clone()?;
     std::thread::spawn(move || {
         let mut input = input;
-        while let Ok(Line::Text(l)) = read_line_capped(&mut input, MAX_LINE) {
+        loop {
+            let l = match read_line_capped(&mut input, MAX_LINE) {
+                Ok(Line::Text(l)) => l,
+                // Overlong / non-UTF-8 input line: skip it, keep playing.
+                Ok(Line::TooLong | Line::BadUtf8) => continue,
+                // stdin closed: no further input can come, so leave the game cleanly
+                // instead of waiting for the turn timeout.
+                _ => {
+                    let _ = write_client(&mut uw, "QUIT");
+                    return;
+                }
+            };
             let l = l.trim();
             let msg = match l {
                 "" => continue,
                 "?" => "LEGAL".to_string(),
                 "q" | "quit" => "QUIT".to_string(),
                 "state" => "STATE".to_string(),
-                _ if l.len() > 5 && l[..5].eq_ignore_ascii_case("chat ") => l.to_string(),
+                // `get` (not slicing): byte 5 may fall inside a multi-byte character.
+                _ if l.get(..5).is_some_and(|p| p.eq_ignore_ascii_case("chat ")) => l.to_string(),
                 _ => format!("MOVE {l}"),
             };
             if write_client(&mut uw, &msg).is_err() {
@@ -449,7 +663,7 @@ where
             }
             ServerMsg::State { turn, lines } => {
                 for l in &lines {
-                    writeln!(out, "{l}")?;
+                    writeln!(out, "{}", term_safe(l))?;
                 }
                 match turn {
                     0 => {}
@@ -459,10 +673,12 @@ where
                     _ => writeln!(out, "Aștepți adversarul...")?,
                 }
             }
-            ServerMsg::Ok(t) => writeln!(out, "Ai jucat: {t}")?,
-            ServerMsg::Err(e) => writeln!(out, "Eroare: {e}")?,
-            ServerMsg::Legal(v) => writeln!(out, "Mutări: {}", v.join(" "))?,
-            ServerMsg::Chat { side, text } => writeln!(out, "[Jucător {side}] {text}")?,
+            ServerMsg::Ok(t) => writeln!(out, "Ai jucat: {}", term_safe(&t))?,
+            ServerMsg::Err(e) => writeln!(out, "Eroare: {}", term_safe(&e))?,
+            ServerMsg::Legal(v) => writeln!(out, "Mutări: {}", term_safe(&v.join(" ")))?,
+            ServerMsg::Chat { side, text } => {
+                writeln!(out, "[Jucător {side}] {}", term_safe(&text))?
+            }
             ServerMsg::End { outcome, reason } => {
                 let o = match outcome.as_str() {
                     "win1" => Some(Outcome::Win(Player::One)),
@@ -476,7 +692,7 @@ where
                     "draw" => "Remiză.",
                     _ => "Joc întrerupt.",
                 };
-                writeln!(out, "{txt} ({reason})")?;
+                writeln!(out, "{txt} ({})", term_safe(&reason))?;
                 return Ok(GameResult { outcome: o, reason });
             }
         }
@@ -529,9 +745,14 @@ pub fn cmd_host(args: &[String]) -> i32 {
             return 2;
         }
     };
-    let timeout = opt(args, "--timeout")
-        .and_then(|s| s.parse::<u64>().ok())
-        .unwrap_or(600);
+    let timeout = match opt(args, "--timeout").map(str::parse::<u64>) {
+        None => 600,
+        Some(Ok(t)) if t > 0 => t,
+        _ => {
+            eprintln!("--timeout așteaptă un număr întreg de secunde (> 0).");
+            return 2;
+        }
+    };
     Rng::set_global_seed(Some(seed));
     let listener = match TcpListener::bind(("0.0.0.0", port)) {
         Ok(l) => l,
@@ -554,10 +775,13 @@ pub fn cmd_host(args: &[String]) -> i32 {
         "Aștept adversarul pe portul {local}; el rulează: polytabletop join <IP-ul-tău>:{local}"
     );
     let res = run_client(&addr, BufReader::new(io::stdin()), &mut io::stdout());
-    let _ = srv.join();
     match res {
-        Ok(_) => 0,
+        Ok(_) => {
+            let _ = srv.join();
+            0
+        }
         Err(e) => {
+            // Do not wait for the server thread: it may still be waiting for an opponent.
             eprintln!("Eroare de rețea: {e}");
             1
         }
