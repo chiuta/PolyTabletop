@@ -30,7 +30,12 @@ fn f32a(a: &[String], i: usize) -> f32 {
     f64a(a, i) as f32
 }
 
-fn call(ms: &mut HashMap<u32, w::Match>, next: &mut u32, f: &str, a: &[String]) -> Result<String, String> {
+fn call(
+    ms: &mut HashMap<u32, w::Match>,
+    next: &mut u32,
+    f: &str,
+    a: &[String],
+) -> Result<String, String> {
     let s = |i: usize| a.get(i).cloned().unwrap_or_default();
     Ok(match f {
         "games_json" => w::games_json(&s(0)),
@@ -40,7 +45,8 @@ fn call(ms: &mut HashMap<u32, w::Match>, next: &mut u32, f: &str, a: &[String]) 
             String::new()
         }
         "new" => {
-            let m = w::Match::new(&s(0), f32a(a, 1) as u8, f64a(a, 2)).map_err(|_| "unknown game".to_string())?;
+            let m = w::Match::new(&s(0), f32a(a, 1) as u8, f64a(a, 2))
+                .map_err(|_| "unknown game".to_string())?;
             *next += 1;
             ms.insert(*next, m);
             next.to_string()
@@ -59,8 +65,24 @@ fn call(ms: &mut HashMap<u32, w::Match>, next: &mut u32, f: &str, a: &[String]) 
                 "ai_turn" => m.ai_turn().to_string(),
                 "ai_step" => m.ai_step(),
                 "scene_json" => m.scene_json(f32a(a, 1), s(2) == "true", &s(3)),
-                "scene3d_json" => m.scene3d_json(f32a(a, 1), f32a(a, 2), f32a(a, 3), f32a(a, 4), f32a(a, 5), f32a(a, 6), s(7) == "true"),
-                "scene3d_click" => m.scene3d_click(f32a(a, 1), f32a(a, 2), f32a(a, 3), f32a(a, 4), f32a(a, 5), f32a(a, 6), f32a(a, 7)),
+                "scene3d_json" => m.scene3d_json(
+                    f32a(a, 1),
+                    f32a(a, 2),
+                    f32a(a, 3),
+                    f32a(a, 4),
+                    f32a(a, 5),
+                    f32a(a, 6),
+                    s(7) == "true",
+                ),
+                "scene3d_click" => m.scene3d_click(
+                    f32a(a, 1),
+                    f32a(a, 2),
+                    f32a(a, 3),
+                    f32a(a, 4),
+                    f32a(a, 5),
+                    f32a(a, 6),
+                    f32a(a, 7),
+                ),
                 "cam3_orbit" => m.cam3_orbit(f32a(a, 1), f32a(a, 2)),
                 "cam3_zoom" => m.cam3_zoom(f32a(a, 1)),
                 "cam3_pan" => m.cam3_pan(f32a(a, 1), f32a(a, 2), f32a(a, 3), f32a(a, 4)),
@@ -110,7 +132,9 @@ fn main() {
                 }
             }
         }
-        let r = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| call(&mut ms, &mut next, &f, &a)));
+        let r = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+            call(&mut ms, &mut next, &f, &a)
+        }));
         let (code, body) = match r {
             Ok(Ok(t)) => (200, t),
             Ok(Err(e)) => (400, e),
