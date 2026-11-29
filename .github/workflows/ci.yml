@@ -48,6 +48,7 @@ jobs:
       - name: "Site (docs/): verificari statice, crawl de linkuri, CSP, XSS, service worker"
         run: |
           python3 -I tools/site/check_site.py
+          python3 -I tools/site/check_determinism.py
           python3 -I tools/site/test_site_adv.py
           node tools/site/test_i18n.js
           npm install --no-save --prefix /tmp/pp puppeteer-core
