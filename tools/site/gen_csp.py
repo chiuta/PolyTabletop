@@ -1,7 +1,7 @@
 #!/usr/bin/env python3 -I
 """Pune în fiecare docs/**/*.html un <meta http-equiv="Content-Security-Policy"> cu hash-urile (sha256) scripturilor inline.
 Idempotent: înlocuiește meta-ul existent. Se rulează ULTIMUL (gen_site.py o face): orice modificare a unui script inline schimbă hash-ul.
-Politica: doar resurse de pe același origin, fără eval, fără handlere inline, fără obiecte/iframe-uri; `wasm-unsafe-eval` doar pentru /play/.
+Politica: doar resurse de pe același origin, fără eval, fără handlere inline, fără obiecte/iframe-uri; `wasm-unsafe-eval` doar pentru /play/ și /redesign/ (prototipuri care pornesc motorul wasm).
 (frame-ancestors / X-Frame-Options nu merg prin <meta>; GitHub Pages nu permite anteturi proprii.)
 Rulare: python3 -I tools/site/gen_csp.py [DOCS_DIR]"""
 import base64, hashlib, os, re, sys
@@ -26,7 +26,7 @@ def inline_hashes(text):
 
 def policy(text, rel):
     scripts = ["'self'"] + inline_hashes(text)
-    if rel.startswith('play/'):
+    if rel.startswith(('play/', 'redesign/')):
         scripts.append("'wasm-unsafe-eval'")
     return ("default-src 'self'; script-src " + ' '.join(scripts) +
             "; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self'; font-src 'self'; connect-src 'self'; "
