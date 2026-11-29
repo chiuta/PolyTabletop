@@ -933,7 +933,7 @@ select option{color:#1b2230;background:#fff}
 </div>
 <div class="chips" id="chips" role="group" aria-label="Category" data-i18n-aria="cat_l"></div>
 <p class="count" id="count" role="status" aria-live="polite"></p>
-<ul id="glist"><li>__N__ games — enable JavaScript to browse and filter the list.</li></ul>
+<ul id="glist"><!--GLIST_FALLBACK--></ul>
 </section>
 
 <section id="rankings" aria-labelledby="rk-h">
@@ -1065,12 +1065,8 @@ polytabletop host chess        # polytabletop join 192.168.1.20:7878</code></pre
 </footer>
 <script>
 "use strict";
-const GAMES=/*GAMES_JSON*/[];
 const LANGS=["en","ro","fr","it","es","pt","de","hu","sq","hy","bg","hr","cs","el","yi","ru","mk","pl","rmy","sr","sk","tt","tr","uk","rue","eo","la"],RTL=["yi"];
 const CATK=["abstract","cards","strategy","party","dice","classic","family","minis","coop","tcg","deduction","words"];
-const RANK=/*RANK_JSON*/{};
-const ORI=/*ORI_JSON*/{};
-const OBS=/*OBS_JSON*/{};
 const TX=/*TX_JSON*/{};
 const T={
 en:{title:"PolyTabletop — table games without borders",desc:"__N__ playable table games in one Rust program: chess, go, cards, dice and more. Clean-room, an AI that doesn't cheat, 27 languages, no external dependencies in the engine.",skip:"Skip to content",nav_aria:"Main navigation",nav_what:"What it is",nav_games:"Games",nav_modes:"Ways to play",nav_install:"Install",nav_clean:"Clean-room",nav_free:"Fără Frontiere",lang_label:"Language",theme:"Toggle light/dark theme",
@@ -1175,18 +1171,20 @@ function pick(){
   for(const n of (navigator.languages||[navigator.language||""])){const c=String(n).split(/[-_]/)[0].toLowerCase();if(LANGS.includes(c))return c}
   return "en";
 }
+const GAMES=[],GM={};let RANK=null,ORI={},OBS={};
 const fmt=(s,o)=>s.replace(/\{(\w+)\}/g,(m,k)=>o[k]);
 function gname(g){return g[lang]||g.en}
-// GAMES holds only id, category and the English title; the other 26 title sets are fetched on demand (i18n/titles_<code>.json, i18n/titles_all.json for cross-language search)
+// GAMES (id, category, English title) is loaded from data/games.json; the other 26 title sets are fetched on demand (i18n/titles_<code>.json, i18n/titles_all.json for cross-language search)
 const TLOAD={};let ALLT=0;
+const GP=fetch("data/games.json").then(r=>r.ok?r.json():[]).catch(()=>[]).then(a=>{if(Array.isArray(a))a.forEach(x=>{if(Array.isArray(x)&&typeof x[0]==="string"){const g={i:x[0],c:x[1],en:String(x[2])};GAMES.push(g);GM[g.i]=g}});afterTitles();loadTitles(lang)});
 function afterTitles(){renderList();if(typeof renderRank==="function")renderRank()}
-function loadTitles(l,cb){
-  if(l==="en"||TLOAD[l])return;
+function loadTitles(l){
+  if(l==="en"||TLOAD[l]||!GAMES.length)return;
   TLOAD[l]=1;
   fetch("i18n/titles_"+l+".json").then(r=>r.ok?r.json():{}).catch(()=>({})).then(j=>{if(!j||typeof j!=="object")return;for(const g of GAMES){const v=j[g.i];if(typeof v==="string")g[l]=v}if(lang===l)afterTitles()});
 }
 function loadAllTitles(){
-  if(ALLT)return;ALLT=1;
+  if(ALLT||!GAMES.length)return;ALLT=1;
   fetch("i18n/titles_all.json").then(r=>r.ok?r.json():{}).catch(()=>({})).then(j=>{if(!j||typeof j!=="object")return;for(const l of LANGS){const m=j[l];if(!m)continue;TLOAD[l]=1;for(const g of GAMES){const v=m[g.i];if(typeof v==="string")g[l]=v}}afterTitles()});
 }
 function renderChips(){
@@ -1198,6 +1196,7 @@ function renderChips(){
   });
 }
 function renderList(){
+  if(!GAMES.length)return;   // until data/games.json arrives the static category links stay
   const q=norm($("#q").value.trim()),ul=$("#glist");ul.textContent="";let n=0;
   const frag=document.createDocumentFragment();
   for(const g of GAMES){
@@ -1239,6 +1238,7 @@ function go(l,persist){
 }
 $("#lang").addEventListener("change",e=>go(e.target.value,true));
 $("#q").addEventListener("input",()=>{if($("#q").value.trim())loadAllTitles();renderList()});
+if(new URLSearchParams(location.search).get("q")){$("#q").value=new URLSearchParams(location.search).get("q").slice(0,100);loadAllTitles()}
 /*RANK_JS*/
 // tema
 const root=document.documentElement,tb=$("#theme");

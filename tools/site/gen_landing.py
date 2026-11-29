@@ -96,7 +96,8 @@ polytabletop --lang {l} play chess</code></pre></section>
 '''
 
 def main():
-    n = len(re.findall(r'"i":', open(f'{root}/docs/index.html', encoding='utf8').read().split('const GAMES=', 1)[1].split(';\n', 1)[0]))
+    n = len(json.load(open(f'{root}/docs/data/games.json', encoding='utf8')))
+    assert n >= 240, n
     T = land_texts(n)
     for l in ui_i18n.LANGS:
         os.makedirs(f'{root}/docs/{l}', exist_ok=True)

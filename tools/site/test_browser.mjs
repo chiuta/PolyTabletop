@@ -12,7 +12,10 @@ const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.
 const srv = http.createServer((q, r) => {
   let p = decodeURIComponent(q.url.split('?')[0]); if (p.endsWith('/')) p += 'index.html';
   const f = path.join(DOCS, p);
-  if (!f.startsWith(DOCS) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); r.end('nf'); return; }
+  if (!f.startsWith(DOCS) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) {   // like GitHub Pages: docs/404.html with status 404
+    const nf = path.join(DOCS, '404.html');
+    if (/\.(html?|\/)$/.test(q.url.split('?')[0]) && fs.existsSync(nf)) { r.writeHead(404, { 'Content-Type': MIME['.html'] }); fs.createReadStream(nf).pipe(r); return; }
+    r.writeHead(404); r.end('nf'); return; }
   r.writeHead(200, { 'Content-Type': MIME[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r);
 });
 await new Promise(ok => srv.listen(0, '127.0.0.1', ok));
@@ -81,6 +84,58 @@ for (const o of [{}, { noStorage: true }, { storage: { ptt_3d: XSS[0], ptt_lang:
   for (const e of rel(pg.errs)) fail('/play ' + JSON.stringify(o) + ': ' + e);
   await pg.close();
 }
+// 3b. pagini mici + date la cerere: rankings/GAMES din data/*.json, lista /jocuri/ din jocuri/list/<lang>.json, pagini de categorie, 404
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+for (const f of ['index.html', 'jocuri/index.html']) if (fs.statSync(path.join(DOCS, f)).size > 150000) fail(`${f} > 150 KB`);
+{ const pg = await page(); const seen = []; pg.on('request', r => seen.push(r.url().replace(base, '')));
+  await pg.goto(base + '/?lang=en', { waitUntil: 'networkidle0' });
+  if (seen.some(u => u.includes('data/rank.json'))) fail('home: rank.json cerut înainte să fie nevoie');
+  if (!seen.some(u => u.includes('data/games.json'))) fail('home: games.json necerut');
+  await pg.click('#rankings-europe'); await sleep(700);
+  const n = await pg.evaluate(() => [document.querySelectorAll('#rkp-europe tbody tr').length, document.querySelectorAll('#rkp-world tbody tr').length, document.getElementById('rkp-europe').hidden]);
+  if (n[0] !== 100 || n[1] !== 100 || n[2]) fail('home: topurile nu s-au încărcat la click: ' + n);
+  for (const e of rel(pg.errs)) fail('home lazy: ' + e);
+  await pg.close(); }
+{ const pg = await page(); await pg.goto(base + '/?lang=ro#rankings-romania', { waitUntil: 'networkidle0' }); await sleep(500);
+  const n = await pg.evaluate(() => [document.querySelectorAll('#rkp-romania tbody tr').length, document.getElementById('rkp-romania').hidden, document.querySelector('#rk-tabs [aria-selected=true]').id, document.querySelector('#rk-h').textContent]);
+  if (n[0] !== 100 || n[1] || n[2] !== 'rankings-romania') fail('home: #rankings-romania: ' + n);
+  await pg.close(); }
+{ const pg = await page(); const seen = []; pg.on('request', r => seen.push(r.url().replace(base, '')));
+  await pg.goto(base + '/jocuri/', { waitUntil: 'networkidle0' });
+  const st = await pg.evaluate(() => ({ cats: document.querySelectorAll('#cats section').length, links: document.querySelectorAll('#cats a[data-id]').length, hidden: document.getElementById('glist').hidden, h2: document.querySelectorAll('#cats h2').length }));
+  if (st.cats !== 14 || st.h2 !== 14 || st.links < 100 || !st.hidden) fail('jocuri/: structura statică ' + JSON.stringify(st));
+  if (seen.some(u => u.includes('/list/'))) fail('jocuri/: lista completă încărcată fără nevoie');
+  await pg.type('#q', 'schach'); await sleep(900);
+  const r = await pg.evaluate(() => ({ n: document.querySelectorAll('#glist li').length, t: [...document.querySelectorAll('#glist a.n')].map(a => a.textContent), cats: document.getElementById('cats').hidden, c: document.getElementById('count').textContent }));
+  if (!seen.some(u => u.includes('/list/en.json'))) fail('jocuri/: list/en.json necerut la căutare');
+  if (!r.cats || !r.t.includes('Chess')) fail('jocuri/: căutarea cross-language schach -> Chess: ' + JSON.stringify(r).slice(0, 200));
+  await pg.evaluate(() => { document.getElementById('q').value = ''; document.getElementById('q').dispatchEvent(new Event('input')); }); await sleep(300);
+  await pg.evaluate(() => [...document.querySelectorAll('#chips button')][5].click()); await sleep(500);
+  const c2 = await pg.evaluate(() => [document.querySelectorAll('#glist li').length, document.getElementById('glist').hidden]);
+  if (c2[1] || c2[0] < 10 || c2[0] > 150) fail('jocuri/: filtrarea pe categorie ' + c2);
+  for (const e of rel(pg.errs)) fail('jocuri/: ' + e);
+  await pg.close(); }
+{ const pg = await page(); await pg.goto(base + '/jocuri/?q=chess&lang=de', { waitUntil: 'networkidle0' }); await sleep(600);
+  const n = await pg.evaluate(() => [document.getElementById('q').value, document.querySelectorAll('#glist li').length, document.documentElement.lang]);
+  if (n[0] !== 'chess' || n[1] < 1 || n[2] !== 'de') fail('jocuri/?q=: ' + n);
+  await pg.close(); }
+{ const pg = await page(); await pg.goto(base + '/jocuri/cat/dice.html?lang=ro', { waitUntil: 'networkidle0' }); await sleep(600);
+  const n = await pg.evaluate(async () => { const L = await (await fetch('/jocuri/list/ro.json')).json(); const m = {}; L.g.forEach(g => m[g[0]] = g[3]); const as = [...document.querySelectorAll('#glist a[data-id]')]; return [as.length, as.filter(a => a.textContent === m[a.dataset.id]).length, document.title, document.querySelector('h1').textContent, document.querySelector('.bc a').href]; });
+  if (n[0] < 50 || n[0] !== n[1]) fail('cat/dice: titluri ro nelocalizate ' + n);
+  if (!n[2].includes('Zaruri') || n[3] !== 'Zaruri') fail('cat/dice: titlu/h1 ro ' + n);
+  if (!n[4].endsWith('/index.html?lang=ro')) fail('cat/dice: link acasă ' + n[4]);
+  for (const e of rel(pg.errs)) fail('cat/dice: ' + e);
+  await pg.close(); }
+{ const pg = await browser.newPage(); await pg.evaluateOnNewDocument(() => { Object.defineProperty(navigator, 'languages', { get: () => ['fr-CH', 'en'] }); });
+  const r = await pg.goto(base + '/jocuri/nu/exista/deloc.html', { waitUntil: 'networkidle0' });
+  if (!r || r.status() !== 404) fail('404: status ' + (r && r.status()));
+  const h = await pg.evaluate(() => [document.getElementById('t').textContent, document.documentElement.lang, document.getElementById('lp').getAttribute('href')]);
+  if (h[0] !== 'Page introuvable' || h[1] !== 'fr' || h[2] !== '/play/?lang=fr') fail('404: ' + h);
+  await pg.type('#q', 'chess'); await pg.keyboard.press('Enter'); await pg.waitForFunction(() => location.pathname === '/jocuri/', { timeout: 5000 }).catch(() => {});
+  await sleep(700);
+  const u = await pg.evaluate(() => [location.pathname + location.search, document.querySelectorAll('#glist li').length]);
+  if (u[0] !== '/jocuri/?lang=fr&q=chess' || u[1] < 1) fail('404: căutarea ' + u);
+  await pg.close(); }
 // 4. service worker: cache versionat, offline = pagina din cache / fallback, fără HTML în loc de JSON
 { const pg = await page(); await pg.goto(base + '/', { waitUntil: 'networkidle0' });
   await pg.evaluate(() => navigator.serviceWorker.ready); await pg.goto(base + '/jocuri/chess.html', { waitUntil: 'networkidle0' });

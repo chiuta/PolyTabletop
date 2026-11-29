@@ -1,7 +1,6 @@
 // ---- Clasamente (injectat în index.html de gen_games.py)
 const REG=["world","europe","africa","asia","namerica","samerica","oceania","other","romania"],CATS=["abstract","classic","family","strategy","party","coop","cards","rpg","minis","tcg","kids","dice"],LIDS=REG.concat(CATS.map(c=>"c-"+c)),GRP=[REG,LIDS.slice(REG.length)],last=[REG[0],LIDS[REG.length]],isC=l=>l[0]==="c"&&l[1]==="-",RKC=["classic","abstract","family","strategy","party","coop","cards","rpg","minis","tcg","kids"];
 const STI={play:"●",var:"◆",kit:"▲",brand:"✕",plan:"◇"};
-const GM={};GAMES.forEach(g=>GM[g.i]=g);
 let rkTab="world",rkCat="all",rkQ="";
 function badge(s,t){const b=document.createElement("span");b.className="bd bd-"+s;const i=document.createElement("span");i.setAttribute("aria-hidden","true");i.textContent=STI[s];b.append(i,document.createTextNode(t["st_"+s]));return b}
 function rkExtra(lid,x,li){
@@ -44,31 +43,39 @@ function renderPanel(lid){
   if(!rows.length){const tr=document.createElement("tr"),td=document.createElement("td");td.colSpan=cn?5:6;td.textContent=t.rk_none;tr.appendChild(td);tbd.appendChild(tr)}
   tb.appendChild(tbd);wrap.appendChild(tb);box.appendChild(wrap);
 }
-function rkCount(){$("#rk-count").textContent=fmt(T[lang].rk_shown,{n:rkRows(rkTab).length,t:RANK[rkTab].length})}
+function rkCount(){if(!RANK)return;$("#rk-count").textContent=fmt(T[lang].rk_shown,{n:rkRows(rkTab).length,t:RANK[rkTab].length})}
 function renderRank(){
   const t=T[lang],sel=$("#rk-cat");sel.textContent="";
   [["all",t.cat_all]].concat(RKC.map(k=>[k,t["cat_"+k]])).forEach(([k,l])=>{const o=document.createElement("option");o.value=k;o.textContent=l;sel.appendChild(o)});
   sel.value=rkCat;
-  LIDS.forEach(renderPanel);rkCount();
+  if(RANK){LIDS.forEach(renderPanel);rkCount()}
   const lg=$("#rk-legend");lg.textContent="";
   ["play","var","kit","plan","brand"].forEach(s=>{const li=document.createElement("li"),sp=document.createElement("span");sp.className="t";sp.textContent=t["stl_"+s];li.append(badge(s,t),sp);lg.appendChild(li)});
   const nl=$("#rk-notes");nl.textContent="";
   [1,2,3,4,5,6,7,8,9,10,11].forEach(n=>{const li=document.createElement("li");li.textContent=t["rk_n"+n];nl.appendChild(li)});
 }
+// the rankings (RANK, ORI, OBS: ~150 KB) are fetched from data/rank.json only when the section is near the viewport or used
+let RP=null;
+function needRank(){
+  if(RP)return RP;
+  RP=Promise.all([GP,fetch("data/rank.json").then(r=>r.ok?r.json():null).catch(()=>null)]).then(a=>{const j=a[1];if(!j||typeof j!=="object"||!j.R)return;RANK=j.R;ORI=j.O||{};OBS=j.B||{};renderRank();selectTab(rkTab,false)});
+  return RP;
+}
+if("IntersectionObserver" in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();needRank()}},{rootMargin:"800px 0px"});io.observe($("#rankings"))}else needRank();
 function selectTab(id,focus){
   rkTab=id;const g=GRP[isC(id)?1:0];last[isC(id)?1:0]=id;
   $$("#rk-tabs [role=tab],#rk-ctabs [role=tab]").forEach(b=>{const on=b.dataset.lid===id,mine=g.includes(b.dataset.lid);b.setAttribute("aria-selected",String(on));b.tabIndex=(mine?on:last[0]===b.dataset.lid||last[1]===b.dataset.lid)?0:-1;if(on&&focus)b.focus()});
   LIDS.forEach(l=>{$("#rkp-"+l).hidden=l!==id});$("#rk-catbox").hidden=isC(id);rkCount();
 }
-$("#rk-cat").addEventListener("change",e=>{rkCat=e.target.value;LIDS.forEach(renderPanel);rkCount()});
-$("#rk-q").addEventListener("input",e=>{rkQ=e.target.value;if(rkQ.trim())loadAllTitles();LIDS.forEach(renderPanel);rkCount()});
+$("#rk-cat").addEventListener("change",e=>{rkCat=e.target.value;needRank();if(RANK){LIDS.forEach(renderPanel);rkCount()}});
+$("#rk-q").addEventListener("input",e=>{rkQ=e.target.value;needRank();if(rkQ.trim())loadAllTitles();if(RANK){LIDS.forEach(renderPanel);rkCount()}});
 $$("#rk-tabs [role=tab],#rk-ctabs [role=tab]").forEach(b=>{
-  b.addEventListener("click",()=>selectTab(b.dataset.lid,false));
+  b.addEventListener("click",()=>{needRank();selectTab(b.dataset.lid,false)});
   b.addEventListener("keydown",e=>{
     const G=GRP[isC(b.dataset.lid)?1:0],i=G.indexOf(b.dataset.lid);let j=-1;
     if(e.key==="ArrowRight")j=(i+1)%G.length;else if(e.key==="ArrowLeft")j=(i+G.length-1)%G.length;else if(e.key==="Home")j=0;else if(e.key==="End")j=G.length-1;
     if(j>=0){e.preventDefault();selectTab(G[j],true)}
   });
 });
-function hashTab(){const m=new RegExp("^#rankings-("+LIDS.join("|")+")$").exec(location.hash);if(m){selectTab(m[1],false)}}
+function hashTab(){const m=new RegExp("^#rankings-("+LIDS.join("|")+")$").exec(location.hash);if(m){needRank();selectTab(m[1],false)}}
 addEventListener("hashchange",hashTab);hashTab();

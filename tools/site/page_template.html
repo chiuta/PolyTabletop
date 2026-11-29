@@ -9,10 +9,10 @@
 <meta name="theme-color" content="#10151c" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#f5f3ee" media="(prefers-color-scheme: light)">
 <link rel="canonical" href="@@URL@@">
-<link rel="icon" href="../icon.svg" type="image/svg+xml">
-<link rel="icon" href="../icon-192.png" sizes="192x192" type="image/png">
-<link rel="apple-touch-icon" href="../icon-192.png">
-<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="@@UP@@icon.svg" type="image/svg+xml">
+<link rel="icon" href="@@UP@@icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="@@UP@@icon-192.png">
+<link rel="manifest" href="@@UP@@manifest.webmanifest">
 @@HREFLANG@@
 @@OG@@
 @@LD@@
@@ -24,11 +24,11 @@
 <a class="skip" href="#main" data-i="pg_skip">Skip to content</a>
 <header class="top">
 <div class="wrap bar">
-<a class="brand" href="../index.html" data-lk>Poly<span>Tabletop</span></a>
+<a class="brand" href="@@UP@@index.html" data-lk>Poly<span>Tabletop</span></a>
 <nav aria-label="Main navigation" data-ia="pg_main_nav"><ul>
-<li><a href="../index.html#games" data-lk data-i="pg_games">Games</a></li>
-<li><a href="../index.html#rankings-world" data-lk data-i="nav_rank">Rankings</a></li>
-<li><a href="index.html" data-lk data-i="nav_pages">All game pages</a></li>
+<li><a href="@@UP@@index.html#games" data-lk data-i="pg_games">Games</a></li>
+<li><a href="@@UP@@index.html#rankings-world" data-lk data-i="nav_rank">Rankings</a></li>
+<li><a href="@@JOC@@index.html" data-lk data-i="nav_pages">All game pages</a></li>
 </ul></nav>
 <div class="tools">
 <label for="lang" class="mut" style="position:absolute;left:-9999px" data-i="pg_lang">Language</label>
@@ -87,18 +87,18 @@ function apply(l,persist){
   $$("[data-ru]").forEach(e=>{e.textContent=D.RU[l]||(RUX[l]&&RUX[l][D.id])||D.RU.en});
   $$("a[data-lk]").forEach(a=>{const h=a.getAttribute("href"),p=h.split("#"),b=p[0].split("?")[0];a.href=b+"?lang="+l+(p[1]?"#"+p[1]:"")});
   $("#lang").value=l;
-  if(window.pageApply)window.pageApply(l,t,{$,$$,norm,fmt,gt});
+  if(window.pageApply)window.pageApply(l,t,{$,$$,norm,fmt,gt,cur:()=>lang});
   if(persist){store.set("pt-lang",l);const u=new URL(location.href);u.searchParams.set("lang",l);history.replaceState(null,"",u)}
 }
-// the 19 languages added later are loaded on demand from ../i18n/<code>.js (window.PT_I18N)
-const RUX={};   // rules in the 19 later languages: ../i18n/rules_<code>.json, on demand
+// the 19 languages added later are loaded on demand from @@UP@@i18n/<code>.js (window.PT_I18N)
+const RUX={};   // rules in the 19 later languages: @@UP@@i18n/rules_<code>.json, on demand
 function rules(l){
   if(INL>LANGS.indexOf(l)||l in RUX||!D.RU)return Promise.resolve();
-  return fetch("../i18n/rules_"+l+".json").then(r=>r.ok?r.json():{}).catch(()=>({})).then(j=>{RUX[l]=j});
+  return fetch("@@UP@@i18n/rules_"+l+".json").then(r=>r.ok?r.json():{}).catch(()=>({})).then(j=>{RUX[l]=j});
 }
 function go(l,persist){
   if(T[l]){rules(l).then(()=>apply(l,persist));return}
-  const sc=document.createElement("script");sc.src="../i18n/"+l+".js";
+  const sc=document.createElement("script");sc.src="@@UP@@i18n/"+l+".js";
   sc.onload=()=>{const d=window.PT_I18N&&PT_I18N[l];if(d){T[l]=Object.assign({},T.en,d.site);rules(l).then(()=>apply(l,persist))}else{$("#lang").value=lang}};
   sc.onerror=()=>{$("#lang").value=lang};
   document.head.appendChild(sc);
@@ -117,7 +117,7 @@ $$(".cp").forEach(b=>b.addEventListener("click",()=>{
 }));
 @@PAGE_JS@@
 go(pick(),false);
-if("serviceWorker" in navigator&&location.protocol.startsWith("http"))addEventListener("load",()=>navigator.serviceWorker.register("../sw.js").catch(()=>{}));
+if("serviceWorker" in navigator&&location.protocol.startsWith("http"))addEventListener("load",()=>navigator.serviceWorker.register("@@UP@@sw.js").catch(()=>{}));
 })();
 </script>
 </body>

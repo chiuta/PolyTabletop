@@ -102,9 +102,10 @@ for lg in LANGS[1:]:
     open(f'{root}/docs/i18n/titles_{lg}.json', 'w', encoding='utf8', newline='\n').write(json.dumps(TITLES.get(lg, {}), ensure_ascii=False, separators=(',', ':')))
 open(f'{root}/docs/i18n/titles_all.json', 'w', encoding='utf8', newline='\n').write(json.dumps({lg: TITLES.get(lg, {}) for lg in LANGS[1:]}, ensure_ascii=False, separators=(',', ':')))
 assert N_GAMES >= 240, N_GAMES
-js = json.dumps(out, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
+# jocurile (id, categorie, titlu en) și topurile se încarcă la cerere din docs/data/*.json: pagina de pornire rămâne mică (<150 KB)
+os.makedirs(f'{root}/docs/data', exist_ok=True)
+open(f'{root}/docs/data/games.json', 'w', encoding='utf8', newline='\n').write(json.dumps([[d['i'], d['c'], d['en']] for d in out], ensure_ascii=False, separators=(',', ':')))
 tpl = open(f'{root}/tools/site/template.html', encoding='utf8').read()
-assert '/*GAMES_JSON*/[]' in tpl
 sys.path.insert(0, f'{root}/tools/site')
 import ui_i18n
 def J(o):
@@ -128,8 +129,21 @@ TX = {l: {k: v for k, v in ui_i18n.UI[l].items() if k.startswith(PREF)} for l in
 rkjs = open(f'{root}/tools/site/rank.js', encoding='utf8').read()
 has_media = bool(glob.glob(f'{root}/docs/media/*/*.png') or glob.glob(f'{root}/docs/media/*/*.mp4'))
 note = '<p class="mut" data-i18n="idx_media"></p>' if has_media else ''
-html = (tpl.replace('<!--RK_CAT_TABS-->', ctabs).replace('<!--RK_CAT_PANELS-->', cpanels).replace('/*GAMES_JSON*/[]', js).replace('<!--HERO_SVG-->', hero_svg())
-        .replace('/*RANK_JSON*/{}', J(RANK)).replace('/*ORI_JSON*/{}', J(ori['origins'])).replace('/*OBS_JSON*/{}', J(ori['notes']))
+open(f'{root}/docs/data/rank.json', 'w', encoding='utf8', newline='\n').write(J({'R': RANK, 'O': ori['origins'], 'B': ori['notes']}))
+# T și TX: inline doar engleza; celelalte 7 limbi „vechi” se încarcă la cerere din docs/i18n/<cod>.js (ca cele 19 noi)
+from gen_landing import js_dict
+T_ALL = {l: js_dict(tpl, 'const T={', l) for l in ui_i18n.OLD}
+ta = tpl.index('const T={'); tb = tpl.index('\n};\n', ta) + 4
+tpl = tpl[:ta] + 'const T={en:' + J(T_ALL['en']) + '\n};\n' + tpl[tb:]
+for l in ui_i18n.OLD[1:]:
+    open(f'{root}/docs/i18n/{l}.js', 'w', encoding='utf8', newline='\n').write('window.PT_I18N=window.PT_I18N||{};PT_I18N[' + J(l) + ']=' + J({'site': TX[l], 'land': {k: v.replace('__N__', str(N_GAMES)) for k, v in T_ALL[l].items()}}) + ';\n')
+TX = {'en': TX['en']}
+cnt = {}
+for d in out:
+    cnt[d['c']] = cnt.get(d['c'], 0) + 1
+fallback = ''.join(f'<li><a href="jocuri/cat/{k}.html" data-lk>{ui_i18n.UI["en"]["cat_" + k]}</a> <span class="k">({cnt[k]})</span></li>' for k in sorted(cnt, key=lambda k: ui_i18n.UI['en']['cat_' + k]))
+html = (tpl.replace('<!--RK_CAT_TABS-->', ctabs).replace('<!--RK_CAT_PANELS-->', cpanels).replace('<!--HERO_SVG-->', hero_svg())
+        .replace('<!--GLIST_FALLBACK-->', f'<li>{N_GAMES} games (JavaScript adds search and filters):</li>' + fallback)
         .replace('/*TX_JSON*/{}', J(TX)).replace('/*RANK_JS*/', rkjs).replace('<!--MEDIA_NOTE-->', note))
 _t = f'PolyTabletop — table games without borders'
 _d = f'{N_GAMES} playable table games, clean-room, in Rust, {len(LANGS)} languages.'

@@ -282,6 +282,50 @@ if {"play/", "jocuri/"} - {sc["url"] for sc in mf.get("shortcuts", [])}: err("ma
 for ck in "abstract cards strategy party dice classic family minis coop tcg deduction words kids rpg".split():
     if png_wh(os.path.join(DOCS, "og", ck + ".png")) != (1200, 630): err(f"og/{ck}.png missing/not 1200x630")
 
+# ---- item 4: pagini mici, date la cerere, pagini de categorie crawlabile
+for rel_ in ("index.html", "jocuri/index.html"):
+    n_ = os.path.getsize(os.path.join(DOCS, rel_))
+    if n_ >= 150000: err(f"{rel_}: {n_} B (>= 150 KB)")
+CK14 = "classic abstract family strategy party coop cards minis tcg dice deduction words kids rpg".split()
+gl = json.load(open(os.path.join(DOCS, "data", "games.json"), encoding="utf-8"))
+if len(gl) != len(games) or sorted(g[0] for g in gl) != games: err(f"data/games.json != game pages ({len(gl)} vs {len(games)})")
+rk_ = json.load(open(os.path.join(DOCS, "data", "rank.json"), encoding="utf-8"))
+if len(rk_.get("R", {})) != 21 or any(len(v) != 100 for v in rk_.get("R", {}).values()): err("data/rank.json: 21 lists x 100 expected")
+home_raw = _read("index.html")
+if re.search(r"const (GAMES|RANK)=\[?\{?\[\{", home_raw) or len(home_raw) > 150000: err("index.html still embeds the big data")
+bycat = {}
+for lang_ in LANGS:
+    try: L = json.load(open(os.path.join(DOCS, "jocuri", "list", lang_ + ".json"), encoding="utf-8"))
+    except Exception as e: err(f"jocuri/list/{lang_}.json: {e}"); continue
+    if lang_ == "en":
+        for g in L["g"]: bycat.setdefault(L["c"][g[1]], []).append(g[0])
+    if sorted(g[0] for g in L["g"]) != games or any(not isinstance(g[3], str) or not g[3].strip() or g[1] >= len(L["c"]) for g in L["g"]): err(f"jocuri/list/{lang_}.json: bad content")
+    if os.path.getsize(os.path.join(DOCS, "jocuri", "list", lang_ + ".json")) > 100000: err(f"jocuri/list/{lang_}.json > 100 KB")
+seen_ = []
+for ck in CK14:
+    f = os.path.join(DOCS, "jocuri", "cat", ck + ".html")
+    raw = _read(f"jocuri/cat/{ck}.html")
+    ids_ = re.findall(r'<a class="n" href="\.\./([^"]+)\.html" data-lk data-id="\1"', raw)
+    seen_ += ids_
+    if sorted(ids_) != sorted(bycat.get(ck, [])) or not ids_: err(f"jocuri/cat/{ck}.html: lists {len(ids_)} games, expected {len(bycat.get(ck, []))}")
+    if f in parsed:
+        p = parsed[f]
+        for tag in ("<main", "<nav", "<header", "<footer"):
+            if tag not in raw: err(f"jocuri/cat/{ck}.html: no {tag}")
+        if raw.count("<h1") != 1: err(f"jocuri/cat/{ck}.html: h1 count")
+        if "noindex" in raw: err(f"jocuri/cat/{ck}.html: noindex")
+    else: err(f"jocuri/cat/{ck}.html not parsed")
+    if f"{BASE}jocuri/cat/{ck}.html" not in locs: err(f"sitemap: missing cat page {ck}")
+if sorted(seen_) != games: err("category pages do not partition the games exactly once")
+jx = _read("jocuri/index.html")
+if jx.count('class="cs"') != 14 or jx.count("<h1") != 1 or "<main" not in jx or "<nav" not in jx: err("jocuri/index.html: static category sections / landmarks")
+for ck in CK14:
+    if f'href="cat/{ck}.html"' not in jx: err(f"jocuri/index.html: no link to cat/{ck}.html")
+for l in LANGS:   # numarul de jocuri din paginile de aterizare = numarul real (regresie: 0 cand index.html nu mai contine lista)
+    raw = _read(f"{l}/index.html")
+    if not re.search(r"(?<!\d)%d(?!\d)" % len(games), raw.split("</head>")[0]) : err(f"{l}/index.html: head does not mention {len(games)} games")
+    if re.search(r"(?<![\d.])0 (?:playable|jeux|giochi|Spiele)", raw): err(f"{l}/index.html: '0 games'")
+
 if ERR:
     import collections
     kinds = collections.Counter(re.sub(r"^\S+?: ", "", re.sub(r"[0-9]+", "N", e))[:60] for e in ERR)

@@ -27,7 +27,17 @@ function load(file) {
   const m = [null, t.slice(i, j)];
   const TX = (t.match(/const TX=(\{.*\});\n/) || [])[1];
   const T = new Function("return " + m[1])();
-  if (TX) { const x = JSON.parse(TX); for (const l of LANGS) Object.assign(T[l], x[l]); }
+  if (TX) { const x = JSON.parse(TX); for (const l of Object.keys(T)) Object.assign(T[l], x[l]); }
+  // home page: only English is inline; the other 7 "old" languages are lazy files docs/i18n/<code>.js (site = TX, land = T), merged exactly like go() does
+  for (const l of LANGS) {
+    if (T[l]) continue;
+    if (!/^const T=\{en:/m.test(t)) { console.log(file, "limba lipsă", l); bad++; continue; }
+    const sb = {}; sb.window = sb; vm.createContext(sb);
+    vm.runInContext(fs.readFileSync(path.join(docs, "i18n", l + ".js"), "utf8"), sb);
+    const d = sb.PT_I18N[l];
+    T[l] = Object.assign({}, T.en, d.site, d.land);
+    for (const k of Object.keys(T.en)) if (!(k in d.site) && !(k in d.land)) { console.log(path.basename(file), "lipsă în fișierul lazy", l, k); bad++; }
+  }
   return { t, T };
 }
 function check(file) {
@@ -57,7 +67,7 @@ function check(file) {
   }
   return ref.length;
 }
-const files = [path.join(docs, "index.html"), path.join(docs, "jocuri", "index.html"), ...fs.readdirSync(path.join(docs, "jocuri")).filter(f => f.endsWith(".html")).map(f => path.join(docs, "jocuri", f))];
+const files = [path.join(docs, "index.html"), path.join(docs, "jocuri", "index.html"), ...fs.readdirSync(path.join(docs, "jocuri", "cat")).map(f => path.join(docs, "jocuri", "cat", f)), ...fs.readdirSync(path.join(docs, "jocuri")).filter(f => f.endsWith(".html")).map(f => path.join(docs, "jocuri", f))];
 const n = {};
 for (const f of files) n[path.relative(docs, f)] = check(f);
 console.log("fișiere verificate:", files.length, "| chei în index.html:", n["index.html"] + "/" + n[path.join("jocuri","index.html")], "| node", process.version, "| probleme:", bad);

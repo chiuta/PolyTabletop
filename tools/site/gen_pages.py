@@ -163,6 +163,7 @@ dialog.lb::backdrop{background:#000}
 .lb-p{left:.5rem}.lb-n{right:.5rem}
 @media(forced-colors:active){.lb-b{border-color:ButtonText}}
 '''
+STYLE += '.cs{padding:1.2rem 0;border-top:1px solid var(--line)}.cs h2{font-size:1.3rem;margin:0 0 .6rem}.cs p{margin:.6rem 0 0}\n'
 STYLE = re.sub(r'/\*.*?\*/', '', STYLE, flags=re.S)   # minificare CSS (paginile de joc trebuie să rămână sub 60 KB)
 STYLE = re.sub(r'\s*([{};,>])\s*', r'\1', STYLE)
 STYLE = re.sub(r';\}', '}', STYLE).replace('\n', ' ').strip()
@@ -180,9 +181,9 @@ def subset(html_text, extra=()):
         for v in json.loads(H.unescape(m.group(1))).values():
             if isinstance(v, str) and v.startswith('cat_'): keys.add(v)
     return {k: [UI[l][k] for l in ui_i18n.OLD] for k in sorted(keys)}
-def render(main, page_js, title, desc, path, d, extra_keys=(), ld='', og_image='og.png', og_alts=True, og_alt=None):
+def render(main, page_js, title, desc, path, d, extra_keys=(), ld='', og_image='og.png', og_alts=True, og_alt=None, up='../'):
     T = subset(main + shell, extra_keys)
-    out = shell
+    out = shell.replace('@@UP@@', up).replace('@@JOC@@', '' if up == '../' else '../')
     page_js = '\n'.join(l.strip() for l in page_js.split('\n') if l.strip() and not l.strip().startswith('//'))
     page_js = re.sub(r'([;{,])\n', r'\1', page_js)
     for k, v in (('@@TITLE@@', esc(title)), ('@@DESC@@', esc(desc)), ('@@URL@@', f'{SITE}/{path}'), ('@@HREFLANG@@', hreflang(path)),
@@ -208,40 +209,65 @@ window.pageApply=function(l,t,u){
 '''
 
 LIST_JS = r'''
-let cat="all",onlyR=false;
+// index of the game pages: static category sections (crawlable); the full list (docs/jocuri/list/<lang>.json) is fetched only on use
+let cat="all",tok=0;const LC={};
+function loadList(l){return LC[l]||(LC[l]=fetch("list/"+l+".json").then(r=>r.ok?r.json():null).catch(()=>null))}
+let ALLT=null;
+function loadAll(){return ALLT||(ALLT=fetch("../i18n/titles_all.json").then(r=>r.ok?r.json():{}).catch(()=>({})))}
 window.pageApply=function(l,t,u){
   document.title=t.ls_title;
-  const desc=u.fmt(t.ls_p,{t:D.L.length});
-  const md=u.$("meta[name=description]");if(md)md.content=desc;
-  const og=u.$("meta[property='og:title']");if(og)og.content=t.ls_title;
-  const od=u.$("meta[property='og:description']");if(od)od.content=desc;
-  const tt=u.$("meta[name='twitter:title']");if(tt)tt.content=t.ls_title;
-  const td=u.$("meta[name='twitter:description']");if(td)td.content=desc;
+  const desc=u.fmt(t.ls_p,{t:D.N});
+  [["meta[name=description]"],["meta[property='og:description']"],["meta[name='twitter:description']"]].forEach(s=>{const e=u.$(s[0]);if(e)e.content=desc});
+  [["meta[property='og:title']"],["meta[name='twitter:title']"]].forEach(s=>{const e=u.$(s[0]);if(e)e.content=t.ls_title});
   u.$("#ls-p").textContent=desc;
   const chips=u.$("#chips");chips.textContent="";
   [["all",t.pg_all_cats]].concat(D.CK.map(k=>[k,t["cat_"+k]])).forEach(([k,lab])=>{
     const b=document.createElement("button");b.type="button";b.className="chip";b.textContent=lab;b.setAttribute("aria-pressed",String(k===cat));
     b.addEventListener("click",()=>{cat=k;draw()});chips.appendChild(b);
   });
+  if(l!=="en")loadList(l).then(L=>{if(L&&l===u.cur())relabel(L)});
   draw();
-  function draw(){
+  function relabel(L){const m={};L.g.forEach(g=>m[g[0]]=g[3]);u.$$("#cats a[data-id]").forEach(a=>{if(m[a.dataset.id])a.textContent=m[a.dataset.id]})}
+  async function draw(){
+    const my=++tok,q=u.norm(u.$("#q").value.trim()),want=q||cat!=="all";
     [...chips.children].forEach((b,i)=>b.setAttribute("aria-pressed",String((i?D.CK[i-1]:"all")===cat)));
-    const q=u.norm(u.$("#q").value.trim()),ul=u.$("#glist");ul.textContent="";let n=0;
-    for(const g of D.L){
-      if(cat!=="all"&&g[1]!==cat)continue;
-      if(onlyR&&!g[2])continue;
-      const names=u.gtAll(g[0]);
-      if(q&&!u.norm(g[0]+" "+names).includes(q))continue;
+    u.$("#cats").hidden=!!want;u.$("#glist").hidden=!want;
+    const cnt=u.$("#count");
+    if(!want){cnt.textContent="";return}
+    const L=await loadList(l);if(my!==tok)return;
+    if(!L){u.$("#cats").hidden=false;u.$("#glist").hidden=true;return}
+    const AT=q?await loadAll():null;if(my!==tok)return;
+    const ul=u.$("#glist");ul.textContent="";let n=0;const fr=document.createDocumentFragment();
+    for(const g of L.g){
+      const ck=L.c[g[1]];
+      if(cat!=="all"&&ck!==cat)continue;
+      if(q){let hay=g[0]+" "+g[3];if(AT)for(const x of LANGS){const v=AT[x]&&AT[x][g[0]];if(v)hay+=" "+v}if(!u.norm(hay).includes(q))continue}
       n++;
-      const li=document.createElement("li"),a=document.createElement("a");a.className="n";a.href=g[0]+".html?lang="+l;a.textContent=u.gt(g[0]);
-      const k=document.createElement("span");k.className="k";k.textContent=t["cat_"+g[1]];
+      const li=document.createElement("li"),a=document.createElement("a");a.className="n";a.href=g[0]+".html?lang="+l;a.textContent=g[3];
+      const k=document.createElement("span");k.className="k";k.textContent=t["cat_"+ck];
       const c=document.createElement("code");c.textContent="polytabletop play "+g[0];
-      li.append(a,k,c);ul.appendChild(li);
+      li.append(a,k,c);fr.appendChild(li);
     }
-    if(!n){const li=document.createElement("li");li.textContent=t.pg_none;ul.appendChild(li)}
-    u.$("#count").textContent=u.fmt(t.pg_count,{n:n,t:D.L.length});
+    if(!n){const li=document.createElement("li");li.textContent=t.pg_none;fr.appendChild(li)}
+    ul.appendChild(fr);
+    cnt.textContent=u.fmt(t.pg_count,{n:n,t:L.g.length});
   }
   window.__draw=draw;
+};
+'''
+
+CAT_JS = r'''
+// category page: the links are static (English titles); other languages relabel them from list/<lang>.json
+window.pageApply=function(l,t,u){
+  const cn=t["cat_"+D.cat],title=cn+" — "+t.ls_title,desc=cn+": "+u.fmt(t.pg_count,{n:D.n,t:D.N});
+  document.title=title;
+  [["meta[name=description]"],["meta[property='og:description']"],["meta[name='twitter:description']"]].forEach(s=>{const e=u.$(s[0]);if(e)e.content=desc});
+  [["meta[property='og:title']"],["meta[name='twitter:title']"]].forEach(s=>{const e=u.$(s[0]);if(e)e.content=title});
+  if(l==="en"){u.$$("#glist a[data-id]").forEach(a=>{a.textContent=a.dataset.en});return}
+  fetch("../list/"+l+".json").then(r=>r.ok?r.json():null).catch(()=>null).then(L=>{
+    if(!L||u.cur()!==l)return;const m={};L.g.forEach(g=>m[g[0]]=g[3]);
+    u.$$("#glist a[data-id]").forEach(a=>{if(m[a.dataset.id])a.textContent=m[a.dataset.id]});
+  });
 };
 '''
 
@@ -440,32 +466,65 @@ for lg in ui_i18n.NEW:
     elif os.path.exists(fp):
         os.remove(fp)
 
-# ---------- pagina listă
+# ---------- liste compacte per limbă (docs/jocuri/list/<cod>.json, la cerere) + pagina listă (secțiuni pe categorii, randate static) + pagini de categorie
 inrank = {g for g in pos}
-lis = ''.join(f'<li><a class="n" href="{gid}.html" data-lk>{esc(G[gid]["titles"]["en"])}</a><span class="k" data-i="cat_{CK[c]}"></span><code>polytabletop play {gid}</code></li>' for gid, _, c in games)
+CKORD = ['classic', 'abstract', 'family', 'strategy', 'party', 'coop', 'cards', 'minis', 'tcg', 'dice', 'deduction', 'words', 'kids', 'rpg']
+assert set(CKORD) == set(CK.values())
+os.makedirs(f'{docs}/jocuri/list', exist_ok=True)
+for lg in LANGS:
+    open(f'{docs}/jocuri/list/{lg}.json', 'w', encoding='utf8', newline='\n').write(J({'c': CKORD, 'g': [[gid, CKORD.index(CK[c]), 1 if gid in inrank else 0, G[gid]['titles'][lg]] for gid, _, c in games]}))
+NG = len(games)
+PREVIEW = 8
+secs = []
+for ck_ in sorted(CKORD, key=lambda k: UI['en']['cat_' + k]):
+    ids = by_cat[ck_]
+    lis_ = ''.join(f'<li><a class="n" href="{gid}.html" data-lk data-id="{gid}">{esc(G[gid]["titles"]["en"])}</a></li>' for gid in ids[:PREVIEW])
+    secs.append(f'<section class="cs" aria-labelledby="c-{ck_}"><h2 id="c-{ck_}" data-i="cat_{ck_}">{esc(UI["en"]["cat_" + ck_])}</h2>'
+                f'<ul class="lst">{lis_}</ul>'
+                f'<p><a href="cat/{ck_}.html" data-lk data-i="pg_count" data-a=\'{{"n":{len(ids)},"t":{NG}}}\'>{UI["en"]["pg_count"].format(n=len(ids), t=NG)}</a></p></section>')
 main = f'''<nav class="bc" aria-label="Breadcrumb" data-ia="pg_bc"><ol>
 <li><a href="../index.html" data-lk data-i="pg_home">Home</a></li>
 <li aria-current="page" data-i="pg_games">Games</li>
 </ol></nav>
 <section class="pg-top" style="border-top:0">
 <h1 class="pg-h1" data-i="ls_h">All game pages</h1>
-<p id="ls-p">{UI['en']['ls_p'].format(t=len(games))}</p>
+<p id="ls-p">{UI['en']['ls_p'].format(t=NG)}</p>
 <div class="filters"><label for="q" data-i="pg_search">Search games</label><input type="search" id="q" autocomplete="off"></div>
 <div class="chips" id="chips" role="group" aria-label="Category" data-ia="pg_cats_nav"></div>
 <p class="count" id="count" role="status" aria-live="polite"></p>
-<ul class="lst" id="glist">{lis}</ul>
+<ul class="lst" id="glist" hidden></ul>
+<div id="cats">{''.join(secs)}</div>
 </section>
 <p style="margin:1rem 0 2rem"><a href="../index.html#rankings-world" data-lk data-i="nav_rank">Rankings</a></p>'''
-dl = {'L': [[gid, CK[c], 1 if gid in inrank else 0] for gid, _, c in games], 'CK': ['classic', 'abstract', 'family', 'strategy', 'party', 'coop', 'cards', 'minis', 'tcg', 'dice', 'deduction', 'words', 'kids', 'rpg'], 'GT': all_gt}
-used = set(CK.values())
+dl = {'N': NG, 'CK': CKORD}
 LJS = LIST_JS + '''
 document.querySelector("#q").addEventListener("input",()=>{if(window.__draw)window.__draw()});
+{const p=new URLSearchParams(location.search).get("q");if(p)document.querySelector("#q").value=p.slice(0,100)}
 '''
-# gtAll: titluri în toate limbile pentru căutare
-LJS = LJS.replace('window.pageApply=function(l,t,u){', 'window.pageApply=function(l,t,u){\n  u.gtAll=id=>{const g=D.GT[id];return LANGS.map(x=>g[x]||g.en).join(" ")};', 1)
-html = render(main, LJS, UI['en']['ls_title'], UI['en']['ls_p'].format(t=len(games)), 'jocuri/index.html', dl, extra_keys=[f'cat_{k}' for k in dl['CK']] + ['ls_title', 'ls_p', 'pg_all_cats', 'pg_none', 'pg_count'],
-              ld=ld_site('en', UI['en']['ls_title'], UI['en']['ls_p'].format(t=len(games)), f'{SITE}/jocuri/', len(games), LANGS))
+html = render(main, LJS, UI['en']['ls_title'], UI['en']['ls_p'].format(t=NG), 'jocuri/index.html', dl, extra_keys=[f'cat_{k}' for k in CKORD] + ['ls_title', 'ls_p', 'pg_all_cats', 'pg_none', 'pg_count'],
+              ld=ld_site('en', UI['en']['ls_title'], UI['en']['ls_p'].format(t=NG), f'{SITE}/jocuri/', NG, LANGS))
 open(f'{docs}/jocuri/index.html', 'w', encoding='utf8').write(html)
+LIST_BYTES = len(html.encode('utf8'))
+os.makedirs(f'{docs}/jocuri/cat', exist_ok=True)
+for ck_ in CKORD:
+    ids = by_cat[ck_]; cn = UI['en']['cat_' + ck_]
+    lis_ = ''.join(f'<li><a class="n" href="../{gid}.html" data-lk data-id="{gid}" data-en="{esc(G[gid]["titles"]["en"])}">{esc(G[gid]["titles"]["en"])}</a><code>polytabletop play {gid}</code></li>' for gid in ids)
+    cmain = f'''<nav class="bc" aria-label="Breadcrumb" data-ia="pg_bc"><ol>
+<li><a href="../../index.html" data-lk data-i="pg_home">Home</a></li>
+<li><a href="../index.html" data-lk data-i="pg_games">Games</a></li>
+<li aria-current="page" data-i="cat_{ck_}">{esc(cn)}</li>
+</ol></nav>
+<section class="pg-top" style="border-top:0">
+<h1 class="pg-h1" data-i="cat_{ck_}">{esc(cn)}</h1>
+<p class="mut" data-i="pg_count" data-a='{{"n":{len(ids)},"t":{NG}}}'>{UI['en']['pg_count'].format(n=len(ids), t=NG)}</p>
+<ul class="lst" id="glist">{lis_}</ul>
+</section>
+<p style="margin:1rem 0 2rem"><a href="../index.html" data-lk data-i="nav_pages">All game pages</a></p>'''
+    ctitle = f'{cn} — {UI["en"]["ls_title"]}'
+    cdesc = f'{cn}: ' + UI['en']['pg_count'].format(n=len(ids), t=NG)
+    chtml = render(cmain, CAT_JS, ctitle, cdesc, f'jocuri/cat/{ck_}.html', {'cat': ck_, 'n': len(ids), 'N': NG},
+                   extra_keys=['cat_' + ck_, 'ls_title', 'pg_count', 'nav_pages'], og_image=f'og/{ck_}.png', up='../../')
+    open(f'{docs}/jocuri/cat/{ck_}.html', 'w', encoding='utf8').write(chtml)
 
 # ---------- sitemap
 lm = '2026-11-26'
@@ -477,7 +536,7 @@ def url(path, imgs=()):
         alt = '\n'.join(f'    <xhtml:link rel="alternate" hreflang="{l}" href="{SITE}/{l}/"/>' for l in LANGS) + f'\n    <xhtml:link rel="alternate" hreflang="x-default" href="{SITE}/"/>'
     im = ''.join(f'\n    <image:image><image:loc>{SITE}/{i}</image:loc></image:image>' for i in imgs)
     return f'  <url>\n    <loc>{loc}</loc>\n    <lastmod>{lm}</lastmod>\n{alt}{im}\n  </url>'
-paths = ['', 'jocuri/index.html'] + [f'{l}/' for l in LANGS] + [f'jocuri/{gid}.html' for gid, _, _ in games]
+paths = ['', 'jocuri/index.html'] + [f'jocuri/cat/{k}.html' for k in CKORD] + [f'{l}/' for l in LANGS] + [f'jocuri/{gid}.html' for gid, _, _ in games]
 IMGS = {f'jocuri/{gid}.html': [f'jocuri/img/{gid}/s{n}.svg' for n in TU_SNAPS.get(gid, [])] for gid, _, _ in games}
 open(f'{docs}/sitemap.xml', 'w', encoding='utf8').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' + '\n'.join(url(p, IMGS.get(p, ())) for p in paths) + '\n</urlset>\n')
 open(f'{docs}/robots.txt', 'w', encoding='utf8').write('User-agent: *\nAllow: /\n\n# Paginile jocurilor: /jocuri/<id>.html; capturile și clipurile sunt în /media/<id>/ (nu sunt puse în cache de service worker).\nSitemap: https://polytabletop.chiuta.ro/sitemap.xml\n')
@@ -518,4 +577,4 @@ self.addEventListener("fetch", e => {
 });
 """.replace('@@VER@@', _h.hexdigest()[:10])
 open(f'{docs}/sw.js', 'w', encoding='utf8').write(SW)
-print('pagini', len(sizes), 'max', max(sizes), 'medie', sum(sizes) // len(sizes), 'cu media', nmedia, 'cu tutorial', ntut, 'lista', len(html.encode('utf8')))
+print('pagini', len(sizes), 'max', max(sizes), 'medie', sum(sizes) // len(sizes), 'cu media', nmedia, 'cu tutorial', ntut, 'lista', LIST_BYTES)
