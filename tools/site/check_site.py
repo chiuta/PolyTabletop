@@ -13,9 +13,13 @@ OLD, NEW = ui_i18n.OLD, ui_i18n.NEW
 assert len(LANGS) == 27 and len(set(LANGS)) == 27
 err, media_missing = [], set()
 class P(HTMLParser):
-    def __init__(s): super().__init__(); s.refs = []; s.ids = set(); s.stack = []
+    def __init__(s): super().__init__(); s.noalt = []; s.refs = []; s.ids = set(); s.stack = []
     def handle_starttag(s, tag, a):
         a = dict(a)
+        if tag == 'img' and not (a.get('alt') or '').strip() and a.get('role') != 'presentation':
+            s.noalt.append(a.get('src', '?'))
+        if tag == 'video' and not (a.get('aria-label') or a.get('aria-labelledby') or '').strip():
+            s.noalt.append('video ' + a.get('poster', '?'))
         if 'id' in a: s.ids.add(a['id'])
         for k in ('href', 'src', 'poster'):
             if k in a and a[k]: s.refs.append((tag, k, a[k]))
@@ -24,6 +28,7 @@ ids = {}
 for f in pages:
     t = open(f, encoding='utf8').read()
     p = P(); p.feed(t); p.close(); ids[f] = p.ids
+    if p.noalt: err.append(f'{os.path.relpath(f, docs)}: {len(p.noalt)} <img>/<video> fără alt/aria-label (ex. {p.noalt[0]})')
     for tag, k, v in p.refs:
         if re.match(r'(https?:|mailto:|data:|#)', v) and not v.startswith('#'): continue
         path, _, frag = v.partition('#'); path = path.split('?')[0]
@@ -48,7 +53,7 @@ for f in glob.glob(f'{docs}/jocuri/*.html') + [f'{docs}/index.html']:
     m = re.search(r'const TT=(\{.*?\});\nconst T=', t, re.S)
     TT = json.loads(m.group(1))
     T = {l: {k: v[i] for k, v in TT.items()} for i, l in enumerate(OLD)}
-    keys = set(re.findall(r'data-(?:i|ia|ialt)="(\w+)"', t))
+    keys = set(re.findall(r'data-(?:i|ia|ialt|ialc)="(\w+)"', t))
     for l in OLD:
         for k in keys:
             if not T.get(l, {}).get(k): err.append(f'{os.path.basename(f)}: cheia {k} lipsește în {l}')
@@ -83,8 +88,8 @@ _n_play = len(_re.findall(r'id: "[^"]+",\s*title:', open(f'{root}/polytabletop-g
 if n_pages != _n_play or n_pages < 240: err.append(f'pagini {n_pages} != jocuri jucabile {_n_play}')
 sizes = [os.path.getsize(f) for f in glob.glob(f'{docs}/jocuri/*.html') if not f.endswith('index.html')]
 print('dimensiune index', os.path.getsize(f'{docs}/index.html'), 'pagini max', max(sizes))
-# limita a fost 64000; ridicată la 80000 pentru secțiunea „Explained simply” (pași + <img> per pas)
-if max(sizes) > 80000: err.append('pagină > 80 KB')
+# limita a fost 64000, apoi 80000 pentru secțiunea „Explained simply” (pași + <img> per pas), apoi 84000 pentru textele alt statice (titlul jocului în fiecare <img>)
+if max(sizes) > 84000: err.append('pagină > 84 KB')
 print('lipsă media (încă negenerată):', len(media_missing))
 # imagini tutorial (docs/jocuri/img/<id>/sN.svg): trebuie să existe (lipsă = eroare), SVG valid, <= 128 KB (ținta 45 KB)
 sm = open(f'{docs}/sitemap.xml', encoding='utf8').read()

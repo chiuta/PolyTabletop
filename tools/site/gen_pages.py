@@ -174,7 +174,7 @@ def hreflang(path):
     o += [f'<link rel="alternate" hreflang="{l}" href="{SITE}/{path}?lang={l}">' for l in LANGS]
     return '\n'.join(o)
 def subset(html_text, extra=()):
-    keys = set(re.findall(r'data-(?:i|ia|ialt)="(\w+)"', html_text)) | set(extra) | {'pg_copy', 'pg_copied'}
+    keys = set(re.findall(r'data-(?:i|ia|ialt|ialc)="(\w+)"', html_text)) | set(extra) | {'pg_copy', 'pg_copied'}
     for m in re.finditer(r'data-a=\'([^\']*)\'', html_text):
         for v in json.loads(H.unescape(m.group(1))).values():
             if isinstance(v, str) and v.startswith('cat_'): keys.add(v)
@@ -245,21 +245,23 @@ def media_html(gid, t_title):
     """Returnează (html, chei) pentru secțiunea media sau ''. Decide după existența fișierelor."""
     md = f'{docs}/media/{gid}'
     ex = lambda n: os.path.isfile(f'{md}/{n}')
-    def block(prefix, clip, poster, head_key, cap_keys, shot_key, grp):
+    def block(prefix, clip, poster, head_key, cap_keys, shot_key, grp, clip_key):
         shots = [f'{prefix}{i}.png' for i in (1, 2, 3) if ex(f'{prefix}{i}.png')]
         has_clip = ex(clip)
         if not shots and not has_clip: return ''
         o = [f'<h3 data-i="{head_key}"></h3>']
         if has_clip:
             pst = f' poster="../media/{gid}/{poster}"' if ex(poster) else ''
-            o.append(f'<video controls preload="none" playsinline{pst}><source src="../media/{gid}/{clip}" type="video/mp4"><span data-i="pg_novideo"></span></video>')
+            vl = esc(UI['en'][clip_key] + ': ' + t_title)
+            o.append(f'<video controls preload="none" playsinline{pst} aria-label="{vl}" data-ialc="{clip_key}"><source src="../media/{gid}/{clip}" type="video/mp4"><span data-i="pg_novideo"></span></video>')
         if shots:
             o.append('<ul class="gal">')
             for i, s in enumerate(shots, 1):
                 sz = png_size(f'{md}/{s}')
                 wh = f' width="{sz[0]}" height="{sz[1]}"' if sz else ''
                 a = json.dumps({'n': i, 't': len(shots), 'title': '@' + gid}, ensure_ascii=False)
-                o.append(f'<li><a class="lb-t" data-g="{grp}" data-s="{i}" href="../media/{gid}/{s}" target="_blank" rel="noopener"><img src="../media/{gid}/{s}"{wh} loading="lazy" decoding="async" alt="" data-ialt="{shot_key}" data-a=\'{esc(a, quote=False)}\'></a></li>')
+                alt_en = esc(UI['en'][shot_key].format(n=i, t=len(shots), title=t_title))
+                o.append(f'<li><a class="lb-t" data-g="{grp}" data-s="{i}" href="../media/{gid}/{s}" target="_blank" rel="noopener"><img src="../media/{gid}/{s}"{wh} loading="lazy" decoding="async" alt="{alt_en}" data-ialt="{shot_key}" data-a=\'{esc(a, quote=False)}\'></a></li>')
             o.append('</ul>')
         for ck in cap_keys:
             o.append(f'<p class="mut" data-i="{ck}"></p>')
@@ -273,12 +275,12 @@ def media_html(gid, t_title):
     ccaps = ['pg_media_cap']
     if c.get('shows_hidden'): ccaps.append('pg_media_hidden')
     if c.get('complete') is False: ccaps.append('pg_media_part')
-    gb = block('gui_shot', 'gui_clip.mp4', 'gui_poster.png', 'pg_gui_h', gcaps, 'pg_gui_shot_alt', 'gui')
-    cb = block('shot', 'clip.mp4', 'poster.png', 'pg_cli_h', ccaps, 'pg_shot_alt', 'cli')
+    gb = block('gui_shot', 'gui_clip.mp4', 'gui_poster.png', 'pg_gui_h', gcaps, 'pg_gui_shot_alt', 'gui', 'pg_gui_clip')
+    cb = block('shot', 'clip.mp4', 'poster.png', 'pg_cli_h', ccaps, 'pg_shot_alt', 'cli', 'pg_clip')
     if not gb and not cb: return ''
     return '<section id="media" aria-labelledby="media-h">\n<h2 id="media-h" data-i="pg_media_h">Screenshots and clip</h2>\n' + gb + ('\n' if gb and cb else '') + cb + '\n</section>'
 
-def tutorial_html(gid):
+def tutorial_html(gid, T_en_t):
     """(html, json_per_joc|None, snaps) pentru secțiunea „Explained simply”; ('', None, []) dacă nu există date."""
     T = TUT.get(gid)
     if not T: return '', None, []
@@ -292,7 +294,7 @@ def tutorial_html(gid):
             dm = svg_dims(gid, snap)
             wh = f' width="{dm[0]}" height="{dm[1]}"' if dm else ' width="560" height="420"'
             if snap not in snaps: snaps.append(snap)
-            lis.append(f'<li data-lv="{lv}" data-n="{n}"><img src="img/{gid}/s{snap}.svg"{wh} loading="lazy" decoding="async" alt="{esc(UI["en"]["tu_alt"].format(n=n))}" data-ialt="tu_alt" data-a=\'{{"n":{n}}}\'><p>{esc(tx["en"])}</p></li>')
+            lis.append(f'<li data-lv="{lv}" data-n="{n}"><img src="img/{gid}/s{snap}.svg"{wh} loading="lazy" decoding="async" alt="{esc(T_en_t + ': ' + UI["en"]["tu_alt"].format(n=n))}" data-ialt="tu_alt" data-a=\'{{"n":{n}}}\'><p>{esc(tx["en"])}</p></li>')
             tr = {lg: tutorial_data.text(gid, lv, n, tx, TUT_TR, lg) for lg in LANGS[1:]}
             tr = {lg: v for lg, v in tr.items() if v and v != tx['en']}
             if tr: jd.setdefault(lv, {})[str(n)] = tr
@@ -356,7 +358,7 @@ for gid, _, cat in games:
               f'<a rel="prev" href="{pv}.html" data-lk><small data-i="pg_prev"></small><span data-gt="{pv}">{esc(G[pv]["titles"]["en"])}</span></a>'
               f'<a rel="next" href="{nx}.html" data-lk><small data-i="pg_next"></small><span data-gt="{nx}">{esc(G[nx]["titles"]["en"])}</span></a></nav>')
     media = media_html(gid, T_en)
-    tu_html, tu_json, tu_snaps = tutorial_html(gid)
+    tu_html, tu_json, tu_snaps = tutorial_html(gid, T_en)
     TU_SNAPS[gid] = tu_snaps
     if tu_html:
         ntut += 1

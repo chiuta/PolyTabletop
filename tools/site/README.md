@@ -18,7 +18,7 @@ Traducerile de interfață sunt în `ui_i18n.py` (8 limbi), iar originile și ob
 - Imagini: `cargo run -p polytabletop-scene --example tutorial_snaps` (din rădăcină; env cargo ca în CI) scrie `docs/jocuri/img/<id>/s0..s3.svg` (≤ 45 KB fiecare, determinist).
 - Pagini: `python3 -I tools/site/gen_pages.py` (secțiunea `#tu`, `docs/jocuri/tut/<id>.json` pentru limbile non-en, imagini în sitemap).
 - Player: `python3 -I tools/site/gen_tutorial_json.py` → `docs/play/tutorials.json` + `docs/play/tut_<lang>.json`.
-- Verificare: `python3 -I tools/site/check_site.py` (limita paginii: 80 000 B).
+- Verificare: `python3 -I tools/site/check_site.py` (limita paginii: 84 000 B).
 
 ## Vederea 3D din /play
 

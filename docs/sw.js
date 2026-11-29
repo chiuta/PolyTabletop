@@ -1,6 +1,6 @@
 // PolyTabletop service worker (generat de tools/site/gen_pages.py; nu editați manual).
-// Cache-ul e versionat după conținut (79b85cd081): la deploy se creează unul nou, cele vechi se șterg la activare.
-const CACHE = "polytabletop-79b85cd081";
+// Cache-ul e versionat după conținut (1c8f5cc41f): la deploy se creează unul nou, cele vechi se șterg la activare.
+const CACHE = "polytabletop-1c8f5cc41f";
 const FILES = ["./", "index.html", "jocuri/index.html", "play/", "play/scene.js", "play/scene3d.js", "play/scene_fx.js", "manifest.webmanifest", "icon.svg", "icon-192.png", "icon-512.png", "icon-maskable-512.png"];
 const OFFLINE = '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PolyTabletop</title><body style="font:16px system-ui;margin:2rem"><h1>PolyTabletop</h1><p>Offline. Reconnect and reload.</p>';
 self.addEventListener("install", e => {

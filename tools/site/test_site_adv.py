@@ -25,7 +25,7 @@ LANGS = ["en","ro","fr","it","es","pt","de","hu","sq","hy","bg","hr","cs","el","
 
 class P(HTMLParser):
     def __init__(s):
-        super().__init__(); s.title = ""; s._t = False; s.idl = []; s.refs = []; s.links = []; s.hreflang = {}; s.imgs = []; s.meta = []; s.html = {}; s.ids = set(); s.scripts = []
+        super().__init__(); s.title = ""; s._t = False; s.idl = []; s.refs = []; s.links = []; s.hreflang = {}; s.imgs = []; s.meta = []; s.html = {}; s.ids = set(); s.scripts = []; s.videos = []
     def handle_data(s, d):
         if s._t: s.title += d
     def handle_endtag(s, t):
@@ -44,7 +44,9 @@ class P(HTMLParser):
         if t in ("img", "source", "video", "audio") and a.get("src"):
             s.links.append(a["src"])
             if t == "img": s.imgs.append(a)
-        if t == "video" and a.get("poster"): s.links.append(a["poster"])
+        if t == "video":
+            s.videos.append(a)
+            if a.get("poster"): s.links.append(a["poster"])
         if t == "script":
             if a.get("src"): s.links.append(a["src"])
         if t == "meta": s.meta.append(a)
@@ -86,7 +88,9 @@ for f in html_files:
     if lang in RTL and d != "rtl": err(f"{rel}: lang={lang} without dir=rtl")
     if lang and lang not in RTL and d == "rtl": err(f"{rel}: dir=rtl on ltr language")
     for im in p.imgs:
-        if "alt" not in im: err(f"{rel}: img without alt {im.get('src')}")
+        if not (im.get("alt") or "").strip(): err(f"{rel}: img without (non-empty) alt {im.get('src')}")
+    for v in p.videos:
+        if not (v.get("aria-label") or "").strip(): err(f"{rel}: video without aria-label")
     if not p.title.strip(): err(f"{rel}: empty <title>")
     dups = {i for i in p.idl if p.idl.count(i) > 1}
     if dups: err(f"{rel}: duplicate ids {sorted(dups)[:3]}")

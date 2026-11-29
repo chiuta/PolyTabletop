@@ -87,7 +87,8 @@ function apply(l,persist){
   document.documentElement.lang=l;document.documentElement.dir=RTL.includes(l)?"rtl":"ltr";
   $$("[data-i]").forEach(e=>{const v=t[e.dataset.i];if(v!=null)e.textContent=fmt(v,args(e))});
   $$("[data-ia]").forEach(e=>{const v=t[e.dataset.ia];if(v)e.setAttribute("aria-label",v)});
-  $$("[data-ialt]").forEach(e=>{const v=t[e.dataset.ialt];if(v)e.setAttribute("alt",fmt(v,args(e)))});
+  $$("[data-ialt]").forEach(e=>{const v=t[e.dataset.ialt];if(v)e.setAttribute("alt",fmt(v,args(e))+(e.dataset.ialt==="tu_alt"?": "+gt(D.id):""))});
+  $$("[data-ialc]").forEach(e=>{const v=t[e.dataset.ialc];if(v)e.setAttribute("aria-label",v+": "+gt(D.id))});
   $$("[data-gt]").forEach(e=>{e.textContent=gt(e.dataset.gt)});
   $$("[data-ru]").forEach(e=>{e.textContent=D.RU[l]||(RUX[l]&&RUX[l][D.id])||D.RU.en});
   $$("a[data-lk]").forEach(a=>{const h=a.getAttribute("href"),p=h.split("#"),b=p[0].split("?")[0];a.href=b+"?lang="+l+(p[1]?"#"+p[1]:"")});
