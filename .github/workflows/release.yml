@@ -22,8 +22,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { os: ubuntu-26.04,     target: x86_64-unknown-linux-gnu,  name: linux-x86_64 }
-          - { os: ubuntu-26.04-arm, target: aarch64-unknown-linux-gnu, name: linux-aarch64 }
+          - { os: ubuntu-26.04,     target: x86_64-unknown-linux-gnu,  name: linux-x86_64, zig: '2.31' }
+          - { os: ubuntu-26.04-arm, target: aarch64-unknown-linux-gnu, name: linux-aarch64, zig: '2.31' }
           - { os: windows-latest,   target: x86_64-pc-windows-msvc,    name: windows-x86_64 }
           - { os: macos-latest,     target: aarch64-apple-darwin,      name: macos-arm64 }
           - { os: macos-15-intel,   target: x86_64-apple-darwin,       name: macos-x86_64 }
@@ -46,14 +46,29 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
             libxkbcommon-dev libwayland-dev libx11-dev libxcursor-dev libxrandr-dev libxi-dev libgl1-mesa-dev
+      - name: zig + cargo-zigbuild (old glibc baseline for Linux builds)
+        if: matrix.zig
+        run: |
+          pip install --break-system-packages ziglang
+          cargo install cargo-zigbuild --locked
       - name: Build release (fat LTO, 1 codegen unit, stripped)
         shell: bash
         run: |
           if [ "${{ matrix.cli }}" = "true" ]; then
             cargo build --release --locked --target ${{ matrix.target }} -p polytabletop -p polytabletop-rpg
+          elif [ -n "${{ matrix.zig }}" ]; then
+            cargo zigbuild --release --locked --target ${{ matrix.target }}.${{ matrix.zig }} -p polytabletop -p polytabletop-rpg -p polytabletop-gui
           else
             cargo build --release --locked --target ${{ matrix.target }} -p polytabletop -p polytabletop-rpg -p polytabletop-gui
           fi
+      - name: Check glibc baseline
+        if: matrix.zig
+        run: |
+          for b in polytabletop polytabletop-rpg polytabletop-gui; do
+            v=$(objdump -T target/${{ matrix.target }}/release/$b | grep -o 'GLIBC_[0-9.]*' | sort -uV | tail -1)
+            echo "$b needs $v"
+            [ "$(printf '%s\n' "$v" GLIBC_2.31 | sort -V | tail -1)" = "GLIBC_2.31" ] || { echo "::error::$b requires $v (> 2.31)"; exit 1; }
+          done
       - name: Smoke test
         shell: bash
         run: |
