@@ -14,14 +14,17 @@ W=docs/play/pkg/polytabletop_web_bg.wasm
 RAW_BG=$W
 python3 -I tools/wasm/sections.py "$RAW_BG" || true
 echo "after cargo+wasm-bindgen: $(stat -c %s $W) bytes decoded, $(gzip -9 -c $W | wc -c) gzip"
-# wasm-opt (binaryen): apt first, then the GitHub release as a fallback; a failure only costs size
-(sudo apt-get update -qq; sudo apt-get install -y binaryen >/dev/null 2>&1 || true)
-if ! command -v wasm-opt >/dev/null; then
-  curl -fsSL https://github.com/WebAssembly/binaryen/releases/download/version_123/binaryen-version_123-x86_64-linux.tar.gz | tar xz -C /tmp && sudo cp /tmp/binaryen-version_123/bin/wasm-opt /usr/local/bin/ && sudo cp -r /tmp/binaryen-version_123/lib/* /usr/local/lib/ 2>/dev/null || true
+# wasm-opt (binaryen) is OFF by default: on top of opt-level z it shrinks the decoded size (9.10 -> 7.55 MB) but grows the
+# gzip transfer (2.69 -> 2.75 MB); PT_WASM_OPT="-Oz" turns it on. apt first, then the GitHub release as a fallback; a failure only costs size
+if [ "${PT_WASM_OPT:-none}" != none ]; then
+  (sudo apt-get update -qq; sudo apt-get install -y binaryen >/dev/null 2>&1 || true)
+  if ! command -v wasm-opt >/dev/null; then
+    curl -fsSL https://github.com/WebAssembly/binaryen/releases/download/version_123/binaryen-version_123-x86_64-linux.tar.gz | tar xz -C /tmp && sudo cp /tmp/binaryen-version_123/bin/wasm-opt /usr/local/bin/ && sudo cp -r /tmp/binaryen-version_123/lib/* /usr/local/lib/ 2>/dev/null || true
+  fi
 fi
-if [ "${PT_WASM_OPT:--Oz}" != none ] && command -v wasm-opt >/dev/null; then
+if [ "${PT_WASM_OPT:-none}" != none ] && command -v wasm-opt >/dev/null; then
   wasm-opt --version
-  wasm-opt ${PT_WASM_OPT:--Oz} --all-features --strip-debug --strip-producers --converge "$W" -o "$W.opt" && mv "$W.opt" "$W" || echo "wasm-opt failed: keeping the unoptimised engine"
+  wasm-opt ${PT_WASM_OPT:-none} --all-features --strip-debug --strip-producers --converge "$W" -o "$W.opt" && mv "$W.opt" "$W" || echo "wasm-opt failed: keeping the unoptimised engine"
 fi
 if [ -n "${PT_TWIGGY:-}" ]; then cargo install twiggy --locked >/dev/null 2>&1 && twiggy top -n 15 "$RAW"; fi
 python3 -I tools/wasm/sections.py "$W" || true
