@@ -21,3 +21,13 @@ debug = false
 incremental = false
 overflow-checks = false
 
+
+# Browser engine (polytabletop-web -> docs/play/pkg): size first. Used by .github/workflows/pages.yml
+# (`cargo build --profile wasm`); wasm-opt -Oz runs afterwards.
+[profile.wasm]
+inherits = "release"
+opt-level = "s"
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = "symbols"

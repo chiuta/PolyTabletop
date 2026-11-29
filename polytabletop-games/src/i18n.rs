@@ -6,9 +6,12 @@
 
 use polytabletop_core::i18n::{unescape, Lang};
 use std::collections::HashMap;
-use std::sync::OnceLock;
+use std::sync::{OnceLock, RwLock};
 
 /// Embedded files, in override order (later files override earlier ones).
+/// Only with the `embed-i18n` feature (default on); the browser build leaves them out and
+/// receives one language at a time through [`load_tsv`].
+#[cfg(feature = "embed-i18n")]
 const FILES: [&str; 52] = [
     include_str!("../data/i18n/titles_00.tsv"),
     include_str!("../data/i18n/titles_01.tsv"),
@@ -71,33 +74,76 @@ fn leak(s: &str) -> &'static str {
     Box::leak(unescape(s).into_boxed_str())
 }
 
-fn table() -> &'static Table {
-    static T: OnceLock<Table> = OnceLock::new();
+fn parse_into(m: &mut Table, src: &str) {
+    for line in src.lines() {
+        if line.is_empty() || line.starts_with('#') {
+            continue;
+        }
+        let mut p = line.splitn(4, '\t');
+        let (Some(id), Some(l), Some(t)) = (p.next(), p.next(), p.next()) else {
+            continue;
+        };
+        let r = p.next().unwrap_or("");
+        if let Some(l) = Lang::from_code(l) {
+            // ids are 'static only through the leak.
+            m.entry(l).or_default().insert(leak(id), (leak(t), leak(r)));
+        }
+    }
+}
+
+fn table() -> &'static RwLock<Table> {
+    static T: OnceLock<RwLock<Table>> = OnceLock::new();
     T.get_or_init(|| {
+        #[allow(unused_mut)]
         let mut m: Table = HashMap::new();
+        #[cfg(feature = "embed-i18n")]
         for f in FILES {
-            for line in f.lines() {
-                if line.is_empty() || line.starts_with('#') {
-                    continue;
-                }
-                let mut p = line.splitn(4, '\t');
-                let (Some(id), Some(l), Some(t)) = (p.next(), p.next(), p.next()) else {
-                    continue;
-                };
-                let r = p.next().unwrap_or("");
-                if let Some(l) = Lang::from_code(l) {
-                    // ids are 'static only through the leak.
-                    m.entry(l).or_default().insert(leak(id), (leak(t), leak(r)));
-                }
+            parse_into(&mut m, f);
+        }
+        RwLock::new(m)
+    })
+}
+
+/// Adds (or overrides) entries from TSV text, same format as the embedded files
+/// (`id<TAB>lang<TAB>title<TAB>rules`); empty fields keep what is already loaded. Used by the WebAssembly build, which does not embed
+/// the 27-language data and fetches one language file at a time.
+pub fn load_tsv(src: &str) {
+    let mut m: Table = HashMap::new();
+    parse_into(&mut m, src);
+    let mut t = table().write().unwrap_or_else(|e| e.into_inner());
+    for (l, es) in m {
+        let dst = t.entry(l).or_default();
+        for (id, (title, rules)) in es {
+            // field-wise: a titles-only file and a rules-only file can arrive separately
+            let cur = dst.entry(id).or_insert(("", ""));
+            if !title.is_empty() {
+                cur.0 = title;
+            }
+            if !rules.is_empty() {
+                cur.1 = rules;
             }
         }
-        m
-    })
+    }
 }
 
 /// Raw lookup of an id in a language (no fallback), as `(title, rules)`; either may be empty.
 pub fn entry(id: &str, lang: Lang) -> Option<(&'static str, &'static str)> {
-    table().get(&lang)?.get(id).copied()
+    table()
+        .read()
+        .unwrap_or_else(|e| e.into_inner())
+        .get(&lang)?
+        .get(id)
+        .copied()
+}
+
+/// Lookup order before the catalog's Romanian text. The browser build embeds no Romanian
+/// entries (they equal the catalog), so there Romanian must not fall through to English.
+fn chain(lang: Lang) -> Vec<Lang> {
+    #[cfg(not(feature = "embed-i18n"))]
+    if lang == Lang::Ro {
+        return vec![Lang::Ro];
+    }
+    vec![lang, Lang::En]
 }
 
 /// Title of game `id` in `lang`; falls back to English, then to the Romanian
@@ -105,7 +151,7 @@ pub fn entry(id: &str, lang: Lang) -> Option<(&'static str, &'static str)> {
 pub fn title(id: &str, lang: Lang) -> Option<&'static str> {
     let ro = crate::find(id)?;
     Some(
-        [lang, Lang::En]
+        chain(lang)
             .into_iter()
             .find_map(|l| entry(id, l).map(|e| e.0).filter(|t| !t.is_empty()))
             .unwrap_or(ro.title),
@@ -116,14 +162,14 @@ pub fn title(id: &str, lang: Lang) -> Option<&'static str> {
 pub fn rules(id: &str, lang: Lang) -> Option<&'static str> {
     let ro = crate::find(id)?;
     Some(
-        [lang, Lang::En]
+        chain(lang)
             .into_iter()
             .find_map(|l| entry(id, l).map(|e| e.1).filter(|t| !t.is_empty()))
             .unwrap_or(ro.rules),
     )
 }
 
-#[cfg(test)]
+#[cfg(all(test, feature = "embed-i18n"))]
 mod tests {
     use super::*;
 
@@ -243,5 +289,15 @@ mod tests {
                 }
             }
         }
+    }
+
+    #[test]
+    fn load_tsv_overrides_and_parses_escapes() {
+        // a language file as the browser receives it: same format as the embedded data
+        load_tsv("# c\nchess\tcs\tŠachy-test\tř1\\n2\\tx\nbogus line\n\n");
+        assert_eq!(title("chess", Lang::Cs), Some("Šachy-test"));
+        assert_eq!(rules("chess", Lang::Cs), Some("ř1\n2\tx"));
+        // other languages and ids are untouched
+        assert_eq!(title("chess", Lang::Ru), Some("Шахматы"));
     }
 }

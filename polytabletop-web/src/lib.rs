@@ -48,6 +48,13 @@ pub fn games_json(lang: &str) -> String {
     format!("[{}]", items.join(","))
 }
 
+/// Încarcă titluri și/sau reguli pentru o limbă (text TSV `id<TAB>limba<TAB>titlu<TAB>reguli`).
+/// Motorul nu conține traducerile (19 MB): pagina aduce doar fișierul limbii curente, la cerere.
+#[wasm_bindgen]
+pub fn set_lang_data(tsv: &str) {
+    pg::i18n::load_tsv(tsv);
+}
+
 /// Regulile unui joc în limba cerută (română dacă nu există traducere).
 #[wasm_bindgen]
 pub fn rules_text(id: &str, lang: &str) -> String {

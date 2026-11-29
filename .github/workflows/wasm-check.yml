@@ -1,0 +1,31 @@
+name: wasm-check
+# Builds and smoke-tests the browser engine without deploying (branches only; main deploys through pages.yml).
+on:
+  push:
+    branches: [wasm-opt]
+jobs:
+  build:
+    runs-on: ubuntu-26.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: msf, opt: z, names: "", wo: "-Oz --merge-similar-functions" }
+          - { name: msf-reorder, opt: z, names: "1", wo: "-Oz --merge-similar-functions --reorder-functions-by-name" }
+          - { name: reorder, opt: z, names: "1", wo: "-Oz --reorder-functions-by-name" }
+    name: wasm-${{ matrix.name }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: dtolnay/rust-toolchain@1.97.0
+        with:
+          targets: wasm32-unknown-unknown
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: wasm-${{ matrix.name }}
+      - env:
+          CARGO_INCREMENTAL: "0"
+          CARGO_PROFILE_WASM_OPT_LEVEL: ${{ matrix.opt }}
+          PT_WASM_OPT: ${{ matrix.wo }}
+          PT_KEEP_NAMES: ${{ matrix.names }}
+          CARGO_PROFILE_WASM_STRIP: ${{ matrix.names && 'none' || 'symbols' }}
+        run: bash tools/wasm/build.sh
