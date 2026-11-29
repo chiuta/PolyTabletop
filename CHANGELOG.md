@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+- 3D camera: a single huge drag jump can no longer throw the camera under the table (per-event orbit clamp, the table is a stop for orbit, inertia and arrow keys; same rules in `Camera::orbit` for the GUI and in `docs/play/scene3d.js`). Non-finite camera/pointer/wheel values are ignored; the default view now auto-fits the table to the viewport (`dist = 1` is computed from the real perspective projection).
+- Adversarial tests: hostile camera/viewport/click numbers on all games (`polytabletop-scene/tests/hostile3d.rs`, `polytabletop-web/tests/hostile_cam.rs`), hostile pointer sequences in `tools/site/test_scene3d.mjs`.
+- i18n: French and Italian rules of 27 games were still English copies and are now translated; Latin look-alike letters inside Cyrillic words (Macedonian, Rusyn, Serbian, Ukrainian, Tatar) fixed; Tatar titles of three Vietnamese games transliterated; the site now ships `rules_hy/tr/tt.json`. New audits: `polytabletop-core/tests/i18n_audit.rs`, `polytabletop-games/tests/i18n_audit.rs`, `tools/site/test_glyphs.js`, GUI Yiddish bidi fuzz.
+
 ## v1.0.0
 - 1200 playable games: every catalog entry now maps to its own distinct playable game (own variants, original titles, public mechanics only), in the terminal and in the GUI.
 - Play in the browser: new `polytabletop-web` crate (WebAssembly) and the `/play/` page on the site, with 8 interface languages, AI levels, human-vs-AI and two humans on one screen; built by CI.

@@ -110,7 +110,11 @@ pub fn build(inp: &Input) -> Scene {
     let (fam, skin) = table::lookup(inp.id, inp.category);
     let pal = skin::pal(skin, &th);
     let tk = tk_for(inp.id, inp.render, fam);
-    let width = inp.width.clamp(300.0, 1100.0);
+    let width = if inp.width.is_finite() {
+        inp.width.clamp(300.0, 1100.0)
+    } else {
+        760.0
+    };
     // jetoane
     let mut union: HashSet<String> = HashSet::new();
     for m in inp.legal {

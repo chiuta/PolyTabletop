@@ -536,6 +536,239 @@ mod tests {
         }
     }
 
+    // ---------- audit advers (format, scripturi, idiș vizual) ----------
+
+    fn script_of(c: char) -> u8 {
+        match c {
+            '\u{00D7}' | '\u{00F7}' => 0,
+            'A'..='Z' | 'a'..='z' | '\u{00C0}'..='\u{024F}' | '\u{1E00}'..='\u{1EFF}' => 1,
+            '\u{0400}'..='\u{052F}' => 2,
+            '\u{0370}'..='\u{03FF}' | '\u{1F00}'..='\u{1FFF}' => 3,
+            '\u{0530}'..='\u{058F}' => 4,
+            '\u{0590}'..='\u{05FF}' | '\u{FB1D}'..='\u{FB4F}' => 5,
+            _ => 0,
+        }
+    }
+
+    #[test]
+    fn tsv_format_is_strict() {
+        let mut seen = BTreeSet::new();
+        for (name, src) in [
+            ("gui.tsv", include_str!("../data/gui.tsv")),
+            ("gui_x.tsv", include_str!("../data/gui_x.tsv")),
+        ] {
+            assert!(!src.contains('\r'), "{name}: CR");
+            for (n, line) in src.lines().enumerate() {
+                if line.is_empty() || line.starts_with('#') {
+                    continue;
+                }
+                let p: Vec<&str> = line.split('\t').collect();
+                assert_eq!(p.len(), 3, "{name}:{} câmpuri != 3", n + 1);
+                assert!(
+                    Lang::parse(p[1]).is_some_and(|l| l.code() == p[1]),
+                    "{name}:{} limbă {}",
+                    n + 1,
+                    p[1]
+                );
+                assert!(
+                    seen.insert((p[0], p[1])),
+                    "{name}:{} duplicat {}/{}",
+                    n + 1,
+                    p[0],
+                    p[1]
+                );
+                let mut it = p[2].chars();
+                while let Some(c) = it.next() {
+                    if c == '\\' {
+                        assert!(
+                            matches!(it.next(), Some('n') | Some('t') | Some('\\')),
+                            "{name}:{} escape",
+                            n + 1
+                        );
+                    }
+                    assert!(
+                        !c.is_control() && c != '\u{FFFD}' && c != '\u{200B}' && c != '\u{FEFF}',
+                        "{name}:{} caracter ilegal",
+                        n + 1
+                    );
+                    assert!(
+                        !('\u{202A}'..='\u{202E}').contains(&c)
+                            && !('\u{2066}'..='\u{2069}').contains(&c),
+                        "{name}:{} bidi",
+                        n + 1
+                    );
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn placeholders_identical_and_scripts_not_mixed() {
+        let ph = |t: &str| {
+            let mut v: Vec<String> = vec![];
+            let b: Vec<char> = t.chars().collect();
+            let mut i = 0;
+            while i < b.len() {
+                if b[i] == '{' {
+                    let j = (i..b.len())
+                        .find(|&j| b[j] == '}')
+                        .expect("acoladă neînchisă");
+                    v.push(b[i..=j].iter().collect());
+                    i = j;
+                }
+                i += 1;
+            }
+            v.sort();
+            v
+        };
+        for k in keys() {
+            let en = ph(lookup(k, Lang::En).unwrap());
+            for l in Lang::ALL {
+                let t = lookup(k, l).unwrap();
+                assert_eq!(ph(t), en, "{k}/{}", l.code());
+            }
+        }
+        // scripturi: citire directă din TSV (tabelul vizual al idișului are ordinea inversată, dar scriptul e același)
+        for k in keys() {
+            for l in Lang::ALL {
+                let want = match l {
+                    Lang::Tt | Lang::Uk | Lang::Bg | Lang::Mk | Lang::Sr | Lang::Rue | Lang::Ru => {
+                        2
+                    }
+                    Lang::El => 3,
+                    Lang::Hy => 4,
+                    Lang::Yi => 5,
+                    _ => 1,
+                };
+                let t = lookup(k, l).unwrap();
+                let mut word = String::new();
+                let mut check = |w: &mut String| {
+                    let s: BTreeSet<u8> = w
+                        .chars()
+                        .filter(|c| c.is_alphabetic())
+                        .map(script_of)
+                        .filter(|s| *s != 0)
+                        .collect();
+                    assert!(
+                        s.len() <= 1,
+                        "{k}/{}: cuvânt cu scripturi amestecate «{w}»",
+                        l.code()
+                    );
+                    if want != 1 {
+                        assert!(!s.contains(&1) || s.len() == 1, "{k}/{}: «{w}»", l.code());
+                    } else {
+                        assert!(
+                            s.iter().all(|x| *x == 1),
+                            "{k}/{}: litere străine în «{w}»",
+                            l.code()
+                        );
+                    }
+                    w.clear();
+                };
+                for c in t.chars() {
+                    if c.is_alphabetic()
+                        || ('\u{0300}'..='\u{036F}').contains(&c)
+                        || matches!(c, '\u{0591}'..='\u{05BD}' | '\u{05BF}' | '\u{05C1}'..='\u{05C2}' | '\u{05C4}'..='\u{05C5}' | '\u{05C7}')
+                    {
+                        word.push(c);
+                    } else {
+                        check(&mut word);
+                    }
+                }
+                check(&mut word);
+            }
+        }
+    }
+
+    /// Fuzz determinist pentru ordonarea vizuală RTL: fără panică, aceleași caractere (în afara parantezelor oglindite),
+    /// placeholder-ele `{n}` rămân întregi, semnele combinate nu rămân orfane, liniile rămân linii.
+    #[test]
+    fn visual_rtl_fuzz() {
+        let alpha: Vec<char> = "אבגדהוזחטיכךלמםנןסעפףצץקרשתּׁ ײַייִ  {0}{1}{n} ()[]<>«»←→ abc XYZ 019 \n .,:;-—…\u{05BF}\u{05B7}\u{05B8}😀é".chars().collect();
+        let mut st = 0x1234_5678_9abc_def0u64;
+        let mut next = || {
+            st ^= st << 13;
+            st ^= st >> 7;
+            st ^= st << 17;
+            st
+        };
+        let mark = |c: char| matches!(c, '\u{0591}'..='\u{05BD}' | '\u{05BF}' | '\u{05C1}'..='\u{05C2}' | '\u{05C4}'..='\u{05C5}' | '\u{05C7}');
+        // oglindirea parantezelor e legitimă: comparăm forma canonică
+        let mirror = |c: char| match c {
+            ')' => '(',
+            ']' => '[',
+            '>' => '<',
+            '»' => '«',
+            '→' => '←',
+            c => c,
+        };
+        for _ in 0..30_000 {
+            let len = (next() % 40) as usize;
+            let s: String = (0..len)
+                .map(|_| alpha[(next() % alpha.len() as u64) as usize])
+                .collect();
+            let v = visual_rtl(&s);
+            let norm = |t: &str| {
+                let mut c: Vec<char> = t.chars().map(mirror).collect();
+                c.sort();
+                c
+            };
+            assert_eq!(norm(&s), norm(&v), "multiset schimbat: {s:?} -> {v:?}");
+            assert_eq!(s.matches('\n').count(), v.matches('\n').count());
+            // `{0}` / `{1}` / `{n}` complete rămân întregi
+            for ph in ["{0}", "{1}", "{n}"] {
+                assert!(
+                    v.matches(ph).count() >= s.matches(ph).count(),
+                    "placeholder rupt {ph}: {s:?} -> {v:?}"
+                );
+            }
+            // dacă intrarea nu are semne combinate orfane, nici ieșirea nu are
+            let orphan = |t: &str| {
+                t.split('\n').any(|l| {
+                    let c: Vec<char> = l.chars().collect();
+                    c.iter().enumerate().any(|(j, x)| {
+                        mark(*x) && (j == 0 || !(script_of(c[j - 1]) == 5 || mark(c[j - 1])))
+                    })
+                })
+            };
+            if !orphan(&s) {
+                assert!(!orphan(&v), "nikud orfan în ieșire: {s:?} -> {v:?}");
+            }
+        }
+        // canale degenerate
+        for s in [
+            "",
+            "\n",
+            "{",
+            "}",
+            "{0",
+            "0}",
+            "\u{05B7}",
+            "א\u{05B7}\u{05B7}",
+            "((((",
+            "א".repeat(10_000).as_str(),
+        ] {
+            let _ = visual_rtl(s);
+        }
+    }
+
+    #[test]
+    fn yiddish_table_is_visual_but_complete() {
+        // în tabel idișul e stocat deja vizual: nicio cheie nu pierde placeholder-ele `{n}`
+        for k in keys() {
+            let yi = lookup(k, Lang::Yi).unwrap();
+            let en = lookup(k, Lang::En).unwrap();
+            for i in 0..6 {
+                let ph = format!("{{{i}}}");
+                assert_eq!(
+                    en.matches(&ph).count(),
+                    yi.matches(&ph).count(),
+                    "{k}: {ph}"
+                );
+            }
+        }
+    }
+
     #[test]
     fn categories_translated() {
         for c in polytabletop_games::playable().iter().map(|p| p.category) {

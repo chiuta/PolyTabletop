@@ -4,6 +4,17 @@ use std::f32::consts::{FRAC_PI_2, TAU};
 
 pub const MIN_DIST: f32 = 0.06;
 pub const MAX_DIST: f32 = 12.0;
+/// Deplasarea maximă (px) luată în calcul dintr-un singur eveniment de orbitare: un salt uriaș
+/// de pointer (lag, tab în fundal, NaN) nu mai poate arunca camera într-o singură mișcare.
+pub const MAX_ORBIT_STEP: f32 = 90.0;
+/// Sub această înălțime unghiulară (rad) masa acționează ca opritor: un singur eveniment nu poate trece
+/// camera de deasupra mesei la dedesubt; se poate coborî sub masă doar prin drag repetat, intenționat.
+pub const HORIZON: f32 = 0.03;
+/// Limita absolută a pan-ului (unități de masă).
+const PAN_LIM: f32 = 1.0e5;
+
+/// Zoom implicit (1 = masa umple cadrul, calculat pe proiecția reală).
+pub const DEFAULT_DIST: f32 = 1.0;
 
 /// Camera orbitează în jurul centrului mesei. `dist` este un multiplicator al distanței
 /// la care masa încape în viewport (1.0 = încape). `pitch > 0` = deasupra mesei,
@@ -22,7 +33,7 @@ impl Default for Camera {
         Camera {
             yaw: 0.0,
             pitch: 0.95,
-            dist: 1.0,
+            dist: DEFAULT_DIST,
             fov: 0.7,
             pan: (0.0, 0.0),
         }
@@ -62,28 +73,66 @@ impl Camera {
         *self = Camera::default();
     }
     /// Orbitare liberă: `dx` → yaw, `dy` → pitch (în pixeli; 0.008 rad/px).
+    ///
+    /// Robust: valorile nefinite se ignoră, deplasarea unui eveniment e plafonată la
+    /// [`MAX_ORBIT_STEP`] px, iar trecerea de la deasupra la dedesubtul mesei nu se face într-un
+    /// singur eveniment (camera se oprește la [`HORIZON`]).
     pub fn orbit(&mut self, dx: f32, dy: f32) {
+        let d = Camera::default();
+        if !self.yaw.is_finite() {
+            self.yaw = d.yaw;
+        }
+        if !self.pitch.is_finite() {
+            self.pitch = d.pitch;
+        }
+        let cl = |v: f32| {
+            if v.is_nan() {
+                0.0
+            } else {
+                v.clamp(-MAX_ORBIT_STEP, MAX_ORBIT_STEP)
+            }
+        };
+        let (dx, dy) = (cl(dx), cl(dy));
         self.yaw = wrap(self.yaw - dx * 0.008);
-        self.pitch = (self.pitch + dy * 0.008).clamp(-FRAC_PI_2, FRAC_PI_2);
+        let old = self.pitch.clamp(-FRAC_PI_2, FRAC_PI_2);
+        let mut p = old + dy * 0.008;
+        if old > HORIZON && p < HORIZON {
+            p = HORIZON;
+        }
+        self.pitch = p.clamp(-FRAC_PI_2, FRAC_PI_2);
     }
     /// Zoom multiplicativ (`f < 1` apropie, `f > 1` depărtează).
     pub fn zoom(&mut self, f: f32) {
         if f.is_finite() && f > 0.0 {
-            self.dist = (self.dist * f).clamp(MIN_DIST, MAX_DIST);
+            let d = if self.dist.is_finite() {
+                self.dist
+            } else {
+                1.0
+            };
+            self.dist = (d * f.clamp(0.01, 100.0)).clamp(MIN_DIST, MAX_DIST);
         }
     }
     /// Pan în unități de masă.
     pub fn pan_by(&mut self, dx: f32, dy: f32) {
-        self.pan.0 += dx;
-        self.pan.1 += dy;
+        if dx.is_finite() && dy.is_finite() {
+            self.pan.0 = (self.pan.0 + dx).clamp(-PAN_LIM, PAN_LIM);
+            self.pan.1 = (self.pan.1 + dy).clamp(-PAN_LIM, PAN_LIM);
+        }
     }
     /// Pan din mișcare de pixeli pe ecran (drag cu click dreapta / două degete).
     pub fn pan_px(&mut self, dx: f32, dy: f32, table: (f32, f32), vp: (f32, f32)) {
-        let fit = fit_dist(self.fov, table, vp) * self.dist;
-        let per_px = 2.0 * fit * (self.fov * 0.5).tan() / vp.1.max(1.0);
-        let (sy, cy) = self.yaw.sin_cos();
+        let ok = |v: f32| v.is_finite();
+        if !(ok(dx) && ok(dy) && ok(table.0) && ok(table.1) && ok(vp.0) && ok(vp.1)) {
+            return;
+        }
+        let (dx, dy) = (dx.clamp(-1.0e4, 1.0e4), dy.clamp(-1.0e4, 1.0e4));
+        let c = self.sanitized();
+        self.pan = c.pan;
+        let fit = fit_dist(c.fov, table, vp) * c.dist;
+        let per_px = 2.0 * fit * (c.fov * 0.5).tan() / vp.1.max(1.0);
+        let (sy, cy) = c.yaw.sin_cos();
         let (right, fwd) = ((cy, -sy), (-sy, -cy));
-        let k = per_px / self.pitch.abs().sin().max(0.35);
+        let k = per_px / c.pitch.abs().sin().max(0.35);
         self.pan.0 -= right.0 * dx * per_px - fwd.0 * dy * k;
         self.pan.1 -= right.1 * dx * per_px - fwd.1 * dy * k;
         let lim = table.0.max(table.1) * 1.5;
@@ -108,42 +157,98 @@ impl Camera {
         Camera {
             yaw: wrap(f(self.yaw, d.yaw)),
             pitch: f(self.pitch, d.pitch).clamp(-FRAC_PI_2, FRAC_PI_2),
-            dist: f(self.dist, 1.0).clamp(MIN_DIST, MAX_DIST),
+            dist: f(self.dist, d.dist).clamp(MIN_DIST, MAX_DIST),
             fov: f(self.fov, d.fov).clamp(0.2, 1.8),
-            pan: (f(self.pan.0, 0.0), f(self.pan.1, 0.0)),
+            pan: (
+                f(self.pan.0, 0.0).clamp(-PAN_LIM, PAN_LIM),
+                f(self.pan.1, 0.0).clamp(-PAN_LIM, PAN_LIM),
+            ),
         }
     }
     /// Pregătește proiecția pentru o masă `table = (w, h)` și un viewport.
     pub fn proj(&self, table: (f32, f32), vp: (f32, f32)) -> Proj {
         let c = self.sanitized();
         let vp = (vp.0.max(1.0), vp.1.max(1.0));
-        let d = fit_dist(c.fov, table, vp) * c.dist * 1.12;
-        let t = v3(table.0 * 0.5 + c.pan.0, table.1 * 0.5 + c.pan.1, 0.0);
-        let (sy, cy) = c.yaw.sin_cos();
-        let (sp, cp) = c.pitch.sin_cos();
-        let eye = t.add(v3(sy * cp, cy * cp, sp).mul(d));
-        let f = t.sub(eye).norm();
-        let r = v3(cy, -sy, 0.0);
-        let u = f.cross(r).norm();
-        Proj {
-            eye,
-            r,
-            u,
-            f,
-            focal: (vp.1 * 0.5) / (c.fov * 0.5).tan(),
-            cx: vp.0 * 0.5,
-            cy: vp.1 * 0.5,
-            near: (d * 0.02).max(0.5),
-        }
+        let table = (table.0.max(1.0), table.1.max(1.0));
+        let d = fit_dist(c.fov, table, vp) * c.dist;
+        build_proj(&c, table, vp, d)
     }
 }
 
+fn build_proj(c: &Camera, table: (f32, f32), vp: (f32, f32), d: f32) -> Proj {
+    let t = v3(table.0 * 0.5 + c.pan.0, table.1 * 0.5 + c.pan.1, 0.0);
+    let (sy, cy) = c.yaw.sin_cos();
+    let (sp, cp) = c.pitch.sin_cos();
+    let eye = t.add(v3(sy * cp, cy * cp, sp).mul(d));
+    let f = t.sub(eye).norm();
+    let r = v3(cy, -sy, 0.0);
+    let u = f.cross(r).norm();
+    Proj {
+        eye,
+        r,
+        u,
+        f,
+        focal: (vp.1 * 0.5) / (c.fov * 0.5).tan(),
+        cx: vp.0 * 0.5,
+        cy: vp.1 * 0.5,
+        near: (d * 0.02).max(0.5),
+    }
+}
+
+/// Cât din viewport poate ocupa masa la `dist = 1` (restul = margine).
+const FILL: f32 = 0.96;
+
+/// Distanța la care masa (`table`) umple viewportul în vederea implicită (yaw 0, pitch implicit),
+/// calculată pe proiecția reală (perspectiva lărgește marginea apropiată). Nu depinde de orientarea
+/// curentă a camerei, deci orbitarea nu schimbă mărimea mesei.
 fn fit_dist(fov: f32, table: (f32, f32), vp: (f32, f32)) -> f32 {
     let aspect = vp.0 / vp.1.max(1.0);
     let half = (table.1 * 0.5)
         .max(table.0 * 0.5 / aspect.max(0.05))
         .max(1.0);
-    half / (fov.clamp(0.2, 1.8) * 0.5).tan()
+    let fov = fov.clamp(0.2, 1.8);
+    let hi = half / (fov * 0.5).tan() * 1.4;
+    let rc = Camera {
+        fov,
+        ..Camera::default()
+    };
+    let fits = |d: f32| -> bool {
+        let pr = build_proj(&Camera { dist: 1.0, ..rc }, table, vp, d);
+        let (hx, hy) = (vp.0 * 0.5 * FILL, vp.1 * 0.5 * FILL);
+        for (x, y) in [
+            (0.0, 0.0),
+            (table.0, 0.0),
+            (table.0, table.1),
+            (0.0, table.1),
+        ] {
+            match pr.project(v3(x, y, 0.0)) {
+                Some(q) => {
+                    if (q[0] - pr.cx).abs() > hx || (q[1] - pr.cy).abs() > hy {
+                        return false;
+                    }
+                }
+                None => return false,
+            }
+        }
+        true
+    };
+    // bisecție pe distanță: `lo` nu încape, `hi` încape (crește până încape)
+    let mut hi = hi;
+    let mut n = 0;
+    while !fits(hi) && n < 8 {
+        hi *= 1.6;
+        n += 1;
+    }
+    let mut lo = hi * 0.1;
+    for _ in 0..22 {
+        let mid = 0.5 * (lo + hi);
+        if fits(mid) {
+            hi = mid;
+        } else {
+            lo = mid;
+        }
+    }
+    hi
 }
 
 /// Proiecție perspectivă pregătită.

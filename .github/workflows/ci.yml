@@ -44,6 +44,7 @@ jobs:
         run: |
           node --check docs/play/scene3d.js
           node tools/site/test_scene3d.mjs
+          node tools/site/test_glyphs.js
       - name: Site (docs/): verificari statice, crawl de linkuri, CSP, XSS, service worker
         run: |
           python3 -I tools/site/check_site.py

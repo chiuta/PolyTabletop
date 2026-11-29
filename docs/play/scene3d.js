@@ -87,7 +87,12 @@ export function drawFrame(c, f, dpr = 1) {
   return n;
 }
 
-const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const fin = (v) => (Number.isFinite(v) ? v : 0);
+const clamp = (v, a, b) => Math.min(b, Math.max(a, fin(v)));
+// Orbitare: deplasarea unui singur eveniment e plafonată (un salt uriaș de pointer nu mai aruncă camera sub masă);
+// aceeași limită și în Rust (`Camera::orbit`). Masa e un opritor: un eveniment nu trece de la deasupra la dedesubt.
+export const MAX_ORBIT_STEP = 90;
+export const HORIZON = 0.03;
 const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 const angDiff = (a, b) => { let d = (b - a) % (2 * Math.PI); if (d > Math.PI) d -= 2 * Math.PI; if (d < -Math.PI) d += 2 * Math.PI; return d; };
 
@@ -112,8 +117,8 @@ export function createStage3(cv, o) {
   const size = () => {
     const r = cv.getBoundingClientRect ? cv.getBoundingClientRect() : { width: 0 };
     const par = cv.parentElement;
-    const w = Math.max(280, Math.floor((par && par.clientWidth) || r.width || 600));
-    const h = Math.max(240, Math.floor(o.getHeight ? o.getHeight(w) : w * 0.75));
+    const w = clamp(Math.floor((par && par.clientWidth) || r.width || 600), 280, 4096);
+    const h = clamp(Math.floor(o.getHeight ? o.getHeight(w) : w * 0.75), 240, 4096);
     return [w, h];
   };
 
@@ -143,14 +148,19 @@ export function createStage3(cv, o) {
   let last = now();
   function tick() {
     st.loop = 0;
-    const t = now(), dt = Math.min(64, t - last); last = t;
+    const t = now(), dt = clamp(t - last, 0, 64); last = t;
     if (st.ease) {
       const k = clamp((t - st.ease.t0) / st.ease.ms, 0, 1), e = ease(k), a = st.ease.a, b = st.ease.b;
       st.view = { yaw: a.yaw + angDiff(a.yaw, b.yaw) * e, pitch: a.pitch + (b.pitch - a.pitch) * e, dist: a.dist * Math.pow(b.dist / a.dist, e), px: b.px, py: b.py };
       if (k >= 1) { st.view = null; st.ease = null; }
     } else if (!st.drag && (st.vel[0] || st.vel[1])) {
       const m = M();
-      if (m) setCam(m.cam3_orbit(st.vel[0] * dt, st.vel[1] * dt));
+      if (m) {
+        // inerția nu trece camera sub masă: la orizont se oprește pe verticală (sub masă se ajunge doar prin drag)
+        if (st.cam.pitch > 0 && st.cam.pitch <= HORIZON + 1e-3 && st.vel[1] < 0) st.vel[1] = 0;
+        setCam(m.cam3_orbit(st.vel[0] * dt, st.vel[1] * dt));
+        if (st.cam.pitch > 0 && st.cam.pitch <= HORIZON + 1e-3 && st.vel[1] < 0) st.vel[1] = 0;
+      }
       const d = Math.pow(0.88, dt / 16);
       st.vel = [st.vel[0] * d, st.vel[1] * d];
       if (Math.abs(st.vel[0]) + Math.abs(st.vel[1]) < 0.02) st.vel = [0, 0];
@@ -175,9 +185,9 @@ export function createStage3(cv, o) {
   }
   const reset = () => glide((m) => m.cam3_reset());
   const preset = (top) => glide((m) => m.cam3_preset(top));
-  const orbit = (dx, dy) => { const m = M(); if (m) { st.view = null; st.ease = null; setCam(m.cam3_orbit(dx, dy)); render(); } };
-  const zoom = (f) => { const m = M(); if (m) { st.view = null; st.ease = null; setCam(m.cam3_zoom(f)); render(); } };
-  const pan = (dx, dy) => { const m = M(); if (m) { st.view = null; st.ease = null; setCam(m.cam3_pan(dx, dy, st.w, st.h)); render(); } };
+  const orbit = (dx, dy) => { dx = clamp(dx, -MAX_ORBIT_STEP, MAX_ORBIT_STEP); dy = clamp(dy, -MAX_ORBIT_STEP, MAX_ORBIT_STEP); const m = M(); if (m) { st.view = null; st.ease = null; setCam(m.cam3_orbit(dx, dy)); render(); } };
+  const zoom = (f) => { if (!(Number.isFinite(f) && f > 0)) return; f = clamp(f, 0.01, 100); const m = M(); if (m) { st.view = null; st.ease = null; setCam(m.cam3_zoom(f)); render(); } };
+  const pan = (dx, dy) => { dx = clamp(dx, -1e4, 1e4); dy = clamp(dy, -1e4, 1e4); const m = M(); if (m) { st.view = null; st.ease = null; setCam(m.cam3_pan(dx, dy, st.w, st.h)); render(); } };
 
   function fire(x, y) {
     const m = M();
@@ -206,6 +216,7 @@ export function createStage3(cv, o) {
   let g2 = null, g2used = false;
   cv.addEventListener('pointerdown', (e) => {
     if (e.pointerType === 'mouse' && e.button !== 0 && e.button !== 2) return;
+    if (!Number.isFinite(e.clientX) || !Number.isFinite(e.clientY)) return;
     try { cv.setPointerCapture(e.pointerId); } catch (_) { /* ignorat */ }
     ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY, btn: e.button, shift: e.shiftKey || e.ctrlKey || e.metaKey, moved: false, t: now() });
     st.vel = [0, 0]; st.ease = null; st.view = null;
@@ -215,6 +226,7 @@ export function createStage3(cv, o) {
   cv.addEventListener('pointermove', (e) => {
     const p = ptrs.get(e.pointerId);
     if (!p) return;
+    if (!Number.isFinite(e.clientX) || !Number.isFinite(e.clientY)) return;
     const dx = e.clientX - p.x, dy = e.clientY - p.y;
     p.x = e.clientX; p.y = e.clientY;
     if (!p.moved && Math.hypot(e.clientX - p.sx, e.clientY - p.sy) > (e.pointerType === 'mouse' ? 4 : 8)) p.moved = true;
@@ -227,8 +239,9 @@ export function createStage3(cv, o) {
     } else if (p.btn === 2 || p.shift) pan(dx, dy);
     else {
       orbit(dx, dy);
-      const dt = Math.max(1, e.timeStamp - (p.lt || e.timeStamp - 16));
-      p.lt = e.timeStamp; p.lm = now();
+      const ts = Number.isFinite(e.timeStamp) ? e.timeStamp : now();
+      const dt = clamp(ts - (p.lt || ts - 16), 1, 1000);
+      p.lt = ts; p.lm = now();
       st.vel = [clamp(st.vel[0] * 0.5 + (dx / dt) * 0.5, -0.6, 0.6), clamp(st.vel[1] * 0.5 + (dy / dt) * 0.5, -0.6, 0.6)];
     }
     e.preventDefault && e.preventDefault();
@@ -250,6 +263,8 @@ export function createStage3(cv, o) {
   };
   cv.addEventListener('pointerup', up);
   cv.addEventListener('pointercancel', up);
+  // captura pierdută fără pointerup (alt-tab, element scos din DOM): ca o anulare, ca să nu rămână un deget „fantomă”
+  cv.addEventListener('lostpointercapture', (e) => { if (ptrs.has(e.pointerId)) up({ pointerId: e.pointerId, type: 'pointercancel' }); });
   cv.addEventListener('contextmenu', (e) => e.preventDefault());
   cv.addEventListener('pointerenter', () => { st.hover = true; render(); });
   cv.addEventListener('pointerleave', () => { st.hover = false; render(); });
@@ -258,7 +273,8 @@ export function createStage3(cv, o) {
   cv.addEventListener('wheel', (e) => {
     e.preventDefault();
     const k = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? 400 : 1;
-    zoom(Math.exp(clamp(e.deltaY * k, -300, 300) * 0.0015));
+    const dy = clamp(fin(e.deltaY) * k, -300, 300);
+    if (dy) zoom(Math.exp(dy * 0.0015));
   }, { passive: false });
   cv.addEventListener('dblclick', (e) => { e.preventDefault(); clearTimeout(st.pending); st.pending = null; st.lastClick = null; reset(); });
   cv.addEventListener('keydown', (e) => {
@@ -268,7 +284,7 @@ export function createStage3(cv, o) {
     let h = true;
     if (k === 'ArrowLeft') orbit(-step, 0);
     else if (k === 'ArrowRight') orbit(step, 0);
-    else if (k === 'ArrowUp') orbit(0, -step);
+    else if (k === 'ArrowUp') { if (!(st.cam.pitch > 0 && st.cam.pitch <= HORIZON + 0.02)) orbit(0, -step); } // tastele se opresc la masă; sub masă: tasta B
     else if (k === 'ArrowDown') orbit(0, step);
     else if (k === '+' || k === '=') zoom(0.85);
     else if (k === '-' || k === '_') zoom(1 / 0.85);

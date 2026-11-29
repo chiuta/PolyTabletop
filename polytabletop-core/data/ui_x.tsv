@@ -243,7 +243,7 @@ play.seed_bad	sk	--seed očakáva nezáporné celé číslo.
 play.seed_bad	tt	--seed тискәре булмаган бөтен сан көтә.
 play.seed_bad	tr	--seed negatif olmayan bir tam sayı bekliyor.
 play.seed_bad	uk	--seed очікує невід’ємне ціле число.
-play.seed_bad	rue	--seed чекать неодмінне цілé чісло.
+play.seed_bad	rue	--seed чекать неодмінне ціле́ чісло.
 play.seed_bad	eo	--seed atendas nenegativan entjeron.
 play.seed_bad	la	--seed numerum integrum non negativum exspectat.
 play.win1	sq	Fiton Lojtari 1.

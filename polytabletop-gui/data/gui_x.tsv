@@ -832,7 +832,7 @@ seed_err	sk	--seed očakáva nezáporné celé číslo.
 seed_err	tt	--seed тискәре булмаган бөтен сан көтә.
 seed_err	tr	--seed negatif olmayan bir tam sayı bekliyor.
 seed_err	uk	--seed очікує невід’ємне ціле число.
-seed_err	rue	--seed чекать неодмінне цілé чісло.
+seed_err	rue	--seed чекать неодмінне ціле́ чісло.
 seed_err	eo	--seed atendas nenegativan entjeron.
 seed_err	la	--seed numerum integrum non negativum exspectat.
 unknown_game	sq	lojë e panjohur: «{0}»
