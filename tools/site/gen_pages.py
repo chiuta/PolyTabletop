@@ -9,8 +9,9 @@ if '--docs' in sys.argv:
     docs = os.path.abspath(sys.argv[sys.argv.index('--docs') + 1])
 sys.path.insert(0, f'{root}/tools/site')
 import ui_i18n, tutorial_data
+from site_common import og_block, ld_site, LASTMOD
 UI, LANGS = ui_i18n.UI, ui_i18n.LANGS
-SITE = 'https://polytabletop.chiuta.ro'
+from site_common import SITE
 GH = 'https://github.com/chiuta/PolyTabletop/blob/main/docs/reguli/'
 esc = H.escape
 
@@ -179,13 +180,13 @@ def subset(html_text, extra=()):
         for v in json.loads(H.unescape(m.group(1))).values():
             if isinstance(v, str) and v.startswith('cat_'): keys.add(v)
     return {k: [UI[l][k] for l in ui_i18n.OLD] for k in sorted(keys)}
-def render(main, page_js, title, desc, path, d, extra_keys=(), ld=''):
+def render(main, page_js, title, desc, path, d, extra_keys=(), ld='', og_image='og.png', og_alts=True, og_alt=None):
     T = subset(main + shell, extra_keys)
     out = shell
     page_js = '\n'.join(l.strip() for l in page_js.split('\n') if l.strip() and not l.strip().startswith('//'))
     page_js = re.sub(r'([;{,])\n', r'\1', page_js)
     for k, v in (('@@TITLE@@', esc(title)), ('@@DESC@@', esc(desc)), ('@@URL@@', f'{SITE}/{path}'), ('@@HREFLANG@@', hreflang(path)),
-                 ('@@LD@@', ld), ('@@STYLE@@', STYLE), ('@@MAIN@@', main), ('@@T@@', J(T)), ('@@D@@', J(d)), ('@@PAGE_JS@@', page_js)):
+                 ('@@OG@@', og_block(title, desc, f'{SITE}/{path}', 'en', og_image, og_alts, og_alt or title)), ('@@LD@@', ld), ('@@STYLE@@', STYLE), ('@@MAIN@@', main), ('@@T@@', J(T)), ('@@D@@', J(d)), ('@@PAGE_JS@@', page_js)):
         out = out.replace(k, v)
     # comprimare: fără linii noi între etichete în afara <script>/<style>/<pre>
     parts = re.split(r'(<script.*?</script>|<style.*?</style>|<pre.*?</pre>)', out, flags=re.S)
@@ -199,8 +200,9 @@ window.pageApply=function(l,t,u){
   const $=u.$;
   document.title=u.fmt(t.pg_title,{title:title});
   const desc=u.fmt(t.pg_desc,{title:title,cat:cat});
-  [["meta[name=description]"],["meta[property='og:description']"]].forEach(s=>{const e=$(s[0]);if(e)e.content=desc});
+  [["meta[name=description]"],["meta[property='og:description']"],["meta[name='twitter:description']"]].forEach(s=>{const e=$(s[0]);if(e)e.content=desc});
   const og=$("meta[property='og:title']");if(og)og.content=document.title;
+  const tw=$("meta[name='twitter:title']");if(tw)tw.content=document.title;
   const ld=$("#ld");if(ld){const o=JSON.parse(ld.textContent);o.name=title;o.description=desc;o.inLanguage=l;ld.textContent=JSON.stringify(o)}
 };
 '''
@@ -213,6 +215,8 @@ window.pageApply=function(l,t,u){
   const md=u.$("meta[name=description]");if(md)md.content=desc;
   const og=u.$("meta[property='og:title']");if(og)og.content=t.ls_title;
   const od=u.$("meta[property='og:description']");if(od)od.content=desc;
+  const tt=u.$("meta[name='twitter:title']");if(tt)tt.content=t.ls_title;
+  const td=u.$("meta[name='twitter:description']");if(td)td.content=desc;
   u.$("#ls-p").textContent=desc;
   const chips=u.$("#chips");chips.textContent="";
   [["all",t.pg_all_cats]].concat(D.CK.map(k=>[k,t["cat_"+k]])).forEach(([k,lab])=>{
@@ -422,7 +426,7 @@ for gid, _, cat in games:
     pjs = PAGE_JS + (LB_JS if has_lb else '') + (TUT_JS if tu_html else '')
     lbk = ('pg_gui_h', 'pg_cli_h', 'lb_dialog', 'lb_close', 'lb_prev', 'lb_next', 'lb_full', 'lb_orig', 'lb_s1', 'lb_s2', 'lb_s3') if has_lb else ()
     html = render(main, pjs, UI['en']['pg_title'].format(title=T_en), ld['description'], f'jocuri/{gid}.html', d,
-                  extra_keys=('pg_title', 'pg_desc', 'cat_' + ck) + lbk + (('tu_h', 'tu_eli5', 'tu_eli10', 'tu_tabs', 'tu_alt') if tu_html else ()), ld=f'<script type="application/ld+json" id="ld">{J(ld)}</script>')
+                  extra_keys=('pg_title', 'pg_desc', 'cat_' + ck) + lbk + (('tu_h', 'tu_eli5', 'tu_eli10', 'tu_tabs', 'tu_alt') if tu_html else ()), ld=f'<script type="application/ld+json" id="ld">{J(ld)}</script>', og_image=f'og/{ck}.png', og_alts=False, og_alt=f'{T_en} - PolyTabletop')
     open(f'{docs}/jocuri/{gid}.html', 'w', encoding='utf8').write(html)
     sizes.append(len(html.encode('utf8')))
 
@@ -459,7 +463,8 @@ document.querySelector("#q").addEventListener("input",()=>{if(window.__draw)wind
 '''
 # gtAll: titluri în toate limbile pentru căutare
 LJS = LJS.replace('window.pageApply=function(l,t,u){', 'window.pageApply=function(l,t,u){\n  u.gtAll=id=>{const g=D.GT[id];return LANGS.map(x=>g[x]||g.en).join(" ")};', 1)
-html = render(main, LJS, UI['en']['ls_title'], UI['en']['ls_p'].format(t=len(games)), 'jocuri/index.html', dl, extra_keys=[f'cat_{k}' for k in dl['CK']] + ['ls_title', 'ls_p', 'pg_all_cats', 'pg_none', 'pg_count'])
+html = render(main, LJS, UI['en']['ls_title'], UI['en']['ls_p'].format(t=len(games)), 'jocuri/index.html', dl, extra_keys=[f'cat_{k}' for k in dl['CK']] + ['ls_title', 'ls_p', 'pg_all_cats', 'pg_none', 'pg_count'],
+              ld=ld_site('en', UI['en']['ls_title'], UI['en']['ls_p'].format(t=len(games)), f'{SITE}/jocuri/', len(games), LANGS))
 open(f'{docs}/jocuri/index.html', 'w', encoding='utf8').write(html)
 
 # ---------- sitemap

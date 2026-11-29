@@ -2,17 +2,84 @@
   "id": "polytabletop",
   "name": "PolyTabletop",
   "short_name": "PolyTabletop",
-  "description": "171 playable table games, clean-room, in Rust. Table games without borders.",
+  "lang": "en",
+  "dir": "auto",
+  "description": "1200 playable table games, clean-room, in Rust, in 27 languages. Table games without borders.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
+  "orientation": "any",
   "background_color": "#10151c",
   "theme_color": "#10151c",
-  "categories": ["games"],
+  "categories": [
+    "games",
+    "entertainment"
+  ],
   "icons": [
-    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
-    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
-    {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"},
-    {"src": "icon.svg", "sizes": "any", "type": "image/svg+xml"}
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Play in the browser",
+      "short_name": "Play",
+      "description": "Open the game player",
+      "url": "play/",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "All games",
+      "short_name": "Games",
+      "description": "Browse and search all 1200 games",
+      "url": "jocuri/",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "media/chess/gui_shot1.png",
+      "sizes": "960x600",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Chess in the graphical interface"
+    },
+    {
+      "src": "media/go/gui_shot1.png",
+      "sizes": "960x600",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Go in the graphical interface"
+    }
   ]
 }

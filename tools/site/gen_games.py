@@ -131,6 +131,10 @@ note = '<p class="mut" data-i18n="idx_media"></p>' if has_media else ''
 html = (tpl.replace('<!--RK_CAT_TABS-->', ctabs).replace('<!--RK_CAT_PANELS-->', cpanels).replace('/*GAMES_JSON*/[]', js).replace('<!--HERO_SVG-->', hero_svg())
         .replace('/*RANK_JSON*/{}', J(RANK)).replace('/*ORI_JSON*/{}', J(ori['origins'])).replace('/*OBS_JSON*/{}', J(ori['notes']))
         .replace('/*TX_JSON*/{}', J(TX)).replace('/*RANK_JS*/', rkjs).replace('<!--MEDIA_NOTE-->', note))
+_t = f'PolyTabletop — table games without borders'
+_d = f'{N_GAMES} playable table games, clean-room, in Rust, {len(LANGS)} languages.'
+from site_common import SITE as _SITE, og_block, ld_site
+html = html.replace('<!--OGMETA-->', og_block(_t, _d, _SITE + '/', 'en')).replace('<!--LDJSON-->', ld_site('en', _t, _d, _SITE + '/', N_GAMES, LANGS))
 html = html.replace('__N__', str(N_GAMES))
 open(f'{root}/docs/index.html', 'w', encoding='utf8').write(html)
 # cele 19 limbi adăugate: dicționare încărcate la cerere (docs/i18n/<cod>.js), ca să nu umfle paginile

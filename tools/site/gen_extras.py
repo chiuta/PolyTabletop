@@ -1,7 +1,7 @@
 #!/usr/bin/env python3 -I
 """Fișiere „de infrastructură” ale site-ului: docs/404.html (27 de limbi, limba din navigator.languages), docs/.well-known/security.txt (RFC 9116), docs/humans.txt.
 Determinist (fără ceas): datele vin din site_common.py. Rulare din rădăcină: python3 -I tools/site/gen_extras.py   (apelat de gen_site.py)"""
-import os, sys, json, html as H
+import os, sys, json, glob, html as H
 root = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 sys.path.insert(0, f'{root}/tools/site')
 import ui_i18n
@@ -109,7 +109,29 @@ Standards: HTML5, CSS3, vanilla JavaScript, WebAssembly (Rust), no trackers, no 
 Licence: MIT OR Apache-2.0
 '''
 
+def manifest():
+    n = len([f for f in glob.glob(f'{docs}/jocuri/*.html') if not f.endswith('index.html')])
+    shots = []
+    for gid, label in (('chess', 'Chess in the graphical interface'), ('go', 'Go in the graphical interface')):
+        p = f'media/{gid}/gui_shot1.png'
+        if os.path.isfile(f'{docs}/{p}'):
+            shots.append({'src': p, 'sizes': '960x600', 'type': 'image/png', 'form_factor': 'wide', 'label': label})
+    m = {'id': 'polytabletop', 'name': 'PolyTabletop', 'short_name': 'PolyTabletop', 'lang': 'en', 'dir': 'auto',
+         'description': f'{n} playable table games, clean-room, in Rust, in {len(LANGS)} languages. Table games without borders.',
+         'start_url': './', 'scope': './', 'display': 'standalone', 'orientation': 'any', 'background_color': '#10151c', 'theme_color': '#10151c',
+         'categories': ['games', 'entertainment'],
+         'icons': [{'src': 'icon-192.png', 'sizes': '192x192', 'type': 'image/png'}, {'src': 'icon-512.png', 'sizes': '512x512', 'type': 'image/png'},
+                   {'src': 'icon-maskable-512.png', 'sizes': '512x512', 'type': 'image/png', 'purpose': 'maskable'}, {'src': 'icon.svg', 'sizes': 'any', 'type': 'image/svg+xml'}],
+         'shortcuts': [{'name': 'Play in the browser', 'short_name': 'Play', 'description': 'Open the game player', 'url': 'play/',
+                        'icons': [{'src': 'icon-192.png', 'sizes': '192x192', 'type': 'image/png'}]},
+                       {'name': 'All games', 'short_name': 'Games', 'description': f'Browse and search all {n} games', 'url': 'jocuri/',
+                        'icons': [{'src': 'icon-192.png', 'sizes': '192x192', 'type': 'image/png'}]}]}
+    if shots:
+        m['screenshots'] = shots
+    return json.dumps(m, ensure_ascii=False, indent=2) + '\n'
+
 def main():
+    open(f'{docs}/manifest.webmanifest', 'w', encoding='utf8', newline='\n').write(manifest())
     open(f'{docs}/404.html', 'w', encoding='utf8', newline='\n').write(page_404())
     os.makedirs(f'{docs}/.well-known', exist_ok=True)
     open(f'{docs}/.well-known/security.txt', 'w', encoding='utf8', newline='\n').write(SECURITY)

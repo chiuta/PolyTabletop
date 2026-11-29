@@ -223,6 +223,65 @@ hum = _read("humans.txt")
 for k in ("alexio@trom.tf", "https://github.com/chiuta/PolyTabletop", BASE):
     if hum and k not in hum: err(f"humans.txt: missing {k}")
 
+# ---- item 3: Open Graph / Twitter / JSON-LD / manifest
+import struct
+OGLOC = {"en": "en_US", "ro": "ro_RO", "fr": "fr_FR", "de": "de_DE", "yi": "yi_DE", "la": "la_VA"}
+def meta_of(p, key):
+    return [m.get("content", "") for m in p.meta if m.get("property") == key or m.get("name") == key]
+def png_wh(path):
+    try:
+        with open(path, "rb") as fh: h = fh.read(24)
+        return struct.unpack(">II", h[16:24]) if h[:8] == b"\x89PNG\r\n\x1a\n" else None
+    except OSError: return None
+for f, p in parsed.items():
+    rel = os.path.relpath(f, DOCS).replace(os.sep, "/")
+    if rel == "404.html" or rel.startswith("media/") or rel.startswith("play/"): continue
+    for k in ("og:title", "og:description", "og:image", "og:locale", "twitter:title", "twitter:description", "twitter:image"):
+        if not any(v.strip() for v in meta_of(p, k)): err(f"{rel}: missing {k}")
+    if meta_of(p, "twitter:card") != ["summary_large_image"]: err(f"{rel}: twitter:card != summary_large_image")
+    for im in meta_of(p, "og:image"):
+        wh = png_wh(os.path.join(DOCS, im.replace(BASE, "")))
+        if wh != (1200, 630): err(f"{rel}: og:image {im} is not a 1200x630 png ({wh})")
+for l in LANGS:
+    f = os.path.join(DOCS, l, "index.html")
+    if f not in parsed: err(f"missing landing {l}"); continue
+    p = parsed[f]
+    title = p.title.strip()
+    if meta_of(p, "og:title") != [title] or meta_of(p, "twitter:title") != [title]: err(f"{l}/: og/twitter title != <title>")
+    desc = [m["content"] for m in p.meta if m.get("name") == "description"]
+    if meta_of(p, "og:description") != desc or meta_of(p, "twitter:description") != desc: err(f"{l}/: og/twitter description != meta description")
+    loc = meta_of(p, "og:locale")
+    if len(loc) != 1 or not re.fullmatch(r"[a-z]{2,3}_[A-Z]{2}", loc[0]) or (l in OGLOC and loc[0] != OGLOC[l]): err(f"{l}/: og:locale {loc}")
+    alt = [m["content"] for m in p.meta if m.get("property") == "og:locale:alternate"]
+    if len(alt) != 26 or len(set(alt)) != 26 or (loc and loc[0] in alt): err(f"{l}/: og:locale:alternate ({len(alt)})")
+    raw = open(f, encoding="utf-8").read()
+    lds = re.findall(r'<script type="application/ld\+json">(.*?)</script>', raw, re.S)
+    types = set()
+    for x in lds:
+        try: o = json.loads(x)
+        except Exception as e: err(f"{l}/: bad JSON-LD {e}"); continue
+        for n in o.get("@graph", [o]): types.add(n.get("@type"))
+        for n in o.get("@graph", [o]):
+            if n.get("@type") == "WebSite":
+                tg = n.get("potentialAction", {}).get("target", {}).get("urlTemplate", "")
+                if tg != BASE + "jocuri/?q={search_term_string}": err(f"{l}/: SearchAction target {tg}")
+    if not {"WebSite", "SoftwareApplication", "Organization"} <= types: err(f"{l}/: JSON-LD types {types}")
+mf = json.load(open(os.path.join(DOCS, "manifest.webmanifest"), encoding="utf-8"))
+for k in ("lang", "id", "categories", "shortcuts", "screenshots", "icons", "name"):
+    if not mf.get(k): err(f"manifest: missing {k}")
+if "games" not in mf.get("categories", []): err("manifest: categories without games")
+if len(mf.get("screenshots", [])) < 2: err("manifest: fewer than 2 screenshots")
+for it in mf.get("screenshots", []) + [i for sc in mf.get("shortcuts", []) for i in sc.get("icons", [])] + mf.get("icons", []):
+    if not os.path.isfile(os.path.join(DOCS, it["src"])): err(f"manifest: {it['src']} missing")
+for it in mf.get("screenshots", []):
+    if "x".join(map(str, png_wh(os.path.join(DOCS, it["src"])) or ())) != it["sizes"]: err(f"manifest: screenshot size {it['src']}")
+for sc in mf.get("shortcuts", []):
+    if not os.path.exists(os.path.join(DOCS, sc["url"])): err(f"manifest: shortcut {sc['url']}")
+if not any(i.get("purpose") == "maskable" for i in mf.get("icons", [])): err("manifest: no maskable icon")
+if {"play/", "jocuri/"} - {sc["url"] for sc in mf.get("shortcuts", [])}: err("manifest: shortcuts must be play/ and jocuri/")
+for ck in "abstract cards strategy party dice classic family minis coop tcg deduction words kids rpg".split():
+    if png_wh(os.path.join(DOCS, "og", ck + ".png")) != (1200, 630): err(f"og/{ck}.png missing/not 1200x630")
+
 if ERR:
     import collections
     kinds = collections.Counter(re.sub(r"^\S+?: ", "", re.sub(r"[0-9]+", "N", e))[:60] for e in ERR)

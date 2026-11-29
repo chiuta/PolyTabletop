@@ -6,7 +6,7 @@ import re, json, os, sys, html as H
 root = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 sys.path.insert(0, f'{root}/tools/site')
 import ui_i18n
-SITE = 'https://polytabletop.chiuta.ro'
+from site_common import SITE, og_block, ld_site
 esc = H.escape
 
 def js_dict(src, name_start, lang):
@@ -54,6 +54,8 @@ def page(l, t, n_games):
     cur = lambda x: ' aria-current="page"' if x == l else ''
     switch = ''.join(f'<li><a href="../{x}/" hreflang="{x}" lang="{x}"{cur(x)}>{esc(ui_i18n.NATIVE[x])}</a></li>' for x in ui_i18n.LANGS)
     feats = ''.join(f'<li class="card"><b>{g(f"f{i}t")}</b>{g(f"f{i}d")}</li>' for i in range(1, 6))
+    og = og_block(t.get('title') or '', t.get('desc') or '', f'{SITE}/{l}/', l)
+    ld = ld_site(l, t.get('title') or '', t.get('desc') or '', f'{SITE}/{l}/', n_games, ui_i18n.LANGS)
     modes = ''.join(f'<li class="card"><b>{g(f"m{i}t")}</b>{g(f"m{i}d")}</li>' for i in range(1, 8))
     return f'''<!DOCTYPE html>
 <html lang="{l}" dir="{d}">
@@ -68,12 +70,8 @@ def page(l, t, n_games):
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="alternate" hreflang="x-default" href="{SITE}/">
 {alts}
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="PolyTabletop">
-<meta property="og:title" content="{g("title")}">
-<meta property="og:description" content="{g("desc")}">
-<meta property="og:url" content="{SITE}/{l}/">
-<meta property="og:image" content="{SITE}/icon-512.png">
+{og}
+{ld}
 <style>{CSS}</style>
 </head>
 <body>
