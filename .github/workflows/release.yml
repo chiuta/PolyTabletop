@@ -27,19 +27,41 @@ jobs:
           - { os: windows-latest,   target: x86_64-pc-windows-msvc,    name: windows-x86_64 }
           - { os: macos-latest,     target: aarch64-apple-darwin,      name: macos-arm64 }
           - { os: macos-15-intel,   target: x86_64-apple-darwin,       name: macos-x86_64 }
+          - { os: ubuntu-26.04,     target: x86_64-unknown-linux-musl, name: linux-x86_64-static, cli: true }
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v6
       - uses: dtolnay/rust-toolchain@1.97.0
         with:
           targets: ${{ matrix.target }}
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: release-${{ matrix.target }}
+      - name: musl tools (static CLI build)
+        if: matrix.cli
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends musl-tools
       - name: GUI libraries (Linux)
-        if: startsWith(matrix.os, 'ubuntu')
+        if: startsWith(matrix.os, 'ubuntu') && !matrix.cli
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
             libxkbcommon-dev libwayland-dev libx11-dev libxcursor-dev libxrandr-dev libxi-dev libgl1-mesa-dev
-      - run: cargo build --release --target ${{ matrix.target }} -p polytabletop -p polytabletop-rpg -p polytabletop-gui
+      - name: Build release (fat LTO, 1 codegen unit, stripped)
+        shell: bash
+        run: |
+          if [ "${{ matrix.cli }}" = "true" ]; then
+            cargo build --release --locked --target ${{ matrix.target }} -p polytabletop -p polytabletop-rpg
+          else
+            cargo build --release --locked --target ${{ matrix.target }} -p polytabletop -p polytabletop-rpg -p polytabletop-gui
+          fi
+      - name: Smoke test
+        shell: bash
+        run: |
+          ext=""; [ "${{ runner.os }}" = "Windows" ] && ext=".exe"
+          out="target/${{ matrix.target }}/release"
+          "$out/polytabletop$ext" langs | grep -q "eo"
+          "$out/polytabletop$ext" list >/dev/null
+          "$out/polytabletop-rpg$ext" --help >/dev/null 2>&1 || true
       - name: Package
         shell: bash
         run: |
@@ -50,7 +72,9 @@ jobs:
           dir="polytabletop-${tag}-${{ matrix.name }}"
           mkdir "$dir"
           ext=""; [ "${{ runner.os }}" = "Windows" ] && ext=".exe"
-          for b in polytabletop polytabletop-gui polytabletop-rpg; do
+          bins="polytabletop polytabletop-rpg"
+          [ "${{ matrix.cli }}" = "true" ] || bins="$bins polytabletop-gui"
+          for b in $bins; do
             cp "target/${{ matrix.target }}/release/${b}${ext}" "$dir/"
           done
           cp README.md CHANGELOG.md "$dir/"
@@ -90,7 +114,8 @@ jobs:
           tag="${{ github.event.inputs.tag }}"
           if [ -z "$tag" ] && [ "${GITHUB_REF_TYPE}" = "tag" ]; then tag="${GITHUB_REF_NAME}"; fi
           if [ -z "$tag" ]; then tag="v$(cat VERSION)"; fi
-          if ! gh release create "$tag" dist/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "PolyTabletop $tag" --generate-notes 2> err.txt; then
+          pre=""; case "$tag" in *-*) pre="--prerelease";; esac
+          if ! gh release create "$tag" dist/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "PolyTabletop $tag" --generate-notes $pre 2> err.txt; then
             echo "::error::release failed: $(tr '\n' ' ' < err.txt | head -c 900)"
             exit 1
           fi

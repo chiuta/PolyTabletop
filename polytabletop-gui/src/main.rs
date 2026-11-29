@@ -9,6 +9,8 @@
 //! * 8 limbi (`--lang CODE`, `POLYTABLETOP_LANG`, `LANG`; selector în bara de sus);
 //! * `--selftest`: verificări headless.
 
+#![cfg_attr(all(windows, not(debug_assertions)), windows_subsystem = "windows")]
+
 mod board;
 mod capture;
 mod cards;

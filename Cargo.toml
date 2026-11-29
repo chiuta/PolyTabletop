@@ -14,5 +14,10 @@ opt-level = 2
 
 [profile.release]
 opt-level = 3
-lto = true
+lto = "fat"
 codegen-units = 1
+strip = "symbols"
+debug = false
+incremental = false
+overflow-checks = false
+
