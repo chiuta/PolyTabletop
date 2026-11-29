@@ -27,7 +27,7 @@ for f in pages:
     for tag, k, v in p.refs:
         if re.match(r'(https?:|mailto:|data:|#)', v) and not v.startswith('#'): continue
         path, _, frag = v.partition('#'); path = path.split('?')[0]
-        tgt = f if not path else os.path.normpath(os.path.join(os.path.dirname(f), unquote(path)))
+        tgt = f if not path else os.path.normpath(os.path.join(docs, unquote(path).lstrip('/')) if path.startswith('/') else os.path.join(os.path.dirname(f), unquote(path)))
         if '/media/' in tgt.replace('\\', '/'):
             if not os.path.exists(tgt): media_missing.add(os.path.relpath(tgt, docs))
             continue

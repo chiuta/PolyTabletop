@@ -183,6 +183,42 @@ for m in re.finditer(r"innerHTML\s*=([^;\n]*)", pi):
             err(f"play/index.html: unescaped ${{{v}}} in innerHTML")
 if "try{" not in pi.split("const qs=")[1][:400]: pass
 
+# ---- 404, security.txt, humans.txt
+import subprocess, shutil
+def _read(rel):
+    try: return open(os.path.join(DOCS, rel), encoding="utf-8").read()
+    except OSError: err(f"missing {rel}"); return ""
+t404 = _read("404.html")
+if t404:
+    if 'name="robots" content="noindex' not in t404: err("404.html: not noindex")
+    if re.search(r'(?:href|src|action)="(?!/|https?:|#)[^"]', t404): err("404.html: relative URL (must work from any depth)")
+    for need in ('href="/"', 'href="/play/"', 'href="/jocuri/"', 'type="search"'):
+        if need not in t404: err(f"404.html: missing {need}")
+    m = re.search(r"<script>\n(.*?)\n</script>", t404, re.S)
+    if not m: err("404.html: no script")
+    elif shutil.which("node"):
+        harness = ('const src=process.argv[1];let els={};const mk=()=>({textContent:"",href:"",addEventListener(){},value:""});'
+                   'const document={documentElement:{},title:"",getElementById:i=>els[i]||(els[i]=mk())};'
+                   'function run(langs,stored){els={};document.documentElement={};const navigator={languages:langs,language:langs[0]};'
+                   'const localStorage={getItem:k=>stored&&k==="pt-lang"?stored:null};new Function("document","navigator","localStorage",src)(document,navigator,localStorage);'
+                   'return [document.documentElement.lang,document.documentElement.dir,els.t.textContent,els.lp.href]}'
+                   'const out={ro:run(["ro-RO","en"]),yi:run(["yi"]),pt:run(["xx","pt-BR"]),en:run(["xx","zz"]),la:run(["de"],"la"),all:[]};'
+                   'console.log(JSON.stringify(out))')
+        r = subprocess.run(["node", "-e", harness, m.group(1)], capture_output=True, text=True)
+        if r.returncode: err("404.html script: " + r.stderr[:200])
+        else:
+            o = json.loads(r.stdout)
+            if o["ro"][0] != "ro" or o["yi"][:2] != ["yi", "rtl"] or o["pt"][0] != "pt" or o["en"][0] != "en" or o["la"][0] != "la": err(f"404.html: language detection {o}")
+            if o["ro"][3] != "/play/?lang=ro": err(f"404.html: play link {o['ro'][3]}")
+            if len({v[2] for v in (o["ro"], o["yi"], o["pt"], o["en"], o["la"])}) != 5: err("404.html: titles not localized")
+sec = _read(".well-known/security.txt")
+for k in ("Contact: mailto:alexio@trom.tf", "Expires: ", "Canonical: " + BASE + ".well-known/security.txt", "Preferred-Languages:"):
+    if sec and k not in sec: err(f"security.txt: missing {k}")
+if sec and not re.search(r"^Expires: \d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$", sec, re.M): err("security.txt: Expires format")
+hum = _read("humans.txt")
+for k in ("alexio@trom.tf", "https://github.com/chiuta/PolyTabletop", BASE):
+    if hum and k not in hum: err(f"humans.txt: missing {k}")
+
 if ERR:
     import collections
     kinds = collections.Counter(re.sub(r"^\S+?: ", "", re.sub(r"[0-9]+", "N", e))[:60] for e in ERR)
