@@ -8,7 +8,17 @@ Ordinea de generare:
 3. `python3 -I tools/site/gen_games.py` — `docs/index.html` din `template.html` (+ `rank.js`, `data/rankings.json`, `data/origins.json`, `ui_i18n.py`).
 4. `python3 -I tools/site/gen_pages.py` — `docs/jocuri/<id>.html` (câte una pe joc jucabil, 240), `docs/jocuri/index.html`, `sitemap.xml`, `robots.txt`, `sw.js`, din `page_template.html`. Secțiunea media a fiecărei pagini apare doar dacă fișierele există la rulare (`gui_shot1-3.png`, `gui_clip.mp4`, `gui_poster.png`, `shot1-3.png`, `clip.mp4`, `poster.png`): regenerați după ce apar capturile. `--docs DIR` folosește alt director (teste).
 
-`python3 -I tools/site/gen_site.py` rulează pașii 3 și 4. Verificări: `python3 -I tools/site/check_site.py` și `node tools/site/test_i18n.js`.
+`python3 -I tools/site/gen_site.py` rulează gen_games, gen_pages, gen_landing, gen_extras și gen_csp (în această ordine). **Generarea este deterministă** (fără ceas, seturi sortate): două rulări consecutive dau `docs/` identic octet cu octet (`git diff --stat` gol la a doua rulare); orice dată „de calendar” vine din `site_common.py` (`LASTMOD`, `SECURITY_EXPIRES` — de reînnoit la fiecare versiune).
+
+Structura paginilor mici (ținta: `docs/index.html` și `docs/jocuri/index.html` sub 150 KB):
+
+- `docs/index.html` conține doar engleza (T/TX); cele 7 limbi „vechi” sunt la cerere în `docs/i18n/<cod>.js` (ca cele 19 noi); jocurile (`docs/data/games.json`) se încarcă la pornire, topurile (`docs/data/rank.json`, ~150 KB) doar când secțiunea Clasamente e aproape de ecran sau e folosită (`#rankings-<lista>`, taburi, căutare).
+- `docs/jocuri/index.html`: 14 secțiuni pe categorii randate static (primele 8 jocuri + link la `jocuri/cat/<categorie>.html`); lista completă (`docs/jocuri/list/<lang>.json`, ~55–80 KB) și titlurile în toate limbile (`i18n/titles_all.json`) se încarcă doar la căutare/filtrare; `?q=` precompletează căutarea (ținta `SearchAction` din JSON-LD). `docs/jocuri/cat/<categorie>.html`: pagina statică (crawlabilă, fără JS) cu toate jocurile categoriei.
+- `sitemap.xml` este un **index** → `sitemap-pages.xml` + `sitemap-games-<n>.xml` (câte 400 de jocuri; fiecare < 5 MB și < 10000 de URL-uri); hreflang reciproc (27 + x-default) în fiecare `<url>`; `robots.txt` trimite la index.
+
+Alte fișiere generate: `gen_extras.py` → `docs/404.html` (27 de limbi, limba din `navigator.languages`, căi absolute, noindex, căutare spre `/jocuri/?q=`; texte în `data/i18n_404.tsv`), `docs/.well-known/security.txt` (RFC 9116), `docs/humans.txt`, `docs/manifest.webmanifest` (lang, id, categorii, shortcuts, screenshots). `gen_og.py` (separat, cere Pillow + fontul Inter; PNG-urile sunt versionate, ieșire deterministă) → `docs/og.png` + `docs/og/<categorie>.png` (1200×630). Meta Open Graph/Twitter (`og:locale` + `og:locale:alternate` pe paginile de aterizare) și JSON-LD (WebSite + SearchAction, Organization, SoftwareApplication) vin din `site_common.py`.
+
+Texte `alt`/`aria-label`: fiecare `<img>` și `<video>` are în HTML-ul static un text în engleză cu titlul jocului („GUI screenshot 1 of 3: Chess”), iar JS-ul îl localizează în cele 27 de limbi (chei existente `pg_gui_shot_alt`, `pg_shot_alt`, `pg_gui_clip`, `pg_clip`, `tu_alt`); `check_site.py` și `test_site_adv.py` eșuează la orice `<img>` fără alt sau `<video>` fără `aria-label`. Verificări: `python3 -I tools/site/check_site.py` și `node tools/site/test_i18n.js`.
 
 Traducerile de interfață sunt în `ui_i18n.py` (8 limbi), iar originile și observațiile din clasamente în `data/origins.json`; nu au fost revizuite de vorbitori nativi.
 

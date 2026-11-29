@@ -92,7 +92,24 @@ print('dimensiune index', os.path.getsize(f'{docs}/index.html'), 'pagini max', m
 if max(sizes) > 84000: err.append('pagină > 84 KB')
 print('lipsă media (încă negenerată):', len(media_missing))
 # imagini tutorial (docs/jocuri/img/<id>/sN.svg): trebuie să existe (lipsă = eroare), SVG valid, <= 128 KB (ținta 45 KB)
-sm = open(f'{docs}/sitemap.xml', encoding='utf8').read()
+def read_sitemaps():
+    """Conținutul concatenat al tuturor sitemap-urilor copil (sitemap.xml este un index) + verificarea indexului (fiecare copil < 5 MB, < 10000 URL-uri)."""
+    idx = open(f'{docs}/sitemap.xml', encoding='utf8').read()
+    if '<sitemapindex' not in idx: err.append('sitemap.xml nu este un index de sitemap'); return idx
+    kids = re.findall(r'<loc>https://polytabletop\.chiuta\.ro/(sitemap-[^<]+\.xml)</loc>', idx)
+    if not kids: err.append('sitemap.xml: niciun sitemap copil')
+    out = []
+    for k in kids:
+        fp = f'{docs}/{k}'
+        if not os.path.isfile(fp): err.append(f'sitemap index: {k} lipsește'); continue
+        t_ = open(fp, encoding='utf8').read(); out.append(t_)
+        if os.path.getsize(fp) >= 5 * 1024 * 1024: err.append(f'{k}: ≥ 5 MB')
+        if t_.count('<url>') >= 10000: err.append(f'{k}: ≥ 10000 URL-uri')
+    on_disk = sorted(os.path.basename(x) for x in glob.glob(f'{docs}/sitemap-*.xml'))
+    if on_disk != sorted(kids): err.append(f'sitemap: fișiere pe disc {on_disk} ≠ index {sorted(kids)}')
+    if 'Sitemap: https://polytabletop.chiuta.ro/sitemap.xml' not in open(f'{docs}/robots.txt', encoding='utf8').read(): err.append('robots.txt nu trimite la sitemap.xml')
+    return '\n'.join(out)
+sm = read_sitemaps()
 simg = re.findall(r'<image:loc>https://polytabletop\.chiuta\.ro/([^<]+)</image:loc>', sm)
 for rel in simg:
     if not os.path.isfile(f'{docs}/{rel}'): err.append(f'sitemap: imaginea {rel} lipsește')
@@ -162,7 +179,7 @@ for l in LANGS:
     if sorted(re.findall(r'<link rel="alternate" hreflang="([\w-]+)"', t)) != sorted(LANGS + ['x-default']): err.append(f'{l}/index.html: hreflang')
     if len(re.findall(r'<li><a href="\.\./\w+/" hreflang', t)) != 27: err.append(f'{l}/index.html: selector de limbi')
     if '__N__' in t or '{t}' in t: err.append(f'{l}/index.html: substituție nerezolvată')
-sm27 = open(f'{docs}/sitemap.xml', encoding='utf8').read()
+sm27 = sm
 for l in LANGS:
     if f'<loc>https://polytabletop.chiuta.ro/{l}/</loc>' not in sm27: err.append(f'sitemap: lipsește {l}/')
 for blk in re.findall(r'<url>.*?</url>', sm27, re.S):

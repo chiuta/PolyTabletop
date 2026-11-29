@@ -126,20 +126,45 @@ sm = os.path.join(DOCS, "sitemap.xml")
 locs = set()
 if os.path.exists(sm):
     ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
-    root = ET.parse(sm).getroot()
-    for u in root.findall("s:url", ns):
-        loc = u.find("s:loc", ns).text.strip(); locs.add(loc)
-        t = resolve(os.path.join(DOCS, "x"), loc)
-        if t and not os.path.exists(t): err(f"sitemap: 404 {loc}")
-    for im in root.iter("{http://www.google.com/schemas/sitemap-image/1.1}loc"):
-        t = resolve(os.path.join(DOCS, "x"), im.text.strip())
-        if t and not os.path.exists(t): err(f"sitemap: image 404 {im.text}")
+    top = ET.parse(sm).getroot()
+    if not top.tag.endswith("sitemapindex"): err("sitemap.xml is not a sitemap index")
+    kids = [x.find("s:loc", ns).text.strip() for x in top.findall("s:sitemap", ns)]
+    if len(kids) < 2: err("sitemap index: fewer than 2 children")
+    roots = []
+    for k in kids:
+        t = resolve(os.path.join(DOCS, "x"), k)
+        if not t or not os.path.exists(t): err(f"sitemap index: child 404 {k}"); continue
+        if os.path.getsize(t) >= 5 * 1024 * 1024: err(f"{k}: >= 5 MB")
+        r_ = ET.parse(t).getroot(); roots.append(r_)
+        if len(r_.findall("s:url", ns)) >= 10000: err(f"{k}: >= 10000 urls")
+    for root in roots:
+        for u in root.findall("s:url", ns):
+            loc = u.find("s:loc", ns).text.strip()
+            if loc in locs: err(f"sitemap: duplicate {loc}")
+            locs.add(loc)
+            t = resolve(os.path.join(DOCS, "x"), loc)
+            if t and not os.path.exists(t): err(f"sitemap: 404 {loc}")
+        for im in root.iter("{http://www.google.com/schemas/sitemap-image/1.1}loc"):
+            t = resolve(os.path.join(DOCS, "x"), im.text.strip())
+            if t and not os.path.exists(t): err(f"sitemap: image 404 {im.text}")
     want = set()
     for f in html_files:
         rel = os.path.relpath(f, DOCS).replace(os.sep, "/")
         if rel.startswith("jocuri/") and rel.count("/") == 1: want.add(BASE + rel)
+        if rel.startswith("jocuri/cat/"): want.add(BASE + rel)
     miss = [w for w in want if w not in locs and w[:-len("index.html")] not in locs] if want else []
     for w in sorted(miss)[:20]: err(f"sitemap: missing page {w}")
+    # hreflang reciprocal inside the sitemap: every <url> lists the 27 languages + x-default
+    XH = "{http://www.w3.org/1999/xhtml}link"
+    for root in roots:
+        for u in root.findall("s:url", ns):
+            hl = sorted(a.get("hreflang") for a in u.findall(XH))
+            if hl != sorted(LANGS + ["x-default"]): err(f"sitemap: {u.find('s:loc', ns).text} hreflang set"); break
+    rb = open(os.path.join(DOCS, "robots.txt"), encoding="utf-8").read()
+    if "Sitemap: " + BASE + "sitemap.xml" not in rb or "Disallow: /\n" in rb: err("robots.txt: must point at the sitemap index and not block the site")
+    # no stale sitemap files, none unreferenced
+    on_disk = sorted(f for f in os.listdir(DOCS) if re.fullmatch(r"sitemap-.*\.xml", f))
+    if on_disk != sorted(os.path.basename(k) for k in kids): err("sitemap: files on disk != index")
 else: err("no sitemap.xml")
 
 # JSON validity

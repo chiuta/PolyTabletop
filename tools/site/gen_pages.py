@@ -1,5 +1,5 @@
 #!/usr/bin/env python3 -I
-"""Generează paginile individuale docs/jocuri/<id>.html (N) + docs/jocuri/index.html, docs/sitemap.xml, docs/robots.txt și docs/sw.js.
+"""Generează paginile individuale docs/jocuri/<id>.html (N) + docs/jocuri/index.html, docs/sitemap.xml (index) + sitemap-pages.xml + sitemap-games-<n>.xml, docs/robots.txt și docs/sw.js.
 Doar biblioteca standard. Rulare din rădăcina depozitului:  python3 -I tools/site/gen_pages.py [--docs DIR]
 Media (docs/media/<id>/...) se decid după existența fișierelor la rulare: regenerați paginile după ce apar capturile."""
 import re, json, glob, os, sys, struct, html as H
@@ -527,7 +527,7 @@ for ck_ in CKORD:
     open(f'{docs}/jocuri/cat/{ck_}.html', 'w', encoding='utf8').write(chtml)
 
 # ---------- sitemap
-lm = '2026-11-26'
+lm = LASTMOD
 def url(path, imgs=()):
     loc = f'{SITE}/{path}'
     alt = '\n'.join(f'    <xhtml:link rel="alternate" hreflang="{l}" href="{loc}?lang={l}"/>' for l in LANGS) + f'\n    <xhtml:link rel="alternate" hreflang="x-default" href="{loc}"/>'
@@ -536,14 +536,23 @@ def url(path, imgs=()):
         alt = '\n'.join(f'    <xhtml:link rel="alternate" hreflang="{l}" href="{SITE}/{l}/"/>' for l in LANGS) + f'\n    <xhtml:link rel="alternate" hreflang="x-default" href="{SITE}/"/>'
     im = ''.join(f'\n    <image:image><image:loc>{SITE}/{i}</image:loc></image:image>' for i in imgs)
     return f'  <url>\n    <loc>{loc}</loc>\n    <lastmod>{lm}</lastmod>\n{alt}{im}\n  </url>'
-paths = ['', 'jocuri/index.html'] + [f'jocuri/cat/{k}.html' for k in CKORD] + [f'{l}/' for l in LANGS] + [f'jocuri/{gid}.html' for gid, _, _ in games]
 IMGS = {f'jocuri/{gid}.html': [f'jocuri/img/{gid}/s{n}.svg' for n in TU_SNAPS.get(gid, [])] for gid, _, _ in games}
-open(f'{docs}/sitemap.xml', 'w', encoding='utf8').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' + '\n'.join(url(p, IMGS.get(p, ())) for p in paths) + '\n</urlset>\n')
-open(f'{docs}/robots.txt', 'w', encoding='utf8').write('User-agent: *\nAllow: /\n\n# Paginile jocurilor: /jocuri/<id>.html; capturile și clipurile sunt în /media/<id>/ (nu sunt puse în cache de service worker).\nSitemap: https://polytabletop.chiuta.ro/sitemap.xml\n')
+# index de sitemap (sitemap.xml) -> sitemap-pages.xml + sitemap-games-<n>.xml (câte SM_CHUNK jocuri; fiecare fișier < 5 MB și < 10000 de URL-uri)
+SM_CHUNK = 400
+NS = 'xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"'
+page_paths = ['', 'jocuri/index.html'] + [f'jocuri/cat/{k}.html' for k in CKORD] + [f'{l}/' for l in LANGS]
+game_paths = [f'jocuri/{gid}.html' for gid, _, _ in games]
+parts = [('sitemap-pages.xml', page_paths)] + [(f'sitemap-games-{i // SM_CHUNK + 1}.xml', game_paths[i:i + SM_CHUNK]) for i in range(0, len(game_paths), SM_CHUNK)]
+for _old in glob.glob(f'{docs}/sitemap-*.xml'):
+    os.remove(_old)
+for name, ps in parts:
+    open(f'{docs}/{name}', 'w', encoding='utf8', newline='\n').write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset {NS}>\n' + '\n'.join(url(p, IMGS.get(p, ())) for p in ps) + '\n</urlset>\n')
+open(f'{docs}/sitemap.xml', 'w', encoding='utf8', newline='\n').write('<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + '\n'.join(f'  <sitemap>\n    <loc>{SITE}/{n}</loc>\n    <lastmod>{LASTMOD}</lastmod>\n  </sitemap>' for n, _ in parts) + '\n</sitemapindex>\n')
+open(f'{docs}/robots.txt', 'w', encoding='utf8', newline='\n').write('User-agent: *\nAllow: /\n\n# Paginile jocurilor: /jocuri/<id>.html; capturile și clipurile sunt în /media/<id>/ (nu sunt puse în cache de service worker).\n# sitemap.xml este un index: sitemap-pages.xml + sitemap-games-<n>.xml.\nSitemap: https://polytabletop.chiuta.ro/sitemap.xml\n')
 # ---------- service worker (generat integral; numele cache-ului depinde de conținutul paginilor-cheie, deci fiecare deploy invalidează cache-ul vechi)
 import hashlib
 _h = hashlib.sha1()
-for _f in ('index.html', 'jocuri/index.html', 'play/index.html', 'sitemap.xml'):
+for _f in ('index.html', 'jocuri/index.html', 'play/index.html', 'sitemap.xml', 'sitemap-pages.xml'):
     if os.path.exists(f'{docs}/{_f}'):
         _h.update(re.sub(rb'<meta http-equiv="Content-Security-Policy"[^>]*>', b'', open(f'{docs}/{_f}', 'rb').read()))   # fără meta CSP: hash-ul nu depinde de ordinea generatoarelor
 SW = """// PolyTabletop service worker (generat de tools/site/gen_pages.py; nu editați manual).
