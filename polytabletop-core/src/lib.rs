@@ -170,12 +170,33 @@ impl<G: Game + 'static> GameObj for G {
             return Err("jocul s-a terminat".into());
         }
         let want = norm(mv);
-        for m in Game::legal_moves(self) {
-            let text = self.format_move(&m);
-            if norm(&text) == want {
-                self.apply(&m);
-                return Ok(text);
+        let words = |s: &str| {
+            s.split_whitespace()
+                .collect::<Vec<_>>()
+                .join(" ")
+                .to_lowercase()
+        };
+        let exact = words(mv);
+        let legal = Game::legal_moves(self);
+        // Prefer the exact text (case and spacing insensitive): after dropping *all* spaces two
+        // different moves can collide ("par 1 2" vs "par 12").
+        let mut pick = None;
+        for m in &legal {
+            if words(&self.format_move(m)) == exact {
+                pick = Some(m.clone());
+                break;
             }
+        }
+        if pick.is_none() {
+            pick = legal
+                .iter()
+                .find(|m| norm(&self.format_move(m)) == want)
+                .cloned();
+        }
+        if let Some(m) = pick {
+            let text = self.format_move(&m);
+            self.apply(&m);
+            return Ok(text);
         }
         Err(format!("mutare ilegală sau necunoscută: «{}»", mv.trim()))
     }
