@@ -1,8 +1,9 @@
 name: pages
 on:
+  # Fara filtru de cai: GitHub rulează si publicarea implicită din ramură ("pages build and deployment") la fiecare push;
+  # aceea nu are docs/play/pkg (wasm se construiește doar aici) și ar șterge motorul din browser dacă acest job nu rulează după ea.
   push:
     branches: [main]
-    paths: ["docs/**", ".github/workflows/pages.yml", "polytabletop-web/**", "polytabletop-core/**", "polytabletop-games/**"]
   workflow_dispatch:
 
 permissions:
