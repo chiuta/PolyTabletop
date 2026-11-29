@@ -415,7 +415,7 @@ for gid, _, cat in games:
           'applicationCategory': 'Game', 'operatingSystem': 'Linux, macOS, Windows', 'inLanguage': 'en', 'isAccessibleForFree': True,
           'description': UI['en']['pg_desc'].format(title=T_en, cat=UI['en']['cat_' + ck]),
           'author': {'@type': 'Person', 'name': 'Alexio'}, 'isPartOf': {'@type': 'WebSite', 'name': 'PolyTabletop', 'url': SITE + '/'}}
-    d = {'id': gid, 'cat': ck, 'GT': {k: all_gt[k] for k in {gid} | ({pv, nx} if len(sib) > 1 else set())}, 'RU': {k: v for k, v in g['rules'].items() if k in ui_i18n.OLD and v and (k == 'en' or v != g['rules']['en'])}}
+    d = {'id': gid, 'cat': ck, 'GT': {k: all_gt[k] for k in sorted({gid} | ({pv, nx} if len(sib) > 1 else set()))}, 'RU': {k: v for k, v in g['rules'].items() if k in ui_i18n.OLD and v and (k == 'en' or v != g['rules']['en'])}}
     has_lb = 'class="lb-t"' in main
     pjs = PAGE_JS + (LB_JS if has_lb else '') + (TUT_JS if tu_html else '')
     lbk = ('pg_gui_h', 'pg_cli_h', 'lb_dialog', 'lb_close', 'lb_prev', 'lb_next', 'lb_full', 'lb_orig', 'lb_s1', 'lb_s2', 'lb_s3') if has_lb else ()
