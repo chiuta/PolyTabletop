@@ -1,0 +1,13 @@
+# Test-only bridge: exposes the real engine API of polytabletop-web over local HTTP so that the
+# browser tests (tools/site/test_redesign_A.mjs) can run the real games without a wasm toolchain.
+# Own workspace: it does not belong to the main workspace and is never built by CI/release.
+[package]
+name = "polytabletop-bridge"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+polytabletop-web = { path = "../../../polytabletop-web" }
+
+[workspace]
