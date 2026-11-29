@@ -299,10 +299,10 @@ fn random_walk(p: &Playable, seed: u64, cap: usize) {
         if plies >= cap {
             break;
         }
-        if (full() && (plies % 7 == 0 || plies < 3)) || plies == 0 || plies % 40 == 13 {
+        if (full() && (plies.is_multiple_of(7) || plies < 3)) || plies == 0 || plies % 40 == 13 {
             attack_state(&*g, id, &mut rng, full() && seed == 1 && plies == 0);
         }
-        if plies % 5 == 0 {
+        if plies.is_multiple_of(5) {
             // set_viewer on a clone must be harmless
             let mut v = g.clone_box();
             let mover = g.to_move();
@@ -423,12 +423,12 @@ fn ai_move_is_legal() {
         let r = catch_unwind(AssertUnwindSafe(|| {
             let mut rng = Rng::new(7);
             let mut g = (p.make)();
-            for ply in 0..40 {
+            for ply in 0..40usize {
                 if g.outcome().is_some() {
                     break;
                 }
                 let legal = g.legal_moves();
-                if ply % 4 == 0 {
+                if ply.is_multiple_of(4) {
                     let before = state_sig(&*g);
                     let a = timed(id, "ai_move", Duration::from_secs(120), || g.ai_move(11));
                     let a = a.unwrap_or_else(|| panic!("{id}: AI has no move, game not over"));
