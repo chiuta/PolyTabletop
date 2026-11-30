@@ -12,9 +12,13 @@ use polytabletop_core::rng::Rng;
 use polytabletop_core::{GameObj, Outcome};
 use polytabletop_games::{playable, Playable};
 use std::panic::{catch_unwind, AssertUnwindSafe};
-use std::sync::Mutex;
+use std::sync::RwLock;
 
-static GLOBAL_SEED: Mutex<()> = Mutex::new(());
+/// `Rng::set_global_seed` is process-wide (seed + counter shared by every thread), and tests run in
+/// parallel: a shard building games with `from_clock()` while the seeded-replay test is running steals
+/// counter values, so the same seed gave different deals (flaky `lupii`, `roade` on CI). The shards
+/// take this lock for reading (they run concurrently with each other), the seeded test for writing.
+static GLOBAL_SEED: RwLock<()> = RwLock::new(());
 
 fn env(name: &str, d: u64) -> u64 {
     std::env::var(name)
@@ -117,6 +121,7 @@ fn playout(p: &Playable, seed: u64, cap: usize) -> (usize, bool) {
 }
 
 fn shard(i: usize, n: usize) {
+    let _l = GLOBAL_SEED.read().unwrap_or_else(|e| e.into_inner());
     let seeds = env("N1_SEEDS", 1);
     let cap = env("N1_CAP", 100) as usize;
     let only = std::env::var("N1_ONLY").ok();
@@ -195,7 +200,7 @@ fn run_seeded(
 /// replays to the same renders on a fresh game.
 #[test]
 fn n1_seeded_replay_is_deterministic() {
-    let _l = GLOBAL_SEED.lock().unwrap_or_else(|e| e.into_inner());
+    let _l = GLOBAL_SEED.write().unwrap_or_else(|e| e.into_inner());
     let plies = env("N1_DET_PLIES", 15) as usize;
     let mut bad: Vec<String> = Vec::new();
     let mut seed_blind: Vec<&str> = Vec::new();
@@ -231,6 +236,15 @@ fn n1_seeded_replay_is_deterministic() {
     Rng::set_global_seed(None);
     if !seed_blind.is_empty() {
         eprintln!("N1 seed-blind games ({}): {seed_blind:?}", seed_blind.len());
+    }
+    // Games with no chance at all (fixed start, no dice/shuffle): seed-independent by design.
+    // `zipzapzop`: pure-skill game; `pong_hau_kiki`: fixed starting position. Any other game that
+    // ignores the seed is a bug (engine still seeding from clock/entropy or hard-coding its deal).
+    const SEED_BLIND_BY_DESIGN: &[&str] = &["zipzapzop", "pong_hau_kiki"];
+    for id in &seed_blind {
+        if !SEED_BLIND_BY_DESIGN.contains(id) {
+            bad.push(format!("{id}: seed-blind (seed 4242 and 7 give the same game) but not in SEED_BLIND_BY_DESIGN"));
+        }
     }
     assert!(bad.is_empty(), "{} games:\n{}", bad.len(), bad.join("\n"));
 }
