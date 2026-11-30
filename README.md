@@ -13,6 +13,7 @@ Presentation page: <https://polytabletop.chiuta.ro>. Short install guide in your
 ## Use
 
 - List and catalog: `polytabletop list` shows the 1200 playable games with their rules in short; `polytabletop catalog [--kind implemented|traditional|branded|toolkit]` shows the status of all 1200 catalog entries.
+- Where to start: `polytabletop starter` lists ten beginner-friendly games in teaching order; `polytabletop pick [--category NAME] [--length short|medium|long]` filters the playable games by category and by length. Length is measured, not declared: the median number of plies of five seeded random playouts (short up to 30, medium up to 120, long above). It is a rough guide; strong play is usually shorter. There is no player-count filter because every game is one person against the computer or two people (hot seat or network).
 - Play: `polytabletop play ID [--you one|two|both|none] [--seed N] [--level easy|normal|hard|expert] [--lang xx]`. `--you one` (default) makes you Player 1, `two` Player 2, `both` is hot-seat at one keyboard, `none` lets the computer play both sides. `--seed N` makes deals and dice reproducible; `--record FILE` saves a transcript.
 - In a game: type the move exactly as `?` lists it (for example `e2e4`, `c3xe5`, `d6`), `?` = legal moves, `hint` = the AI's suggestion, `q` = quit.
 - AI against AI: `polytabletop arena ID [--games N] [--ms A:B[:C]] [--level easy:hard] [--threads T]`, `polytabletop bench`, `polytabletop ladder ID` (see [docs/ARENA.md](docs/ARENA.md)).

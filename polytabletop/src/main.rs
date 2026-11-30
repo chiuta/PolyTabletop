@@ -10,6 +10,7 @@
 //! a suggestion, `q` quits.
 
 mod level;
+mod pick;
 
 mod export;
 mod record;
@@ -28,6 +29,7 @@ fn usage() {
         "{}\n  \
          polytabletop list\n  \
          polytabletop catalog [--kind implemented|traditional|branded|toolkit]\n  \
+         polytabletop starter | polytabletop pick [--category NAME] [--length short|medium|long]\n  \
          polytabletop play ID [--you one|two|both|none] [--seed N] [--level easy|normal|hard|expert]\n  \
          polytabletop arena ID [--games N] [--ms A:B[:C]] [--level easy:hard] [--threads T]\n  \
          polytabletop bench | polytabletop ladder ID\n  \
@@ -100,6 +102,8 @@ fn main() {
     match args.first().map(String::as_str) {
         Some("list") => cmd_list(),
         Some("catalog") => cmd_catalog(&args[1..]),
+        Some("starter") => pick::cmd_starter(),
+        Some("pick") => std::process::exit(pick::cmd_pick(&args[1..])),
         Some("play") => cmd_play(&args[1..]),
         Some("replay") => replay::cmd_replay(&args[1..]),
         Some("export") => export::cmd_export(&args[1..]),

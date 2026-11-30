@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased
+- `polytabletop starter` (ten beginner games) and `polytabletop pick [--category] [--length]` (filter by measured length: median plies of five seeded random playouts). New README bullet in the 8 main languages (AI-assisted translations, not natively proofread).
+
 ## v1.1.0
 - 3D interfaces for all 1200 games (egui and browser canvas): free orbit at any angle, zoom, pan, top view, reset (like Monstrarium).
 - 27 languages everywhere: UI, game titles and rules, ELI5/ELI10 tutorials (the 19 added: Albanian, Armenian, Bulgarian, Croatian, Czech, Esperanto, Greek, Latin, Macedonian, Polish, Romani, Rusyn, Russian, Serbian, Slovak, Tatar, Turkish, Ukrainian, Yiddish).
