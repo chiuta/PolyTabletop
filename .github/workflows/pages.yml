@@ -48,11 +48,10 @@ jobs:
     runs-on: ubuntu-26.04
     timeout-minutes: 60
     permissions:
-      contents: read
+      contents: write    # snapshot: commit the built engine to main (docs/play/pkg only); checkout needs read
       pages: write       # deploy-pages
       id-token: write    # deploy-pages (OIDC)
       actions: read      # look at the implicit "pages build and deployment" run
-      contents: write    # snapshot: commit the built engine to main (docs/play/pkg only)
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

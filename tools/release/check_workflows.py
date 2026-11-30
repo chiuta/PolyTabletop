@@ -30,6 +30,11 @@ def check(root):
                 bad.append(f"{name}:{i}: action not pinned to a commit SHA: {m.group(1)}")
             elif "#" not in l:
                 bad.append(f"{name}:{i}: pinned action needs a `# vX.Y.Z` comment")
+    # duplicate keys inside one `permissions:` block (GitHub rejects the whole workflow: "'contents' is already defined"; PyYAML does not notice)
+    for m in re.finditer(r"^( *)permissions:\n((?:\1  .*\n)+)", text, re.M):
+        keys = re.findall(r"^\s+([a-z-]+):", m.group(2), re.M)
+        for k in sorted({k for k in keys if keys.count(k) > 1}):
+            bad.append(f"{name}: `{k}` is defined twice in one permissions block")
     # untrusted expressions inside run: blocks (single-line `run: cmd` and block scalars)
     in_run, indent = False, 0
     for i, l in enumerate(lines, 1):
