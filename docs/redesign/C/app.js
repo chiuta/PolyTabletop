@@ -206,6 +206,7 @@ async function showGame(id) {
   let engine;
   try { engine = await loadEngine(PLAY); A.engineErr = false; } catch (e) { console.error(e); A.engineErr = true; if (tok === A.token) wrap.innerHTML = `<div class="g-wait err" role="alert">${esc(t('err'))}<br><a class="btn" href="${BASE.pathname}">‹ ${esc(t('back_room'))}</a></div>`; return; }
   if (tok !== A.token) return;
+  await engine.ensureLang(A.lang); if (tok !== A.token) return;
   const meta = engine.list(A.lang).find((x) => x.id === id) || {};
   const { mountGame } = await import('./game.js'); if (tok !== A.token) return;
   wrap.textContent = '';
