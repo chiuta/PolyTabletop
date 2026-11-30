@@ -1,6 +1,6 @@
 // PolyTabletop service worker (generat de tools/site/gen_pages.py; nu editați manual).
-// Cache-ul e versionat după conținut (a65e5a8e9f): la deploy se creează unul nou, cele vechi se șterg la activare.
-const CACHE = "polytabletop-a65e5a8e9f";
+// Cache-ul e versionat după conținut (34b4d6083d): la deploy se creează unul nou, cele vechi se șterg la activare.
+const CACHE = "polytabletop-34b4d6083d";
 const FILES = ["./", "index.html", "jocuri/index.html", "play/", "play/scene.js", "play/scene3d.js", "play/scene_fx.js", "manifest.webmanifest", "icon.svg", "icon-192.png", "icon-512.png", "icon-maskable-512.png"];
 const MAX_ENTRIES = 250;   // a visitor browsing 1200 game pages must not fill the quota: oldest non-core entries are evicted (FIFO)
 const CORE = new Set(FILES.map(f => new URL(f, self.registration.scope).pathname));

@@ -7,8 +7,14 @@ Ce face, pe fiecare director de joc, pas cu pas, fără a ține două copii ale 
                             ar fi MAI MARE pe text subțire). Originalul se șterge abia după ce WebP-ul s-a scris,
                             s-a redeschis și are exact aceiași pixeli. Dacă WebP-ul nu e mai mic, PNG-ul rămâne.
   * poster.png / gui_poster.png -> sunt copii identice ale lui shot2 / gui_shot2: se șterg (posterul = shot2.webp).
-  * *.mp4 (clipuri)      -> H.264 mai mic: CRF 34, -preset veryfast, +faststart, fără audio, yuv420p,
-                            lățime maximă 960 (clip.mp4: 800 px cum e; gui_clip.mp4: 800 px, 12 fps).
+  * gui_shot*.webp       -> paleta redusă la 24 culori (fără dithering), WebP lossless: capturile GUI au ~96 de culori
+                            (text antialiasat pe fond închis); 24 nu se vede la 960x600, dar fișierul scade cu ~30%.
+                            Se înlocuiește doar dacă e mai mic și eroarea medie pe pixel < 2,5/255. Idempotent (<=24 culori = sărit).
+  * *.mp4 (clipuri)      -> H.264 mai mic: CRF 36, -preset slower (aq-mode 3, psy-rd 0), un singur
+                            keyframe (-g 300), +faststart, fără audio, yuv420p, lățime 720 (clip.mp4 și gui_clip.mp4;
+                            gui_clip.mp4 la 12 fps). Măsurat pe 3 jocuri: gui_clip -50% (SSIM 0,977), clip -22%.
+                            (CRF cu 2 pase nu aduce nimic: x264 CRF e deja o singură trecere cu rate-control constant-calitate;
+                            lungimea GOP-ului și presetul dau câștigul.)
                             Înlocuirea se face doar dacă rezultatul e mai mic, redă (ffprobe) și durata e aceeași
                             (±0,3 s). Fișierele deja procesate poartă eticheta `comment=ptmedia1` și se sar.
   * media/manifest.json  -> numele fișierelor (shots/poster) se pun la zi.
@@ -23,9 +29,10 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 MEDIA = os.path.join(ROOT, 'docs', 'media')
 KEEP_PNG = {('chess', 'gui_shot1.png'), ('go', 'gui_shot1.png')}   # referite de manifest.webmanifest (type image/png)
 POSTERS = {'poster.png': 'shot2', 'gui_poster.png': 'gui_shot2'}
-TAG = 'ptmedia1'
-CRF = '34'
-WIDTH = {'clip.mp4': 800, 'gui_clip.mp4': 800}
+TAG = 'ptmedia2'
+CRF = '36'
+WIDTH = {'clip.mp4': 720, 'gui_clip.mp4': 720}
+GUI_COLORS = 24
 FPS = {'clip.mp4': None, 'gui_clip.mp4': '12'}
 
 
@@ -71,6 +78,28 @@ def png_to_webp(png, dry=False):
     return old - new
 
 
+def reduce_palette(path, dry=False):
+    """gui_shot*.webp -> <=GUI_COLORS culori. Returnează octeții economisiți."""
+    im = Image.open(path)
+    if im.format != 'WEBP': return 0
+    rgb = im.convert('RGB')
+    if rgb.getcolors(maxcolors=GUI_COLORS + 1) is not None: return 0          # deja redus
+    q = rgb.quantize(GUI_COLORS, dither=Image.Dither.NONE).convert('RGB')
+    diff = ImageChops.difference(rgb, q)
+    n = rgb.size[0] * rgb.size[1] * 3
+    if sum((i % 256) * c for i, c in enumerate(diff.histogram())) > 2.5 * n:
+        return 0
+    import io
+    b = io.BytesIO(); q.save(b, 'WEBP', lossless=True, quality=100, method=4)
+    old = os.path.getsize(path)
+    if len(b.getvalue()) >= old: return 0
+    if not dry:
+        tmp = path + '.tmp'
+        with open(tmp, 'wb') as f: f.write(b.getvalue())
+        os.replace(tmp, path)
+    return old - len(b.getvalue())
+
+
 def probe(path):
     r = subprocess.run([ffbin('ffprobe'), '-v', 'error', '-show_entries', 'format=duration:format_tags=comment:stream=codec_name,width,height',
                         '-of', 'json', path], capture_output=True, text=True)
@@ -93,7 +122,8 @@ def shrink_mp4(path, dry=False):
     cmd = [ffbin('ffmpeg'), '-v', 'error', '-y', '-i', path, '-an', '-vf', vf]
     if FPS.get(name): cmd += ['-r', FPS[name]]
     tmp = path + '.tmp.mp4'
-    cmd += ['-c:v', 'libx264', '-preset', 'veryfast', '-crf', CRF, '-pix_fmt', 'yuv420p', '-threads', '1',
+    cmd += ['-c:v', 'libx264', '-preset', 'slower', '-crf', CRF, '-g', '300',
+            '-x264-params', 'aq-mode=3:deblock=1,1:psy-rd=0', '-pix_fmt', 'yuv420p', '-threads', '1',
             '-movflags', '+faststart', '-metadata', 'comment=' + TAG, tmp]
     if dry: return 0
     subprocess.run(cmd, check=True)
@@ -141,7 +171,9 @@ def process_game(gid, dry, video, images=True):
                 saved['img'] += os.path.getsize(p)
                 if not dry: os.remove(p)
                 continue
-        if f.endswith('.png') and (gid, f) not in KEEP_PNG:
+        if f.startswith('gui_shot') and f.endswith('.webp'):
+            saved['img'] += reduce_palette(p, dry)
+        elif f.endswith('.png') and (gid, f) not in KEEP_PNG:
             saved['img'] += png_to_webp(p, dry)
         elif f.endswith('.mp4') and video:
             saved['vid'] += shrink_mp4(p, dry)

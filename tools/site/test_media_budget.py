@@ -1,14 +1,15 @@
 #!/usr/bin/env python3 -I
 """Buget pentru docs/media (limita GitHub Pages este ~1 GB pentru tot situl): dimensiune totală, maxim pe fișier
 (imagini 600 KB, clipuri 1,5 MB), formate (capturi = WebP, PNG doar chess/go gui_shot1 pentru manifestul PWA, fără poster.*
-duplicate, fără fișiere .tmp), clipuri H.264 yuv420p <= 960 px fără audio, referințele din pagini există.
+duplicate, fără fișiere .tmp), clipuri H.264 yuv420p <= 800 px fără audio, referințele din pagini există.
 Rulare din rădăcina depozitului: python3 -I tools/site/test_media_budget.py   (ia câteva secunde)."""
 import os, re, glob, sys, json, subprocess
 from PIL import Image
 root = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 media, docs = f'{root}/docs/media', f'{root}/docs'
-TOTAL_BUDGET = 350 * 1000 * 1000      # octeți (aparent). Măsurat: ~343 MB = 165 MB WebP + 170 MB clipuri + JSON; fără pierderi vizibile nu s-a putat cobori sub ~340 MB
-IMG_MAX, CLIP_MAX = 600 * 1000, 1500 * 1000
+TOTAL_BUDGET = 250 * 1000 * 1000      # octeți (aparent). Măsurat: 226,6 MB = ~131 MB WebP (capturi GUI cu paletă de 24 culori) + ~96 MB clipuri (H.264 CRF 36, 720 px) + JSON;
+                                      # înainte: 343 MB. Marja de ~23 MB e pentru jocuri noi (~190 KB/joc); peste buget se rulează tools/site/optimize_media.py, nu se ridică limita.
+IMG_MAX, CLIP_MAX = 200 * 1000, 400 * 1000   # măsurat: cel mai mare WebP 47 KB, cel mai mare clip 110 KB (limitele vechi, 600 KB / 1,5 MB, nu mai prindeau nimic)
 PWA_PNG = {('chess', 'gui_shot1.png'), ('go', 'gui_shot1.png')}
 err = []
 def boxes(p):
@@ -46,6 +47,13 @@ for g in games:
 for f in glob.glob(f'{media}/*.json'): total += os.path.getsize(f)
 print(f'docs/media: {total/1e6:.1f} MB aparent, {len(games)} jocuri, {n_img} imagini, {n_clip} clipuri (buget {TOTAL_BUDGET/1e6:.0f} MB)')
 if total > TOTAL_BUDGET: err.append(f'docs/media {total} B > buget {TOTAL_BUDGET} B')
+# capturile GUI WebP au paleta redusă (<= 24 culori; excepție: cele la care reducerea nu mai micșora fișierul), probă: fiecare al 10-lea joc
+for g in games[::10]:
+    for f in ('gui_shot1.webp', 'gui_shot2.webp', 'gui_shot3.webp'):
+        p = f'{media}/{g}/{f}'
+        if os.path.exists(p):
+            with Image.open(p) as im:
+                if im.convert('RGB').getcolors(maxcolors=25) is None and os.path.getsize(p) > 60000: err.append(f'{g}/{f}: paletă nereductă ({os.path.getsize(p)} B)')
 # imagini: se deschid (antet) și au dimensiunile așteptate; clipuri: probă (fiecare al 25-lea joc) cu ffprobe
 for g in games:
     for f in os.listdir(f'{media}/{g}'):
@@ -65,7 +73,7 @@ for g in games[::25]:
         except Exception: err.append(f'{g}/{f}: ffprobe a eșuat'); continue
         if [s['codec_type'] for s in st] != ['video']: err.append(f'{g}/{f}: are și alte fluxuri decât video (audio?)')
         v = st[0]
-        if v['codec_name'] != 'h264' or v['pix_fmt'] != 'yuv420p' or v['width'] > 960: err.append(f'{g}/{f}: {v}')
+        if v['codec_name'] != 'h264' or v['pix_fmt'] != 'yuv420p' or v['width'] > 800: err.append(f'{g}/{f}: {v}')
         if boxes(p)[:2] != [b'ftyp', b'moov']: err.append(f'{g}/{f}: lipsește +faststart (moov după mdat): {boxes(p)[:3]}')
 # fiecare fișier media referit de paginile de joc există (și posterul), iar <video> are poster, muted, loop, preload=none, playsinline
 bad = 0

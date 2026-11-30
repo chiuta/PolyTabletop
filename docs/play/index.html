@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="ro">
 <head>
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-9AyrQCAoWCHmT+cTNo9GC3xYRJvdaP6bqg5KQXF124Q=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self'; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="modulepreload" href="pkg/polytabletop_web.js"><link rel="preload" href="pkg/polytabletop_web_bg.wasm" as="fetch" type="application/wasm" crossorigin>
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Y557Hy3U1UvabpBzThyoBN46PWIuURTaR8znrCW325g=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self'; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="modulepreload" href="pkg/polytabletop_web.js"><link rel="preload" href="pkg/polytabletop_web_bg.wasm" as="fetch" type="application/wasm" crossorigin><link rel="preload" href="../data/games.json" as="fetch" crossorigin>
 <title>PolyTabletop — joacă în browser</title>
 <meta name="description" content="PolyTabletop: 1200 table-top games playable in your browser, offline, no account.">
 <style>
@@ -111,7 +111,7 @@ let lang=String(qs.get('lang')||LS.get('ptt_lang')||navigator.language||'en').sp
 if(!ALL.includes(lang))lang='en';
 function addLang(l){const d=window.PT_I18N&&PT_I18N[l];if(T[l])return true;if(!d)return false;const p=d.play;T[l]=Object.assign({},T.en,p,{lv:[p.lv0,p.lv1,p.lv2,p.lv3]});return true}
 function loadLang(l){return new Promise(r=>{if(T[l])return r(true);const s=document.createElement('script');s.src='../i18n/'+l+'.js';s.onload=()=>r(addLang(l));s.onerror=()=>r(false);document.head.appendChild(s)})}
-let W,games=[],cur=null,M=null,busy=false;
+let W,games=[],cur=null,M=null,busy=false,ready=false,pending=null;
 const tr=()=>T[lang];
 function ui(){const t=tr();document.documentElement.lang=lang;document.documentElement.dir=RTLS.includes(lang)?'rtl':'ltr';document.title='PolyTabletop — '+t.t;
 $('q').placeholder=t.search;$('l_mode').textContent=t.mode;$('l_level').textContent=t.level;$('restart').textContent=t.restart;$('go').textContent=t.go;$('mv').placeholder=t.ph;$('l_rules').textContent=t.rules;
@@ -120,16 +120,16 @@ $('level').innerHTML=t.lv.map((l,i)=>`<option value="${i}"${i==1?' selected':''}
 if(!cur)$('welcome').textContent=t.pick;$('home').href='../?lang='+lang;$('l_anim').textContent=t.anim;$('l_hc').textContent=t.hc;$('kbdhint').textContent=t.kbd;$('viewtgl').textContent=gfx?t.txt:t.gfx;$('kbdhint3').textContent=t.k3;$('v3reset').textContent=t.r3;$('v3top').textContent=t.t3;$('v3tgl').textContent=v3?t.d2:t.d3;if(cur&&gfx&&M)paintScene();tutUi()}
 $('lang').innerHTML=ALL.map(l=>`<option value="${esc(l)}"${l==lang?' selected':''}>${esc(NAT[l])}</option>`).join('');
 // the engine embeds no translations: titles (small) are fetched per language at start / language change, rules (large) when a game is opened
-const LD={};function langData(l,k){if(typeof W.set_lang_data!=='function'||l==='ro')return Promise.resolve();const key=l+'.'+k;return LD[key]??=fetch('pkg/lang/'+key+'.tsv').then(r=>r.ok?r.text():'').then(t=>{if(t)W.set_lang_data(t)}).catch(()=>{delete LD[key]})}
+const LD={};function langData(l,k){if(!W||typeof W.set_lang_data!=='function'||l==='ro')return Promise.resolve();const key=l+'.'+k;return LD[key]??=fetch('pkg/lang/'+key+'.tsv').then(r=>r.ok?r.text():'').then(t=>{if(t)W.set_lang_data(t)}).catch(()=>{delete LD[key]})}
 const dataFor=(l,k)=>Promise.all([langData('en',k),langData(l,k)]);
-$('lang').onchange=async e=>{const l=e.target.value;if(!await loadLang(l)){e.target.value=lang;return}await dataFor(l,'t');lang=l;LS.set('ptt_lang',lang);ui();loadList();if(cur)select(cur.id,true)};
+$('lang').onchange=async e=>{const l=e.target.value;if(!await loadLang(l)){e.target.value=lang;return}await dataFor(l,'t');lang=l;LS.set('ptt_lang',lang);ui();if(ready){loadList();if(cur)select(cur.id,true)}else renderList()};
 function loadList(){games=JSON.parse(W.games_json(lang));renderList()}
 function renderList(){const f=$('q').value.trim().toLowerCase();const by={};
 for(const g of games){if(f&&!g.title.toLowerCase().includes(f)&&!g.id.includes(f))continue;(by[g.cat]??=[]).push(g)}
 let h='';for(const c of Object.keys(by).sort()){h+=`<div class="cat">${esc(c)} (${by[c].length})</div>`;for(const g of by[c].sort((a,b)=>a.title.localeCompare(b.title,lang)))h+=`<button data-id="${esc(g.id)}">${esc(g.title)}</button>`}
 $('list').innerHTML=h||'—'}
 $('q').oninput=renderList;
-$('list').onclick=e=>{const b=e.target.closest('button');if(b)select(b.dataset.id)};
+$('list').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(!ready){pending=b.dataset.id;$('welcome').textContent=tr().load;return}select(b.dataset.id)};
 function select(id,keep){cur=games.find(g=>g.id==id);if(!cur)return;try{history.replaceState(null,'','?g='+encodeURIComponent(cur.id)+'&lang='+lang)}catch(e){}
 $('welcome').hidden=true;$('play').hidden=false;$('gtitle').textContent=cur.title;tutReset();
 $('rules').textContent=W.rules_text(id,lang);const L=lang;dataFor(L,'r').then(()=>{if(cur&&cur.id==id&&lang==L)$('rules').textContent=W.rules_text(id,lang)});start()}
@@ -209,8 +209,10 @@ $('tut5').onclick=()=>{tlv='eli5';tutRender()};$('tut10').onclick=()=>{tlv='eli1
 fetch('tutorials.json').then(r=>r.ok?r.json():null).then(j=>{TUI=j;tutUi()}).catch(()=>{});
 if(!T[lang]&&!await loadLang(lang))lang='en';
 ui();setGfx(gfx);$('welcome').textContent=tr().load;
-try{W=await import('./pkg/polytabletop_web.js');await W.default();await dataFor(lang,'t');if(v3&&!can3())setV3(false);loadList();$('welcome').textContent=tr().pick+' ('+games.length+' '+tr().cnt+')';
-const g=qs.get('g');if(g)select(g)}catch(e){console.error(e);$('welcome').textContent=tr().err}
+// time to interactive: the engine (wasm) is the big download; meanwhile the list of games (English titles, from data/games.json) is shown so the visitor can browse, search and pick
+fetch('../data/games.json').then(r=>r.ok?r.json():[]).then(a=>{if(ready||!Array.isArray(a)||!a.length)return;games=a.map(([id,cat,title])=>({id,cat,title:String(title),hidden:false}));renderList()}).catch(()=>{});
+try{W=await import('./pkg/polytabletop_web.js');await W.default();await dataFor(lang,'t');if(v3&&!can3())setV3(false);ready=true;loadList();$('welcome').textContent=tr().pick+' ('+games.length+' '+tr().cnt+')';
+const g=pending||qs.get('g');if(g)select(g)}catch(e){console.error(e);games=[];renderList();$('welcome').textContent=tr().err}
 </script>
 </body>
 </html>

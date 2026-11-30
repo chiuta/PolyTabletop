@@ -25,6 +25,15 @@ overflow-checks = false
 # Browser engine (polytabletop-web -> docs/play/pkg): size first. Used by .github/workflows/pages.yml
 # (`cargo build --profile wasm`). Measured on CI (gzip -9 / decoded): s 3.53 MB / 11.5 MB, z 2.69 MB / 9.10 MB;
 # wasm-opt -Oz on top of z gives 7.55 MB decoded but 2.75 MB gzip (worse transfer), so it is off by default.
+# Section split of the 2.69 MB gzip build (CI pages run, tools/wasm/sections.py): code 7.37 MB, data 1.67 MB (2 segments) of 9.10 MB decoded,
+# i.e. ~6 KB of code per game x 1200 monomorphic games; the engine core is small by comparison.
+# Splitting by game family (several lazily loaded wasm modules) was analysed and NOT done: each module would need its own copy of the
+# core/scene/AI glue and its own wasm-bindgen heap, the JS side (Match, hotseat/viewer state, 3D scene, AI) is one object model, and it
+# cannot be validated without a wasm build in the loop (no wasm32 target in the dev sandbox, CI only on main). Cheaper, safe levers that
+# are already in use: no embedded i18n (lazy per-language TSV), z + fat LTO + panic=abort, symbols/names/producers stripped, content-hashed
+# file + modulepreload/preload + SW cache-first. Dead ends (measured on CI): opt-level s (+31% gzip), wasm-opt -Oz (-17% decoded, +2% gzip).
+# What the visitor feels instead is addressed in docs/play/index.html: the game list renders from data/games.json while the wasm downloads
+# (3G-slow time to a usable list 44 s -> 1.9 s; the engine itself still needs the 2.69 MB).
 [profile.wasm]
 inherits = "release"
 opt-level = "z"

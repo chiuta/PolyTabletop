@@ -129,6 +129,21 @@ def build_strings(docs, cats):
     return out
 
 
+# The module graph is 3 levels deep (index -> app.js -> browser/player/... -> dom/icons/...) and the first data fetches only start after
+# it has run: on a 400 ms-RTT connection that is ~5 sequential round trips. modulepreload of the whole graph + preload of the two JSON
+# files every page needs turns it into one parallel wave (measured with tools/site/measure_tti.mjs).
+GRAPH = ['app.js', 'meta.js', 'dom.js', 'icons.js', 'i18n.js', 'data.js', 'browser.js', 'inspector.js', 'player.js', 'lobby.js', 'gesture.js', 'engine.js']
+PLAY_JS = ['scene.js', 'scene_fx.js', 'scene3d.js']
+
+
+def preloads(rel):
+    up = '../' * rel.count('/')
+    h = ''.join(f'<link rel="modulepreload" href="{up}{f}">' for f in GRAPH)
+    h += ''.join(f'<link rel="modulepreload" href="{up}../../play/{f}">' for f in PLAY_JS)
+    h += f'<link rel="preload" href="{up}../../data/games.json" as="fetch" crossorigin><link rel="preload" href="{up}i18n/en.json" as="fetch" crossorigin>\n'
+    return h
+
+
 def page(rel, title, desc, gid, cat, noscript):
     social = RM.social(title, desc, RM.og_for(cat))
     html = f'''<!doctype html>
@@ -144,7 +159,7 @@ def page(rel, title, desc, gid, cat, noscript):
 <link rel="manifest" href="{'../' * (rel.count('/') + 2)}manifest.webmanifest">
 <link rel="icon" href="{'../' * (rel.count('/') + 2)}icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="{'../' * rel.count('/')}a.css">
-</head>
+{preloads(rel)}</head>
 <body class="a" data-g="{gid}" data-c="{cat}">
 <div id="app"></div>
 <noscript>{noscript}</noscript>
