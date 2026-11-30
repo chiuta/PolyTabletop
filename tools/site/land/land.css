@@ -34,7 +34,7 @@ html[data-theme=dark]{--lp-bg:#10151c;--lp-ink:#eef2f8;--lp-mut:#aab6c6;--lp-acc
 .lp-mot{position:absolute;inset-block-start:.2rem;inset-inline-end:.2rem;display:inline-flex;align-items:center;gap:.45rem;min-height:44px;min-width:44px;padding:0 .8rem;border-radius:999px;border:1px solid var(--lp-line);background:var(--lp-glass);color:var(--lp-ink);font:600 .8rem/1 inherit;font-family:inherit;cursor:pointer;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 .lp-mot-i{width:.7rem;height:.8rem;border-inline:.22rem solid currentColor}
 .lp-mot[aria-pressed=true] .lp-mot-i{border:0;border-inline-start:.75rem solid currentColor;border-block:.4rem solid transparent;width:0;height:0}
-.lp-mot-t{max-width:9rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lp-mot-t{max-width:15rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @media(max-width:480px){.lp-mot-t{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}
 .lp-kick{display:inline-flex;align-items:center;gap:.55rem;margin:0 0 .9rem;padding:.4rem .9rem;border-radius:999px;border:1px solid var(--lp-line);background:var(--lp-glass);font-weight:700;font-size:.85rem;letter-spacing:.04em;text-transform:uppercase;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 .lp-dot{width:.55rem;height:.55rem;border-radius:50%;background:var(--lp-acc);box-shadow:0 0 0 0 var(--lp-acc);animation:lpp 2.4s infinite}
@@ -134,7 +134,7 @@ html[dir=rtl] .lpg{font-family:"Noto Sans Hebrew","Arial Hebrew",David,Arial,sys
 .lpg .skip{position:absolute;inset-inline-start:-9999px}.lpg .skip:focus{inset-inline-start:.5rem;top:.5rem;background:#fff;color:#000;padding:.6rem 1rem;z-index:30;border-radius:8px}
 .lpg-top{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-block:.6rem}
 .lpg-brand{font-weight:800;font-size:1.15rem;letter-spacing:-.01em;color:var(--lp-ink)!important;text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
-.lpg-brand span{color:var(--lp-acc)}
+.lpg-brand{direction:ltr;unicode-bidi:isolate}.lpg-brand span{color:var(--lp-acc)}
 .lpg-more{max-width:60rem;margin-inline:auto;padding:1rem 1rem 0}
 .lpg-more h2{font-size:1.6rem;margin:2.2rem 0 .6rem}
 .lpg-more .g{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));padding:0;list-style:none}
