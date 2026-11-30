@@ -131,6 +131,12 @@ impl Ganjifa {
 impl Game for Ganjifa {
     type Move = u8;
 
+    /// The viewer does not know the opponent's hand nor the stock: both are re-dealt from the
+    /// unseen cards (see `n2_hs_view`).
+    fn ai_view(&self, viewer: Player) -> Ganjifa {
+        crate::n2_hs_view!(self, viewer, hands, stock)
+    }
+
     fn set_viewer(&mut self, who: Option<Player>) {
         self.viewer = match who {
             Some(p) => Viewer::Fixed(p),
@@ -266,6 +272,7 @@ impl Game for Ganjifa {
 #[cfg(test)]
 mod tests {
     use super::*;
+    crate::n2_hs_blind!(n2_ai_blind_ganjifa, Ganjifa, hands, stock);
 
     fn card(s: u8, r: u8) -> u8 {
         s * 12 + r

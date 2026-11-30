@@ -348,6 +348,7 @@ impl Game for Palate {
 #[cfg(test)]
 mod tests {
     use super::*;
+    crate::n2_hs_blind!(n2_ai_blind_palate, Palate, hand, deck);
     use crate::b1_util::testing::check;
     #[test]
     fn payment_and_exact_bonus() {

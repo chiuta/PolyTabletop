@@ -172,6 +172,29 @@ impl Mastermind {
 }
 
 impl Game for Mastermind {
+    /// The code breaker does not know the code: one consistent with the feedback so far is
+    /// sampled from that public information alone (the feedback of a real guess is then
+    /// computed on the sampled code, never on the real one).
+    fn ai_view(&self, viewer: Player) -> Mastermind {
+        let mut v = self.clone();
+        let (k, gi) = if viewer == Player::One {
+            (1, 0)
+        } else {
+            (0, 1)
+        };
+        if v.secret[k].is_some() && !v.solved[gi] {
+            let ok: Vec<Code> = all_codes()
+                .into_iter()
+                .filter(|c| v.guesses[gi].iter().all(|(gc, fb)| feedback(c, gc) == *fb))
+                .collect();
+            if !ok.is_empty() {
+                let key = format!("{:?}{}", v.guesses[gi], gi);
+                v.secret[k] = Some(ok[(crate::p3_comun::fnv(&key) % ok.len() as u64) as usize]);
+            }
+        }
+        v
+    }
+
     type Move = Move;
 
     fn set_viewer(&mut self, who: Option<Player>) {
@@ -327,6 +350,32 @@ mod tests {
 
     fn out(g: &Mastermind) -> Option<Outcome> {
         Game::outcome(g)
+    }
+
+    #[test]
+    fn n2_ai_breaker_is_blind_to_the_code_at_every_depth() {
+        use polytabletop_core::ai::alphabeta_root;
+        // same history, two different codes with the same feedback so far: the AI (J2) breaking
+        // the code of J1 must choose alike at the depth of every level
+        let mut x = Mastermind::with_seed(1);
+        for _ in 0..MAX_GUESSES {
+            x.apply(&Move::Guess([1, 2, 3, 4]));
+        }
+        x.apply(&Move::SetCode([5, 5, 5, 5]));
+        x.apply(&Move::Guess([1, 2, 3, 4])); // J2 (AI): 0 exact, 0 colours
+        let mut y = x.clone();
+        y.secret[0] = Some([6, 6, 5, 6]);
+        y.guesses[1][0].1 = feedback(&[6, 6, 5, 6], &[1, 2, 3, 4]);
+        assert_eq!(y.guesses[1][0].1, x.guesses[1][0].1);
+        let me = Game::to_move(&x);
+        let (vx, vy) = (Game::ai_view(&x, me), Game::ai_view(&y, me));
+        for d in [1u32, 2] {
+            assert_eq!(
+                alphabeta_root(&vx, d, 9),
+                alphabeta_root(&vy, d, 9),
+                "depth {d}: the AI read the hidden code"
+            );
+        }
     }
 
     #[test]

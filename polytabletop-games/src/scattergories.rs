@@ -149,6 +149,23 @@ impl Game for Scattergories {
         }
     }
 
+    /// The second player does not know the first player's hidden pick: one is sampled from the
+    /// public information alone (so that searching `arat` cannot read the real one).
+    fn ai_view(&self, viewer: Player) -> Scattergories {
+        let mut v = self.clone();
+        let o = viewer.other().idx();
+        if v.picks[o].is_some() {
+            let key = format!("{}{:?}{:?}", v.step, v.score, v.picks[viewer.idx()]);
+            let k = (crate::p3_comun::fnv(&key) % (v.list().len() as u64 + 1)) as u8;
+            v.picks[o] = Some(if (k as usize) < v.list().len() {
+                Some(k)
+            } else {
+                None
+            });
+        }
+        v
+    }
+
     fn legal_moves(&self) -> Vec<Move> {
         if self.outcome().is_some() {
             return Vec::new();
@@ -273,6 +290,23 @@ impl Game for Scattergories {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn n2_ai_does_not_see_the_hidden_pick() {
+        crate::p3_comun::ai_view_check(
+            "scattergories",
+            Scattergories::with_seed,
+            |g, me, s| {
+                let o = me.other().idx();
+                if g.picks[o].is_some() {
+                    let n = g.list().len() as u64;
+                    let k = (s % (n + 1)) as u8;
+                    g.picks[o] = Some(if (k as u64) < n { Some(k) } else { None });
+                }
+            },
+            30,
+        );
+    }
     use crate::q5_util::testkit::check_game;
 
     #[test]

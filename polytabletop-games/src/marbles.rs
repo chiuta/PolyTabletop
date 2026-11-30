@@ -81,6 +81,18 @@ impl Game for Marbles {
         }
     }
 
+    /// The guesser does not know how many marbles the fist hides: a number is sampled from the
+    /// public information alone (so that searching `arat` cannot read the real one).
+    fn ai_view(&self, viewer: Player) -> Marbles {
+        let mut v = self.clone();
+        if v.hidden.is_some() && v.holder != viewer {
+            let max = v.stock[v.holder.idx()].min(MAX_HIDE).max(1) as u64;
+            let key = format!("{:?}{}{}{:?}", v.stock, v.round, v.holder.idx(), v.guess);
+            v.hidden = Some(1 + (crate::p3_comun::fnv(&key) % max) as u8);
+        }
+        v
+    }
+
     fn legal_moves(&self) -> Vec<Move> {
         if self.outcome().is_some() {
             return Vec::new();
@@ -202,6 +214,21 @@ impl Game for Marbles {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn n2_ai_guesser_does_not_see_the_fist() {
+        crate::p3_comun::ai_view_check(
+            "marbles",
+            |_| Marbles::new(),
+            |g, me, s| {
+                if g.hidden.is_some() && g.holder != me {
+                    let max = g.stock[g.holder.idx()].min(MAX_HIDE).max(1) as u64;
+                    g.hidden = Some(1 + (s % max) as u8);
+                }
+            },
+            30,
+        );
+    }
     use crate::q5_util::testkit::check_game;
 
     #[test]

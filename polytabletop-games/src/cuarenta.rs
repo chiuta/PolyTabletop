@@ -235,6 +235,12 @@ impl Cuarenta {
 impl Game for Cuarenta {
     type Move = Move;
 
+    /// The viewer does not know the opponent's hand nor the stock: both are re-dealt from the
+    /// unseen cards (see `n2_hs_view`).
+    fn ai_view(&self, viewer: Player) -> Cuarenta {
+        crate::n2_hs_view!(self, viewer, hands, stock, rng)
+    }
+
     fn set_viewer(&mut self, who: Option<Player>) {
         self.viewer = match who {
             Some(p) => Viewer::Fixed(p),
@@ -400,6 +406,7 @@ impl Game for Cuarenta {
 #[cfg(test)]
 mod tests {
     use super::*;
+    crate::n2_hs_blind!(n2_ai_blind_cuarenta, Cuarenta, hands, stock, rng);
 
     // pos: 0..=6 = 1..7, 7 = sota(10), 8 = caballo(11), 9 = rey(12); c = suit*10 + pos
     fn k(suit: u8, rank: u8) -> u8 {

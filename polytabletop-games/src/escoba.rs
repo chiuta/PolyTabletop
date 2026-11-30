@@ -229,6 +229,12 @@ impl Escoba {
 impl Game for Escoba {
     type Move = Move;
 
+    /// The viewer does not know the opponent's hand nor the stock: both are re-dealt from the
+    /// unseen cards (see `n2_hs_view`).
+    fn ai_view(&self, viewer: Player) -> Escoba {
+        crate::n2_hs_view!(self, viewer, hands, stock, rng)
+    }
+
     fn set_viewer(&mut self, who: Option<Player>) {
         self.viewer = match who {
             Some(p) => Viewer::Fixed(p),
@@ -422,6 +428,7 @@ impl Game for Escoba {
 #[cfg(test)]
 mod tests {
     use super::*;
+    crate::n2_hs_blind!(n2_ai_blind_escoba, Escoba, hands, stock, rng);
 
     // o: 0..9, c: 10..19, e: 20..29, b: 30..39; pos = valoare - 1
     fn o(v: u8) -> u8 {

@@ -159,6 +159,12 @@ impl Forme6 {
 
 impl Game for Forme6 {
     type Move = Mv;
+
+    /// The viewer does not know the opponent's hand nor the stock: both are re-dealt from the
+    /// unseen cards (see `n2_hs_view`).
+    fn ai_view(&self, viewer: Player) -> Forme6 {
+        crate::n2_hs_view!(self, viewer, hand, bag)
+    }
     fn to_move(&self) -> Player {
         self.side
     }
@@ -336,6 +342,7 @@ impl Game for Forme6 {
 #[cfg(test)]
 mod tests {
     use super::*;
+    crate::n2_hs_blind!(n2_ai_blind_forme6, Forme6, hand, bag);
     use crate::b1_util::testing::check;
     #[test]
     fn line_rules_and_score() {

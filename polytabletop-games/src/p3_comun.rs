@@ -324,3 +324,53 @@ pub fn mix_unseen<T: Clone>(hand: &mut Vec<T>, stock: &mut Vec<T>, keep_bottom: 
     *stock = bottom;
     stock.extend(pool);
 }
+
+/// n2: AI-honesty test for the common "two hidden hands + a face-down stock" layout. The
+/// opponent's hand and the stock are re-dealt from the unseen cards (`ai_blind_check` compares
+/// the real search, at the depths of every level, between the two worlds).
+#[cfg(test)]
+#[macro_export]
+macro_rules! n2_hs_blind {
+    ($test:ident, $ty:ty, $hands:ident, $stock:ident $(, $rng:ident)?) => {
+        #[test]
+        fn $test() {
+            $crate::p3_comun::ai_view_check(
+                stringify!($ty),
+                <$ty>::with_seed,
+                |g: &mut $ty, me, s| {
+                    let o = 1 - me.idx();
+                    let n = g.$hands[o].len();
+                    let mut pool = g.$hands[o].clone();
+                    pool.extend(g.$stock.iter().cloned());
+                    $crate::p3_comun::shuffle_with(&mut pool, s);
+                    g.$hands[o] = pool.drain(..n).collect();
+                    g.$stock = pool;
+                    $( g.$rng = polytabletop_core::rng::Rng::new(s ^ 0x55); )?
+                },
+                12,
+            );
+        }
+    };
+}
+
+/// n2: `Game::ai_view` for the "two hidden hands + a face-down stock" layout: the opponent's
+/// hand and the stock are re-dealt from the cards the viewer cannot see (a canonical order, a
+/// shuffle seeded only by what the viewer sees), and the future shuffle RNG is replaced, so
+/// that a deeper search never reads the real hidden cards.
+#[macro_export]
+macro_rules! n2_hs_view {
+    ($self:ident, $viewer:ident, $hands:ident, $stock:ident $(, $rng:ident)?) => {{
+        let mut v = $self.clone();
+        let o = 1 - $viewer.idx();
+        let n = v.$hands[o].len();
+        let mut pool = v.$hands[o].clone();
+        pool.extend(v.$stock.iter().cloned());
+        pool.sort_by_cached_key(|c| format!("{c:?}"));
+        let mut rng = polytabletop_core::rng::Rng::new($crate::p3_comun::view_seed($self, $viewer));
+        $crate::cards::shuffle(&mut pool, &mut rng);
+        v.$hands[o] = pool.drain(..n).collect();
+        v.$stock = pool;
+        $( v.$rng = polytabletop_core::rng::Rng::new(rng.next_u64()); )?
+        v
+    }};
+}

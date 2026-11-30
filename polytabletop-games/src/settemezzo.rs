@@ -169,6 +169,33 @@ impl Game for SetteMezzo {
             Player::Two
         }
     }
+    /// The viewer does not know the opponent's face-down card nor the order of the deck: both are
+    /// re-dealt from the unseen cards, seeded only by what the viewer sees.
+    fn ai_view(&self, viewer: Player) -> SetteMezzo {
+        let mut v = self.clone();
+        let me = viewer.idx();
+        let key = format!(
+            "{:?}{:?}{:?}{}{}{}{}{:?}",
+            v.hands[me],
+            v.hands[1 - me].iter().skip(1).collect::<Vec<_>>(),
+            v.chips,
+            v.round,
+            v.bank,
+            v.bet,
+            v.phase as u8,
+            v.last
+        );
+        let mut rng = Rng::new(crate::p3_comun::fnv(&key));
+        if v.phase != Phase::Bet && !v.hands[1 - me].is_empty() {
+            let mut pool = self.unseen(me);
+            pool.sort_unstable();
+            crate::cards::shuffle(&mut pool, &mut rng);
+            v.hands[1 - me][0] = pool.pop().expect("a card for the hidden slot");
+            v.deck = pool;
+        }
+        v.rng = Rng::new(rng.next_u64());
+        v
+    }
     fn legal_moves(&self) -> Vec<Mv> {
         if self.outcome().is_some() {
             return Vec::new();
@@ -328,6 +355,24 @@ impl Game for SetteMezzo {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn n2_ai_does_not_see_the_hidden_card_or_the_deck() {
+        crate::p3_comun::ai_view_check(
+            "settemezzo",
+            SetteMezzo::with_seed,
+            |g, me, s| {
+                if g.phase != Phase::Bet && !g.hands[1 - me.idx()].is_empty() {
+                    let mut pool = g.unseen(me.idx());
+                    crate::p3_comun::shuffle_with(&mut pool, s);
+                    g.hands[1 - me.idx()][0] = pool.pop().unwrap();
+                    g.deck = pool;
+                }
+                g.rng = Rng::new(s ^ 0x55);
+            },
+            40,
+        );
+    }
     use crate::q4_util::*;
     use polytabletop_core::{GameObj, Player};
 

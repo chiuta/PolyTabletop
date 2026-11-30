@@ -139,6 +139,12 @@ impl Kilometri {
 }
 
 impl Game for Kilometri {
+    /// The viewer does not know the opponent's hand nor the stock: both are re-dealt from the
+    /// unseen cards (see `n2_hs_view`).
+    fn ai_view(&self, viewer: Player) -> Kilometri {
+        crate::n2_hs_view!(self, viewer, hand, deck)
+    }
+
     type Move = (u8, bool); // carte, aruncare
     fn to_move(&self) -> Player {
         self.side
@@ -323,6 +329,7 @@ impl Game for Kilometri {
 #[cfg(test)]
 mod tests {
     use super::*;
+    crate::n2_hs_blind!(n2_ai_blind_kilometri, Kilometri, hand, deck);
     use crate::b1_util::testing::check;
     #[test]
     fn need_green_and_limits() {

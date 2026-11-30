@@ -152,6 +152,29 @@ impl Barbut {
 }
 
 impl Game for Barbut {
+    /// The dice to be thrown are unknown while betting/deciding, and the later ones always: they
+    /// are re-rolled, seeded only by what the viewer sees (in `Come`/`Roll` they are shown).
+    fn ai_view(&self, viewer: Player) -> Barbut {
+        let mut v = self.clone();
+        let key = format!(
+            "{:?}{}{}{:?}{}{:?}{:?}{}",
+            v.coins,
+            v.stake,
+            v.point,
+            v.phase,
+            v.rounds,
+            v.shooter,
+            v.last,
+            viewer.idx()
+        );
+        let mut rng = Rng::new(crate::p3_comun::fnv(&key));
+        if matches!(v.phase, Phase::Bet | Phase::Decide) {
+            v.pending = (rng.d6(), rng.d6());
+        }
+        v.rng = Rng::new(rng.next_u64());
+        v
+    }
+
     type Move = Mv;
 
     fn to_move(&self) -> Player {
@@ -312,6 +335,22 @@ impl Game for Barbut {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn n2_ai_does_not_see_the_dice_to_come() {
+        crate::p3_comun::ai_view_check(
+            "barbut",
+            Barbut::with_seed,
+            |g, _me, s| {
+                let mut rng = Rng::new(s);
+                if matches!(g.phase, Phase::Bet | Phase::Decide) {
+                    g.pending = (rng.d6(), rng.d6());
+                }
+                g.rng = Rng::new(s ^ 0x55);
+            },
+            30,
+        );
+    }
     use polytabletop_core::GameObj;
 
     fn texts(g: &Barbut) -> Vec<String> {

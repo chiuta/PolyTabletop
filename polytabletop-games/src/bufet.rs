@@ -436,6 +436,7 @@ impl Game for Bufet {
 #[cfg(test)]
 mod tests {
     use super::*;
+    crate::n2_hs_blind!(n2_ai_blind_bufet, Bufet, hands, deck);
 
     #[test]
     fn scoring_basics() {

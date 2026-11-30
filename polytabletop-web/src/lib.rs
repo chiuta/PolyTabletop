@@ -170,6 +170,10 @@ impl Match {
 
     /// Mutările legale, ca JSON (listă de texte).
     pub fn moves(&self) -> String {
+        // on the AI's turn the legal moves would spell out the AI's private cards
+        if self.ai_turn() {
+            return "[]".into();
+        }
         let v: Vec<String> = self.g.legal_moves().iter().map(|m| json_str(m)).collect();
         format!("[{}]", v.join(","))
     }
@@ -379,6 +383,39 @@ impl Match {
     pub fn show_mover(&mut self) {
         if self.mode > 1 {
             self.g.set_viewer(None);
+        }
+    }
+}
+
+#[cfg(test)]
+mod n2_tests {
+    use super::*;
+
+    fn first_move(json: &str) -> String {
+        json.split('"').nth(1).unwrap_or("").to_string()
+    }
+
+    /// On the AI's turn the legal moves would spell out the AI's private cards: `moves()` is empty
+    /// then (the page uses it for the human's move list).
+    #[test]
+    fn moves_do_not_leak_the_ais_cards() {
+        for id in ["septica", "macao", "domino", "poker"] {
+            for mode in [0u8, 1] {
+                let mut m = Match::new(id, mode, 5.0).ok().expect("game");
+                for _ in 0..40 {
+                    if !m.outcome().is_empty() {
+                        break;
+                    }
+                    if m.ai_turn() {
+                        assert_eq!(m.moves(), "[]", "{id}: legal moves shown on the AI's turn");
+                        m.ai_step();
+                    } else {
+                        let mv = first_move(&m.moves());
+                        assert!(!mv.is_empty(), "{id}: no move for the human");
+                        assert!(!m.play(&mv).starts_with('!'), "{id}: {mv}");
+                    }
+                }
+            }
         }
     }
 }

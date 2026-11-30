@@ -155,6 +155,12 @@ impl Domino {
 impl Game for Domino {
     type Move = Move;
 
+    /// The viewer does not know the opponent's hand nor the stock: both are re-dealt from the
+    /// unseen cards (see `n2_hs_view`).
+    fn ai_view(&self, viewer: Player) -> Domino {
+        crate::n2_hs_view!(self, viewer, hands, stock)
+    }
+
     fn set_viewer(&mut self, who: Option<Player>) {
         self.viewer = match who {
             Some(p) => Viewer::Fixed(p),
@@ -356,6 +362,7 @@ impl Game for Domino {
 #[cfg(test)]
 mod tests {
     use super::*;
+    crate::n2_hs_blind!(n2_ai_blind_domino, Domino, hands, stock);
 
     fn setup(h1: Vec<Tile>, h2: Vec<Tile>, chain: Vec<Tile>) -> Domino {
         let mut g = Domino::with_seed(1);

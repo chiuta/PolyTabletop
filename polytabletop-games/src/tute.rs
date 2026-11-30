@@ -391,6 +391,19 @@ impl Game for Tute {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn n2_ai_blind_tute() {
+        // stock[0] is the face-up trump card (public): it stays in place
+        crate::p3_comun::ai_view_check(
+            "tute",
+            Tute::with_seed,
+            |g, me, s| {
+                let o = 1 - me.idx();
+                crate::p3_comun::mix_unseen(&mut g.hands[o], &mut g.stock, 1, s);
+            },
+            25,
+        );
+    }
 
     #[test]
     fn deal_and_card_values() {

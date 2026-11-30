@@ -516,6 +516,25 @@ impl Reverdire {
 }
 
 impl Game for Reverdire {
+    /// The viewer does not know the opponent's hand and offer nor the order of the deck: all are
+    /// re-dealt from the unseen cards, seeded only by what the viewer sees.
+    fn ai_view(&self, viewer: Player) -> Reverdire {
+        let mut v = self.clone();
+        let o = 1 - viewer.idx();
+        let (nh, no) = (v.hand[o].len(), v.offer[o].len());
+        let mut pool: Vec<Card> = v.hand[o].clone();
+        pool.extend(v.offer[o].iter().copied());
+        pool.extend(v.deck.iter().copied());
+        pool.sort_by_cached_key(|c| format!("{c:?}"));
+        let mut rng = Rng::new(crate::p3_comun::view_seed(self, viewer));
+        crate::cards::shuffle(&mut pool, &mut rng);
+        v.hand[o] = pool.drain(..nh).collect();
+        v.offer[o] = pool.drain(..no).collect();
+        v.deck = pool;
+        v.rng = Rng::new(rng.next_u64());
+        v
+    }
+
     fn set_viewer(&mut self, who: Option<Player>) {
         self.viewer = who;
     }
@@ -797,9 +816,9 @@ impl Game for Reverdire {
         for (i, c) in self.hand[v].iter().enumerate() {
             s.push_str(&format!("  {}: {}\n", i + 1, card_text(c)));
         }
-        if !self.offer[0].is_empty() {
+        if !self.offer[v].is_empty() {
             s.push_str("Oferta ta de cercetare (3 L fiecare):\n");
-            for (i, c) in self.offer[0].iter().enumerate() {
+            for (i, c) in self.offer[v].iter().enumerate() {
                 s.push_str(&format!("  {}: {}\n", i + 1, card_text(c)));
             }
         }
@@ -846,6 +865,54 @@ impl Game for Reverdire {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn n2_render_shows_only_the_viewers_own_research_offer() {
+        for seed in 1..6u64 {
+            let mut g = Reverdire::with_seed(seed);
+            Game::apply(&mut g, &Move::Deal);
+            let names = |p: usize| -> Vec<String> {
+                g.offer[p]
+                    .iter()
+                    .map(|c| format!(": {} [", c.name))
+                    .collect()
+            };
+            let (n0, n1) = (names(0), names(1));
+            for (viewer, mine, theirs) in [(Player::One, &n0, &n1), (Player::Two, &n1, &n0)] {
+                g.set_viewer(Some(viewer));
+                let r = Game::render(&g);
+                assert!(r.contains("Oferta ta de cercetare"), "{viewer:?}\n{r}");
+                assert!(mine.iter().all(|n| r.contains(n)), "{viewer:?}\n{r}");
+                for n in theirs.iter().filter(|n| !mine.contains(n)) {
+                    assert!(
+                        !r.contains(n.as_str()),
+                        "{viewer:?} sees the other offer\n{r}"
+                    );
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn n2_ai_does_not_see_the_hidden_cards() {
+        crate::p3_comun::ai_view_check(
+            "reverdire",
+            Reverdire::with_seed,
+            |g, me, s| {
+                let o = 1 - me.idx();
+                let (nh, no) = (g.hand[o].len(), g.offer[o].len());
+                let mut pool: Vec<Card> = g.hand[o].clone();
+                pool.extend(g.offer[o].iter().copied());
+                pool.extend(g.deck.iter().copied());
+                crate::p3_comun::shuffle_with(&mut pool, s);
+                g.hand[o] = pool.drain(..nh).collect();
+                g.offer[o] = pool.drain(..no).collect();
+                g.deck = pool;
+                g.rng = Rng::new(s ^ 0x55);
+            },
+            6,
+        );
+    }
 
     fn quiet() -> Reverdire {
         let mut g = Reverdire::with_seed(1);

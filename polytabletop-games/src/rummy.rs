@@ -311,6 +311,12 @@ fn potential(cards: &[u8]) -> i32 {
 impl Game for Rummy {
     type Move = Move;
 
+    /// The viewer does not know the opponent's hand nor the stock: both are re-dealt from the
+    /// unseen cards (see `n2_hs_view`).
+    fn ai_view(&self, viewer: Player) -> Rummy {
+        crate::n2_hs_view!(self, viewer, hands, stock, rng)
+    }
+
     fn set_viewer(&mut self, who: Option<Player>) {
         self.viewer = match who {
             Some(p) => Viewer::Fixed(p),
@@ -570,6 +576,7 @@ impl Game for Rummy {
 #[cfg(test)]
 mod tests {
     use super::*;
+    crate::n2_hs_blind!(n2_ai_blind_rummy, Rummy, hands, stock, rng);
 
     fn cs(s: &str) -> Vec<u8> {
         s.split_whitespace()

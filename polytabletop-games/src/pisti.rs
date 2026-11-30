@@ -474,6 +474,7 @@ impl Game for Pisti {
 #[cfg(test)]
 mod tests {
     use super::*;
+    crate::n2_hs_blind!(n2_ai_blind_pisti, Pisti, hands, stock, rng);
     use crate::cards52::SUIT_LETTERS;
 
     fn c(rank: u8, suit: char) -> u8 {

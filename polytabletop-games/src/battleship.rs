@@ -509,6 +509,30 @@ mod tests {
     }
 
     #[test]
+    fn n2_ai_choice_at_every_depth_ignores_the_hidden_fleet() {
+        use polytabletop_core::ai::alphabeta_root;
+        for seed in 1..=4u64 {
+            let a = started(seed);
+            let mut b = a.clone();
+            b.set_fleet(Player::One, seed * 7919 + 13);
+            let free: Vec<usize> = (0..N * N)
+                .filter(|&c| a.owner[1][c] == 255)
+                .take(1)
+                .collect();
+            let (mut a1, mut b1) = (a.clone(), b.clone());
+            a1.apply(&Move::Shot(free[0]));
+            b1.apply(&Move::Shot(free[0]));
+            for d in [1u32, 2] {
+                assert_eq!(
+                    alphabeta_root(&a1, d, seed),
+                    alphabeta_root(&b1, d, seed),
+                    "depth {d}: the AI read the hidden fleet"
+                );
+            }
+        }
+    }
+
+    #[test]
     fn ai_choice_ignores_the_hidden_fleet() {
         for seed in 1..=12u64 {
             let a = started(seed);

@@ -171,6 +171,21 @@ impl ZarPoker {
 }
 
 impl Game for ZarPoker {
+    /// The viewer does not know the opponent's covered hand nor the dice still to be rolled: both
+    /// are re-drawn, seeded only by what the viewer sees.
+    fn ai_view(&self, viewer: Player) -> ZarPoker {
+        let mut v = self.clone();
+        let o = viewer.other().idx();
+        let mut rng = Rng::new(crate::p3_comun::view_seed(self, viewer));
+        if let Some(h) = v.done[o].as_mut() {
+            let mut d: Vec<u8> = (0..h.len()).map(|_| rng.d6()).collect();
+            d.sort_unstable();
+            *h = d;
+        }
+        v.rng = Rng::new(rng.next_u64());
+        v
+    }
+
     type Move = Move;
 
     fn set_viewer(&mut self, who: Option<Player>) {
@@ -383,6 +398,25 @@ impl Game for ZarPoker {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn n2_ai_does_not_see_the_covered_hand_or_the_next_rolls() {
+        crate::p3_comun::ai_view_check(
+            "zarpoker",
+            ZarPoker::with_seed,
+            |g, me, s| {
+                let o = 1 - me.idx();
+                let mut rng = Rng::new(s);
+                if let Some(h) = g.done[o].as_mut() {
+                    let mut d: Vec<u8> = (0..h.len()).map(|_| rng.d6()).collect();
+                    d.sort_unstable();
+                    *h = d;
+                }
+                g.rng = Rng::new(s ^ 0x55);
+            },
+            30,
+        );
+    }
 
     #[test]
     fn hand_ranking_order() {

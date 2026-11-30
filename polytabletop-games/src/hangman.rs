@@ -237,6 +237,23 @@ impl Game for Hangman {
             r.guesser()
         })
     }
+    /// The guesser does not know the word: one consistent with the revealed letters, the tried
+    /// letters and the rejected words is sampled from that public information alone.
+    fn ai_view(&self, viewer: Player) -> Hangman {
+        let mut r = self.resolved();
+        if r.phase == Phase::Guess && r.setter != viewer.idx() {
+            let c = r.candidates();
+            if !c.is_empty() {
+                let key = format!(
+                    "{}{}{:?}{}{:?}{}{:?}",
+                    r.round, r.setter, r.revealed, r.tried, r.bad_words, r.wrong, r.pts
+                );
+                let h = crate::p3_comun::fnv(&key);
+                r.secret = c[(h % c.len() as u64) as usize] as usize;
+            }
+        }
+        r
+    }
     fn legal_moves(&self) -> Vec<Mv> {
         let r = self.resolved();
         match r.phase {
@@ -371,6 +388,23 @@ impl Game for Hangman {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn n2_ai_guesser_does_not_see_the_word() {
+        crate::p3_comun::ai_view_check(
+            "hangman",
+            Hangman::with_seed,
+            |g, me, seed| {
+                // resolve first: letters shown by the pending guess are public
+                *g = g.resolved();
+                if g.setter != me.idx() && g.phase == Phase::Guess {
+                    let c = g.candidates();
+                    g.secret = c[(seed as usize) % c.len()] as usize;
+                }
+            },
+            30,
+        );
+    }
     use crate::q4_util::*;
     use polytabletop_core::{GameObj, Player};
 

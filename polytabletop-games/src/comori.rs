@@ -145,6 +145,20 @@ impl Game for Comori {
             r.guesser()
         })
     }
+    /// The guesser does not know the secret cell: any cell consistent with the digs so far is
+    /// possible, one is sampled from the public information alone.
+    fn ai_view(&self, viewer: Player) -> Comori {
+        let mut r = self.resolved();
+        if r.phase == Phase::Dig && r.setter != viewer.idx() {
+            let c = r.candidates();
+            if !c.is_empty() {
+                let key = format!("{}{}{:?}{:?}", r.round, r.setter, r.digs, r.cost);
+                let h = crate::p3_comun::fnv(&key);
+                r.secret = c[(h % c.len() as u64) as usize];
+            }
+        }
+        r
+    }
     fn legal_moves(&self) -> Vec<Mv> {
         let r = self.resolved();
         match r.phase {
@@ -276,6 +290,23 @@ mod tests {
         );
         GameObj::play(&mut g, "sap d5").unwrap();
         assert_eq!(g.costs().1, 2);
+    }
+
+    #[test]
+    fn n2_ai_guesser_does_not_see_the_secret() {
+        crate::p3_comun::ai_view_check(
+            "comori",
+            Comori::with_seed,
+            |g, me, seed| {
+                // the secret is hidden from the guesser: any cell consistent with the digs is possible
+                let r = g.resolved();
+                if r.setter != me.idx() && r.phase == Phase::Dig {
+                    let c = r.candidates();
+                    g.secret = c[(seed as usize) % c.len()];
+                }
+            },
+            30,
+        );
     }
 
     #[test]

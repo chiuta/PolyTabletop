@@ -86,6 +86,25 @@ impl Game for Rps {
         }
     }
 
+    /// The second player does not know the first player's hidden pick: a pick is sampled from the
+    /// public information alone (so that searching `arat` cannot read the real one).
+    fn ai_view(&self, viewer: Player) -> Rps {
+        let mut v = self.clone();
+        let o = viewer.other().idx();
+        if v.picks[o].is_some() {
+            let key = format!(
+                "{:?}{:?}{:?}{}{:?}",
+                v.hist,
+                v.wins,
+                v.picks[viewer.idx()],
+                v.round,
+                viewer
+            );
+            v.picks[o] = Some((crate::p3_comun::fnv(&key) % 3) as u8);
+        }
+        v
+    }
+
     fn legal_moves(&self) -> Vec<Move> {
         if self.outcome().is_some() {
             return Vec::new();
@@ -205,6 +224,21 @@ impl Game for Rps {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn n2_ai_does_not_see_the_hidden_pick() {
+        crate::p3_comun::ai_view_check(
+            "rps",
+            |_| Rps::new(),
+            |g, me, s| {
+                let o = me.other().idx();
+                if g.picks[o].is_some() {
+                    g.picks[o] = Some((s % 3) as u8);
+                }
+            },
+            30,
+        );
+    }
     use crate::q5_util::testkit::check_game;
 
     #[test]

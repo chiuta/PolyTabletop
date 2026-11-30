@@ -25,9 +25,12 @@ pub fn best_move<G: Game>(g: &G, seed: u64) -> Option<G::Move> {
                 Level::Expert if d <= 6 => d + 1,
                 _ => d,
             };
-            alphabeta_root(g, d, seed)
+            alphabeta_capped(g, d, seed)
         }
-        AiStyle::Mcts(n) => mcts(g, scale_u32(n, lv), seed),
+        AiStyle::Mcts(n) => {
+            let _cap = SearchCap::start();
+            mcts(g, scale_u32(n, lv), seed)
+        }
         AiStyle::AlphaBetaTime { ms, max_depth } => {
             alphabeta_time(g, budget_ms(ms as u64), max_depth, seed)
         }
@@ -157,6 +160,103 @@ fn budget_ms(default: u64) -> u64 {
     sc(if e > 0 { e } else { default })
 }
 
+/// Wall-clock cap (ms) of one fixed-depth alpha-beta / fixed-iteration MCTS search started by
+/// [`best_move`]: those styles have no time budget of their own, so a slow game at a high level
+/// (`Hard`/`Expert` add a ply or multiply the iterations) could otherwise think for minutes.
+/// When the cap is hit, MCTS stops early and alpha-beta falls back to the next shallower depth.
+/// Searches that finish in time (all of them on a normal machine) are unaffected.
+pub const FIXED_SEARCH_CAP_MS: u64 = 6000;
+
+static CAP_OVERRIDE_MS: AtomicU64 = AtomicU64::new(0);
+
+/// Overrides [`FIXED_SEARCH_CAP_MS`] for the whole process (`None` restores the default); for tests.
+pub fn set_fixed_search_cap_ms(ms: Option<u64>) {
+    CAP_OVERRIDE_MS.store(ms.unwrap_or(0), Ordering::Relaxed);
+}
+
+fn cap_ms() -> u64 {
+    match CAP_OVERRIDE_MS.load(Ordering::Relaxed) {
+        0 => FIXED_SEARCH_CAP_MS,
+        v => v,
+    }
+}
+
+thread_local! {
+    static CAP_DEADLINE: std::cell::Cell<Option<Instant>> = const { std::cell::Cell::new(None) };
+    static CAP_NODES: std::cell::Cell<u32> = const { std::cell::Cell::new(0) };
+    static CAP_ABORTED: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
+}
+
+/// RAII guard: arms the thread's search cap, disarms it on drop.
+struct SearchCap;
+
+impl SearchCap {
+    fn start() -> SearchCap {
+        Self::start_ms(cap_ms())
+    }
+
+    fn start_ms(ms: u64) -> SearchCap {
+        CAP_DEADLINE.with(|d| d.set(Some(Instant::now() + Duration::from_millis(ms))));
+        CAP_NODES.with(|n| n.set(0));
+        CAP_ABORTED.with(|a| a.set(false));
+        SearchCap
+    }
+}
+
+impl Drop for SearchCap {
+    fn drop(&mut self) {
+        CAP_DEADLINE.with(|d| d.set(None));
+        CAP_ABORTED.with(|a| a.set(false));
+    }
+}
+
+/// True once the armed cap has passed (checked every 1024 calls; always false when not armed).
+fn cap_hit() -> bool {
+    if CAP_ABORTED.with(|a| a.get()) {
+        return true;
+    }
+    let Some(d) = CAP_DEADLINE.with(|d| d.get()) else {
+        return false;
+    };
+    let n = CAP_NODES.with(|n| {
+        let v = n.get().wrapping_add(1);
+        n.set(v);
+        v
+    });
+    if n & 1023 == 0 && Instant::now() >= d {
+        CAP_ABORTED.with(|a| a.set(true));
+        return true;
+    }
+    false
+}
+
+/// True if the armed cap (if any) has passed; reads the clock directly (for coarse loops).
+fn cap_hit_now() -> bool {
+    CAP_DEADLINE
+        .with(|d| d.get())
+        .is_some_and(|d| Instant::now() >= d)
+}
+
+/// [`alphabeta_root`] under the search cap: depth `d` first; if the cap is hit, the next shallower
+/// depth is searched (down to 1, which always completes).
+fn alphabeta_capped<G: Game>(g: &G, d: u32, seed: u64) -> Option<G::Move> {
+    // the attempts share the cap: half of it for depth `d`, a quarter for `d - 1`, ...
+    let mut depth = d;
+    let mut share = cap_ms() / 2;
+    while depth > 1 {
+        let cap = SearchCap::start_ms(share.max(1));
+        share /= 2;
+        let r = alphabeta_root(g, depth, seed);
+        let aborted = CAP_ABORTED.with(|a| a.get());
+        drop(cap);
+        if !aborted {
+            return r;
+        }
+        depth -= 1;
+    }
+    alphabeta_root(g, depth, seed)
+}
+
 pub fn alphabeta_root<G: Game>(g: &G, depth: u32, seed: u64) -> Option<G::Move> {
     let moves = g.legal_moves();
     if moves.is_empty() {
@@ -175,6 +275,9 @@ pub fn alphabeta_root<G: Game>(g: &G, depth: u32, seed: u64) -> Option<G::Move> 
         // Easy needs exact scores for every move (second/third best).
         let lo = if easy { i32::MIN + 1 } else { alpha - 1 };
         let v = ab(&c, depth.saturating_sub(1), lo, i32::MAX, root, 1);
+        if CAP_ABORTED.with(|a| a.get()) {
+            return None; // cap hit: the caller falls back to a shallower search
+        }
         if easy {
             all.push((v as f64, i));
         }
@@ -197,6 +300,9 @@ pub fn alphabeta_root<G: Game>(g: &G, depth: u32, seed: u64) -> Option<G::Move> 
 }
 
 fn ab<G: Game>(g: &G, depth: u32, mut alpha: i32, mut beta: i32, root: Player, ply: i32) -> i32 {
+    if cap_hit() {
+        return 0;
+    }
     if let Some(o) = g.outcome() {
         return match o {
             Outcome::Win(p) if p == root => WIN - ply,
@@ -272,7 +378,11 @@ pub fn mcts<G: Game>(root: &G, iterations: u32, seed: u64) -> Option<G::Move> {
         mover: root.to_move().other(),
     }];
 
-    for _ in 0..iterations {
+    for it in 0..iterations {
+        // search cap (see FIXED_SEARCH_CAP_MS): stop early, keeping what the tree has learned
+        if it >= 32 && it % 8 == 0 && cap_hit_now() {
+            break;
+        }
         let mut state = root.clone();
         let mut cur = 0usize;
 

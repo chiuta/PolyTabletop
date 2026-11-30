@@ -176,6 +176,12 @@ impl Sir5 {
 }
 
 impl Game for Sir5 {
+    /// The viewer does not know the opponent's hand nor the stock: both are re-dealt from the
+    /// unseen cards (see `n2_hs_view`).
+    fn ai_view(&self, viewer: Player) -> Sir5 {
+        crate::n2_hs_view!(self, viewer, hand, deck)
+    }
+
     // (carte, celulă) ; celulă 255 = aruncă
     type Move = (u8, u8);
     fn to_move(&self) -> Player {
@@ -343,6 +349,23 @@ impl Game for Sir5 {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn n2_ai_blind_sir5() {
+        crate::p3_comun::ai_view_check(
+            "sir5",
+            Sir5::with_seed,
+            |g, me, s| {
+                let o = 1 - me.idx();
+                let n = g.hand[o].len();
+                let mut pool = g.hand[o].clone();
+                pool.extend(g.deck.iter().cloned());
+                crate::p3_comun::shuffle_with(&mut pool, s);
+                g.hand[o] = pool.drain(..n).collect();
+                g.deck = pool;
+            },
+            2,
+        );
+    }
     use crate::b1_util::testing::check;
     #[test]
     fn layout_has_each_card_twice() {

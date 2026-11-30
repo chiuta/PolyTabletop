@@ -161,6 +161,22 @@ impl Game for Crima {
             _ => Player::Two,
         }
     }
+    /// The detective does not know who the murderer is: any public suspect is possible, one is
+    /// sampled from the public information alone.
+    fn ai_view(&self, viewer: Player) -> Crima {
+        let mut r = self.resolved();
+        if viewer == Player::Two && r.phase != Phase::Pick && r.winner.is_none() {
+            let s = r.suspects();
+            let ks: Vec<u8> = (0..SEATS as u8).filter(|&k| s >> k & 1 == 1).collect();
+            if !ks.is_empty() {
+                let key = format!("{}{:?}{}", r.alive, r.witnesses, r.strikes);
+                let h = crate::p3_comun::fnv(&key);
+                r.murderer = ks[(h % ks.len() as u64) as usize];
+                r.rng = Rng::new(h ^ 0x5eed);
+            }
+        }
+        r
+    }
     fn legal_moves(&self) -> Vec<Mv> {
         let r = self.resolved();
         match r.phase {
@@ -301,6 +317,27 @@ impl Game for Crima {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn n2_ai_detective_does_not_see_the_murderer() {
+        crate::p3_comun::ai_view_check(
+            "crima",
+            Crima::with_seed,
+            |g, me, seed| {
+                // the detective (J2) only knows the public suspects; the murderer is any of them
+                // resolve first: the witness (a function of the true murderer) is public once shown
+                *g = g.resolved();
+                if me == Player::Two && g.phase != Phase::Pick && g.winner.is_none() {
+                    let s = g.suspects();
+                    let ks: Vec<u8> = (0..SEATS as u8).filter(|&k| s >> k & 1 == 1).collect();
+                    if !ks.is_empty() {
+                        g.murderer = ks[(seed as usize) % ks.len()];
+                    }
+                }
+            },
+            30,
+        );
+    }
     use crate::q4_util::*;
     use polytabletop_core::{GameObj, Player};
 

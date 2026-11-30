@@ -167,6 +167,22 @@ impl Portret {
 }
 
 impl Game for Portret {
+    /// The viewer does not know the opponent's character, only the candidates left after the
+    /// answers: one of them is sampled from that public information alone.
+    fn ai_view(&self, viewer: Player) -> Portret {
+        let mut v = self.clone();
+        let o = viewer.other().idx();
+        let c = &self.cand[viewer.idx()];
+        if !c.is_empty() {
+            let key = format!(
+                "{:?}{:?}{:?}{:?}",
+                c, self.cand[o], self.history, self.pending
+            );
+            v.secret[o] = c[(crate::p3_comun::fnv(&key) % c.len() as u64) as usize];
+        }
+        v
+    }
+
     type Move = Move;
 
     fn set_viewer(&mut self, who: Option<Player>) {
@@ -367,6 +383,21 @@ fn ascii(s: &str) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn n2_ai_does_not_see_the_opponents_character() {
+        crate::p3_comun::ai_view_check(
+            "portret",
+            Portret::with_seed,
+            |g, me, s| {
+                let c = g.cand[me.idx()].clone();
+                if !c.is_empty() {
+                    g.secret[1 - me.idx()] = c[(s as usize) % c.len()];
+                }
+            },
+            20,
+        );
+    }
 
     #[test]
     fn all_characters_are_distinguishable() {

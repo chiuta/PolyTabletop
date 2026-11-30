@@ -204,6 +204,29 @@ impl Game for ISpy {
             r.guesser()
         })
     }
+    /// The guesser does not know the object, only its first letter, the hints and the wrong
+    /// guesses: a consistent object is sampled from that public information alone.
+    fn ai_view(&self, viewer: Player) -> ISpy {
+        let mut r = self.resolved();
+        if r.phase == Phase::Guess && r.setter != viewer.idx() {
+            let c = r.candidates();
+            if !c.is_empty() {
+                let key = format!(
+                    "{}{}{}{:?}{:?}{:?}{:?}",
+                    r.round,
+                    r.setter,
+                    letter(r.secret),
+                    r.hints,
+                    r.wrong,
+                    r.used,
+                    r.cost
+                );
+                let h = crate::p3_comun::fnv(&key);
+                r.secret = c[(h % c.len() as u64) as usize] as usize;
+            }
+        }
+        r
+    }
     fn legal_moves(&self) -> Vec<Mv> {
         let r = self.resolved();
         match r.phase {
@@ -338,6 +361,22 @@ impl Game for ISpy {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn n2_ai_guesser_does_not_see_the_object() {
+        crate::p3_comun::ai_view_check(
+            "ispy",
+            ISpy::with_seed,
+            |g, me, seed| {
+                let r = g.resolved();
+                if r.setter != me.idx() && r.phase == Phase::Guess {
+                    let c = r.candidates();
+                    g.secret = c[(seed as usize) % c.len()] as usize;
+                }
+            },
+            30,
+        );
+    }
     use crate::q4_util::*;
     use polytabletop_core::{GameObj, Player};
 

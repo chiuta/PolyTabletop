@@ -71,6 +71,26 @@ impl Game for ParImpar {
         }
     }
 
+    /// The second player does not know the first player's hidden pick: one is sampled from the
+    /// public information alone (so that searching `arat` cannot read the real one).
+    fn ai_view(&self, viewer: Player) -> ParImpar {
+        let mut v = self.clone();
+        let o = viewer.other().idx();
+        if v.picks[o].is_some() {
+            let key = format!(
+                "{:?}{:?}{}{:?}",
+                v.wins,
+                v.last,
+                v.rounds,
+                v.picks[viewer.idx()]
+            );
+            let h = crate::p3_comun::fnv(&key);
+            v.picks[o] = Some(1 + (h % 5) as u8);
+            v.rng = Rng::new(h);
+        }
+        v
+    }
+
     fn legal_moves(&self) -> Vec<Move> {
         if self.over() {
             return Vec::new();
@@ -163,6 +183,22 @@ impl Game for ParImpar {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn n2_ai_does_not_see_the_hidden_pick() {
+        crate::p3_comun::ai_view_check(
+            "parimpar",
+            ParImpar::with_seed,
+            |g, me, s| {
+                let o = me.other().idx();
+                if g.picks[o].is_some() {
+                    g.picks[o] = Some(1 + (s % 5) as u8);
+                }
+                g.rng = Rng::new(s ^ 0x55);
+            },
+            30,
+        );
+    }
 
     #[test]
     fn parity_decides_the_round() {

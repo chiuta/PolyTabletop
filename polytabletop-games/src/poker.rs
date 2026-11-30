@@ -579,6 +579,26 @@ impl Poker {
 impl Game for Poker {
     type Move = Move;
 
+    /// The viewer does not know the opponent's hole cards, the undealt board cards nor the shuffle
+    /// of the next hand: all are re-dealt from the cards the viewer cannot see, seeded only by what
+    /// the viewer sees (so searching `showdown`/the next street never reads the real cards).
+    fn ai_view(&self, viewer: Player) -> Poker {
+        let mut v = self.clone();
+        if v.over {
+            return v;
+        }
+        let me = viewer.idx();
+        let mut pool: Vec<u8> = (0..52u8)
+            .filter(|c| !v.hole[me].contains(c) && !v.board.contains(c))
+            .collect();
+        let mut rng = Rng::new(crate::p3_comun::view_seed(self, viewer));
+        crate::cards::shuffle(&mut pool, &mut rng);
+        v.hole[1 - me] = [pool.pop().unwrap(), pool.pop().unwrap()];
+        v.deck = pool;
+        v.rng = Rng::new(rng.next_u64());
+        v
+    }
+
     fn set_viewer(&mut self, who: Option<Player>) {
         self.viewer = match who {
             Some(p) => Viewer::Fixed(p),
@@ -1096,6 +1116,27 @@ mod tests {
                 assert!(!r.contains(&std_symbol(c)), "{r}");
             }
         }
+    }
+
+    #[test]
+    fn n2_ai_does_not_see_the_hole_cards_or_the_board_to_come() {
+        crate::p3_comun::ai_view_check(
+            "poker",
+            Poker::with_seed,
+            |g, me, s| {
+                if g.over {
+                    return;
+                }
+                let mut pool: Vec<u8> = (0..52u8)
+                    .filter(|c| !g.hole[me.idx()].contains(c) && !g.board.contains(c))
+                    .collect();
+                crate::p3_comun::shuffle_with(&mut pool, s);
+                g.hole[1 - me.idx()] = [pool.pop().unwrap(), pool.pop().unwrap()];
+                g.deck = pool;
+                g.rng = Rng::new(s ^ 0x55);
+            },
+            12,
+        );
     }
 
     #[test]

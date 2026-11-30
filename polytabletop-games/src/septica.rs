@@ -135,6 +135,12 @@ impl Septica {
 impl Game for Septica {
     type Move = Move;
 
+    /// The viewer does not know the opponent's hand nor the stock: both are re-dealt from the
+    /// unseen cards (see `n2_hs_view`).
+    fn ai_view(&self, viewer: Player) -> Septica {
+        crate::n2_hs_view!(self, viewer, hands, deck)
+    }
+
     fn set_viewer(&mut self, who: Option<Player>) {
         self.viewer = match who {
             Some(p) => Viewer::Fixed(p),
@@ -281,6 +287,7 @@ impl Game for Septica {
 #[cfg(test)]
 mod tests {
     use super::*;
+    crate::n2_hs_blind!(n2_ai_blind_septica, Septica, hands, deck);
 
     fn c(rank: u8, suit: u8) -> Card {
         Card { rank, suit }

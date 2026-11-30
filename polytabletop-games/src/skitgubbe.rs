@@ -211,6 +211,12 @@ impl Skitgubbe {
 impl Game for Skitgubbe {
     type Move = Move;
 
+    /// The viewer does not know the opponent's hand nor the stock: both are re-dealt from the
+    /// unseen cards (see `n2_hs_view`).
+    fn ai_view(&self, viewer: Player) -> Skitgubbe {
+        crate::n2_hs_view!(self, viewer, hands, stock, rng)
+    }
+
     fn set_viewer(&mut self, who: Option<Player>) {
         self.viewer = match who {
             Some(p) => Viewer::Fixed(p),
@@ -423,6 +429,7 @@ impl Game for Skitgubbe {
 #[cfg(test)]
 mod tests {
     use super::*;
+    crate::n2_hs_blind!(n2_ai_blind_skitgubbe, Skitgubbe, hands, stock, rng);
 
     fn c(rank: u8, suit: u8) -> Card {
         Card { rank, suit }

@@ -646,6 +646,7 @@ impl Game for Mus {
 #[cfg(test)]
 mod tests {
     use super::*;
+    crate::n2_hs_blind!(n2_ai_blind_mus, Mus, hands, stock, rng);
 
     fn c(n: u8, s: u8) -> u8 {
         s * 10

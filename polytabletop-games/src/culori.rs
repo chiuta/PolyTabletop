@@ -221,6 +221,23 @@ impl Game for Culori {
         self.side
     }
 
+    /// The viewer does not know the opponent's hand nor the order of the draw pile: both are
+    /// re-dealt from the unseen cards, seeded only by what the viewer sees.
+    fn ai_view(&self, viewer: Player) -> Culori {
+        let mut v = self.clone();
+        let o = viewer.other().idx();
+        let n = v.hands[o].len();
+        let mut pool: Vec<UCard> = v.hands[o].clone();
+        pool.extend(v.deck.iter().copied());
+        pool.sort_by_key(|c| (c.color, c.kind));
+        let mut rng = Rng::new(crate::p3_comun::view_seed(self, viewer));
+        shuffle(&mut pool, &mut rng);
+        v.hands[o] = pool.drain(..n).collect();
+        v.deck = pool;
+        v.rng = Rng::new(rng.next_u64());
+        v
+    }
+
     fn legal_moves(&self) -> Vec<Move> {
         if self.winner.is_some() {
             return Vec::new();
@@ -398,6 +415,25 @@ pub fn parse_color(s: &str) -> Option<u8> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn n2_ai_does_not_see_the_opponents_hand_or_the_pile() {
+        crate::p3_comun::ai_view_check(
+            "culori",
+            Culori::with_seed,
+            |g, me, s| {
+                let o = me.other().idx();
+                let n = g.hands[o].len();
+                let mut pool: Vec<UCard> = g.hands[o].clone();
+                pool.extend(g.deck.iter().copied());
+                crate::p3_comun::shuffle_with(&mut pool, s);
+                g.hands[o] = pool.drain(..n).collect();
+                g.deck = pool;
+                g.rng = Rng::new(s ^ 0x55);
+            },
+            30,
+        );
+    }
 
     fn c(color: u8, kind: u8) -> UCard {
         UCard { color, kind }
