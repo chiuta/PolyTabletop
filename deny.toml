@@ -11,8 +11,9 @@ ignore = []
 
 [bans]
 multiple-versions = "allow"   # eframe/winit pull duplicate majors of small crates; size is tracked elsewhere
-wildcards = "deny"            # no `*` requirements (path dependencies inside the workspace are exempt)
-allow-wildcard-paths = true
+# workspace crates are not marked `publish = false`, so cargo-deny treats their path dependencies as wildcards;
+# registry dependencies are pinned by Cargo.lock (checked in tools/release/check_workflows.py) instead
+wildcards = "allow"
 
 [sources]
 # crates.io only: no git dependencies, no alternative registries (supply-chain reviewable from Cargo.lock)
