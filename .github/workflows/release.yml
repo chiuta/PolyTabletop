@@ -127,7 +127,9 @@ jobs:
           else
             "$PY" -I tools/release/pack.py tar.gz "$dir" "${dir}.tar.gz"; out="${dir}.tar.gz"
           fi
-          if command -v sha256sum >/dev/null; then sha256sum "$out" > "$out.sha256"; else shasum -a 256 "$out" > "$out.sha256"; fi
+          # one format everywhere ("<hash>  <name>", LF, text mode): Git-for-Windows' sha256sum writes "<hash> *<name>" with CRLF
+          if command -v sha256sum >/dev/null; then h=$(sha256sum "$out" | cut -d' ' -f1); else h=$(shasum -a 256 "$out" | cut -d' ' -f1); fi
+          printf '%s  %s\n' "$h" "$out" > "$out.sha256"
           echo "ARCHIVE=$out" >> "$GITHUB_ENV"
           echo "PKGDIR=$dir" >> "$GITHUB_ENV"
       - name: macOS .app bundle (zip, ad-hoc signed)
@@ -236,7 +238,11 @@ jobs:
           sha256sum polytabletop-*.tar.gz polytabletop-*.zip > SHA256SUMS
           sha256sum -c SHA256SUMS
           # every per-file .sha256 must agree with the combined list
-          for f in polytabletop-*.sha256; do grep -qxF "$(cat "$f")" SHA256SUMS || { echo "::error::$f disagrees with SHA256SUMS"; exit 1; }; done
+          for f in polytabletop-*.sha256; do
+            want="$(tr -d '\r' < "$f" | cut -d' ' -f1)"; name="${f%.sha256}"
+            got="$(grep -F "  $name" SHA256SUMS | cut -d' ' -f1)"
+            [ -n "$want" ] && [ "$want" = "$got" ] || { echo "::error::$f disagrees with SHA256SUMS"; exit 1; }
+          done
           [ "$(wc -l < SHA256SUMS)" -ge 8 ] || { echo "::error::expected 6 archives + 2 .app.zip, got $(wc -l < SHA256SUMS)"; cat SHA256SUMS; exit 1; }
           cat SHA256SUMS
       - name: Smoke test of the published Linux archive
