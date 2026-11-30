@@ -41,3 +41,28 @@ def ld_site(lang, name, desc, url, n_games, languages):
          'operatingSystem': 'Linux, macOS, Windows, Web browser (WebAssembly)', 'inLanguage': lang, 'image': SITE + '/og.png', 'license': 'https://opensource.org/license/mit',
          'isAccessibleForFree': True, 'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'EUR'}, 'author': {'@type': 'Person', 'name': 'Alexio'},
          'publisher': {'@id': SITE + '/#org'}, 'downloadUrl': REPO, 'codeRepository': REPO, 'featureList': f'{n_games} playable table games, AI opponents, {len(languages)} languages'}]})
+
+
+# ---- docs/media: formatul implicit al capturilor este WebP lossless (vezi optimize_media.py); PNG rămâne doar unde WebP-ul ar fi mai mare
+import os as _os, struct as _struct
+MEDIA_IMG_EXT = ('.webp', '.png')
+
+def media_img(md, stem):
+    """Numele fișierului-imagine existent pentru `stem` (fără extensie) în directorul md: .webp mai întâi, apoi .png; None dacă lipsește."""
+    for e in MEDIA_IMG_EXT:
+        if _os.path.isfile(f'{md}/{stem}{e}'): return stem + e
+    return None
+
+def image_size(p):
+    """(lățime, înălțime) pentru PNG sau WebP (VP8L/VP8/VP8X), din antet; None dacă nu se poate citi."""
+    try:
+        with open(p, 'rb') as f: h = f.read(32)
+        if h[:8] == b'\x89PNG\r\n\x1a\n': return _struct.unpack('>II', h[16:24])
+        if h[:4] == b'RIFF' and h[8:12] == b'WEBP':
+            k = h[12:16]
+            if k == b'VP8L' and h[20] == 0x2f:
+                b = int.from_bytes(h[21:25], 'little'); return ((b & 0x3fff) + 1, ((b >> 14) & 0x3fff) + 1)
+            if k == b'VP8X': return (int.from_bytes(h[24:27], 'little') + 1, int.from_bytes(h[27:30], 'little') + 1)
+            if k == b'VP8 ': return (int.from_bytes(h[26:28], 'little') & 0x3fff, int.from_bytes(h[28:30], 'little') & 0x3fff)
+    except OSError: pass
+    return None

@@ -1,6 +1,7 @@
 # Changelog
 
 ## v1.1.0
+- Site media: docs/media shrunk from 720 MB to a fraction (screenshots as lossless WebP, clips as smaller H.264, duplicate posters removed); `tools/site/optimize_media.py`, capture scripts and generators produce the new formats by default; size-budget test `tools/site/test_media_budget.py`.
 - 3D interfaces for all 1200 games (egui and browser canvas): free orbit at any angle, zoom, pan, top view, reset (like Monstrarium).
 - 27 languages everywhere: UI, game titles and rules, ELI5/ELI10 tutorials (the 19 added: Albanian, Armenian, Bulgarian, Croatian, Czech, Esperanto, Greek, Latin, Macedonian, Polish, Romani, Rusyn, Russian, Serbian, Slovak, Tatar, Turkish, Ukrainian, Yiddish).
 - Adversarial hardening: network server (handshake deadlines, connection caps, chat rate limit, panic isolation), CLI/RPG overflow and allocation bugs, hostile save/config files, `play` exact-text move matching, site CSP/XSS/service-worker fixes, index.html 1.6 MB -> 0.4 MB.

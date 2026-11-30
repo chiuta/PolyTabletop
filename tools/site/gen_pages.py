@@ -9,7 +9,7 @@ if '--docs' in sys.argv:
     docs = os.path.abspath(sys.argv[sys.argv.index('--docs') + 1])
 sys.path.insert(0, f'{root}/tools/site')
 import ui_i18n, tutorial_data
-from site_common import og_block, ld_site, LASTMOD
+from site_common import og_block, ld_site, LASTMOD, media_img, image_size
 UI, LANGS = ui_i18n.UI, ui_i18n.LANGS
 from site_common import SITE
 GH = 'https://github.com/chiuta/PolyTabletop/blob/main/docs/reguli/'
@@ -275,19 +275,22 @@ def media_html(gid, t_title):
     """Returnează (html, chei) pentru secțiunea media sau ''. Decide după existența fișierelor."""
     md = f'{docs}/media/{gid}'
     ex = lambda n: os.path.isfile(f'{md}/{n}')
-    def block(prefix, clip, poster, head_key, cap_keys, shot_key, grp, clip_key):
-        shots = [f'{prefix}{i}.png' for i in (1, 2, 3) if ex(f'{prefix}{i}.png')]
+    def block(prefix, clip, poster_stem, head_key, cap_keys, shot_key, grp, clip_key):
+        shots = [media_img(md, f'{prefix}{i}') for i in (1, 2, 3)]
+        shots = [s for s in shots if s]
+        # posterul = a doua captură (înainte era o copie identică poster.png; acum fără fișier separat)
+        poster = media_img(md, poster_stem) or media_img(md, f'{prefix}2')
         has_clip = ex(clip)
         if not shots and not has_clip: return ''
         o = [f'<h3 data-i="{head_key}"></h3>']
         if has_clip:
-            pst = f' poster="../media/{gid}/{poster}"' if ex(poster) else ''
+            pst = f' poster="../media/{gid}/{poster}"' if poster else ''
             vl = esc(UI['en'][clip_key] + ': ' + t_title)
-            o.append(f'<video controls preload="none" playsinline{pst} aria-label="{vl}" data-ialc="{clip_key}"><source src="../media/{gid}/{clip}" type="video/mp4"><span data-i="pg_novideo"></span></video>')
+            o.append(f'<video controls muted loop preload="none" playsinline{pst} aria-label="{vl}" data-ialc="{clip_key}"><source src="../media/{gid}/{clip}" type="video/mp4"><span data-i="pg_novideo"></span></video>')
         if shots:
             o.append('<ul class="gal">')
             for i, s in enumerate(shots, 1):
-                sz = png_size(f'{md}/{s}')
+                sz = image_size(f'{md}/{s}')
                 wh = f' width="{sz[0]}" height="{sz[1]}"' if sz else ''
                 a = json.dumps({'n': i, 't': len(shots), 'title': '@' + gid}, ensure_ascii=False)
                 alt_en = esc(UI['en'][shot_key].format(n=i, t=len(shots), title=t_title))
@@ -305,8 +308,8 @@ def media_html(gid, t_title):
     ccaps = ['pg_media_cap']
     if c.get('shows_hidden'): ccaps.append('pg_media_hidden')
     if c.get('complete') is False: ccaps.append('pg_media_part')
-    gb = block('gui_shot', 'gui_clip.mp4', 'gui_poster.png', 'pg_gui_h', gcaps, 'pg_gui_shot_alt', 'gui', 'pg_gui_clip')
-    cb = block('shot', 'clip.mp4', 'poster.png', 'pg_cli_h', ccaps, 'pg_shot_alt', 'cli', 'pg_clip')
+    gb = block('gui_shot', 'gui_clip.mp4', 'gui_shot2', 'pg_gui_h', gcaps, 'pg_gui_shot_alt', 'gui', 'pg_gui_clip')
+    cb = block('shot', 'clip.mp4', 'shot2', 'pg_cli_h', ccaps, 'pg_shot_alt', 'cli', 'pg_clip')
     if not gb and not cb: return ''
     return '<section id="media" aria-labelledby="media-h">\n<h2 id="media-h" data-i="pg_media_h">Screenshots and clip</h2>\n' + gb + ('\n' if gb and cb else '') + cb + '\n</section>'
 
@@ -572,7 +575,7 @@ self.addEventListener("fetch", e => {
   const url = new URL(r.url);
   if (url.origin !== location.origin) return;
   const key = url.pathname;
-  // capturile și clipurile (docs/media) nu se pun în cache: browserul le cere direct
+  // capturile (WebP lossless) și clipurile (H.264) din docs/media nu se pun în cache: browserul le cere direct (cache HTTP normal)
   if (key.includes("/media/")) return;
   // the engine: its file name carries a content hash (pages.yml), so a cached copy is never stale: cache first, repeat visits do not download it again
   if (/\/play\/pkg\/polytabletop_web_bg\.[0-9a-f]{10}\.wasm$/.test(key)) {

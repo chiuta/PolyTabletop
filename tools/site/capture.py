@@ -5,7 +5,7 @@ Rulare:  python3 -I tools/site/capture.py [--only id1,id2] [--force] [--bin CALE
                                           [--jobs 2] [--timeout 60] [--out docs/media]
 Doar stdlib + PIL; ffmpeg din PATH sau /usr/local/bin/ffmpeg.
 Sunt capturi ale iesirii REALE din terminal (CLI), nu ale GUI-ului ("kind": "terminal").
-Rezultat: docs/media/<id>/{shot1,shot2,shot3,poster}.png, clip.mp4 si docs/media/manifest.json.
+Rezultat: docs/media/<id>/{shot1,shot2,shot3}.webp (WebP lossless; posterul clipului = shot2.webp), clip.mp4 si docs/media/manifest.json.
 Idempotent: sare peste id-urile deja gata (manifest + fisiere), cu --force le reface.
 """
 import argparse, json, os, re, shutil, subprocess, sys, tempfile, threading, time
@@ -167,9 +167,10 @@ def render(gid, frame, legend, idx, total, size, extra=""):
     return img
 
 
-def save_png(img, path):
+def save_img(img, path):
+    """64 de culori (fără dithering) apoi WebP lossless, efort maxim: ~20% mai mic decât PNG-ul, aceiași pixeli."""
     q = img.quantize(colors=64, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE)
-    q.save(path, optimize=True)
+    q.convert("RGB").save(path, "WEBP", lossless=True, quality=100, method=5)
 
 
 def sample(n, k):
@@ -186,8 +187,9 @@ def make_clip(ff, imgs, dest, tmp):
         for _ in range(reps):
             im.save(os.path.join(tmp, f"f{seq:05d}.png"), compress_level=1); seq += 1
     cmd = [ff, "-v", "error", "-y", "-framerate", "10", "-i", os.path.join(tmp, "f%05d.png"),
-           "-an", "-c:v", "libx264", "-preset", "slow", "-crf", "27", "-pix_fmt", "yuv420p",
+           "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "34", "-pix_fmt", "yuv420p",
            "-profile:v", "high", "-g", "100", "-threads", "1", "-movflags", "+faststart",
+           "-metadata", "comment=ptmedia1",   # eticheta „deja optimizat” pentru optimize_media.py
            "-vf", f"scale={W}:{H}", dest]
     subprocess.run(cmd, check=True)
     return seq / 10.0
@@ -214,16 +216,15 @@ def process(gid, args, safe):
     names = []
     for k, i in enumerate(shot_idx, 1):
         im = render(gid, frames[i], legends[i], i, n, size)
-        p = os.path.join(out, f"shot{k}.png"); save_png(im, p); names.append(f"shot{k}.png")
-    shutil.copyfile(os.path.join(out, "shot2.png"), os.path.join(out, "poster.png"))
+        p = os.path.join(out, f"shot{k}.webp"); save_img(im, p); names.append(f"shot{k}.webp")
     sel = sample(n, MAX_CLIP_FRAMES)
     imgs = [render(gid, frames[i], legends[i], i, n, size) for i in sel]
     with tempfile.TemporaryDirectory() as tmp:
         secs = make_clip(args.ffmpeg, imgs, os.path.join(out, "clip.mp4"), tmp)
-    for f in names + ["poster.png"]:
+    for f in names:
         if not entropy_ok(os.path.join(out, f)):
             raise RuntimeError("imagine goala: " + f)
-    entry = {"kind": "terminal", "frames": n, "shots": names, "poster": "poster.png",
+    entry = {"kind": "terminal", "frames": n, "shots": names, "poster": "shot2.webp",
              "clip": "clip.mp4", "clip_seconds": round(secs, 2), "clip_frames": len(sel),
              "moves": moves, "terminal_lines": len(text.splitlines()),
              "complete": complete, "shows_hidden": gid not in safe, "font_px": size,
@@ -249,7 +250,7 @@ def is_done(gid, man, out):
     if gid not in man:
         return False
     return all(os.path.exists(os.path.join(out, gid, f))
-               for f in ("shot1.png", "shot2.png", "shot3.png", "poster.png", "clip.mp4"))
+               for f in ("shot1.webp", "shot2.webp", "shot3.webp", "clip.mp4"))
 
 
 def main():

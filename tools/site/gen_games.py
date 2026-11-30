@@ -127,7 +127,7 @@ cpanels = '\n'.join(f'<div id="rkp-c-{k}" role="tabpanel" aria-labelledby="ranki
 PREF = ('cat_rpg', 'cat_kids', 'nav_rank', 'rk_', 'th_', 'st_', 'stl_', 'idx_media')
 TX = {l: {k: v for k, v in ui_i18n.UI[l].items() if k.startswith(PREF)} for l in ui_i18n.OLD}
 rkjs = open(f'{root}/tools/site/rank.js', encoding='utf8').read()
-has_media = bool(glob.glob(f'{root}/docs/media/*/*.png') or glob.glob(f'{root}/docs/media/*/*.mp4'))
+has_media = bool(glob.glob(f'{root}/docs/media/*/*.webp') or glob.glob(f'{root}/docs/media/*/*.png') or glob.glob(f'{root}/docs/media/*/*.mp4'))
 note = '<p class="mut" data-i18n="idx_media"></p>' if has_media else ''
 open(f'{root}/docs/data/rank.json', 'w', encoding='utf8', newline='\n').write(J({'R': RANK, 'O': ori['origins'], 'B': ori['notes']}))
 # T și TX: inline doar engleza; celelalte 7 limbi „vechi” se încarcă la cerere din docs/i18n/<cod>.js (ca cele 19 noi)

@@ -15,7 +15,7 @@ self.addEventListener("fetch", e => {
   const url = new URL(r.url);
   if (url.origin !== location.origin) return;
   const key = url.pathname;
-  // capturile și clipurile (docs/media) nu se pun în cache: browserul le cere direct
+  // capturile (WebP lossless) și clipurile (H.264) din docs/media nu se pun în cache: browserul le cere direct (cache HTTP normal)
   if (key.includes("/media/")) return;
   // the engine: its file name carries a content hash (pages.yml), so a cached copy is never stale: cache first, repeat visits do not download it again
   if (/\/play\/pkg\/polytabletop_web_bg\.[0-9a-f]{10}\.wasm$/.test(key)) {

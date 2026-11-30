@@ -5,7 +5,7 @@ Rulare:  python3 -I tools/site/capture_gui.py [--only id1,id2] [--force] [--bin 
               [--jobs 2] [--timeout 120] [--frames 24] [--max-moves 400] [--sim-secs 45] [--out docs/media]
 Cerinte: xvfb-run, Mesa software (LIBGL_ALWAYS_SOFTWARE=1), ffmpeg, PIL.
 Binarul: polytabletop-gui cu modul `--capture` (vezi polytabletop-gui/src/capture.rs).
-Rezultat: docs/media/<id>/gui_shot{1,2,3}.png, gui_poster.png, gui_clip.mp4 si
+Rezultat: docs/media/<id>/gui_shot{1,2,3}.webp (WebP lossless; posterul = gui_shot2.webp), gui_clip.mp4 si
 docs/media/gui_manifest.json {id: {kind:"gui", frames, moves, complete,
 hidden_info_shown, graphical_board}}. Idempotent; --force reface.
 graphical_board=false: jocul nu are tabla desenata, GUI-ul arata panoul text.
@@ -16,7 +16,7 @@ from PIL import Image, ImageStat
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 LOCK = threading.Lock()
-FILES = ("gui_shot1.png", "gui_shot2.png", "gui_shot3.png", "gui_poster.png", "gui_clip.mp4")
+FILES = ("gui_shot1.webp", "gui_shot2.webp", "gui_shot3.webp", "gui_clip.mp4")
 FRAME_S, LAST_S = 0.4, 1.5
 
 
@@ -53,9 +53,18 @@ def run_capture(binp, gid, tmp, args):
     return meta, err
 
 
+PWA_PNG = ("chess", "go")
+
+
 def save_png(img, path):
     q = img.convert("RGB").quantize(colors=96, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE)
     q.save(path, optimize=True)
+
+
+def save_img(img, path):
+    """96 de culori (fără dithering) apoi WebP lossless, efort maxim (~15-20% mai mic decât PNG-ul, aceiași pixeli)."""
+    q = img.convert("RGB").quantize(colors=96, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE)
+    q.convert("RGB").save(path, "WEBP", lossless=True, quality=100, method=5)
 
 
 def varied(img):
@@ -72,10 +81,11 @@ def make_clip(frames, dest, tmp):
         for p in frames:
             f.write(f"file '{p}'\nduration {FRAME_S}\n")
         f.write(f"file '{frames[-1]}'\n")
-    vf = f"scale=960:600:flags=lanczos,tpad=stop_mode=clone:stop_duration={LAST_S},format=yuv420p"
+    # 800x500 la 12 fps, CRF 34: ~3x mai mic decât 960x600/25 fps/CRF 30, textul rămâne lizibil (vezi optimize_media.py)
+    vf = f"scale=800:500:flags=lanczos,tpad=stop_mode=clone:stop_duration={LAST_S},format=yuv420p"
     cmd = [ffmpeg(), "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-vf", vf,
-           "-r", "25", "-c:v", "libx264", "-preset", "slow", "-crf", "30", "-pix_fmt", "yuv420p",
-           "-movflags", "+faststart", "-an", dest]
+           "-r", "12", "-c:v", "libx264", "-preset", "veryfast", "-crf", "34", "-pix_fmt", "yuv420p",
+           "-threads", "1", "-movflags", "+faststart", "-metadata", "comment=ptmedia1", "-an", dest]
     subprocess.run(cmd, check=True, timeout=180)
 
 
@@ -98,10 +108,11 @@ def process(gid, graphical, args):
         pick = [paths[0], paths[n // 2], paths[-1]]
         os.makedirs(out, exist_ok=True)
         for i, p in enumerate(pick, 1):
-            save_png(Image.open(p), os.path.join(out, f"gui_shot{i}.png"))
-        shutil.copyfile(os.path.join(out, "gui_shot2.png"), os.path.join(out, "gui_poster.png"))
+            save_img(Image.open(p), os.path.join(out, f"gui_shot{i}.webp"))
+            if i == 1 and gid in PWA_PNG:   # manifest.webmanifest cere PNG pentru capturile PWA (gen_extras.py)
+                save_png(Image.open(p), os.path.join(out, "gui_shot1.png"))
         make_clip(paths, os.path.join(out, "gui_clip.mp4"), tmp)
-        ok = all(varied(Image.open(os.path.join(out, f"gui_shot{i}.png"))) for i in (1, 2, 3))
+        ok = all(varied(Image.open(os.path.join(out, f"gui_shot{i}.webp"))) for i in (1, 2, 3))
         entry = {"kind": "gui", "frames": n, "moves": meta.get("moves", 0),
                  "complete": bool(meta.get("complete")) and ok,
                  "hidden_info_shown": bool(meta.get("hidden_info_shown")),
