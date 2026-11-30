@@ -6,6 +6,8 @@
 //! Câștigi dacă iei regele adversarului sau dacă regele tău ajunge pe locul de start al
 //! regelui lui (c1 pentru J2, c5 pentru J1). Remiză după 120 de semi-mutări.
 //! Mutări: `c1-c2/cal` (piesă de pe c1 pe c2 cu cartea „cal”).
+//! Dacă nicio piesă nu se poate mișca cu cărțile tale, joci `pas/cal`: schimbi cartea „cal” cu
+//! cea de la mijloc (tura trece, tabla rămâne neschimbată).
 #![allow(clippy::all)]
 
 use crate::b1_util::{grid, hkey, sq};
@@ -30,6 +32,9 @@ const CARDS: [(&str, &[(i32, i32)]); 16] = [
     ("sul", &[(0, 1), (0, 2), (0, -1)]),
     ("val", &[(1, 1), (-1, 1), (2, 0), (-2, 0)]),
 ];
+
+/// Marcaj pentru mutarea „pas” (schimb obligatoriu de carte când nu există deplasări).
+const PASS: u8 = 25;
 
 #[derive(Clone)]
 pub struct Cartimut {
@@ -104,10 +109,26 @@ impl Game for Cartimut {
                 }
             }
         }
+        if v.is_empty() {
+            // Fără nicio deplasare posibilă (piesele sunt blocate pe margine sau de propriile
+            // piese): jucătorul trebuie totuși să schimbe o carte cu cea de la mijloc, ca să
+            // nu rămână partida într-un punct mort. Mutare „pas”: (carte, 25, 25).
+            for ci in 0..2u8 {
+                v.push((ci, PASS, PASS));
+            }
+        }
         v
     }
     fn apply(&mut self, m: &(u8, u8, u8)) {
         let p = self.side.idx();
+        if m.1 == PASS {
+            let used = self.hand[p][m.0 as usize];
+            self.hand[p][m.0 as usize] = self.mid;
+            self.mid = used;
+            self.ply += 1;
+            self.side = self.side.other();
+            return;
+        }
         let piece = self.b[m.1 as usize];
         let taken = self.b[m.2 as usize];
         self.b[m.1 as usize] = 0;
@@ -195,6 +216,9 @@ impl Game for Cartimut {
     }
     fn format_move(&self, m: &(u8, u8, u8)) -> String {
         let c = self.hand[self.side.idx()][m.0 as usize];
+        if m.1 == PASS {
+            return format!("pas/{}", CARDS[c as usize].0);
+        }
         format!(
             "{}-{}/{}",
             sq(m.1 as usize % 5, m.1 as usize / 5),
@@ -263,6 +287,42 @@ mod tests {
         let m = mv.iter().find(|m| m.1 == 10 && m.2 == 15).unwrap();
         g.apply(m);
         assert_eq!(g.outcome(), Some(Outcome::Win(Player::One)));
+    }
+    #[test]
+    fn blocked_position_passes_with_card_swap() {
+        // Regele J1 în colț (a5) cu două cărți care au doar deplasări în afara tablei:
+        // înainte de reparație poziția nu avea nicio mutare și partida nu era încheiată.
+        let mut g = Cartimut::with_seed(14);
+        g.b = [0; 25];
+        g.b[20] = 3;
+        g.b[2] = 4;
+        g.hand[0] = [9, 9]; // „mar”: (+1,+2), (-1,+2)
+        g.mid = 5;
+        assert_eq!(g.outcome(), None);
+        let mv = g.legal_moves();
+        assert_eq!(mv.len(), 2);
+        assert!(mv.iter().all(|m| m.1 == PASS && m.2 == PASS));
+        assert_eq!(g.format_move(&mv[0]), "pas/mar");
+        let board = g.b;
+        g.apply(&mv[0]);
+        assert_eq!(g.b, board);
+        assert_eq!(g.hand[0][0], 5);
+        assert_eq!(g.mid, 9);
+        assert_eq!(g.to_move(), Player::Two);
+    }
+    #[test]
+    fn no_dead_end_in_random_playouts() {
+        // Orice poziție neterminată are cel puțin o mutare (seed 14 din z4_qa a eșuat aici).
+        for seed in 1..=300u64 {
+            let mut g = Cartimut::with_seed(seed);
+            let mut rng = Rng::new(seed * 7919 + 13);
+            while g.outcome().is_none() {
+                let mv = g.legal_moves();
+                assert!(!mv.is_empty(), "seed {seed} ply {}: fără mutări", g.ply);
+                let m = mv[rng.below(mv.len())];
+                g.apply(&m);
+            }
+        }
     }
     #[test]
     fn random_and_ai() {
