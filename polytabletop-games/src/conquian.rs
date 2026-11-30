@@ -10,7 +10,8 @@
 //!   Apoi poți coborî combinații (`pune 3o 3c 3e`), lipi cărți pe orice combinație de pe masă, a ta sau a
 //!   adversarului (`adauga 4o la 2`), și încheii cu `descarta 5o`.
 //! * Câștigă mâna cine rămâne fără cărți în mână (după ce a coborât tot sau după ce a aruncat ultima carte).
-//!   Dacă stocul e gol și nu poți lua talonul, mâna e nulă (`pas`). Câștigătorul ia un punct; primul la 3.
+//!   Dacă stocul e gol și nu poți lua talonul (`pas`), mâna se închide la numărare: cine are mai puține
+//!   cărți în mână ia punctul, iar la egalitate mâna e nulă. Câștigătorul ia un punct; primul la 3.
 //!
 //! Informație ascunsă: vezi `p3_comun`. Talonul întreg e public (cărțile aruncate se văd).
 #![allow(
@@ -320,8 +321,23 @@ impl Game for Conquian {
                 self.deal();
             }
             Move::Void => {
-                self.log = "Stoc epuizat: mână nulă.".into();
-                self.phase = Phase::HandOver;
+                // Stoc epuizat: mâna se încheie la numărare; cine a rămas cu mai puține cărți în mână
+                // (număr public) ia punctul. La egalitate mâna e nulă. Fără asta, jocul cu mâini
+                // nule la nesfârșit ar putea dura oricât.
+                let (a, b) = (self.hands[0].len(), self.hands[1].len());
+                if a != b {
+                    let w = if a < b { Player::One } else { Player::Two };
+                    self.win(w);
+                    self.log = format!(
+                        "Stoc epuizat: J{} are mai puține cărți ({} față de {}) și câștigă mâna.",
+                        w.idx() + 1,
+                        a.min(b),
+                        a.max(b)
+                    );
+                } else {
+                    self.log = "Stoc epuizat, număr egal de cărți: mână nulă.".into();
+                    self.phase = Phase::HandOver;
+                }
             }
             Move::Draw => {
                 let c = self.stock.pop().unwrap();
@@ -710,5 +726,42 @@ mod a3_audit {
             4,
             crate::p3_comun::Term::Check,
         );
+    }
+}
+#[cfg(test)]
+mod regression_void {
+    use super::*;
+
+    /// Înainte, mâinile nule (stoc epuizat) se repetau la nesfârșit sub joc aleator (~0,7% din jocuri
+    /// nu se încheiau în 4000 de plies; flaky în CI). Acum mâna se închide la numărare.
+    #[test]
+    fn random_playouts_finish_within_4000_plies() {
+        for seed in 1..=300u64 {
+            let mut g = Conquian::with_seed(seed);
+            let mut rng = Rng::new(seed);
+            let mut n = 0;
+            while g.outcome().is_none() && n < 4000 {
+                let mv = g.legal_moves();
+                let m = mv[rng.below(mv.len())].clone();
+                g.apply(&m);
+                n += 1;
+            }
+            assert!(g.outcome().is_some(), "seed {seed} not over in {n} plies");
+        }
+    }
+
+    #[test]
+    fn exhausted_stock_scores_fewer_cards() {
+        let mut g = Conquian::with_seed(7);
+        g.stock.clear();
+        g.hands[0].truncate(3);
+        g.phase = Phase::Draw;
+        g.apply(&Move::Void);
+        assert_eq!(g.scores(), (1, 0));
+        let mut h = Conquian::with_seed(7);
+        h.stock.clear();
+        h.apply(&Move::Void);
+        assert_eq!(h.scores(), (0, 0));
+        assert_eq!(h.legal_moves(), vec![Move::Next]);
     }
 }
