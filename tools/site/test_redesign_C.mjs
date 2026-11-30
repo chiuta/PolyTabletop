@@ -198,6 +198,17 @@ for (const [l, , dir] of LANGS) {
   const pg = await open('desktop', '/redesign/C/?view=room'); const c = await pg.evaluate(() => window.__ptc.room.centerOf('dice')); await tapCanvas(pg, 'desktop', '#room', c[0], c[1]);
   await waitFor(pg, () => window.__ptc.room.state().level === 'cat' && window.__ptc.room.S.fan >= 1, 'back test: category'); await pg.goBack(); await waitFor(pg, () => window.__ptc.room.state().level === 'room', 'browser Back from a category did not return to the room'); noErr(pg, 'history'); await pg.close();
 }
+{ // RTL (Yiddish): game tab arrows follow reading direction; the room canvas has an accessible name
+  const pg = await open('phone', '/redesign/C/g/chess.html?lang=yi');
+  await waitFor(pg, () => document.querySelectorAll('#tabs [role=tab]:not([hidden])').length > 1, 'rtl: tabs missing');
+  await pg.click('#dtgl');
+  const r = await pg.evaluate(async () => { const b = [...document.querySelectorAll('#tabs [role=tab]:not([hidden])')]; b[0].focus(); b[0].dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowLeft', bubbles: true })); await new Promise((x) => setTimeout(x, 50)); return [...document.querySelectorAll('#tabs [role=tab]:not([hidden])')].findIndex((x) => x.getAttribute('aria-selected') === 'true'); });
+  if (r !== 1) fail('rtl: ArrowLeft in a right-to-left language must move to the NEXT tab (got index ' + r + ', dir ' + await pg.evaluate(() => document.documentElement.dir + '/' + document.querySelectorAll('#tabs [role=tab]:not([hidden])').length) + ')');
+  noErr(pg, 'rtl tabs'); await pg.close();
+  const p2 = await open('phone', '/redesign/C/?lang=ru&view=room');
+  if (!await p2.evaluate(() => !!document.getElementById('room').getAttribute('aria-label'))) fail('room canvas (role=application) has no aria-label');
+  await p2.close();
+}
 await browser.close(); srv.close();
 if (process.env.PT_PREVIEW) {
   const r = spawnSync('python3', ['-c', `

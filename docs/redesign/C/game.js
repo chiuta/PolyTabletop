@@ -189,7 +189,7 @@ export function mountGame(host, c) {
   $('dtgl').onclick = () => { if ($('drawer').dataset.open === '1') closeDrawer(); else openDrawer(); };
   $('dclose').onclick = () => { closeDrawer(); $('dtgl').focus(); };
   for (const n of ['rules', 'tut', 'moves']) $('tab-' + n).onclick = () => selTab(n);
-  $('tabs').onkeydown = (e) => { if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return; const b = [...host.querySelectorAll('[role=tab]:not([hidden])')], i = b.indexOf(document.activeElement); if (i < 0) return; const n = b[(i + (e.key === 'ArrowRight' ? 1 : -1) + b.length) % b.length]; n.focus(); n.click(); e.preventDefault(); };
+  $('tabs').onkeydown = (e) => { if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return; const b = [...host.querySelectorAll('[role=tab]:not([hidden])')], i = b.indexOf(document.activeElement); if (i < 0) return; const rtl = document.documentElement.dir === 'rtl', n = b[(i + ((e.key === 'ArrowRight') !== rtl ? 1 : -1) + b.length) % b.length]; n.focus(); n.click(); e.preventDefault(); };
   function tutUi() { $('tab-tut').hidden = !c.hasTut; if (!c.hasTut && $('tab-tut').getAttribute('aria-selected') === 'true') selTab('rules'); else if (!$('p-tut').hidden) tutRender(); }
   async function tutRender() {
     const id = c.id, lv = tlv, lg = c.lang, ol = $('tutl');

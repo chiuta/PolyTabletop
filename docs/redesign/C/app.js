@@ -82,7 +82,7 @@ function applyStrings() {
   $('lang').value = A.lang; $('lang').setAttribute('aria-label', t('pg_lang'));
   $('q').placeholder = t('pg_search'); $('q').setAttribute('aria-label', t('pg_search'));
   $('skip').textContent = t('pg_skip'); $('theme').setAttribute('aria-label', t('pg_theme')); $('theme').title = t('pg_theme');
-  $('vroom').textContent = t('room'); $('vlist').textContent = t('list'); $('vseg0').setAttribute('aria-label', t('room') + ' / ' + t('list'));
+  $('vroom').textContent = t('room'); $('room').setAttribute('aria-label', t('room')); $('vlist').textContent = t('list'); $('vseg0').setAttribute('aria-label', t('room') + ' / ' + t('list'));
   $('hback').textContent = '‹ ' + t('back_room'); $('rback').textContent = '‹ ' + t('back_room');
   $('pp').textContent = '‹'; $('pn').textContent = '›'; $('pp').setAttribute('aria-label', t('pg_prev')); $('pn').setAttribute('aria-label', t('pg_next'));
   $('zrs').setAttribute('aria-label', t('r3')); $('zrs').title = t('r3'); $('zin').title = '+'; $('zout').title = '−';
