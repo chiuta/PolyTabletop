@@ -13,7 +13,7 @@ const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 
 export class Player {
   constructor(app, insp) {
-    this.app = app; this.insp = insp; this.G = null; this.id = null; this.S = null; this.hov = -1; this.busy = false; this.token = 0;
+    this.app = app; this.insp = insp; this.G = null; this.id = null; this.S = null; this.hov = -1; this.busy = false; this.token = 0; this.aiTimer = 0;
     this.mode = +(LS.get('ptt_a_mode') || 0); this.level = +(LS.get('ptt_a_lvl') || 1);
     this.anim = pref('ptt_anim', !prefersReducedMotion()); this.hc = pref('ptt_hc', matchMedia('(prefers-contrast: more)').matches);
     this.v3 = LS.get('ptt_3d') === '1'; this.revealed = true; this.hidden = new Map(); this.hist = []; this.drawn = false;
@@ -88,7 +88,7 @@ export class Player {
     this.insp.setGame(id);
     this.start();
   }
-  dispose() { if (this.G) { this.G.free(); this.G = null; } this.S = null; this.busy = false; this.stage2.reset(); this.stage3.stop(); this.choose.hidden = true; }
+  dispose() { clearTimeout(this.aiTimer); this.aiTimer = 0; if (this.G) { this.G.free(); this.G = null; } this.S = null; this.busy = false; this.stage2.reset(); this.stage3.stop(); this.choose.hidden = true; }
   start() {
     this.dispose();
     E.setAi(this.level, 400);
@@ -128,14 +128,18 @@ export class Player {
     this.insp.setMoves(out || aiT || covered ? [] : G.moves(), !(out || aiT || covered));
     this.choose.hidden = true;
     this.paint(); this.statusNow();
-    this.bundo.disabled = !this.replay || this.busy || this.hist.length < 2; this.bhint.disabled = !this.replay || !!out || this.hotseatHidden();
+    this.bundo.disabled = !this.replay || this.busy || this.undoLen() < 1; this.bhint.disabled = !this.replay || !!out || this.hotseatHidden();
     if (out || !aiT) return;
     this.busy = true;
-    setTimeout(() => {
+    if (this.aiTimer) return;   // refresh() can run again while the AI move is pending (language switch, undo...): never schedule a second step
+    this.aiTimer = setTimeout(() => {
+      this.aiTimer = 0;
       if (this.G !== G) return;
       const m = G.aiStep();
-      if (m) { this.hist.push({ m, by: 'ai', r: G.render() }); this.log('AI: ' + m); }
-      this.busy = false; this.refresh();
+      this.busy = false;
+      if (!m) { this.setStatus(t('err'), 'bad'); this.paint(); return; }   // the engine has no move for the AI: stop instead of polling forever
+      this.hist.push({ m, by: 'ai', r: G.render() }); this.log('AI: ' + m);
+      this.refresh();
     }, 40);
   }
   reveal() { this.revealed = true; this.refresh(); this.focusStage(); }
@@ -201,14 +205,21 @@ export class Player {
     if (this.hotseatHidden()) this.revealed = false;
     this.refresh();
   }
+  /** How many history entries stay after an undo (0 = nothing to undo). Against the AI it takes back the trailing AI moves and the player's last
+   *  move (so it is the player's turn again, however many moves the AI made in a row); in hot-seat it takes back one move. */
+  undoLen() {
+    let n = this.hist.length;
+    if (this.mode < 2) while (n > 1 && this.hist[n - 1].by === 'ai') n--;
+    return n > 1 && this.hist[n - 1].by === 'me' ? n - 1 : 0;
+  }
   /** Undo = replay the recorded moves into a fresh Match (the engine has no undo); verified against the recorded board text. */
   undo() {
-    if (this.busy || !this.G || this.hist.length < 2) return;
-    const last = this.hist[this.hist.length - 1];
-    const k = this.mode < 2 && last.by === 'ai' && this.hist.length > 2 ? 2 : 1;
-    const target = this.hist.slice(0, this.hist.length - k);
+    if (this.busy || !this.G) return;
+    const keep = this.undoLen(); if (keep < 1) return;
+    const target = this.hist.slice(0, keep);
     let G2 = null;
     try {
+      if (!this.replay) throw new Error('not replayable');
       G2 = E.newGame(this.id, this.mode, this.seed);
       for (let i = 1; i < target.length; i++) { const r = G2.play(target[i].m); if (!r.ok) throw new Error(r.err); }
       if (G2.render() !== target[target.length - 1].r) throw new Error('replay diverged');
@@ -223,7 +234,7 @@ export class Player {
     const who = this.G.toMove(); let S2 = null;
     try {
       E.setAi(this.level, 400);
-      S2 = E.newGame(this.id, who === 2 ? 0 : 1, this.seed ^ 0x5bd1e995);
+      S2 = E.newGame(this.id, who === 2 ? 0 : 1, this.seed);   // same seed = same deal (a 32-bit `^` here used to truncate it)
       for (let i = 1; i < this.hist.length; i++) { const r = S2.play(this.hist[i].m); if (!r.ok) throw new Error(r.err); }
       const m = S2.aiTurn() ? S2.aiStep() : '';
       S2.free(); S2 = null;

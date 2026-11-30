@@ -1,6 +1,7 @@
 //! Legătura WebAssembly: expune lista de jocuri și o partidă (`Match`) către JavaScript.
 //! Toată logica (reguli, AI, informație ascunsă) vine neschimbată din `polytabletop-games`.
 use polytabletop_core::i18n::Lang;
+use polytabletop_core::rng::Rng;
 use polytabletop_core::{ai, GameObj, Outcome, Player};
 use polytabletop_games as pg;
 use polytabletop_scene as sc;
@@ -136,7 +137,12 @@ impl Match {
     #[wasm_bindgen(constructor)]
     pub fn new(id: &str, mode: u8, seed: f64) -> Result<Match, JsValue> {
         let p = pg::find(id).ok_or_else(|| JsValue::from_str("joc necunoscut"))?;
+        // Reproducible deal: games draw their shuffle/dice RNG from `Rng::from_clock()`, which ignores the Match seed unless the
+        // global override is set. Seed it just for construction (so a new Match with the same id/mode/seed starts from the same
+        // position, which the page's undo/hint rely on), then give the clock back so later draws are not tied to other Matches.
+        Rng::set_global_seed(Some(seed as u64));
         let mut g = (p.make)();
+        Rng::set_global_seed(None);
         let viewer = match mode {
             0 => Some(Player::One),
             1 => Some(Player::Two),

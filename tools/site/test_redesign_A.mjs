@@ -93,6 +93,7 @@ async function playOne2D(pg, tag) {
   const seqs = await pg.evaluate(() => {
     const P = window.__PTA, S = P.scene(), mv = P.game().moves(), set = new Set(mv), H = S.hits, out = [];
     H.forEach((h, i) => { if (mv.some((m) => m === h.t || m.split(/\s+/).includes(h.t))) out.push([i]); });
+    if (!out.length) H.forEach((h, i) => { if (!h.t && mv.length === 1) out.push([i]); });   // a forced draw: the stock pile has no move token
     if (!out.length) H.forEach((a, i) => H.forEach((b, j) => { if (i !== j && set.has(a.t + b.t)) out.push([i, j]); }));
     return out.slice(0, 3);
   });
@@ -188,8 +189,9 @@ for (const vp of VPS) {
     if (!heavy3) {
       const h1 = await hist(pg); const replay = await pg.evaluate(() => window.__PTA.player.replay);
       await pg.evaluate(() => document.querySelector('#bundo').click()); await sleep(300); const h2 = await hist(pg);
-      if (replay) { if (h2 < h1) ok(`${tag}: undo ${h1}->${h2}`); else fail(`${tag}: undo did nothing (${h1} -> ${h2})`); }
-      else if (await pg.evaluate(() => document.querySelector('#bundo').disabled) && h2 === h1) ok(`${tag}: undo/hint disabled (the engine deal is not replayable)`); else fail(`${tag}: undo should be disabled for a non-replayable game`);
+      if (!replay) fail(`${tag}: the engine deal is not replayable (Match seed ignored), so undo/hint are disabled`);
+      else if (h2 < h1) { const mine = await pg.evaluate(() => { const G = window.__PTA.game(); return !G.outcome() && !G.aiTurn() && G.toMove() === 1 && !window.__PTA.player.busy; }); if (mine) ok(`${tag}: undo ${h1}->${h2}, my turn again`); else fail(`${tag}: undo ${h1}->${h2} but it is not my turn`); }
+      else fail(`${tag}: undo did nothing (${h1} -> ${h2})`);
       if (replay) { await pg.evaluate(() => document.querySelector('#bhint').click()); await sleep(1500);
         const ts = await pg.evaluate(() => document.querySelector('#toast').textContent); if (!ts) fail(`${tag}: hint gave no toast`); else ok(`${tag}: hint "${ts}"`); }
     }
