@@ -168,6 +168,17 @@ site	tu_btn	Nasıl oynanır
 site	tu_close	Kapat
 site	tu_none	Bu oyun için henüz adım adım bir anlatım yok.
 site	tu_loading	Yükleniyor…
+site	pg_tab_play	Oyna
+site	pg_tab_rules	Kurallar
+site	pg_tab_tut	Öğren
+site	pg_tab_media	Medya
+site	pg_tab_info	Bilgi
+site	pg_tabs	Oyun bölümleri
+site	pg_pn_nav	Önceki ve sonraki oyun
+site	pg_gprev	Önceki oyun
+site	pg_gnext	Sonraki oyun
+site	pg_load	Motor yükleniyor…
+site	pg_eng_err	Oyun motoru burada başlatılamadı (WebAssembly kullanılamıyor). Kurallar ve öğretici çalışmaya devam ediyor.
 land	title	PolyTabletop — sınırsız masa oyunları
 land	desc	Tek bir Rust programında __N__ oynanabilir masa oyunu: satranç, go, kartlar, zarlar ve daha fazlası. Clean-room, hile yapmayan bir YZ, 27 dil, çekirdekte harici bağımlılık yok.
 land	skip	İçeriğe geç

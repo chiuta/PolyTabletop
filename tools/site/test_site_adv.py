@@ -368,6 +368,50 @@ if "pre{overflow-x:auto" not in _read("de/index.html"): err("landing page: <pre>
 _sw = _read("sw.js")
 if "MAX_ENTRIES" not in _sw or "trim(c)" not in _sw: err("sw.js: runtime cache is unbounded")
 
+# ---- game pages: the game first (Play tab + engine host), tabs, previous / next at the top AND at the bottom (catalog order, wrap), shared player files
+cat_order = [g[0] for g in gl]            # docs/data/games.json = catalog order
+NG_ = len(cat_order)
+nxt_ = {}
+EMB = os.path.join(DOCS, "jocuri", "embed")
+for fn_ in ("game.js", "player.js", "engine.js", "dom.js", "icons.js", "lang.js", "player.css", "panels.css"):
+    if not os.path.isfile(os.path.join(EMB, fn_)): err(f"jocuri/embed/{fn_} missing")
+for l_ in LANGS:
+    try: ej = json.load(open(os.path.join(EMB, "i18n", l_ + ".json"), encoding="utf-8"))
+    except Exception as e: err(f"jocuri/embed/i18n/{l_}.json: {e}"); continue
+    if any(not isinstance(v, str) or not v.strip() for v in ej.values()) or len(ej) < 40: err(f"jocuri/embed/i18n/{l_}.json: empty values / too few keys")
+    if "{n}" not in ej.get("pass", ""): err(f"jocuri/embed/i18n/{l_}.json: 'pass' lost its {{n}}")
+for i_, gid in enumerate(cat_order):
+    raw = _read(f"jocuri/{gid}.html"); w_ = f"jocuri/{gid}.html"
+    pv_, nx_ = cat_order[(i_ - 1) % NG_], cat_order[(i_ + 1) % NG_]
+    nxt_[gid] = nx_
+    ln = re.findall(r'<a rel="(prev|next)" href="([^"]+)\.html" data-lk>', raw)
+    if ln != [("prev", pv_), ("next", nx_)] * 2: err(f"{w_}: prev/next links {ln[:4]} != top+bottom {pv_}/{nx_}")
+    if raw.count('class="gpn gpn-top"') != 1 or raw.count('class="gpn gpn-bot"') != 1: err(f"{w_}: prev/next nav not once at the top and once at the bottom")
+    if raw.find('class="gpn gpn-top"') > raw.find('id="gp-host"') or raw.find('id="gp-host"') > raw.find('class="gpn gpn-bot"'): err(f"{w_}: order is not nav-top, game, nav-bottom")
+    if re.findall(r'<link rel="(prev|next)" href="([^"]+)\.html">', raw) != [("prev", pv_), ("next", nx_)]: err(f"{w_}: <link rel=prev/next>")
+    if f'data-gt="{pv_}"' not in raw or f'data-gt="{nx_}"' not in raw: err(f"{w_}: neighbour titles not translatable")
+    tabs_ = re.findall(r'<button type="button" role="tab" id="tb-(\w+)" data-k="\1" aria-controls="pn-\1" aria-selected="(true|false)" tabindex="(0|-1)"', raw)
+    ks_ = [t[0] for t in tabs_]
+    if ks_[:2] != ["play", "rules"] or ks_[-1] != "info" or len(set(ks_)) != len(ks_) or not 3 <= len(ks_) <= 5: err(f"{w_}: tabs {ks_}")
+    if [t[0] for t in tabs_ if t[1] == "true"] != ["play"] or [t[0] for t in tabs_ if t[2] == "0"] != ["play"]: err(f"{w_}: Play must be the only selected / tabbable tab")
+    for k_ in ks_:
+        if not re.search(r'<div class="gpanel[^"]*" id="pn-%s" role="tabpanel" aria-labelledby="tb-%s">' % (k_, k_), raw): err(f"{w_}: panel pn-{k_}")
+    if raw.count('class="gtabs" role="tablist"') != 1 or raw.count("<h1") != 1: err(f"{w_}: tablist / h1 count")
+    if not re.search(r'<div class="gp-host" id="gp-host" data-g="%s" data-state="loading">' % re.escape(gid), raw): err(f"{w_}: engine host")
+    if raw.count('<script type="module" src="embed/game.js"></script>') != 1: err(f"{w_}: game.js script")
+    if "'wasm-unsafe-eval'" not in raw: err(f"{w_}: CSP without wasm-unsafe-eval (the engine runs on this page)")
+    for need in ('id="rules"', 'id="tu"', 'id="media"', 'id="rank"', 'id="cli"'):
+        if raw.find(need) < raw.find('id="gp-host"') and need in raw: err(f"{w_}: {need} before the game")
+    if i_ % 50 == 0:
+        for u_ in re.findall(r'<link rel="modulepreload" href="([^"]+)"', raw):
+            if "play/pkg/" in u_: continue
+            if not os.path.isfile(os.path.normpath(os.path.join(DOCS, "jocuri", u_))): err(f"{w_}: modulepreload {u_} missing")
+cur_, seen_c = cat_order[0], set()
+while cur_ not in seen_c: seen_c.add(cur_); cur_ = nxt_[cur_]
+if len(seen_c) != NG_ or cur_ != cat_order[0]: err(f"next links are not one cycle through all {NG_} games ({len(seen_c)})")
+# the lists / categories keep the old behaviour and no wasm-unsafe-eval
+if "'wasm-unsafe-eval'" in _read("jocuri/index.html") or "'wasm-unsafe-eval'" in _read("jocuri/cat/chess.html" if os.path.exists(os.path.join(DOCS, "jocuri/cat/chess.html")) else "jocuri/cat/abstract.html"): err("list/category pages must not allow wasm-unsafe-eval")
+
 if ERR:
     import collections
     kinds = collections.Counter(re.sub(r"^\S+?: ", "", re.sub(r"[0-9]+", "N", e))[:60] for e in ERR)

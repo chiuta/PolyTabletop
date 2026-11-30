@@ -168,6 +168,17 @@ site	tu_btn	Kiel ludi
 site	tu_close	Fermi
 site	tu_none	Por ĉi tiu ludo ankoraŭ ne ekzistas paŝo-post-paŝa klarigo.
 site	tu_loading	Ŝargado…
+site	pg_tab_play	Ludi
+site	pg_tab_rules	Reguloj
+site	pg_tab_tut	Lerni
+site	pg_tab_media	Aŭdvidaĵoj
+site	pg_tab_info	Informoj
+site	pg_tabs	Sekcioj de la ludo
+site	pg_pn_nav	Antaŭa kaj sekva ludo
+site	pg_gprev	Antaŭa ludo
+site	pg_gnext	Sekva ludo
+site	pg_load	Ŝargado de la motoro…
+site	pg_eng_err	La ludmotoro ne povis ekfunkcii ĉi tie (WebAssembly ne disponeblas). La reguloj kaj la lernilo ankoraŭ funkcias.
 land	title	PolyTabletop — tabulludoj sen landlimoj
 land	desc	__N__ ludeblaj tabulludoj en unu Rust-programo: ŝako, go, kartoj, ĵetkuboj kaj pli. Clean-room, AI kiu ne trompas, 27 lingvoj, neniuj eksteraj dependaĵoj en la kerno.
 land	skip	Salti al la enhavo

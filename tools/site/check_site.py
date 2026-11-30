@@ -36,6 +36,7 @@ for f in pages:
         if '/media/' in tgt.replace('\\', '/'):
             if not os.path.exists(tgt): media_missing.add(os.path.relpath(tgt, docs))
             continue
+        if '/play/pkg/' in tgt.replace('\\', '/'): continue   # the wasm engine is built only by CI (pages.yml) and is not in the repository
         if os.path.isdir(tgt): tgt = os.path.join(tgt, 'index.html')
         if not os.path.exists(tgt): err.append(f'{os.path.relpath(f, docs)}: {k}={v} lipsește'); continue
 for f in glob.glob(f'{docs}/**/*.json', recursive=True) + glob.glob(f'{root}/tools/site/data/*.json') + [f'{docs}/manifest.webmanifest']:
@@ -89,7 +90,12 @@ if n_pages != _n_play or n_pages < 240: err.append(f'pagini {n_pages} != jocuri 
 sizes = [os.path.getsize(f) for f in glob.glob(f'{docs}/jocuri/*.html') if not f.endswith('index.html')]
 print('dimensiune index', os.path.getsize(f'{docs}/index.html'), 'pagini max', max(sizes))
 # limita a fost 64000, apoi 80000 pentru secțiunea „Explained simply” (pași + <img> per pas), apoi 84000 pentru textele alt statice (titlul jocului în fiecare <img>)
-if max(sizes) > 84000: err.append('pagină > 84 KB')
+# apoi 86000 pentru pagina cu jocul sus (taburi, butoane precedent/următor sus + jos, schelet, 11 șiruri noi în 8 limbi inline); CSS-ul lightbox/tutorial și tot codul playerului sunt în fișiere comune (jocuri/embed/)
+if max(sizes) > 86000: err.append('pagină > 86 KB')
+import gzip
+_gz = [len(gzip.compress(open(f, 'rb').read(), 6)) for f in glob.glob(f'{docs}/jocuri/*.html') if not f.endswith('index.html')]
+print('pagini de joc gzip: medie', sum(_gz) // len(_gz), 'max', max(_gz))
+if sum(_gz) / len(_gz) > 26000 or max(_gz) > 31000: err.append(f'pagini de joc prea grele după gzip (medie {sum(_gz) // len(_gz)}, max {max(_gz)}; limite 26000 / 31000)')
 print('lipsă media (încă negenerată):', len(media_missing))
 # imagini tutorial (docs/jocuri/img/<id>/sN.svg): trebuie să existe (lipsă = eroare), SVG valid, <= 128 KB (ținta 45 KB)
 def read_sitemaps():

@@ -168,6 +168,17 @@ site	tu_btn	Kako se igra
 site	tu_close	Zatvori
 site	tu_none	Za ovu igru još nema objašnjenja korak po korak.
 site	tu_loading	Učitavanje…
+site	pg_tab_play	Igraj
+site	pg_tab_rules	Pravila
+site	pg_tab_tut	Nauči
+site	pg_tab_media	Mediji
+site	pg_tab_info	Info
+site	pg_tabs	Odjeljci igre
+site	pg_pn_nav	Prethodna i sljedeća igra
+site	pg_gprev	Prethodna igra
+site	pg_gnext	Sljedeća igra
+site	pg_load	Učitavanje jezgre…
+site	pg_eng_err	Pokretač igre nije se mogao pokrenuti ovdje (WebAssembly nije dostupan). Pravila i vodič i dalje rade.
 land	title	PolyTabletop — stolne igre bez granica
 land	desc	__N__ stolnih igara koje se mogu igrati u jednom Rust programu: šah, go, karte, kocke i još mnogo toga. Clean-room, UI koji ne vara, 27 jezika, bez vanjskih ovisnosti u jezgri.
 land	skip	Preskoči na sadržaj

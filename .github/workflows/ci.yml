@@ -72,6 +72,8 @@ jobs:
           node tools/site/test_i18n.js
           npm install --no-save --prefix /tmp/pp puppeteer-core
           node tools/site/test_browser.mjs
+          python3 -I tools/site/test_perf_hints.py
+          node tools/site/test_game_page.mjs
           python3 -I tools/site/gen_redesign_A.py && git diff --exit-code -- docs/redesign/A docs/redesign/index.html
           node tools/site/test_redesign_A.mjs
           python3 -I tools/site/gen_redesign_C.py && git diff --exit-code -- docs/redesign/C docs/redesign/index.html

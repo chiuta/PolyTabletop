@@ -168,6 +168,17 @@ site	tu_btn	Как се играе
 site	tu_close	Затвори
 site	tu_none	Все още няма обяснение стъпка по стъпка за тази игра.
 site	tu_loading	Зареждане…
+site	pg_tab_play	Играй
+site	pg_tab_rules	Правила
+site	pg_tab_tut	Научи
+site	pg_tab_media	Медия
+site	pg_tab_info	Инфо
+site	pg_tabs	Раздели на играта
+site	pg_pn_nav	Предишна и следваща игра
+site	pg_gprev	Предишна игра
+site	pg_gnext	Следваща игра
+site	pg_load	Зареждане на ядрото…
+site	pg_eng_err	Игровият двигател не можа да стартира тук (WebAssembly не е наличен). Правилата и урокът продължават да работят.
 land	title	PolyTabletop — настолни игри без граници
 land	desc	__N__ играеми настолни игри в една програма на Rust: шах, го, карти, зарове и още. Clean-room, ИИ, който не мами, 27 езика, без външни зависимости в ядрото.
 land	skip	Към съдържанието

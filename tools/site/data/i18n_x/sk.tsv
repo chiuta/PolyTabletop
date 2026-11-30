@@ -168,6 +168,17 @@ site	tu_btn	Ako sa hrá
 site	tu_close	Zavrieť
 site	tu_none	Pre túto hru zatiaľ neexistuje vysvetlenie krok za krokom.
 site	tu_loading	Načítava sa…
+site	pg_tab_play	Hrať
+site	pg_tab_rules	Pravidlá
+site	pg_tab_tut	Učiť sa
+site	pg_tab_media	Médiá
+site	pg_tab_info	Info
+site	pg_tabs	Sekcie hry
+site	pg_pn_nav	Predchádzajúca a nasledujúca hra
+site	pg_gprev	Predchádzajúca hra
+site	pg_gnext	Ďalšia hra
+site	pg_load	Načítava sa jadro…
+site	pg_eng_err	Herný engine sa tu nepodarilo spustiť (WebAssembly nie je k dispozícii). Pravidlá a návod stále fungujú.
 land	title	PolyTabletop — stolové hry bez hraníc
 land	desc	__N__ hrateľných stolových hier v jednom programe v Ruste: šach, go, karty, kocky a ďalšie. Clean-room, UI, ktorá nepodvádza, 27 jazykov, žiadne externé závislosti v jadre.
 land	skip	Preskočiť na obsah

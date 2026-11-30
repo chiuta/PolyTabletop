@@ -168,6 +168,17 @@ site	tu_btn	Ничек уйнарга
 site	tu_close	Ябу
 site	tu_none	Бу уен өчен әле адымлап аңлатма юк.
 site	tu_loading	Йөкләнә…
+site	pg_tab_play	Уйнау
+site	pg_tab_rules	Кагыйдәләр
+site	pg_tab_tut	Өйрән
+site	pg_tab_media	Медиа
+site	pg_tab_info	Мәгълүмат
+site	pg_tabs	Уен бүлекләре
+site	pg_pn_nav	Алдагы һәм киләсе уен
+site	pg_gprev	Алдагы уен
+site	pg_gnext	Киләсе уен
+site	pg_load	Двигатель йөкләнә…
+site	pg_eng_err	Уен двигателе монда эшли алмады (WebAssembly кулланылмый). Кагыйдәләр һәм өйрәткеч эшләвен дәвам итә.
 land	title	PolyTabletop — чикләрсез өстәл уеннары
 land	desc	Бер Rust программасында __N__ уйнарга мөмкин өстәл уены: шахмат, го, карталар, зарлар һәм башкалар. Clean-room, алдамый торган ЯА, 27 тел, үзәктә тышкы бәйлелекләр юк.
 land	skip	Эчтәлеккә күчү

@@ -168,6 +168,17 @@ site	tu_btn	Jak se hraje
 site	tu_close	Zavřít
 site	tu_none	Pro tuto hru zatím neexistuje vysvětlení krok za krokem.
 site	tu_loading	Načítání…
+site	pg_tab_play	Hrát
+site	pg_tab_rules	Pravidla
+site	pg_tab_tut	Učit se
+site	pg_tab_media	Média
+site	pg_tab_info	Info
+site	pg_tabs	Sekce hry
+site	pg_pn_nav	Předchozí a další hra
+site	pg_gprev	Předchozí hra
+site	pg_gnext	Další hra
+site	pg_load	Načítání jádra…
+site	pg_eng_err	Herní engine se zde nepodařilo spustit (WebAssembly není k dispozici). Pravidla a návod stále fungují.
 land	title	PolyTabletop — stolní hry bez hranic
 land	desc	__N__ hratelných stolních her v jednom programu v Rustu: šachy, go, karty, kostky a další. Clean-room, UI, které nepodvádí, 27 jazyků, žádné externí závislosti v jádru.
 land	skip	Přeskočit na obsah

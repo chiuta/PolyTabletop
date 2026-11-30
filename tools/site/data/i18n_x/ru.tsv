@@ -168,6 +168,17 @@ site	tu_btn	Как играть
 site	tu_close	Закрыть
 site	tu_none	Для этой игры пока нет пошагового объяснения.
 site	tu_loading	Загрузка…
+site	pg_tab_play	Ходить
+site	pg_tab_rules	Правила
+site	pg_tab_tut	Учиться
+site	pg_tab_media	Медиа
+site	pg_tab_info	Инфо
+site	pg_tabs	Разделы игры
+site	pg_pn_nav	Предыдущая и следующая игра
+site	pg_gprev	Предыдущая игра
+site	pg_gnext	Следующая игра
+site	pg_load	Загрузка движка…
+site	pg_eng_err	Игровой движок не смог запуститься (WebAssembly недоступен). Правила и обучение по-прежнему работают.
 land	title	PolyTabletop — настольные игры без границ
 land	desc	__N__ играбельных настольных игр в одной программе на Rust: шахматы, го, карты, кости и другое. Clean-room, ИИ, который не жульничает, 27 языков, без внешних зависимостей в ядре.
 land	skip	Перейти к содержимому

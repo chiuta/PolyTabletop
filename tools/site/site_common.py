@@ -5,6 +5,11 @@ CONTACT = 'alexio@trom.tf'
 LASTMOD = '2026-11-26'            # <lastmod> din sitemap; se schimbă manual la o versiune nouă
 SECURITY_EXPIRES = '2027-11-29T00:00:00Z'   # security.txt: cel mult 1 an; se reînnoiește la fiecare versiune (RFC 9116)
 
+# modules the inline player needs (docs/jocuri/embed/ + the shared drawing code of /play + the wasm glue), relative to docs/jocuri/:
+# every game page modulepreloads them so the graph downloads in one parallel wave (test_perf_hints.py checks the list against the real imports)
+EMBED_PRELOAD = ['embed/game.js', 'embed/lang.js', 'embed/engine.js', 'embed/player.js', 'embed/dom.js', 'embed/icons.js',
+                 '../play/scene.js', '../play/scene_fx.js', '../play/scene3d.js', '../play/pkg/polytabletop_web.js']
+
 import json, html as _H
 # og:locale (formatul Open Graph ll_CC) pentru cele 27 de limbi
 OG_LOCALE = {'en': 'en_US', 'ro': 'ro_RO', 'fr': 'fr_FR', 'it': 'it_IT', 'es': 'es_ES', 'pt': 'pt_PT', 'de': 'de_DE', 'hu': 'hu_HU', 'sq': 'sq_AL',

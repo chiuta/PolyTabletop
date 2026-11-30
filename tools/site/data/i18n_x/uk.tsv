@@ -168,6 +168,17 @@ site	tu_btn	Як грати
 site	tu_close	Закрити
 site	tu_none	Для цієї гри ще немає покрокового пояснення.
 site	tu_loading	Завантаження…
+site	pg_tab_play	Грати
+site	pg_tab_rules	Правила
+site	pg_tab_tut	Вчитися
+site	pg_tab_media	Медіа
+site	pg_tab_info	Інфо
+site	pg_tabs	Розділи гри
+site	pg_pn_nav	Попередня та наступна гра
+site	pg_gprev	Попередня гра
+site	pg_gnext	Наступна гра
+site	pg_load	Завантаження рушія…
+site	pg_eng_err	Ігровий рушій не зміг запуститися (WebAssembly недоступний). Правила й навчання продовжують працювати.
 land	title	PolyTabletop — настільні ігри без кордонів
 land	desc	__N__ настільних ігор в одній програмі на Rust: шахи, го, карти, кості та інше. Clean-room, ШІ, який не шахраює, 27 мов, без зовнішніх залежностей у ядрі.
 land	skip	Перейти до вмісту

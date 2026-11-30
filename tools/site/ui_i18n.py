@@ -208,6 +208,18 @@ _S = {
 'tu_close': ("Close", "Închide", "Fermer", "Chiudi", "Cerrar", "Fechar", "Schließen", "Bezárás"),
 'tu_none': ("No step-by-step explanation for this game yet.", "Încă nu există o explicație pas cu pas pentru acest joc.", "Pas encore d'explication pas à pas pour ce jeu.", "Per questo gioco non c'è ancora una spiegazione passo per passo.", "Todavía no hay explicación paso a paso para este juego.", "Ainda não há explicação passo a passo para este jogo.", "Für dieses Spiel gibt es noch keine Schritt-für-Schritt-Erklärung.", "Ehhez a játékhoz még nincs lépésről lépésre magyarázat."),
 'tu_loading': ("Loading…", "Se încarcă…", "Chargement…", "Caricamento…", "Cargando…", "A carregar…", "Wird geladen …", "Betöltés…"),
+# ---- pagina de joc cu file (Joacă | Reguli | Învață | Media | Info), butoane precedent/următor
+'pg_tab_play': ("Play", "Joacă", "Jouer", "Gioca", "Jugar", "Jogar", "Ziehen", "Lépés"),
+'pg_tab_rules': ("Rules", "Reguli", "Règles", "Regole", "Reglas", "Regras", "Regeln", "Szabályok"),
+'pg_tab_tut': ("Learn", "Învață", "Apprendre", "Impara", "Aprender", "Aprender", "Lernen", "Tanulás"),
+'pg_tab_media': ("Media", "Media", "Médias", "Media", "Medios", "Multimédia", "Medien", "Média"),
+'pg_tab_info': ("Info", "Info", "Infos", "Info", "Info", "Info", "Info", "Infó"),
+'pg_tabs': ("Game sections", "Secțiunile jocului", "Rubriques du jeu", "Sezioni del gioco", "Secciones del juego", "Secções do jogo", "Spielbereiche", "A játék részei"),
+'pg_pn_nav': ("Previous and next game", "Jocul anterior și următorul", "Jeu précédent et suivant", "Gioco precedente e successivo", "Juego anterior y siguiente", "Jogo anterior e seguinte", "Voriges und nächstes Spiel", "Előző és következő játék"),
+'pg_gprev': ("Previous game", "Jocul anterior", "Jeu précédent", "Gioco precedente", "Juego anterior", "Jogo anterior", "Vorheriges Spiel", "Előző játék"),
+'pg_gnext': ("Next game", "Jocul următor", "Jeu suivant", "Gioco successivo", "Juego siguiente", "Próximo jogo", "Nächstes Spiel", "Következő játék"),
+'pg_load': ("Loading engine…", "Se încarcă motorul…", "Chargement du moteur…", "Caricamento del motore…", "Cargando el motor…", "A carregar o motor…", "Engine wird geladen…", "A motor betöltése…"),
+'pg_eng_err': ("The game engine could not start here (WebAssembly is unavailable). The rules and the tutorial still work.", "Motorul jocului nu a putut porni aici (WebAssembly nu este disponibil). Regulile și tutorialul funcționează în continuare.", "Le moteur de jeu n'a pas pu démarrer ici (WebAssembly indisponible). Les règles et le tutoriel restent disponibles.", "Il motore di gioco non è partito qui (WebAssembly non disponibile). Regole e tutorial funzionano comunque.", "El motor del juego no pudo iniciarse aquí (WebAssembly no está disponible). Las reglas y el tutorial siguen funcionando.", "O motor do jogo não conseguiu arrancar aqui (WebAssembly indisponível). As regras e o tutorial continuam a funcionar.", "Die Spiel-Engine konnte hier nicht starten (WebAssembly ist nicht verfügbar). Regeln und Anleitung funktionieren weiterhin.", "A játékmotor itt nem indult el (a WebAssembly nem érhető el). A szabályok és az útmutató továbbra is működnek."),
 }
 for k, v in _S.items():
     assert len(v) == 8, (k, len(v))

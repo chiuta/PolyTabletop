@@ -168,6 +168,17 @@ site	tu_btn	Як ся грать
 site	tu_close	Заперти
 site	tu_none	Про тоту гру єшче нема выясненя крок по кроку.
 site	tu_loading	Загружує ся…
+site	pg_tab_play	Грати
+site	pg_tab_rules	Правила
+site	pg_tab_tut	Научіти ся
+site	pg_tab_media	Медіа
+site	pg_tab_info	Інфо
+site	pg_tabs	Роздїлы гры
+site	pg_pn_nav	Попередня і наступна гра
+site	pg_gprev	Попередня гра
+site	pg_gnext	Наступна гра
+site	pg_load	Загружує ся мотор…
+site	pg_eng_err	Ігровый двигун ся не міг запустити (WebAssembly не є доступный). Правила і навчіня далей роблять.
 land	title	PolyTabletop — столовы гры без границь
 land	desc	__N__ столовых гр, што ся дасть грати, в єдній проґрамі в Rust: шахы, ґо, карты, коцькы і веце. Clean-room, ШІ, котрый не шахруєть, 27 языків, без внішніх залежностей в ядрї.
 land	skip	Перейти на обсяг

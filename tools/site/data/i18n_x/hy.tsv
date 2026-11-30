@@ -168,6 +168,17 @@ site	tu_btn	Ինչպես խաղալ
 site	tu_close	Փակել
 site	tu_none	Այս խաղի համար դեռ քայլ առ քայլ բացատրություն չկա։
 site	tu_loading	Բեռնվում է…
+site	pg_tab_play	Խաղալ
+site	pg_tab_rules	Կանոններ
+site	pg_tab_tut	Սովորել
+site	pg_tab_media	Մեդիա
+site	pg_tab_info	Ինֆո
+site	pg_tabs	Խաղի բաժինները
+site	pg_pn_nav	Նախորդ և հաջորդ խաղ
+site	pg_gprev	Նախորդ խաղը
+site	pg_gnext	Հաջորդ խաղը
+site	pg_load	Շարժիչը բեռնվում է…
+site	pg_eng_err	Խաղի շարժիչը այստեղ չգործարկվեց (WebAssembly-ն հասանելի չէ): Կանոնները և ուղեցույցը շարունակում են աշխատել:
 land	title	PolyTabletop — սեղանի խաղեր առանց սահմանների
 land	desc	__N__ խաղարկելի սեղանի խաղ մեկ Rust ծրագրում՝ շախմատ, գո, թղթախաղեր, զառեր և ավելին։ Clean-room, չխաբող արհեստական բանականություն, 27 լեզու, շարժիչում արտաքին կախվածություններ չկան։
 land	skip	Անցնել բովանդակությանը

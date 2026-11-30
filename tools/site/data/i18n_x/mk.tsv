@@ -168,6 +168,17 @@ site	tu_btn	Како се игра
 site	tu_close	Затвори
 site	tu_none	За оваа игра сѐ уште нема објаснување чекор по чекор.
 site	tu_loading	Се вчитува…
+site	pg_tab_play	Играј
+site	pg_tab_rules	Правила
+site	pg_tab_tut	Научи
+site	pg_tab_media	Медиуми
+site	pg_tab_info	Инфо
+site	pg_tabs	Делови на играта
+site	pg_pn_nav	Претходна и следна игра
+site	pg_gprev	Претходна игра
+site	pg_gnext	Следна игра
+site	pg_load	Се вчитува јадрото…
+site	pg_eng_err	Играчкиот мотор не можеше да се стартува овде (WebAssembly не е достапен). Правилата и упатството сè уште работат.
 land	title	PolyTabletop — игри на маса без граници
 land	desc	__N__ игри на маса што може да се играат во една програма на Rust: шах, го, карти, коцки и повеќе. Clean-room, ВИ што не мами, 27 јазици, без надворешни зависности во јадрото.
 land	skip	Прескокни до содржината

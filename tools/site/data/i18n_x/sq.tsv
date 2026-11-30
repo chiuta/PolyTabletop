@@ -168,6 +168,17 @@ site	tu_btn	Si luhet
 site	tu_close	Mbyll
 site	tu_none	Ende nuk ka shpjegim hap pas hapi për këtë lojë.
 site	tu_loading	Po ngarkohet…
+site	pg_tab_play	Luaj
+site	pg_tab_rules	Rregullat
+site	pg_tab_tut	Mëso
+site	pg_tab_media	Media
+site	pg_tab_info	Info
+site	pg_tabs	Pjesët e lojës
+site	pg_pn_nav	Loja e mëparshme dhe tjetra
+site	pg_gprev	Loja e mëparshme
+site	pg_gnext	Loja tjetër
+site	pg_load	Po ngarkohet motori…
+site	pg_eng_err	Motori i lojës nuk u nis këtu (WebAssembly nuk është i disponueshëm). Rregullat dhe udhëzuesi funksionojnë ende.
 land	title	PolyTabletop — lojëra tavoline pa kufij
 land	desc	__N__ lojëra tavoline të luajtshme në një program Rust: shah, go, letra, zare e më shumë. Clean-room, një AI që nuk mashtron, 27 gjuhë, pa varësi të jashtme në motor.
 land	skip	Kalo te përmbajtja

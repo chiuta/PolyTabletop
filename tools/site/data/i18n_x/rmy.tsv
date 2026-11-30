@@ -168,6 +168,17 @@ site	tu_btn	Sar kheldol
 site	tu_close	Phand
 site	tu_none	Vaš kado khelipen nane ujaro fendipen pas pala pas.
 site	tu_loading	Ladinel pes…
+site	pg_tab_play	Khel
+site	pg_tab_rules	Rindo
+site	pg_tab_tut	Sikljovel
+site	pg_tab_media	Media
+site	pg_tab_info	Informacie
+site	pg_tabs	Kotora e xelimasqe
+site	pg_pn_nav	Anglunes thaj aver xelimasqo
+site	pg_gprev	Angluni xelimata
+site	pg_gnext	Aver xelimata
+site	pg_load	Ladinel pes o motoro…
+site	pg_eng_err	O motoro e xelimasqo našti hasarda kate (WebAssembly nane). O pravilo thaj o sikavipen kerena buti.
 land	title	PolyTabletop — khelimata pe skamind bi granici
 land	desc	__N__ khelimata pe skamind so šaj kheldon ande jek program ando Rust: šaxo, go, karte, zaruri thaj maj but. Clean-room, AI so na xalel, 27 čhiba, bi avrutne dependenci ando motoro.
 land	skip	Skipin ko obsahos

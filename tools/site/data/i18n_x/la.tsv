@@ -168,6 +168,17 @@ site	tu_btn	Quomodo ludatur
 site	tu_close	Occlude
 site	tu_none	Huic ludo nondum est explicatio gradatim.
 site	tu_loading	Oneratur…
+site	pg_tab_play	Lude
+site	pg_tab_rules	Regulae
+site	pg_tab_tut	Disce
+site	pg_tab_media	Imagines
+site	pg_tab_info	Notitiae
+site	pg_tabs	Partes ludi
+site	pg_pn_nav	Ludus prior et sequens
+site	pg_gprev	Ludus prior
+site	pg_gnext	Ludus sequens
+site	pg_load	Motor oneratur…
+site	pg_eng_err	Machina ludi hic incipere non potuit (WebAssembly non praesto est). Regulae et tutorium adhuc operantur.
 land	title	PolyTabletop — ludi tabulares sine finibus
 land	desc	__N__ ludi tabulares ludibiles in uno programmate Rust: latrunculi, go, chartae, tesserae et plura. Clean-room, IA quae non fallit, 27 linguae, nullae dependentiae externae in nucleo.
 land	skip	Transili ad contentum

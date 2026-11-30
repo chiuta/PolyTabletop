@@ -1,7 +1,7 @@
 // PolyTabletop service worker (generat de tools/site/gen_pages.py; nu editați manual).
-// Cache-ul e versionat după conținut (34b4d6083d): la deploy se creează unul nou, cele vechi se șterg la activare.
-const CACHE = "polytabletop-34b4d6083d";
-const FILES = ["./", "index.html", "jocuri/index.html", "play/", "play/scene.js", "play/scene3d.js", "play/scene_fx.js", "manifest.webmanifest", "icon.svg", "icon-192.png", "icon-512.png", "icon-maskable-512.png"];
+// Cache-ul e versionat după conținut (9f0ec2f761): la deploy se creează unul nou, cele vechi se șterg la activare.
+const CACHE = "polytabletop-9f0ec2f761";
+const FILES = ["./", "index.html", "jocuri/index.html", "play/", "play/scene.js", "play/scene3d.js", "play/scene_fx.js", "play/pkg/polytabletop_web.js", "jocuri/embed/game.js", "jocuri/embed/player.js", "jocuri/embed/engine.js", "jocuri/embed/dom.js", "jocuri/embed/icons.js", "jocuri/embed/lang.js", "jocuri/embed/player.css", "jocuri/embed/panels.css", "jocuri/embed/i18n/en.json", "manifest.webmanifest", "icon.svg", "icon-192.png", "icon-512.png", "icon-maskable-512.png"];
 const MAX_ENTRIES = 250;   // a visitor browsing 1200 game pages must not fill the quota: oldest non-core entries are evicted (FIFO)
 const CORE = new Set(FILES.map(f => new URL(f, self.registration.scope).pathname));
 async function trim(c) {
@@ -14,6 +14,30 @@ self.addEventListener("install", e => {
 });
 self.addEventListener("activate", e => {
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE && !k.startsWith("polytabletop-wasm")).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+});
+// A game page tells the worker what it has just loaded (itself, the player modules, the engine file, the language files): they are stored now, so the page
+// and the game work offline after the FIRST visit (requests made before the worker took control are not seen by the fetch handler).
+self.addEventListener("message", e => {
+  const d = e.data;
+  if (!d || !Array.isArray(d.keep)) return;
+  e.waitUntil((async () => {
+    const scope = new URL(self.registration.scope).pathname;
+    for (const u of d.keep.slice(0, 60)) {
+      let url; try { url = new URL(String(u), self.registration.scope); } catch (x) { continue; }
+      if (url.origin !== location.origin || !url.pathname.startsWith(scope) || url.pathname.includes("/media/")) continue;
+      const key = url.pathname, wasm = /\/play\/pkg\/polytabletop_web_bg\.[0-9a-f]{10}\.wasm$/.test(key);
+      if (!wasm && !/\.(html|js|css|json|tsv)$/.test(key) && !key.endsWith("/")) continue;
+      try {
+        const c = await caches.open(wasm ? "polytabletop-wasm" : CACHE);
+        if (await c.match(key)) continue;
+        const res = await fetch(key);
+        if (res.status !== 200 || res.type !== "basic" || res.redirected) continue;
+        if (wasm) await Promise.all((await c.keys()).map(k => c.delete(k)));
+        await c.put(key, res);
+        if (!wasm) await trim(c);
+      } catch (x) { /* offline or blocked: skip */ }
+    }
+  })());
 });
 self.addEventListener("fetch", e => {
   const r = e.request;

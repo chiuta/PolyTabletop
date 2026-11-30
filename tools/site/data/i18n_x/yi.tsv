@@ -168,6 +168,17 @@ site	tu_btn	װי שפּילט מען
 site	tu_close	פֿאַרמאַכן
 site	tu_none	פֿאַר דער דאָזיקער שפּיל איז נאָך נישטאָ קײן טריט־בײַ־טריט־דערקלערונג.
 site	tu_loading	לאָדט זיך…
+site	pg_tab_play	שפּילט
+site	pg_tab_rules	כּללים
+site	pg_tab_tut	לערנען
+site	pg_tab_media	מעדיע
+site	pg_tab_info	אינפֿאָ
+site	pg_tabs	אָפּטיילונגען פֿון שפּיל
+site	pg_pn_nav	פֿריערדיקער און קומענדיקער שפּיל
+site	pg_gprev	פֿריערדיקער שפּיל
+site	pg_gnext	קומענדיקער שפּיל
+site	pg_load	דער מאָטאָר לאָדט זיך…
+site	pg_eng_err	דער שפּיל־מאָטאָר האָט נישט געקענט סטאַרטעט דאָ (WebAssembly איז נישט בנימצא). די כּללים און די אָנלייטונג ארבעטן װײַטער.
 land	title	PolyTabletop — טיש־שפּילן אָן גרענעצן
 land	desc	__N__ שפּילבאַרע טיש־שפּילן אין אײן Rust־פּראָגראַם: שאָך, גאָ, קאָרטן, װערפֿלען און נאָך. Clean-room, אַן AI װאָס שװינדלט נישט, 27 שפּראַכן, קײן עקסטערנע אָפּהענגיקײטן נישט אין דעם קערן.
 land	skip	שפּרינגט צום אינהאַלט

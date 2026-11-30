@@ -168,6 +168,17 @@ site	tu_btn	Jak grać
 site	tu_close	Zamknij
 site	tu_none	Dla tej gry nie ma jeszcze wyjaśnienia krok po kroku.
 site	tu_loading	Wczytywanie…
+site	pg_tab_play	Graj
+site	pg_tab_rules	Zasady
+site	pg_tab_tut	Ucz się
+site	pg_tab_media	Media
+site	pg_tab_info	Info
+site	pg_tabs	Sekcje gry
+site	pg_pn_nav	Poprzednia i następna gra
+site	pg_gprev	Poprzednia gra
+site	pg_gnext	Następna gra
+site	pg_load	Wczytywanie silnika…
+site	pg_eng_err	Silnik gry nie mógł się tu uruchomić (WebAssembly jest niedostępny). Zasady i samouczek nadal działają.
 land	title	PolyTabletop — gry planszowe bez granic
 land	desc	__N__ grywalnych gier planszowych w jednym programie w Rust: szachy, go, karty, kości i więcej. Clean-room, SI, która nie oszukuje, 27 języków, brak zewnętrznych zależności w silniku.
 land	skip	Przejdź do treści

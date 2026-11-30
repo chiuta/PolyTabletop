@@ -1,0 +1,45 @@
+/* Inline player of the game pages (loaded by game.js when the Play tab is first shown). Uses the page's colour variables. */
+.gp{position:relative;display:flex;flex-direction:column;gap:.5rem}
+.gp-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.gp-board{position:relative;height:var(--gp-h);overflow:hidden;border:1px solid var(--line);border-radius:14px;background:radial-gradient(110% 85% at 50% 38%,var(--surf2),var(--surf))}
+.gp-c2,.gp-c3{position:absolute;inset:0}
+.gp-c2{display:flex;align-items:center;justify-content:center;padding:4px}
+#gp-cv{display:block;border-radius:10px;touch-action:none;-webkit-tap-highlight-color:transparent;max-width:100%;max-height:100%}
+#gp-cv3{display:block;touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+#gp-cv3:active{cursor:grabbing}
+.gp.loading .gp-board{opacity:.4}
+.gp.covered .gp-c2,.gp.covered .gp-c3{visibility:hidden}
+.gp-cover{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;padding:1.2rem;text-align:center;background:var(--surf2)}
+.gp-cover[hidden],.gp-choose[hidden],.gp-set[hidden],.gp-fb[hidden]{display:none}
+.gp-cp{font-size:1.3rem;font-weight:700;margin:0;max-width:24ch}
+.gp-status{min-height:44px;display:flex;align-items:center;justify-content:center;text-align:center;padding:.3rem .8rem;border-radius:10px;background:var(--surf);border:1px solid var(--line);font-weight:650}
+.gp-status.ok{color:var(--acc)}.gp-status.bad{color:#c0392b}
+html[data-theme=dark] .gp-status.bad{color:#ff9d8f}
+.gp-bar{display:flex;flex-wrap:wrap;justify-content:center;gap:.2rem}
+.gp-fb{width:48px;height:48px;flex:none;display:inline-grid;place-items:center;border-radius:50%;background:var(--surf);border:1px solid var(--line);color:var(--tx);cursor:pointer}
+.gp-fb:hover:not(:disabled){border-color:var(--acc);color:var(--acc)}
+.gp-fb:disabled{opacity:.35;cursor:default}
+.gp-fb[aria-pressed=true],.gp-fb[aria-expanded=true]{background:var(--acc);color:var(--onacc);border-color:var(--acc)}
+.gp .ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.gp-pill{min-height:44px;padding:.3rem 1rem;border-radius:22px;border:1px solid var(--line);background:var(--surf);color:var(--tx);font:inherit;cursor:pointer}
+.gp-pill.pri{background:var(--acc);color:var(--onacc);border-color:var(--acc);font-weight:700}
+.gp-choose{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center}
+.gp-set{display:grid;gap:.4rem;padding:.7rem;border:1px solid var(--line);border-radius:12px;background:var(--surf)}
+.gp-set label{display:flex;align-items:center;justify-content:space-between;gap:.8rem;min-height:44px}
+.gp-set select{min-height:44px;max-width:62%}
+.gp-chk{justify-content:flex-start!important}.gp-chk input{width:1.3rem;height:1.3rem}
+.gp-mv{border:1px solid var(--line);border-radius:12px;background:var(--surf);padding:0 .7rem}
+.gp-mv summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:650}
+.gp-mv.off .gp-mvl,.gp-mv.off .gp-mvin{opacity:.45;pointer-events:none}
+.gp-mvl{display:flex;flex-wrap:wrap;gap:.35rem;padding-bottom:.5rem;max-height:11rem;overflow:auto}
+.gp-mb{min-height:44px;padding:.2rem .8rem;border-radius:10px;border:1px solid var(--line);background:var(--surf2);color:var(--tx);font:inherit;cursor:pointer}
+.gp-mb:hover{border-color:var(--acc)}
+.gp-mvin{display:flex;gap:.5rem;padding-bottom:.6rem}
+.gp-mvin input{flex:1;min-width:0;min-height:44px;padding:0 .7rem;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--tx)}
+.gp-last{margin:0 0 .6rem;color:var(--mut);font-size:.92rem}.gp-last:empty{display:none}
+.gp-toast{position:absolute;inset-inline:0;bottom:.5rem;display:flex;justify-content:center;pointer-events:none;z-index:6}
+.gp-toast>*{pointer-events:auto}
+.toast-box{display:flex;align-items:center;gap:.7rem;padding:.4rem .9rem;border-radius:12px;background:var(--tx);color:var(--bg);box-shadow:0 6px 20px rgba(0,0,0,.35)}
+.toast-box .tbtn{min-height:44px;min-width:44px;border:0;border-radius:8px;background:var(--acc);color:var(--onacc);padding:0 .8rem;font:inherit;font-weight:700;cursor:pointer}
+.gp.hc{--line:currentColor}
+@media(prefers-reduced-motion:reduce){.gp *{transition:none!important;animation:none!important}}
