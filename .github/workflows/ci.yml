@@ -7,9 +7,10 @@ on:
 permissions:
   contents: read
 
-# A new push to a branch/PR cancels its superseded run; runs on main always finish (every commit keeps its verdict).
+# A new push to a branch/PR cancels its superseded run. On main every commit has its own group, so every commit keeps its
+# verdict (a queued run of the same group would otherwise be replaced by the next push).
 concurrency:
-  group: ci-${{ github.workflow }}-${{ github.ref }}
+  group: ci-${{ github.workflow }}-${{ github.ref == 'refs/heads/main' && github.sha || github.ref }}
   cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 env:
