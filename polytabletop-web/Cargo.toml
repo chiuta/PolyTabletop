@@ -11,6 +11,6 @@ crate-type = ["cdylib", "rlib"]
 
 [dependencies]
 polytabletop-core = { path = "../polytabletop-core" }
-polytabletop-games = { path = "../polytabletop-games" }
+polytabletop-games = { path = "../polytabletop-games", default-features = false }
 polytabletop-scene = { path = "../polytabletop-scene" }
 wasm-bindgen = "0.2"

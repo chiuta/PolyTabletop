@@ -21,3 +21,14 @@ debug = false
 incremental = false
 overflow-checks = false
 
+
+# Browser engine (polytabletop-web -> docs/play/pkg): size first. Used by .github/workflows/pages.yml
+# (`cargo build --profile wasm`). Measured on CI (gzip -9 / decoded): s 3.53 MB / 11.5 MB, z 2.69 MB / 9.10 MB;
+# wasm-opt -Oz on top of z gives 7.55 MB decoded but 2.75 MB gzip (worse transfer), so it is off by default.
+[profile.wasm]
+inherits = "release"
+opt-level = "z"
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = "symbols"

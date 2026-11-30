@@ -8,3 +8,9 @@ authors.workspace = true
 
 [dependencies]
 polytabletop-core = { path = "../polytabletop-core" }
+
+[features]
+default = ["embed-i18n"]
+# Embeds the localised titles/rules (27 languages, ~19 MB) in the binary. The WebAssembly build
+# switches it off and loads one language file at a time with `i18n::load_tsv`.
+embed-i18n = []
