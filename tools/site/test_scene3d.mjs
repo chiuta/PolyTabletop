@@ -170,6 +170,22 @@ cam = { yaw: 0, pitch: 0.95, dist: 1, px: 0, py: 0 };
 for (let i = 0; i < 200; i++) listeners.keydown({ key: 'ArrowUp', preventDefault() {} });
 assert.ok(cam.pitch > 0, 'săgeata în sus nu trece sub masă: ' + cam.pitch);
 flushN();
+// 8b) click amânat + stop() (3D ascuns în 2D): clickul nu mai poate juca o mutare după ascundere
+log.length = 0; results.length = 0;
+listeners.pointerdown(ev({ pointerId: 40, clientX: 111, clientY: 99 })); listeners.pointerup(ev({ pointerId: 40, clientX: 111, clientY: 99, type: 'pointerup' }));
+stage.stop();
+await new Promise((r) => setTimeout(r, 320)); flush();
+assert.ok(!log.some((l) => l[0] === 'click') && results.length === 0, 'click amânat anulat de stop()');
+// 8c) deget rămas apăsat + stop(): după stop nu rămâne deget fantomă (drag/pinch)
+listeners.pointerdown(ev({ pointerId: 41, pointerType: 'touch', clientX: 10, clientY: 10 }));
+stage.stop();
+assert.equal(stage.st.drag, false);
+const yy = cam.yaw; listeners.pointermove(ev({ pointerId: 41, pointerType: 'touch', clientX: 200, clientY: 10 })); assert.equal(cam.yaw, yy, 'pointer anulat de stop() nu mai mișcă camera');
+// canvasul funcționează din nou după stop()
+listeners.pointerdown(ev({ pointerId: 42, clientX: 50, clientY: 50 })); listeners.pointermove(ev({ pointerId: 42, clientX: 90, clientY: 50, timeStamp: t + 8 }));
+assert.notEqual(cam.yaw, yy, 'orbita revine după stop()');
+listeners.pointerup(ev({ pointerId: 42, clientX: 90, clientY: 50, type: 'pointerup' }));
+flushN(); finiteCam();
 // 9) fără Match: nimic nu crapă
 const stage2 = createStage3({ ...cv, addEventListener() {} }, { getMatch: () => null, onResult() {}, raf: () => 1, caf() {}, now: () => 0 });
 stage2.render(); stage2.orbit(1, 1); stage2.zoom(2); stage2.pan(1, 1); stage2.reset(); stage2.draw();

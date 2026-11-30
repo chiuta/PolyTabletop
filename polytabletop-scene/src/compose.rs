@@ -242,6 +242,13 @@ pub fn click_k(kind: Option<Kind>, legal: &[String], sel: &[String], sq: &str) -
 
 pub fn click_f(tk: Tokf, legal: &[String], sel: &[String], sq: &str) -> Click {
     if sel.last().map(|s| s == sq).unwrap_or(false) {
+        // aceeași țintă de două ori într-o mutare („joc 2 2”, „a1@a1”): dacă există o mutare legală care continuă
+        // cu jetonul repetat, extinde selecția în loc să o anuleze (altfel mutarea nu ar putea fi compusă prin click)
+        let mut ext = sel.to_vec();
+        ext.push(sq.to_string());
+        if let Some(c) = eval(tk, legal, &ext) {
+            return c;
+        }
         let mut v = sel.to_vec();
         v.pop();
         return if v.is_empty() {
@@ -412,6 +419,26 @@ mod tests {
         );
         // deselectare
         assert_eq!(click(&l, &v(&["e2"]), "e2"), Click::Reset);
+    }
+
+    #[test]
+    fn repeated_token_extends_instead_of_deselecting() {
+        // „joc 2 2”: a doua apăsare pe același jeton continuă mutarea; fără continuare, tot deselectează
+        let l = v(&["joc 2 2", "joc 3 1", "pun 4"]);
+        let tk = |m: &str| {
+            (
+                m.split_whitespace()
+                    .filter(|w| w.chars().all(|c| c.is_ascii_digit()))
+                    .map(String::from)
+                    .collect::<Vec<_>>(),
+                String::new(),
+            )
+        };
+        assert_eq!(
+            click_f(&tk, &l, &v(&["2"]), "2"),
+            Click::Play("joc 2 2".into())
+        );
+        assert_eq!(click_f(&tk, &l, &v(&["3"]), "3"), Click::Reset);
     }
 
     #[test]

@@ -106,6 +106,7 @@ export function createStage3(cv, o) {
   const caf = o.caf || ((i) => win.cancelAnimationFrame(i));
   const now = o.now || (() => (typeof performance !== 'undefined' ? performance.now() : Date.now()));
   const ptrs = new Map();
+  let g2 = null, g2used = false;
   const st = {
     cam: { yaw: 0, pitch: 0.95, dist: 1, px: 0, py: 0 }, view: null, frame: null,
     w: 0, h: 0, dpr: 1, loop: 0, hover: false, drag: false, vel: [0, 0], ease: null, t0: now(), pending: null,
@@ -170,7 +171,13 @@ export function createStage3(cv, o) {
     if (wantLoop()) { last = t; st.loop = raf(tick); }
   }
   const render = () => { if (!st.loop) { last = now(); st.loop = raf(tick); } };
-  const stop = () => { if (st.loop) { caf(st.loop); st.loop = 0; } };
+  // stop = lona se ascunde / jocul se schimbă: nimic din gesturile în curs nu mai are voie să acționeze
+  // (un click amânat nu trebuie să joace o mutare după ce vederea 3D a fost ascunsă; degete „fantomă” nu rămân)
+  const stop = () => {
+    if (st.loop) { caf(st.loop); st.loop = 0; }
+    clearTimeout(st.pending); st.pending = null; st.lastClick = null;
+    ptrs.clear(); g2 = null; g2used = false; st.drag = false; st.vel = [0, 0]; st.ease = null; st.view = null;
+  };
 
   function glide(fn) {
     const m = M();
@@ -213,7 +220,6 @@ export function createStage3(cv, o) {
   }
 
   const two = () => { const a = [...ptrs.values()]; return { d: Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y) || 1, cx: (a[0].x + a[1].x) / 2, cy: (a[0].y + a[1].y) / 2 }; };
-  let g2 = null, g2used = false;
   cv.addEventListener('pointerdown', (e) => {
     if (e.pointerType === 'mouse' && e.button !== 0 && e.button !== 2) return;
     if (!Number.isFinite(e.clientX) || !Number.isFinite(e.clientY)) return;

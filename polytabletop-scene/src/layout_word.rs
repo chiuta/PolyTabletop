@@ -687,6 +687,7 @@ fn crossword(cv: &mut Cv, render: &str, legal: &[String]) -> (String, Vec<String
     }
     cv.y = oy + bh + 14.0;
     // indicii + variante
+    // doar cuvintele afișate ca butoane sunt „tratate”; restul (peste 6 pe indiciu / peste lățime) cad în butoanele generice
     let mut handled: Vec<String> = vec![];
     for (dname, d) in [("Orizontal →", 'o'), ("Vertical ↓", 'v')] {
         let cs_: Vec<&Clue> = clues.iter().filter(|c| c.dir == d).collect();
@@ -826,6 +827,7 @@ fn crossword(cv: &mut Cv, render: &str, legal: &[String]) -> (String, Vec<String
                     );
                     x += w + 5.0;
                     shown += 1;
+                    handled.push((*m).clone());
                 }
                 if words.len() > shown {
                     cv.sc.text(
@@ -842,15 +844,6 @@ fn crossword(cv: &mut Cv, render: &str, legal: &[String]) -> (String, Vec<String
             cv.y += hh + 7.0;
         }
     }
-    handled.extend(
-        legal
-            .iter()
-            .filter(|m| {
-                m.split_once(':')
-                    .is_some_and(|(a, _)| clues.iter().any(|c| format!("{}{}", c.num, c.dir) == a))
-            })
-            .cloned(),
-    );
     (rest.join("\n"), handled)
 }
 
