@@ -68,14 +68,19 @@ async function targets(pg, label) {
 const shot = (pg, n) => pg.screenshot({ path: path.join(SHOTS, n + '.png') });
 const px = (pg, sel) => pg.evaluate((s) => { const c = document.querySelector(s); const x = c.getContext('2d'); const d = x.getImageData(0, 0, c.width, c.height).data; let h = 0, nz = 0; for (let i = 0; i < d.length; i += 97) { h = (h * 31 + d[i]) | 0; if (d[i] !== d[0]) nz++; } return [h, nz]; }, sel);
 async function tapAt(pg, vp, x, y) { if (VP[vp].hasTouch) await pg.touchscreen.tap(x, y); else await pg.mouse.click(x, y); }
+// Real engine format: a hit zone is a SQUARE/CELL/BUTTON label; a move is the concatenation of the labels clicked in order ("e2e4" = e2 then e4;
+// "fin" = one button). The zones of every square are present from the start, so the driver must click the legal moves' labels (read from the
+// #mvl datalist the page fills from M.moves()), not hit zones in index order (that never completes a chess move on the real engine).
 async function playMove2D(pg, vp) {
   const before = await pg.evaluate(() => +document.body.dataset.moves || 0);
-  for (let attempt = 0; attempt < 40; attempt++) {
-    const pt = await pg.evaluate((i) => { const c = document.getElementById('cv'); const S = c.__S; if (!S || !S.hits.length) return null; const h = S.hits[i % S.hits.length].s, r = c.getBoundingClientRect(), k = r.width / S.w; const cx = h[0] === 'r' ? h[1] + h[3] / 2 : h[1], cy = h[0] === 'r' ? h[2] + h[4] / 2 : h[2]; return [r.left + cx * k, r.top + cy * k]; }, attempt);
-    if (!pt) { await sleep(150); continue; }
-    await tapAt(pg, vp, pt[0], pt[1]); await sleep(120);
-    const n = await pg.evaluate(() => +document.body.dataset.moves || 0);
-    if (n > before) return true;
+  const centre = (label) => pg.evaluate((l) => { const c = document.getElementById('cv'); const S = c.__S; if (!S) return null; const h = S.hits.find((q) => (q.l || q.t) === l); if (!h) return null; const r = c.getBoundingClientRect(), k = r.width / S.w; const cx = h.s[0] === 'r' ? h.s[1] + h.s[3] / 2 : h.s[1], cy = h.s[0] === 'r' ? h.s[2] + h.s[4] / 2 : h.s[2]; return [r.left + cx * k, r.top + cy * k]; }, label);
+  const seqOf = (m) => pg.evaluate((mv) => { const S = document.getElementById('cv').__S; if (!S) return null; const labels = S.hits.map((q) => q.l || q.t).filter(Boolean); const go = (rest) => { if (!rest) return []; for (const l of labels) if (rest.startsWith(l)) { const t = go(rest.slice(l.length)); if (t) return [l, ...t]; } return null; }; return go(mv); }, m);
+  for (let attempt = 0; attempt < 12; attempt++) {
+    const mvs = await pg.evaluate(() => [...document.querySelectorAll('#mvl option')].map((o) => o.value));
+    let seq = null; for (let k = attempt; k < mvs.length && !seq; k++) seq = await seqOf(mvs[k]);
+    if (!seq) { await sleep(150); continue; }
+    for (const l of seq) { const pt = await centre(l); if (!pt) break; await tapAt(pg, vp, pt[0], pt[1]); await sleep(150); }
+    if (await pg.evaluate(() => +document.body.dataset.moves || 0) > before) return true;
   }
   return false;
 }
@@ -125,7 +130,9 @@ async function runVp(vp) {
     await targets(pg, `${lbl} 2D`); await shot(pg, `${id}-${vp}`);
     ok(await playMove2D(pg, vp), `${lbl}: a move can be played by clicking the board`);
     await pg.waitForFunction(() => document.body.dataset.turn !== 'ai', { timeout: 15000 }).catch(() => fail(`${lbl}: AI never answered`));
-    ok(await pg.evaluate(() => document.getElementById('log').textContent.includes('AI:')) || id === 'x', `${lbl}: AI move logged`);
+    // every AI turn the page asked for ends in a logged "AI:" move (a game where the human keeps the turn after a move, e.g. a phase button, asks for none)
+    const ai = await pg.evaluate(() => [+document.body.dataset.aiasked || 0, +document.body.dataset.aimoves || 0, document.getElementById('log').textContent.includes('AI:')]);
+    ok(ai[0] === ai[1] && ai[2] === (ai[1] > 0) && (ai[0] > 0 || id !== 'chess'), `${lbl}: AI move logged (asked ${ai[0]}, played ${ai[1]}, in log ${ai[2]})`);
     // 3D
     await pg.click('#v3tgl'); await pg.waitForFunction(() => !document.getElementById('cv3').hidden && document.getElementById('cv3').width > 100, { timeout: 5000 }).catch(() => {}); await sleep(150);
     ok(await pg.evaluate(() => !document.getElementById('cv3').hidden && document.getElementById('cv').hidden && document.getElementById('v3tgl').getAttribute('aria-pressed') === 'true'), `${lbl}: 3D toggle`);

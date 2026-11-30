@@ -164,10 +164,18 @@ function refresh(keep) {
     else { const me = mode === 0 ? '1' : '2'; st.textContent = out === me ? t('win') : t('lose'); st.dataset.r = out === me ? 'win' : 'lose'; }
     return;
   }
-  if (M.aiTurn()) { st.textContent = t('ai'); busy = true; if (!keep) setTimeout(aiStep, 40); return; }
+  if (M.aiTurn()) { st.textContent = t('ai'); busy = true; if (!keep) { document.body.dataset.aiasked = String((+document.body.dataset.aiasked || 0) + 1); setTimeout(aiStep, 40); } return; }
   st.textContent = mode === 2 ? t('p') + ' ' + M.toMove() : t('your');
 }
-function aiStep() { const m = M.aiStep(); if (m) log('AI: ' + m); busy = false; refresh(); }
+let aiIdle = 0;
+function aiStep() {
+  const m = M.aiStep();
+  if (m) { log('AI: ' + m); aiIdle = 0; document.body.dataset.aimoves = String((+document.body.dataset.aimoves || 0) + 1); }
+  busy = false;
+  // the engine can report "AI to move" yet have no move to give (empty string): do not spin on a 40 ms timer forever, hand the turn back
+  if (!m && M.aiTurn() && ++aiIdle >= 3) { aiIdle = 0; document.body.dataset.turn = 'you'; $('status').textContent = t('your'); refreshLists(); stage.paint(); return; }
+  refresh();
+}
 function result(r, h) {
   $('choose').hidden = true;
   if (r.a === 'play') doMove(r.m);
