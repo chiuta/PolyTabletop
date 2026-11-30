@@ -1,4 +1,4 @@
-// Measurement tool (not a test): node tools/site/measure_tti.mjs <docs dir> </play/ | /redesign/A/ ...> [runs]
+// Measurement tool (not a test): node tools/site/measure_tti.mjs <docs dir> </play/ | /redesign/A/ | /jocuri/chess.html ...> [runs]
 // OV=<dir> env: files served in front of docs (a stand-in play/pkg/ with a 2.69 MB incompressible .wasm is needed: see PERF notes in tools/site/test_perf_hints.py).
 //  Slow 3G (500kbps/400ms RTT) headless Chrome, wasm stand-in 2.69 MB incompressible
 import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import zlib from 'node:zlib'; import { createRequire } from 'node:module';
@@ -25,18 +25,18 @@ for (let i = 0; i < RUNS; i++) {
   await pg.setViewport({ width: 390, height: 844, deviceScaleFactor: 2, isMobile: true });
   await pg.evaluateOnNewDocument(() => {
     window.__m = { dom: 0, last: 0, list: 0 }; const t0 = () => performance.now();
-    new MutationObserver(() => { window.__m.last = t0(); if (!window.__m.list) { const n = document.querySelectorAll('li,a[href*="g/"],[data-id],button').length; if (n >= 40) window.__m.list = t0(); } })
-      .observe(document, { childList: true, subtree: true, characterData: true });
+    new MutationObserver(() => { window.__m.last = t0(); { const g = document.getElementById('gp-host'); if (g && g.dataset.state === 'ready' && !window.__m.ready) window.__m.ready = t0(); } if (!window.__m.list) { const n = document.querySelectorAll('li,a[href*="g/"],[data-id],button').length; if (n >= 40) window.__m.list = t0(); } })
+      .observe(document, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['data-state'] });
   });
   const t = Date.now(); await pg.goto(base + P, { waitUntil: 'load', timeout: 180000 });
   const tLoad = Date.now() - t;
   // wait for 'interactive': play -> #welcome text changed from loading; else list rendered. Max 120 s
   const t1 = Date.now(); let ok = false;
   while (Date.now() - t < 150000) {
-    ok = await pg.evaluate(() => { const w = document.getElementById('welcome'); return w ? !/…|\.\.\./.test(w.textContent) && window.__m.list > 0 : window.__m.list > 0; });
+    ok = await pg.evaluate(() => { if (document.getElementById('gp-host')) return !!window.__m.ready; const w = document.getElementById('welcome'); return w ? !/…|\.\.\./.test(w.textContent) && window.__m.list > 0 : window.__m.list > 0; });
     if (ok) break; await new Promise(r => setTimeout(r, 250));
   }
-  const tti = ok ? await pg.evaluate(() => window.__m.list) : -1;
+  const tti = ok ? await pg.evaluate(() => window.__m.ready || window.__m.list) : -1;   // game page: the inline player is ready (data-state=ready on #gp-host)
   const perf = await pg.evaluate(() => { const o = {}; for (const e of performance.getEntriesByType('paint')) o[e.name] = Math.round(e.startTime); const n = performance.getEntriesByType('navigation')[0]; o.dcl = Math.round(n.domContentLoadedEventEnd); return o; });
   res.push({ fcp: perf['first-contentful-paint'], dcl: perf.dcl, load: tLoad, tti: Math.round(tti), kb: Math.round(bytes / 1024), reqs });
   await ctx.close();
