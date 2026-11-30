@@ -186,7 +186,7 @@ for (const [l, , dir] of LANGS) {
   if (await pg.evaluate(() => !!window.__ptc.room)) fail('room created although the list is the default');
   const n = await pg.evaluate(() => document.querySelectorAll('#flat a[data-id]').length); if (n !== 1200) fail(`flat list has ${n} links`);
   await pg.select('#lang', 'ro'); await waitFor(pg, () => document.documentElement.lang === 'ro' && document.getElementById('vlist').textContent === 'Listă', 'UI language switch (ro) did not apply');
-  await pg.type('#q', 'sah'); await sleep(400); const sug = await pg.evaluate(() => [...document.querySelectorAll('#sugg a')].map((a) => a.textContent)); if (!sug.some((t) => /Șah/.test(t))) fail('diacritic-insensitive search sah -> Șah failed: ' + sug.join(','));
+  await pg.type('#q', 'sah'); /* search() is debounced (70 ms) and re-renders 1200 links: poll instead of a fixed sleep, which flaked on a loaded machine */ await pg.waitForFunction(() => [...document.querySelectorAll('#sugg a')].some((a) => /Șah/.test(a.textContent)), { timeout: 8000 }).catch(() => {}); const sug = await pg.evaluate(() => [...document.querySelectorAll('#sugg a')].map((a) => a.textContent)); if (!sug.some((t) => /Șah/.test(t))) fail('diacritic-insensitive search sah -> Șah failed: ' + sug.join(','));
   await shot(pg, 'desktop-list-ro'); noErr(pg, 'reduced/list'); await pg.close();
 }
 { // keyboard-only room: focus the canvas, move to a stack with n, open it with Enter, Escape returns
