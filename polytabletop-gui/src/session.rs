@@ -42,11 +42,20 @@ pub fn parse_human(s: &str) -> Option<Player> {
 }
 
 /// Un joc este reluabil dacă două instanțe noi sunt identice (fără seed ascuns).
+///
+/// Un singur contra-exemplu decide; se compară mai multe instanțe, fiindcă două
+/// amestecări diferite pot arăta la fel din întâmplare (ex. aceeași primă
+/// plăcuță la `mozaic`), iar un joc aleator ar fi atunci luat drept determinist.
 pub fn deterministic(p: &Playable) -> bool {
     let a = (p.make)();
-    let b = (p.make)();
-    a.render() == b.render() && a.legal_moves() == b.legal_moves()
+    let (ra, ma) = (a.render(), a.legal_moves());
+    (0..DETERMINISM_SAMPLES).all(|_| {
+        let b = (p.make)();
+        b.render() == ra && b.legal_moves() == ma
+    })
 }
+
+const DETERMINISM_SAMPLES: usize = 12;
 
 /// Jocul își ascunde corect informația privată în modul „la masă”
 /// (`render` respectă `set_viewer(None)` = mâna celui la mutare).
@@ -57,10 +66,23 @@ pub fn hotseat_hides(p: &Playable) -> bool {
 /// Jocul poate arăta informația privată a Jucătorului 1 în „la masă”:
 /// stare aleatoare, fără randare pe privitor. Zarurile singure (Abstract,
 /// Clasic, Zaruri) nu contează ca informație privată.
+///
+/// Răspunsul e memorat pe joc: depinde de instanțe aleatoare, iar verdictul
+/// pentru sugestii și predare trebuie să fie același pe toată durata procesului.
 pub fn hotseat_leaks(p: &Playable) -> bool {
-    !hotseat_hides(p)
-        && !matches!(p.category, "Abstract" | "Clasic" | "Zaruri")
-        && !deterministic(p)
+    use std::collections::HashMap;
+    use std::sync::{Mutex, OnceLock};
+    static CACHE: OnceLock<Mutex<HashMap<&'static str, bool>>> = OnceLock::new();
+    if hotseat_hides(p) || matches!(p.category, "Abstract" | "Clasic" | "Zaruri") {
+        return false;
+    }
+    let cache = CACHE.get_or_init(Default::default);
+    if let Some(&v) = cache.lock().unwrap().get(p.id) {
+        return v;
+    }
+    let v = !deterministic(p);
+    cache.lock().unwrap().insert(p.id, v);
+    v
 }
 
 /// După o mutare în „la masă” cu informație ascunsă: trebuie predat ecranul?
@@ -312,6 +334,21 @@ pub fn footer(render: &str) -> Vec<String> {
 mod tests {
     use super::*;
     use polytabletop_games::playable;
+
+    #[test]
+    fn hotseat_leak_verdict_is_stable_and_blocks_hint() {
+        let games = playable();
+        let p = games.iter().find(|g| g.id == "mozaic").unwrap();
+        // joc aleator (amestecare la start), fără privitor: sugestia la masă se refuză
+        assert!(!deterministic(p));
+        let first = hotseat_leaks(p);
+        assert!(first);
+        for _ in 0..50 {
+            assert_eq!(hotseat_leaks(p), first);
+            assert!(hint_allowed(p, None, false).is_err());
+        }
+        assert!(hint_allowed(p, Some(Player::One), false).is_ok());
+    }
 
     #[test]
     fn chess_replay_roundtrip() {
