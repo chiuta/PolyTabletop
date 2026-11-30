@@ -7,6 +7,7 @@ import { createStage3 } from '../../play/scene3d.js';
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 const LS = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* private mode */ } } };
+const MAXCHIPS = 400;
 const TD = {};
 async function tj(url) { if (!TD[url]) { try { const r = await fetch(url); TD[url] = r.ok ? await r.json() : {}; } catch (e) { TD[url] = {}; } } return TD[url]; }
 
@@ -46,7 +47,7 @@ export function mountGame(host, c) {
 </aside>`;
   const $ = (s) => host.querySelector('#' + s);
   const cv = $('cv'), cv3 = $('cv3'), cvs = $('gcvs');
-  let M = null, S = null, hov = -1, busy = false, v3 = false, gfx = true, covered = false, alive = true, started = false, tlv = 'eli5', TUI = null;
+  let aiPending = false, M = null, S = null, hov = -1, busy = false, v3 = false, gfx = true, covered = false, alive = true, started = false, tlv = 'eli5', TUI = null;
   const pref = (k, d) => { const v = LS.get(k); return v === '1' ? true : v === '0' ? false : d; };
   let animOn = pref('ptt_anim', !prefersReducedMotion()), hcOn = pref('ptt_hc', matchMedia('(prefers-contrast: more)').matches);
   const announce = (s) => { const l = $('live'); l.textContent = ''; setTimeout(() => { if (alive) l.textContent = s; }, 30); };
@@ -117,10 +118,26 @@ export function mountGame(host, c) {
 
   // ---------- match flow
   function start() {
-    stage.reset(); const mode = +$('mode').value;
+    stage.reset(); gen++; aiPending = false; busy = false; stall = 0; const mode = +$('mode').value;
     c.engine.setAi(+$('level').value, 400);
     M = c.engine.match(c.id, mode, Math.floor(Math.random() * 9007199254740991));
     $('gload').textContent = ''; $('log').textContent = ''; covered = !!c.hidden && mode === 2; refresh();
+  }
+  // the AI answers on its own timer; `gen` ties the timer to the match it was scheduled for (a restart / mode change in between must not run it
+  // on the new match nor start a second chain), and a step that plays nothing or throws never leaves the board locked
+  let gen = 0, stall = 0;
+  function aiTurn() {
+    if (aiPending) return;
+    aiPending = true; busy = true; const mine = gen;
+    setTimeout(() => {
+      if (mine !== gen) return;
+      aiPending = false;
+      if (!alive || !M) return;
+      let m = '';
+      try { m = M.ai_step(); } catch (e) { console.error(e); busy = false; $('status').textContent = t('err'); return; }
+      if (m) { stall = 0; log('AI: ' + m); } else if (++stall > 3) { busy = false; stall = 0; $('status').textContent = t('err'); return; }
+      busy = false; refresh();
+    }, animOn ? 300 : 40);
   }
   function refresh() {
     if (!M || !alive) return;
@@ -130,7 +147,8 @@ export function mountGame(host, c) {
     $('board').textContent = M.render();
     const mv = JSON.parse(M.moves());
     $('mvl').innerHTML = mv.map((m) => `<option value="${esc(m)}">`).join('');
-    $('moves').innerHTML = out || M.ai_turn() ? '' : (mv.length <= 80 ? mv.map((m) => `<button type="button" class="chip" data-m="${esc(m)}">${esc(m)}</button>`).join('') : '');
+    // every legal move is offered as a chip (hex 11x11 has 121 first moves); only a pathological list is cut, the datalist/typed input still has all of them
+    $('moves').innerHTML = out || M.ai_turn() ? '' : mv.slice(0, MAXCHIPS).map((m) => `<button type="button" class="chip" data-m="${esc(m)}">${esc(m)}</button>`).join('');
     $('choose').hidden = true; paint();
     st.className = 'g-status';
     if (out) {
@@ -139,7 +157,7 @@ export function mountGame(host, c) {
       else { const me = mode === 0 ? '1' : '2'; st.textContent = out === me ? t('win') : t('lose'); st.classList.add(out === me ? 'win' : 'lose'); }
       announce(st.textContent); return;
     }
-    if (M.ai_turn()) { st.textContent = t('ai'); busy = true; setTimeout(() => { if (!alive || !M) return; const m = M.ai_step(); if (m) log('AI: ' + m); busy = false; refresh(); }, animOn ? 300 : 40); }
+    if (M.ai_turn()) { st.textContent = t('ai'); aiTurn(); }
     else st.textContent = mode === 2 ? t('p') + ' ' + M.to_move() : t('your');
   }
   function log(s) { $('log').innerHTML = esc(s) + '<br>' + $('log').innerHTML; announce(s.startsWith('AI: ') ? t('last') + ' ' + s : s.replace('› ', t('last') + ' ')); }

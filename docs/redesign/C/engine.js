@@ -15,13 +15,6 @@ async function ensureLang(W, base, lang) {
     await LD[key];
   }
 }
-const rulesJson = {};
-export async function load() {
-  const m = await import(ROOT + 'play/pkg/polytabletop_web.js');
-  await m.default();
-  W = m;
-  return api;
-}
 
 /** Loads the engine once. Resolves to a facade; rejects if the wasm package is missing or cannot start. */
 export function loadEngine(playBase) {

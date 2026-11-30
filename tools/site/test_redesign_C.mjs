@@ -70,7 +70,8 @@ async function waitFor(pg, fn, what, arg, ms = 8000) { try { await pg.waitForFun
   const snap = () => { const o = {}; const walk = (d) => { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const p = path.join(d, e.name); if (e.isDirectory()) walk(p); else o[p] = crypto.createHash('sha1').update(fs.readFileSync(p)).digest('hex'); } }; walk(path.join(DOCS, 'redesign')); return o; };
   const a = snap(); const g = spawnSync('python3', ['-I', path.join(here, 'gen_redesign_C.py')], { encoding: 'utf8' }); if (g.status !== 0) fail('generator failed: ' + g.stderr); const b = snap();
   const d = Object.keys(b).filter((k) => a[k] !== b[k] && !k.endsWith('.webp')); if (d.length) fail('generator not deterministic / docs/redesign/C stale: ' + d.slice(0, 3).join(', '));
-  let sz = 0; for (const k of Object.keys(b)) sz += fs.statSync(k).size; if (sz > 3 * 1024 * 1024) fail(`docs/redesign is ${sz} bytes > 3 MB budget`);
+  const CDIR = path.join(DOCS, 'redesign', 'C') + path.sep; let sz = 0; for (const k of Object.keys(b)) if (k.startsWith(CDIR)) sz += fs.statSync(k).size;   // the budget is for variant C (A and B have their own tests)
+  if (sz > 3 * 1024 * 1024) fail(`docs/redesign/C is ${sz} bytes > 3 MB budget`);
   const ngames = JSON.parse(fs.readFileSync(path.join(DOCS, 'data', 'games.json'), 'utf8')).length, pages = fs.readdirSync(path.join(DOCS, 'redesign', 'C', 'g')).length;
   if (pages !== ngames) fail(`${pages} game pages for ${ngames} games`);
   const idx = fs.readFileSync(path.join(DOCS, 'redesign', 'C', 'index.html'), 'utf8'); if ((idx.match(/<a href="g\//g) || []).length !== ngames) fail('static index does not list every game as a real link');
@@ -112,13 +113,18 @@ for (const vp of Object.keys(VP)) {
     await layoutChecks(pg, `${tag} 2D`); await shot(pg, `${vp}-${gid}-2d`);
     // a move through the Moves tab (works for every game); the AI must answer
     if (await pg.evaluate(() => document.getElementById('drawer').dataset.open !== '1')) await pg.click('#dtgl'); await sleep(350); await pg.click('#tab-moves'); await sleep(300);
-    const hasChip = await pg.evaluate(() => !!document.querySelector('#moves .chip'));
-    if (!hasChip && !hidden) fail(`${tag}: no legal move offered`);
-    if (hasChip) {
-      await pg.click('#moves .chip');
-      if (!(await waitFor(pg, () => /›/.test(document.getElementById('log').textContent), `${tag}: the move was not played`))) { /* reported */ }
-      await waitFor(pg, () => /AI:/.test(document.getElementById('log').textContent), `${tag}: the AI did not answer`, null, 12000);
+    // wait for the first offer (the AI may open), then play the first legal move until the AI has answered: in poker a call can close a
+    // betting round and leave the turn with the human (deal / showdown steps), so one move is not always enough
+    await waitFor(pg, () => !!document.querySelector('#moves .chip') || /AI:/.test(document.getElementById('log').textContent), `${tag}: no legal move offered`, null, 15000);
+    let played = 0;
+    for (let i = 0; i < 12 && !(await pg.evaluate(() => /AI:/.test(document.getElementById('log').textContent) && !!document.querySelector('#moves .chip'))); i++) {
+      if (await pg.evaluate(() => !!document.querySelector('#moves .chip'))) { await pg.click('#moves .chip'); played++; }
+      await sleep(700);
     }
+    if (!played && !(await pg.evaluate(() => /AI:/.test(document.getElementById('log').textContent)))) fail(`${tag}: no legal move offered`);
+    else if (played && !(await pg.evaluate(() => /›/.test(document.getElementById('log').textContent)))) fail(`${tag}: the move was not played`);
+    else if (!(await pg.evaluate(() => /AI:/.test(document.getElementById('log').textContent)))) fail(`${tag}: the AI did not answer`);
+    if (realPkg && gid === 'hex' && (await pg.evaluate(() => document.querySelectorAll('#moves .chip').length)) < 100) fail(`${tag}: hex offers fewer than 100 legal moves`);
     await layoutChecks(pg, `${tag} drawer`);
     // rules + tutorial tab
     await pg.click('#tab-rules'); const rules = await pg.evaluate(() => document.getElementById('rules').textContent.length); if (rules < 5) fail(`${tag}: no rules text`);

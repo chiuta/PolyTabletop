@@ -132,7 +132,7 @@ def main():
     wr(os.path.join(OUT, 'index.html'), gen_csp.apply(page('PolyTabletop — Table (prototype)', f'{len(games)} table games in a lamp-lit 3D room: fly into a stack, open a box, play in 2D or 3D.', None, 0, static), 'redesign/C/index.html'))
     # 4. one page per game
     for gid, cat, title in games:
-        desc = f'Play {title} in your browser: 2D and 3D, AI opponent, rules and a step-by-step tutorial. Prototype of the PolyTabletop Table redesign.'
+        desc = f'Play {title} in your browser: 2D and 3D, AI opponent, rules, tutorial.'
         nos = f'<noscript><p style="padding:1rem">{esc(title)}: JavaScript and WebAssembly are needed to play. <a href="../../../jocuri/{esc(gid)}.html">Rules and info</a> · <a href="../">PolyTabletop Table</a></p></noscript>\n'
         wr(os.path.join(OUT, 'g', gid + '.html'), gen_csp.apply(page(f'{title} — PolyTabletop Table', desc, cat, 1, nos, gid), f'redesign/C/g/{gid}.html'))
     hub()
