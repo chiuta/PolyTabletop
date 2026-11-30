@@ -1,5 +1,7 @@
 name: release
 # Triggers: push a tag v*, push the branch `release` (the tag is then v$(cat VERSION)), or run manually.
+# Manual run: `dry_run` (default true) builds, packages and smoke-tests every artifact but publishes nothing
+# (the files stay available as workflow artifacts), so a release can be rehearsed without touching releases/tags.
 on:
   push:
     tags: ["v*"]
@@ -9,12 +11,24 @@ on:
       tag:
         description: "Release tag (empty = v + VERSION file)"
         default: ""
+      dry_run:
+        description: "Build + test + package only, do not create a GitHub release"
+        type: boolean
+        default: true
 
+# Least privilege: jobs get read-only access unless they list more (only `publish` can write).
 permissions:
-  contents: write
+  contents: read
+
+# One release run per ref; a second run waits instead of racing the first on `gh release create`.
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
 
 env:
   CARGO_TERM_COLOR: always
+  # Untrusted-input hygiene: the manual input is only ever read through this variable, never spliced into a script.
+  TAG_INPUT: ${{ github.event.inputs.tag }}
 
 jobs:
   build:
@@ -29,12 +43,16 @@ jobs:
           - { os: macos-15-intel,   target: x86_64-apple-darwin,       name: macos-x86_64 }
           - { os: ubuntu-26.04,     target: x86_64-unknown-linux-musl, name: linux-x86_64-static, cli: true }
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 90
     steps:
-      - uses: actions/checkout@v6
-      - uses: dtolnay/rust-toolchain@1.97.0
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@fa51344246423bb1896f389ae2a83b9784ddb363 # 1.97.0
+        with:
+          toolchain: 1.97.0
           targets: ${{ matrix.target }}
-      - uses: Swatinem/rust-cache@v2
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:
           key: release-${{ matrix.target }}
       - name: musl tools (static CLI build)
@@ -49,10 +67,25 @@ jobs:
       - name: zig + cargo-zigbuild (old glibc baseline for Linux builds)
         if: matrix.zig
         run: |
-          pip install --break-system-packages ziglang
-          cargo install cargo-zigbuild --locked
-      - name: Build release (fat LTO, 1 codegen unit, stripped)
+          pip install --break-system-packages ziglang==0.17.1
+          cargo install cargo-zigbuild --version 0.24.1 --locked
+      - name: Version consistency (tag, VERSION file, CHANGELOG)
         shell: bash
+        run: |
+          set -euo pipefail
+          tag="$TAG_INPUT"
+          if [ -z "$tag" ] && [ "${GITHUB_REF_TYPE}" = "tag" ]; then tag="${GITHUB_REF_NAME}"; fi
+          if [ -z "$tag" ]; then tag="v$(cat VERSION)"; fi
+          echo "$tag" | grep -Eq '^v[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.]+)?$' || { echo "::error::tag '$tag' is not vMAJOR.MINOR.PATCH[-pre]"; exit 1; }
+          core="${tag#v}"; core="${core%%-*}"
+          [ "$core" = "$(tr -d '[:space:]' < VERSION)" ] || { echo "::error::tag $tag does not match the VERSION file ($(cat VERSION)); binaries would report the wrong version"; exit 1; }
+          echo "RELEASE_TAG=$tag" >> "$GITHUB_ENV"
+          echo "SOURCE_DATE_EPOCH=$(git log -1 --format=%ct)" >> "$GITHUB_ENV"
+      - name: Build release (fat LTO, 1 codegen unit, stripped, paths remapped)
+        shell: bash
+        env:
+          # no build-machine paths in the binaries: same sources + same toolchain -> same bytes
+          RUSTFLAGS: --remap-path-prefix=${{ github.workspace }}=/src
         run: |
           if [ "${{ matrix.cli }}" = "true" ]; then
             cargo build --release --locked --target ${{ matrix.target }} -p polytabletop -p polytabletop-rpg
@@ -69,22 +102,12 @@ jobs:
             echo "$b needs $v"
             [ "$(printf '%s\n' "$v" GLIBC_2.31 | sort -V | tail -1)" = "GLIBC_2.31" ] || { echo "::error::$b requires $v (> 2.31)"; exit 1; }
           done
-      - name: Smoke test
-        shell: bash
-        run: |
-          ext=""; [ "${{ runner.os }}" = "Windows" ] && ext=".exe"
-          out="target/${{ matrix.target }}/release"
-          "$out/polytabletop$ext" langs | grep -q "eo"
-          "$out/polytabletop$ext" list >/dev/null
-          "$out/polytabletop-rpg$ext" --help >/dev/null 2>&1 || true
-      - name: Package
+      - name: Package (deterministic archives)
         shell: bash
         run: |
           set -euo pipefail
-          tag="${{ github.event.inputs.tag }}"
-          if [ -z "$tag" ] && [ "${GITHUB_REF_TYPE}" = "tag" ]; then tag="${GITHUB_REF_NAME}"; fi
-          if [ -z "$tag" ]; then tag="v$(cat VERSION)"; fi
-          dir="polytabletop-${tag}-${{ matrix.name }}"
+          PY="$(command -v python3 || command -v python)"
+          dir="polytabletop-${RELEASE_TAG}-${{ matrix.name }}"
           mkdir "$dir"
           ext=""; [ "${{ runner.os }}" = "Windows" ] && ext=".exe"
           bins="polytabletop polytabletop-rpg"
@@ -95,38 +118,147 @@ jobs:
           cp README.md CHANGELOG.md "$dir/"
           cp -r completions man "$dir/"
           cp LICENSE* "$dir/" 2>/dev/null || true
-          if [ "${{ runner.os }}" = "Windows" ]; then
-            7z a "${dir}.zip" "$dir" >/dev/null
-            sha256sum "${dir}.zip" > "${dir}.zip.sha256"
-          else
-            tar czf "${dir}.tar.gz" "$dir"
-            if command -v sha256sum >/dev/null; then sha256sum "${dir}.tar.gz" > "${dir}.tar.gz.sha256"
-            else shasum -a 256 "${dir}.tar.gz" > "${dir}.tar.gz.sha256"; fi
+          if [ "${{ runner.os }}" = "Linux" ] && [ "${{ matrix.cli }}" != "true" ]; then
+            cp packaging/polytabletop.desktop "$dir/"; cp packaging/icon-256.png "$dir/polytabletop.png"
           fi
-      - uses: actions/upload-artifact@v5
+          if [ "${{ runner.os }}" = "Windows" ]; then
+            cp packaging/icon.ico "$dir/"
+            "$PY" -I tools/release/pack.py zip "$dir" "${dir}.zip"; out="${dir}.zip"
+          else
+            "$PY" -I tools/release/pack.py tar.gz "$dir" "${dir}.tar.gz"; out="${dir}.tar.gz"
+          fi
+          if command -v sha256sum >/dev/null; then sha256sum "$out" > "$out.sha256"; else shasum -a 256 "$out" > "$out.sha256"; fi
+          echo "ARCHIVE=$out" >> "$GITHUB_ENV"
+          echo "PKGDIR=$dir" >> "$GITHUB_ENV"
+      - name: macOS .app bundle (zip, ad-hoc signed)
+        if: runner.os == 'macOS'
+        shell: bash
+        run: |
+          set -euo pipefail
+          app="polytabletop-${RELEASE_TAG}-${{ matrix.name }}.app.zip"
+          bash tools/release/make_app.sh "target/${{ matrix.target }}/release" "$RELEASE_TAG" "$PWD/$app"
+          shasum -a 256 "$app" > "$app.sha256"
+          echo "APP_ZIP=$app" >> "$GITHUB_ENV"
+      - name: Smoke test of the packaged archive (fresh extraction, checksum verified, every binary run)
+        shell: bash
+        run: |
+          set -euo pipefail
+          PY="$(command -v python3 || command -v python)"
+          if command -v sha256sum >/dev/null; then sha256sum -c "$ARCHIVE.sha256"; else shasum -a 256 -c "$ARCHIVE.sha256"; fi
+          fresh="$(mktemp -d)"
+          "$PY" -I tools/release/pack.py unpack "$ARCHIVE" "$fresh"
+          mode=""; [ "${{ matrix.cli }}" = "true" ] && mode=static
+          bash tools/release/smoke.sh "$fresh/$PKGDIR" "$(tr -d '[:space:]' < VERSION)" $mode
+      - name: Smoke test of the Windows executables (icon + version resource)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $want = (Get-Content VERSION -Raw).Trim()
+          foreach ($b in 'polytabletop','polytabletop-rpg','polytabletop-gui') {
+            $f = Resolve-Path "target/${{ matrix.target }}/release/$b.exe"
+            $vi = (Get-Item $f).VersionInfo
+            "$b : $($vi.ProductName) $($vi.FileVersion) / $($vi.FileDescription) / $($vi.OriginalFilename)"
+            if ($vi.ProductName -ne 'PolyTabletop' -or $vi.FileVersion -ne $want -or $vi.OriginalFilename -ne "$b.exe") { throw "$b.exe: wrong version resource" }
+          }
+          Add-Type -AssemblyName System.Drawing
+          $ico = [System.Drawing.Icon]::ExtractAssociatedIcon((Resolve-Path "target/${{ matrix.target }}/release/polytabletop-gui.exe"))
+          if ($null -eq $ico -or $ico.Width -lt 16) { throw "no icon" }
+          # the Explorer icon must not be the generic one: compare with the generic exe icon
+          $gen = [System.Drawing.Icon]::ExtractAssociatedIcon("$env:WINDIR\System32\find.exe")
+          $a = New-Object System.IO.MemoryStream; $ico.ToBitmap().Save($a, 'Png')
+          $c = New-Object System.IO.MemoryStream; $gen.ToBitmap().Save($c, 'Png')
+          if ([Convert]::ToBase64String($a.ToArray()) -eq [Convert]::ToBase64String($c.ToArray())) { throw "icon is the generic one" }
+      - name: Smoke test of the macOS .app (fresh extraction, signature, run)
+        if: runner.os == 'macOS'
+        shell: bash
+        run: |
+          set -euo pipefail
+          fresh="$(mktemp -d)"
+          ditto -x -k "$APP_ZIP" "$fresh"
+          app="$fresh/PolyTabletop.app"
+          codesign --verify --deep --strict "$app"
+          plutil -lint "$app/Contents/Info.plist"
+          [ -s "$app/Contents/Resources/icon.icns" ]
+          [ "$("$app/Contents/MacOS/polytabletop-gui" --version)" = "polytabletop-gui $(tr -d '[:space:]' < VERSION)" ]
+          [ "$("$app/Contents/MacOS/polytabletop" --version)" = "polytabletop $(tr -d '[:space:]' < VERSION)" ]
+          "$app/Contents/MacOS/polytabletop-gui" --selftest >/dev/null
+      - uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5.0.0
         with:
           name: ${{ matrix.name }}
+          if-no-files-found: error
           path: |
             polytabletop-*.tar.gz
             polytabletop-*.zip
             polytabletop-*.sha256
 
-  publish:
-    needs: build
+  # Same sources built twice in different directories must give identical binaries (small crate: fast).
+  reproducible:
     runs-on: ubuntu-26.04
+    timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v6
-      - uses: actions/download-artifact@v5
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@fa51344246423bb1896f389ae2a83b9784ddb363 # 1.97.0
+        with:
+          toolchain: 1.97.0
+      - name: Build polytabletop-rpg twice, compare hashes
+        run: |
+          set -euo pipefail
+          for n in a b; do
+            mkdir -p "/tmp/repro_$n"; cp -r . "/tmp/repro_$n/src"
+            ( cd "/tmp/repro_$n/src" && RUSTFLAGS="--remap-path-prefix=/tmp/repro_$n/src=/src" CARGO_TARGET_DIR="/tmp/repro_$n/t" \
+              cargo build --release --locked -p polytabletop-rpg )
+          done
+          sha256sum /tmp/repro_a/t/release/polytabletop-rpg /tmp/repro_b/t/release/polytabletop-rpg
+          cmp /tmp/repro_a/t/release/polytabletop-rpg /tmp/repro_b/t/release/polytabletop-rpg
+
+  publish:
+    needs: [build, reproducible]
+    runs-on: ubuntu-26.04
+    timeout-minutes: 20
+    permissions:
+      contents: write        # create the release
+      id-token: write        # sign the build provenance (Sigstore)
+      attestations: write    # store the attestation
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0 # v5.0.0
         with:
           path: dist
           merge-multiple: true
-      - name: Combined checksums
-        run: cd dist && sha256sum polytabletop-*.tar.gz polytabletop-*.zip > SHA256SUMS
+      - name: Combined checksums, verified
+        run: |
+          set -euo pipefail
+          cd dist
+          sha256sum polytabletop-*.tar.gz polytabletop-*.zip > SHA256SUMS
+          sha256sum -c SHA256SUMS
+          # every per-file .sha256 must agree with the combined list
+          for f in polytabletop-*.sha256; do grep -qxF "$(cat "$f")" SHA256SUMS || { echo "::error::$f disagrees with SHA256SUMS"; exit 1; }; done
+          [ "$(wc -l < SHA256SUMS)" -ge 8 ] || { echo "::error::expected 6 archives + 2 .app.zip, got $(wc -l < SHA256SUMS)"; cat SHA256SUMS; exit 1; }
+          cat SHA256SUMS
+      - name: Smoke test of the published Linux archive
+        run: |
+          set -euo pipefail
+          t="$(ls dist/polytabletop-*-linux-x86_64.tar.gz)"
+          tmp="$(mktemp -d)"; python3 -I tools/release/pack.py unpack "$t" "$tmp"
+          bash tools/release/smoke.sh "$tmp/$(basename "$t" .tar.gz)" "$(tr -d '[:space:]' < VERSION)"
+      - name: Build provenance attestation (gh attestation verify <file> --repo ...)
+        if: github.event_name != 'workflow_dispatch' || github.event.inputs.dry_run != 'true'
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: |
+            dist/polytabletop-*.tar.gz
+            dist/polytabletop-*.zip
+            dist/SHA256SUMS
       - name: Create release
+        if: github.event_name != 'workflow_dispatch' || github.event.inputs.dry_run != 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          tag="${{ github.event.inputs.tag }}"
+          tag="$TAG_INPUT"
           if [ -z "$tag" ] && [ "${GITHUB_REF_TYPE}" = "tag" ]; then tag="${GITHUB_REF_NAME}"; fi
           if [ -z "$tag" ]; then tag="v$(cat VERSION)"; fi
           pre=""; case "$tag" in *-*) pre="--prerelease";; esac
@@ -134,3 +266,10 @@ jobs:
             echo "::error::release failed: $(tr '\n' ' ' < err.txt | head -c 900)"
             exit 1
           fi
+      - name: Dry run: keep the files
+        if: github.event_name == 'workflow_dispatch' && github.event.inputs.dry_run == 'true'
+        uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5.0.0
+        with:
+          name: dry-run-release-files
+          path: dist
+          retention-days: 3

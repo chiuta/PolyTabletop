@@ -1,6 +1,7 @@
 # Changelog
 
 ## v1.1.0
+- Release and supply chain: all workflow actions pinned to commit SHAs, read-only tokens (write only in the `publish` job), concurrency groups, no script injection from inputs; `cargo-deny` (advisories, crates.io-only sources) and a workflow/Cargo.lock policy check in CI (`tools/release/check_workflows.py`); deterministic archives (`tools/release/pack.py`) and a reproducibility job; `SHA256SUMS` + build provenance attestation; every packaged artifact is extracted fresh and smoke-tested (`tools/release/smoke.sh`); `--version` in all three binaries, taken from the `VERSION` file; application icon, macOS `.app.zip` bundle and Windows icon/version-info resources (no rc.exe: `tools/release/winres.rs`); `pages` workflow no longer loses `/play/pkg` to GitHub's implicit branch deploy.
 - Site media: docs/media shrunk from 720 MB to a fraction (screenshots as lossless WebP, clips as smaller H.264, duplicate posters removed); `tools/site/optimize_media.py`, capture scripts and generators produce the new formats by default; size-budget test `tools/site/test_media_budget.py`.
 - 3D interfaces for all 1200 games (egui and browser canvas): free orbit at any angle, zoom, pan, top view, reset (like Monstrarium).
 - 27 languages everywhere: UI, game titles and rules, ELI5/ELI10 tutorials (the 19 added: Albanian, Armenian, Bulgarian, Croatian, Czech, Esperanto, Greek, Latin, Macedonian, Polish, Romani, Rusyn, Russian, Serbian, Slovak, Tatar, Turkish, Ukrainian, Yiddish).

@@ -720,6 +720,10 @@ impl eframe::App for App {
 
 fn main() -> eframe::Result<()> {
     let argv: Vec<String> = std::env::args().collect();
+    if argv.iter().skip(1).any(|a| a == "--version" || a == "-V") {
+        println!("polytabletop-gui {}", env!("PT_VERSION"));
+        return Ok(());
+    }
     // verificările headless rămân în română, indiferent de mediu
     gui_i18n::set_lang(if argv.iter().any(|a| a == "--selftest") {
         Lang::Ro

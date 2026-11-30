@@ -3,6 +3,15 @@ on:
   push:
   pull_request:
 
+# Read-only token for every job (nothing here writes to the repository, releases or pages).
+permissions:
+  contents: read
+
+# A new push to a branch/PR cancels its superseded run; runs on main always finish (every commit keeps its verdict).
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
 env:
   CARGO_TERM_COLOR: always
   CARGO_INCREMENTAL: "0"
@@ -10,14 +19,18 @@ env:
 
 jobs:
   check:
+    timeout-minutes: 60
     # Label verified in GitHub's changelog of 2026-09-17 (Ubuntu 26 GA): ubuntu-26.04 / ubuntu-26.04-arm.
     runs-on: ubuntu-26.04
     steps:
-      - uses: actions/checkout@v6
-      - uses: dtolnay/rust-toolchain@1.97.0   # pinned: the toolchain the code is tested with
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@fa51344246423bb1896f389ae2a83b9784ddb363 # 1.97.0   # pinned: the toolchain the code is tested with
+        with:
+          toolchain: 1.97.0
           components: rustfmt, clippy
-      - uses: Swatinem/rust-cache@v2
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
       - run: cargo fmt --all -- --check
       - run: cargo clippy --release --all-targets -- -D warnings   # default-members
       - name: cargo test --release   # default-members; failures are surfaced as annotations
@@ -30,14 +43,18 @@ jobs:
 
   web:
     runs-on: ubuntu-26.04
+    timeout-minutes: 60
     steps:
-      - uses: actions/checkout@v6
-      - uses: dtolnay/rust-toolchain@1.97.0
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@fa51344246423bb1896f389ae2a83b9784ddb363 # 1.97.0
+        with:
+          toolchain: 1.97.0
           targets: wasm32-unknown-unknown
           components: clippy
-      - uses: Swatinem/rust-cache@v2
-      - uses: actions/setup-node@v6
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
         with:
           node-version: 24
       - name: Teste JS (backend canvas 3D)
@@ -66,12 +83,16 @@ jobs:
 
   gui:
     runs-on: ubuntu-26.04
+    timeout-minutes: 60
     steps:
-      - uses: actions/checkout@v6
-      - uses: dtolnay/rust-toolchain@1.97.0
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@fa51344246423bb1896f389ae2a83b9784ddb363 # 1.97.0
+        with:
+          toolchain: 1.97.0
           components: clippy
-      - uses: Swatinem/rust-cache@v2
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
       - name: System libraries for eframe (x11/wayland)
         run: |
           sudo apt-get update
@@ -79,3 +100,50 @@ jobs:
             libxkbcommon-dev libwayland-dev libx11-dev libxcursor-dev libxrandr-dev libxi-dev libgl1-mesa-dev
       - run: cargo build --release -p polytabletop-gui
       - run: cargo run --release -p polytabletop-gui -- --selftest   # headless self-test
+
+  # Supply chain: advisories (RustSec), crate sources (crates.io only), banned wildcards, workflow policy.
+  supply-chain:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - name: Workflow + Cargo.lock policy (pinned actions, least privilege, no script injection, crates.io only)
+        run: |
+          python3 -I tools/release/check_workflows.py
+          python3 -I tools/release/test_release.py
+      - uses: EmbarkStudios/cargo-deny-action@bb119f768ea239e765aeaef5769558d4f21213aa # v2.1.5
+        with:
+          command: check advisories bans sources
+          arguments: --locked
+
+  # The release path on Windows (resources written by build.rs, no rc.exe): build the CLI, check icon + version info.
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@fa51344246423bb1896f389ae2a83b9784ddb363 # 1.97.0
+        with:
+          toolchain: 1.97.0
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - run: cargo build --release --locked -p polytabletop -p polytabletop-rpg
+      - name: version info + icon embedded in the .exe
+        shell: pwsh
+        run: |
+          $want = (Get-Content VERSION -Raw).Trim()
+          foreach ($b in 'polytabletop','polytabletop-rpg') {
+            $vi = (Get-Item "target/release/$b.exe").VersionInfo
+            "$b : $($vi.ProductName) $($vi.FileVersion) / $($vi.OriginalFilename)"
+            if ($vi.ProductName -ne 'PolyTabletop' -or $vi.FileVersion -ne $want -or $vi.OriginalFilename -ne "$b.exe") { throw "$b.exe: wrong version resource" }
+            if ((& "target/release/$b.exe" --version) -ne "$b $want") { throw "$b --version" }
+          }
+          Add-Type -AssemblyName System.Drawing
+          $ico = [System.Drawing.Icon]::ExtractAssociatedIcon((Resolve-Path "target/release/polytabletop.exe"))
+          $gen = [System.Drawing.Icon]::ExtractAssociatedIcon("$env:WINDIR\System32\find.exe")
+          $a = New-Object System.IO.MemoryStream; $ico.ToBitmap().Save($a, 'Png')
+          $c = New-Object System.IO.MemoryStream; $gen.ToBitmap().Save($c, 'Png')
+          if ([Convert]::ToBase64String($a.ToArray()) -eq [Convert]::ToBase64String($c.ToArray())) { throw "icon is the generic one" }

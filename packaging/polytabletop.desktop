@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=PolyTabletop
+GenericName=Table-top games
+Comment=1200 table-top games with AI opponents, offline
+Exec=polytabletop-gui
+Icon=polytabletop
+Categories=Game;BoardGame;
+Terminal=false

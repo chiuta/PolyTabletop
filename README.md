@@ -90,6 +90,7 @@ A new game is a struct that implements `Game` (legal moves, apply, outcome, eval
 - Test: `cargo test --release` (chess perft 20 / 400 / 8,902 / 197,281, special rules, complete random games for every game, AI against random moves, viewer audit, catalog consistency, network over loopback).
 - Before a pull request: `cargo fmt --all` and `cargo clippy --release --all-targets -- -D warnings`.
 - CI (`.github/workflows/ci.yml`) runs fmt, clippy and the tests on Ubuntu 26.04, and builds the GUI and runs `polytabletop-gui --selftest`. A tag `v*` triggers `release.yml`, which builds archives for Linux (x86_64, aarch64), Windows, macOS (arm64, x86_64) with SHA-256 sums; `install.sh` installs them from `chiuta/PolyTabletop`. A `Dockerfile` (CLI and RPG only) is included.
+- Release artifacts: `polytabletop-vX.Y.Z-<platform>.tar.gz` (Linux, macOS) / `.zip` (Windows), `polytabletop-vX.Y.Z-macos-<arch>.app.zip` (a signed-ad-hoc `PolyTabletop.app`: unzip, then right-click > Open the first time) and `SHA256SUMS`. Archives are byte-reproducible from the same sources; the Windows executables carry an icon and version info. Verify a download with `sha256sum -c SHA256SUMS --ignore-missing` and its build provenance with `gh attestation verify <file> --repo chiuta/PolyTabletop`. A manual run of the `release` workflow is a dry run by default (builds and smoke-tests everything, publishes nothing).
 
 ## Clean-room and trademarks
 

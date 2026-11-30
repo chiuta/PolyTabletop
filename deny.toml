@@ -1,0 +1,22 @@
+# cargo-deny policy (run by .github/workflows/ci.yml, job supply-chain). `cargo deny check advisories bans sources`
+[graph]
+targets = ["x86_64-unknown-linux-gnu", "aarch64-unknown-linux-gnu", "x86_64-pc-windows-msvc", "aarch64-apple-darwin", "x86_64-apple-darwin", "wasm32-unknown-unknown"]
+
+[advisories]
+# RustSec database; a vulnerability fails the build. Unmaintained crates only warn (xml-rs is flagged
+# informationally and its advisory was withdrawn upstream), yanked versions fail.
+yanked = "deny"
+unmaintained = "workspace"
+ignore = []
+
+[bans]
+multiple-versions = "allow"   # eframe/winit pull duplicate majors of small crates; size is tracked elsewhere
+wildcards = "deny"            # no `*` requirements (path dependencies inside the workspace are exempt)
+allow-wildcard-paths = true
+
+[sources]
+# crates.io only: no git dependencies, no alternative registries (supply-chain reviewable from Cargo.lock)
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]
+allow-git = []

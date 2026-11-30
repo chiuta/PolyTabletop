@@ -98,6 +98,8 @@ fn main() {
         .collect();
     init_lang(&mut args);
     match args.first().map(String::as_str) {
+        // version of the release (the VERSION file, see build.rs); also what the release smoke test checks
+        Some("--version" | "-V" | "version") => println!("polytabletop {}", env!("PT_VERSION")),
         Some("list") => cmd_list(),
         Some("catalog") => cmd_catalog(&args[1..]),
         Some("play") => cmd_play(&args[1..]),
