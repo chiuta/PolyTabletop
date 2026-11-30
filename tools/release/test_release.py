@@ -150,6 +150,18 @@ class Policy(unittest.TestCase):
         self.assertTrue(self.run_on(self.GOOD, '[[package]]\nname = "a"\nversion = "1.0.0"\nsource = "registry+https://evil.example/index"\nchecksum = "x"\n'))
 
 
+class Yaml(unittest.TestCase):
+    def test_workflows_parse(self):
+        try:
+            import yaml
+        except ImportError:
+            self.skipTest("PyYAML not installed")
+        for f in sorted((ROOT / ".github" / "workflows").glob("*.yml")):
+            d = yaml.safe_load(f.read_text())  # a plain-scalar `name: a: b` is a workflow-file error on GitHub
+            self.assertIn("jobs", d, f.name)
+            self.assertTrue(d.get("on") or d.get(True), f.name)  # YAML 1.1 reads `on:` as True
+
+
 class Versions(unittest.TestCase):
     def test_version_file_and_changelog_agree(self):
         v = (ROOT / "VERSION").read_text().strip()

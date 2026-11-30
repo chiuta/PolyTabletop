@@ -266,7 +266,7 @@ jobs:
             echo "::error::release failed: $(tr '\n' ' ' < err.txt | head -c 900)"
             exit 1
           fi
-      - name: Dry run: keep the files
+      - name: "Dry run: keep the files"
         if: github.event_name == 'workflow_dispatch' && github.event.inputs.dry_run == 'true'
         uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5.0.0
         with:
