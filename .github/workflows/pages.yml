@@ -4,6 +4,12 @@ on:
   # aceea nu are docs/play/pkg (wasm se construiește doar aici) și ar șterge motorul din browser dacă acest job nu rulează după ea.
   push:
     branches: [main]
+  # Publicarea implicită din ramură termină de obicei ÎNAINTE de acest job și suprascrie site-ul fără /play/pkg:
+  # când ea se termină, redeploiem de aici ca ultimul deploy să fie mereu cel cu motorul WebAssembly.
+  # (Soluția definitivă: Settings -> Pages -> Source = GitHub Actions.)
+  workflow_run:
+    workflows: ["pages build and deployment"]
+    types: [completed]
   workflow_dispatch:
 
 permissions:
