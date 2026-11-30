@@ -79,7 +79,7 @@ export class Player {
     this.id = id; const tok = ++this.token;
     this.dispose(); this.setStatus(t('load')); this.root.classList.add('loading');
     if (!E.ready()) {
-      try { await E.load(); this.hidden = new Map(E.games('en').map((g) => [g.id, !!g.hidden])); } catch (e) { console.error(e); this.setStatus(t('err'), 'bad'); this.root.classList.remove('loading'); return; }
+      try { await E.load(); await E.ensureLang(getLang()); this.hidden = new Map(E.games('en').map((g) => [g.id, !!g.hidden])); } catch (e) { console.error(e); this.setStatus(t('err'), 'bad'); this.root.classList.remove('loading'); return; }
     }
     if (tok !== this.token) return;
     this.root.classList.remove('loading');

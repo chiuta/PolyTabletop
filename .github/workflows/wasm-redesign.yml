@@ -1,0 +1,20 @@
+name: wasm-redesign
+on:
+  push:
+    branches: [wasm-redesign]
+jobs:
+  t:
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@v6
+      - uses: dtolnay/rust-toolchain@1.97.0
+        with:
+          targets: wasm32-unknown-unknown
+      - uses: Swatinem/rust-cache@v2
+      - env:
+          CARGO_INCREMENTAL: "0"
+        run: bash tools/wasm/build.sh
+      - run: cd /tmp && mkdir -p pp && cd pp && npm i puppeteer-core >/dev/null 2>&1
+      - run: |
+          for t in A B C; do echo "== redesign $t"; node tools/site/test_redesign_$t.mjs 2>&1 | tail -25 || true; done
+          node tools/wasm/browser_e2e.mjs

@@ -3,6 +3,17 @@
 import { ROOT } from './i18n.js';
 const NEW19 = ['sq', 'hy', 'bg', 'hr', 'cs', 'el', 'yi', 'ru', 'mk', 'pl', 'rmy', 'sr', 'sk', 'tt', 'tr', 'uk', 'rue', 'eo', 'la'];
 let W = null;
+// the engine embeds no translations: titles/rules of a language are fetched from play/pkg/lang/<code>.{t,r}.tsv (en is the fallback)
+const LD = {};
+async function ensureLang(W, base, lang) {
+  if (!W || typeof W.set_lang_data !== 'function') return;
+  for (const l of new Set(['en', lang])) for (const k of ['t', 'r']) {
+    const key = l + '.' + k;
+    if (l === 'ro') continue;
+    LD[key] ??= fetch(new URL('pkg/lang/' + key + '.tsv', base)).then((r) => (r.ok ? r.text() : '')).then((x) => { if (x) W.set_lang_data(x); }).catch(() => { delete LD[key]; });
+    await LD[key];
+  }
+}
 const rulesJson = {};
 export async function load() {
   const m = await import(ROOT + 'play/pkg/polytabletop_web.js');
@@ -25,6 +36,7 @@ class Game {
   showMover() { if (this.raw.show_mover) this.raw.show_mover(); }
 }
 export const api = {
+  ensureLang: (lang) => ensureLang(W, new URL(ROOT + 'play/', location.href), lang),
   can3: () => !!(W && W.Match && W.Match.prototype.scene3d_json),
   games(lang) { try { return JSON.parse(W.games_json(lang)); } catch (e) { return []; } },
   setAi(level, ms) { W.set_ai(level, ms); },
