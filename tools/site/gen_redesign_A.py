@@ -17,6 +17,7 @@ ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 sys.path.insert(0, HERE)
 import ui_i18n as U   # noqa: E402
 import gen_csp        # noqa: E402
+import redesign_meta as RM  # noqa: E402
 
 SRC = os.path.join(HERE, 'redesign_A')
 V = 'A'
@@ -129,6 +130,7 @@ def build_strings(docs, cats):
 
 
 def page(rel, title, desc, gid, cat, noscript):
+    social = RM.social(title, desc, RM.og_for(cat))
     html = f'''<!doctype html>
 <html lang="en">
 <head>
@@ -137,6 +139,7 @@ def page(rel, title, desc, gid, cat, noscript):
 <title>{title}</title>
 <meta name="description" content="{desc}">
 <meta name="robots" content="noindex">
+{social}
 <meta name="theme-color" content="#0f0e0c">
 <link rel="manifest" href="{'../' * (rel.count('/') + 2)}manifest.webmanifest">
 <link rel="icon" href="{'../' * (rel.count('/') + 2)}icon.svg" type="image/svg+xml">
@@ -170,6 +173,12 @@ def update_index(docs):
             t = re.sub(r'<li data-v="%s">.*?</li>' % V, lambda m: row, t, flags=re.S)
         else:
             t = t.replace('<ul>\n', '<ul>\n' + row + '\n', 1)
+        if 'og:title' not in t:   # hub created by an older generator run: add the description + social block the site test requires
+            ht = 'PolyTabletop — site redesign prototypes'
+            hd = 'Live prototypes for a redesign of the PolyTabletop site: every game runs inline, in 2D and 3D, in 27 languages.'
+            meta = ('' if 'name="description"' in t else f'<meta name="description" content="{hd}">') + RM.social(ht, hd, RM.og_for(None))
+            t = t.replace('<meta name="robots" content="noindex">', '<meta name="robots" content="noindex">' + meta, 1)
+            assert 'og:title' in t
         w(p, gen_csp.apply(t, 'redesign/index.html'))
         return
     html = f'''<!doctype html>
@@ -180,6 +189,7 @@ def update_index(docs):
 <title>PolyTabletop — site redesign prototypes</title>
 <meta name="description" content="Live prototypes for a redesign of the PolyTabletop site: every game runs inline, in 2D and 3D, in 27 languages.">
 <meta name="robots" content="noindex">
+{RM.social("PolyTabletop — site redesign prototypes", "Live prototypes for a redesign of the PolyTabletop site: every game runs inline, in 2D and 3D, in 27 languages.", RM.og_for(None))}
 <meta name="color-scheme" content="light dark">
 <style>body{{font:16px/1.5 system-ui,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem}}li{{margin:.6rem 0}}a{{padding:.4rem 0;display:inline-block;min-height:44px}}</style>
 </head>
@@ -212,10 +222,10 @@ def main(docs):
     for l, d in sorted(build_strings(docs, cats).items()):
         w(os.path.join(out, 'i18n', l + '.json'), json.dumps(d, ensure_ascii=False, sort_keys=True, separators=(',', ':')) + '\n')
     # pages
-    ns_home = ''.join(f'<a href="../../../jocuri/cat/{c}.html">{c}</a> ' for c in cats)
+    ns_home = ''.join(f'<a href="../../jocuri/cat/{c}.html">{c}</a> ' for c in cats)
     w(os.path.join(out, 'index.html'), page('index.html', 'PolyTabletop — table games without borders (redesign A)',
                                             '1200 table games that run in your browser, in 2D and 3D, in 27 languages. Redesign prototype, variant A.',
-                                            '', '', 'PolyTabletop needs JavaScript and WebAssembly to run the games. Classic pages: <a href="../../../">PolyTabletop</a> ' + ns_home))
+                                            '', '', 'PolyTabletop needs JavaScript and WebAssembly to run the games. Classic pages: <a href="../../">PolyTabletop</a> ' + ns_home))
     for gid, cat, en in games:
         t = esc(en)
         w(os.path.join(out, 'g', gid + '.html'), page(

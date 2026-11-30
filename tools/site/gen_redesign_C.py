@@ -10,6 +10,7 @@ here = os.path.dirname(os.path.abspath(__file__))
 root = os.path.abspath(os.path.join(here, '..', '..'))
 sys.path.insert(0, here)
 import ui_i18n, gen_landing, gen_csp
+import redesign_meta as RM
 from site_common import SITE
 
 OUT = os.path.join(root, 'docs', 'redesign', 'C')
@@ -98,7 +99,7 @@ def page(title, desc, cat, depth, extra_body='', game=None):
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#1a110a"><meta property="og:title" content="{esc(title)}"><meta property="og:image" content="{img}">
+<meta name="theme-color" content="#1a110a">{RM.social(title, desc, img)}
 <link rel="manifest" href="{root_up}manifest.webmanifest"><link rel="icon" href="{root_up}icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="{up}style.css">
 </head>
@@ -148,7 +149,7 @@ def hub():
             wr(p, t.replace('</ul>', HUB_ROW + '\n</ul>', 1)); return
         return
     t = f'''<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PolyTabletop — redesign prototypes</title><meta name="robots" content="noindex"><style>body{{font:16px/1.5 system-ui,sans-serif;max-width:48rem;margin:2rem auto;padding:0 1rem;background:#14161c;color:#e2e6ee}}a{{color:#7dcdff}}li{{margin:.6rem 0}}</style></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PolyTabletop — redesign prototypes</title><meta name="description" content="Live prototypes of the whole-site redesign; each variant runs the real engine inline on every game page."><meta name="robots" content="noindex">{RM.social('PolyTabletop — redesign prototypes', 'Live prototypes of the whole-site redesign; each variant runs the real engine inline on every game page.', RM.og_for(None))}<style>body{{font:16px/1.5 system-ui,sans-serif;max-width:48rem;margin:2rem auto;padding:0 1rem;background:#14161c;color:#e2e6ee}}a{{color:#7dcdff}}li{{margin:.6rem 0}}</style></head>
 <body><h1>PolyTabletop redesign prototypes</h1><p>Live prototypes of the whole-site redesign; each variant runs the real engine inline on every game page. See <a href="README.md">README.md</a>.</p>
 <ul>
 {HUB_ROW}

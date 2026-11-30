@@ -12,6 +12,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 sys.path.insert(0, HERE)
 import ui_i18n, gen_landing, gen_csp
+import redesign_meta as RM
 DOCS = os.path.join(ROOT, 'docs')
 OUT = os.path.join(DOCS, 'redesign', 'B')
 SRC = os.path.join(HERE, 'redesign_B')
@@ -125,9 +126,9 @@ def catalogue():
     return {'c': CATS, 'o': None, 'g': [[g[0], CATS.index(g[1]), g[2], oi(org[g[0]]) if g[0] in org else -1, rk.get(g[0], 0)] for g in order]}, origins, order
 
 PAGE = ('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">'
-        '<title>{title}</title><meta name="robots" content="noindex,follow"><meta name="theme-color" content="#0d0e1b">'
+        '<title>{title}</title><meta name="description" content="{desc}"><meta name="robots" content="noindex,follow"><meta name="theme-color" content="#0d0e1b">'
         '<link rel="manifest" href="{root}manifest.webmanifest"><link rel="icon" href="{root}icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="{root}icon-192.png">'
-        '<link rel="stylesheet" href="{rel}b.css"><link rel="canonical" href="{canon}"><meta property="og:image" content="{og}">'
+        '<link rel="stylesheet" href="{rel}b.css"><link rel="canonical" href="{canon}">{social}'
         '</head><body data-page="{page}"{g}{cat}><noscript><p style="padding:1rem;color:#fff;font:16px system-ui">PolyTabletop needs JavaScript and WebAssembly. <a href="{static}" style="color:#ffd166">{label}</a></p></noscript>'
         '<script type="module" src="{rel}js/app.js"></script></body></html>\n')
 
@@ -159,12 +160,14 @@ def main():
     for l in LANGS:
         write(f'{OUT}/i18n/{l}.json', json.dumps(S[l], ensure_ascii=False, separators=(',', ':'), sort_keys=True))
     # 3. pages: one lobby + one per game, from the same template
-    def page(rel, root, title, canon, og, pg, gid='', c='', static='', label=''):
-        t = PAGE.format(title=H.escape(title), root=root, rel=rel, canon=canon, og=og, page=pg, g=f' data-g="{gid}"' if gid else '', cat=f' data-cat="{c}"' if c else '', static=static, label=H.escape(label))
+    def page(rel, root, title, canon, og, pg, gid='', c='', static='', label='', desc=''):
+        t = PAGE.format(title=H.escape(title), desc=H.escape(desc, quote=True), social=RM.social(title, desc, og), root=root, rel=rel, canon=canon, og=og, page=pg, g=f' data-g="{gid}"' if gid else '', cat=f' data-cat="{c}"' if c else '', static=static, label=H.escape(label))
         return gen_csp.apply(t, 'redesign/B/' + ('g/x.html' if gid else 'index.html'))
-    write(f'{OUT}/index.html', page('', '../../', 'PolyTabletop — 1200 table games, search-first', SITE + '/', SITE + '/og.png', 'home', static='../../'))
+    write(f'{OUT}/index.html', page('', '../../', 'PolyTabletop — 1200 table games, search-first', SITE + '/', SITE + '/og.png', 'home', static='../../',
+                              desc='1200 table games that run in your browser, in 2D and 3D, in 27 languages. Redesign prototype, variant B: search-first.'))
     for gid, c, en in order:
-        write(f'{OUT}/g/{gid}.html', page('../', '../../../', f'{en} · PolyTabletop', f'{SITE}/jocuri/{gid}.html', f'{SITE}/og/{c}.png', 'game', gid, c, f'../../../jocuri/{gid}.html', en))
+        write(f'{OUT}/g/{gid}.html', page('../', '../../../', f'{en} · PolyTabletop', f'{SITE}/jocuri/{gid}.html', f'{SITE}/og/{c}.png', 'game', gid, c, f'../../../jocuri/{gid}.html', en,
+                                   desc=f'Play {en} in your browser: 2D and 3D, against the AI or a friend, 27 languages. Redesign prototype, variant B.'))
     print('redesign B: %d pages, %d languages' % (len(order) + 1, len(LANGS)))
 
 if __name__ == '__main__':
