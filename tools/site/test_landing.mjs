@@ -68,7 +68,7 @@ for (const [w, h] of [[390, 844], [820, 1180], [1440, 900]]) {
 }
 { // reduced motion: the canvas stays identical (no auto orbit) and the page-level animations are off
   const { pg } = await open('/en/', 1440, 900, { reduce: true }); const hash = () => pg.evaluate(() => { const c = document.querySelector('#lp-canvas'); return c.toDataURL().length + ':' + c.toDataURL().slice(-200); });
-  const a = await hash(); await new Promise((r) => setTimeout(r, 1500)); const b = await hash(); if (a !== b) fail('reduced motion: canvas keeps changing');
+  await new Promise((r) => setTimeout(r, 1500)); const a = await hash(); await new Promise((r) => setTimeout(r, 1500)); const b = await hash(); if (a !== b) fail('reduced motion: canvas keeps changing');   // first wait lets late ResizeObserver redraws settle
   const an = await pg.evaluate(() => getComputedStyle(document.querySelector('.lp-orb')).animationName); if (an !== 'none') fail('reduced motion: orb animation ' + an); await pg.close();
 }
 await br.close(); srv.close(); if (bad) { console.log('FAIL: ' + bad); process.exit(1); } console.log('OK: test_landing');
