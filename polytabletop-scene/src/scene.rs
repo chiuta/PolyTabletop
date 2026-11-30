@@ -392,6 +392,9 @@ pub struct Scene {
     /// mutările legale pe care le-a văzut constructorul (pentru compunerea click-urilor)
     pub legal: Vec<String>,
     pub tk: crate::tk::Tk,
+    /// stil „plat” (vedere 2D de sus, fără umbre / gradiente): vezi [`crate::flat`]; backend-urile desenează
+    /// jetoanele, cărțile, zarurile și panourile în varianta plată
+    pub flat: bool,
 }
 
 impl Scene {
@@ -409,6 +412,7 @@ impl Scene {
             marks: [th.hint, th.last, th.gold, th.ink, th.dim],
             legal: Vec::new(),
             tk: crate::tk::Tk::plain(),
+            flat: false,
         }
     }
 
@@ -542,13 +546,14 @@ impl Scene {
         let mut o = String::with_capacity(4096);
         o.push('{');
         o.push_str(&format!(
-            "\"w\":{},\"h\":{},\"bg\":{},\"fam\":{},\"skin\":{},\"dark\":{},\"cap\":{},\"mk\":[{},{},{},{},{}],\"items\":[",
+            "\"w\":{},\"h\":{},\"bg\":{},\"fam\":{},\"skin\":{},\"dark\":{},\"flat\":{},\"cap\":{},\"mk\":[{},{},{},{},{}],\"items\":[",
             Jn(self.w),
             Jn(self.h),
             paint_json(&self.bg),
             jstr(self.family),
             jstr(self.skin),
             self.dark,
+            self.flat,
             jstr(&self.caption),
             col_json(self.marks[0]),
             col_json(self.marks[1]),

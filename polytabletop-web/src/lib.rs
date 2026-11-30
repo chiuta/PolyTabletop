@@ -99,6 +99,8 @@ pub struct Match {
     scene: Option<sc::Scene>,
     /// camera 3D (orbită liberă; pan-ul se păstrează aici)
     cam3: sc::d3::Camera,
+    /// viewportul ultimului cadru 3D (pentru reset / vedere de sus încadrate)
+    vp3: (f32, f32),
 }
 
 impl Match {
@@ -118,6 +120,14 @@ impl Match {
         inp.dark = dark;
         inp.width = width;
         sc::build(&inp)
+    }
+
+    fn cam_json(c: &sc::d3::Camera) -> String {
+        let c = c.sanitized();
+        format!(
+            "{{\"yaw\":{},\"pitch\":{},\"dist\":{},\"px\":{},\"py\":{}}}",
+            c.yaw, c.pitch, c.dist, c.pan.0, c.pan.1
+        )
     }
 
     fn cam3_with(&self, yaw: f32, pitch: f32, dist: f32) -> sc::d3::Camera {
@@ -160,6 +170,7 @@ impl Match {
             pick: Vec::new(),
             scene: None,
             cam3: sc::d3::Camera::default(),
+            vp3: (800.0, 600.0),
         })
     }
 
@@ -226,7 +237,9 @@ impl Match {
     /// Scena 2D a stării curente, ca JSON (primitive + zone clicabile).
     /// `width` = lățimea logică disponibilă (px CSS), `dark` = temă întunecată, `title` = titlul localizat.
     pub fn scene_json(&mut self, width: f32, dark: bool, title: &str) -> String {
-        let s = self.build_scene(width, dark, title);
+        // vederea 2D e planșa plată, de sus (`flat::flatten`); vederea 3D (`scene3d_json`) randează modele cu perspectivă
+        let mut s = self.build_scene(width, dark, title);
+        sc::flat::flatten(&mut s);
         let j = s.to_json();
         self.scene = Some(s);
         j
@@ -246,7 +259,8 @@ impl Match {
         time: f32,
         dark: bool,
     ) -> String {
-        let s = self.build_scene(w, dark, "");
+        let s = self.build_scene(sc::d3::scene_width((w, h)), dark, "");
+        self.vp3 = (w.max(1.0), h.max(1.0));
         let cam = self.cam3_with(yaw, pitch, dist);
         let f = sc::d3::render3(&s, &cam, (w, h), time, dark);
         self.scene = Some(s);
@@ -299,14 +313,44 @@ impl Match {
 
     /// Dublu-click: revenire la vederea implicită.
     pub fn cam3_reset(&mut self) -> String {
-        self.cam3.reset();
+        self.cam3 = match &self.scene {
+            Some(s) => sc::d3::home_camera(s, self.vp3),
+            None => sc::d3::Camera::default(),
+        };
+        self.cam3_json()
+    }
+
+    /// Camera de pornire încadrată pentru viewportul `w × h` și scena curentă (nu schimbă starea): JSON ca la `cam3_json`.
+    /// Toată masa încape cu margine (`dist = 1`), înclinarea alege după aspect (portret → mai de sus); JS o compară cu
+    /// camera curentă și, dacă utilizatorul n-a umblat la vedere, o aplică prin `cam3_fit` (start de joc, redimensionare).
+    pub fn cam3_home(&mut self, w: f32, h: f32) -> String {
+        if self.scene.is_none() {
+            self.scene = Some(self.build_scene(sc::d3::scene_width((w, h)), false, ""));
+        }
+        let s = self.scene.as_ref().expect("scenă");
+        let c = sc::d3::home_camera(s, (w.max(1.0), h.max(1.0)));
+        Self::cam_json(&c)
+    }
+
+    /// Re-încadrare (start de joc, redimensionare): camera de pornire pentru `w × h`; întoarce starea camerei.
+    pub fn cam3_fit(&mut self, w: f32, h: f32) -> String {
+        if self.scene.is_none() {
+            self.scene = Some(self.build_scene(sc::d3::scene_width((w, h)), false, ""));
+        }
+        self.vp3 = (w.max(1.0), h.max(1.0));
+        if let Some(s) = &self.scene {
+            self.cam3 = sc::d3::home_camera(s, self.vp3);
+        }
         self.cam3_json()
     }
 
     /// Vedere de sus (`top = true`) sau de jos (`top = false`).
     pub fn cam3_preset(&mut self, top: bool) -> String {
         self.cam3 = if top {
-            sc::d3::Camera::top_down()
+            match &self.scene {
+                Some(s) => sc::d3::top_camera(s, self.vp3),
+                None => sc::d3::Camera::top_down(),
+            }
         } else {
             sc::d3::Camera::bottom_up()
         };
@@ -315,11 +359,7 @@ impl Match {
 
     /// Starea camerei: `{"yaw","pitch","dist","px","py"}` (de dat înapoi lui `scene3d_json`).
     pub fn cam3_json(&self) -> String {
-        let c = self.cam3.sanitized();
-        format!(
-            "{{\"yaw\":{},\"pitch\":{},\"dist\":{},\"px\":{},\"py\":{}}}",
-            c.yaw, c.pitch, c.dist, c.pan.0, c.pan.1
-        )
+        Self::cam_json(&self.cam3)
     }
 
     /// Click pe zona `idx` din ultima scenă. Întoarce JSON:

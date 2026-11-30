@@ -32,6 +32,8 @@ Traducerile de interfață sunt în `ui_i18n.py` (8 limbi), iar originile și ob
 
 ## Vederea 3D din /play
 
+- Sursele `scene.js`, `scene_fx.js`, `scene3d.js` sunt în `tools/site/play/` și se copiază în `docs/play/` de `gen_embed.py` (nu se editează în `docs/`). Vederea 2D (`scene.js`) desenează scena „plată” (`scene.flat`, vezi `polytabletop-scene/src/flat.rs`), 3D (`scene3d.js`) modele cu perspectivă; `createStage3` încadrează automat camera (`Match.cam3_home` / `cam3_fit`) la start de joc și la redimensionare până când utilizatorul mișcă vederea; test: `node tools/site/test_scene_flat.mjs`.
+
 - `docs/play/scene3d.js`: backend canvas 2D pentru cadrele `Match::scene3d_json` (poligoane, elipse rotite, text cu skew/rotație, umbre estompate prin `shadowBlur`), plus `createStage3` (drag = orbită liberă, inclusiv de sub masă; rotiță / ciupire = zoom; click dreapta, Shift+drag sau două degete = pan; dublu-click = revenire animată; fără drag = `scene3d_click`; săgeți, `+`/`-`, `0`, `T` de sus, `B` de jos; inerție la eliberare; `requestAnimationFrame` doar cât durează animația, hover-ul sau drag-ul).
 - Comutatorul 2D/3D și butoanele de resetare / vedere de sus sunt în `docs/play/index.html` (alegerea rămâne în `localStorage`, cheia `ptt_3d`; textele sunt în cele 8 limbi, obiectul `Y`).
 - Test headless (context canvas fals): `node tools/site/test_scene3d.mjs` (rulat în CI, jobul `web`).

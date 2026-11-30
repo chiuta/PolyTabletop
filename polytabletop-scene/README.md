@@ -3,6 +3,14 @@
 Scenă 2D independentă de backend (primitive de desen + zone clicabile) pentru toate jocurile
 PolyTabletop. Rust pur, fără dependențe, compilează pentru `wasm32`.
 
+## Vederea 2D „plată” (`polytabletop_scene::flat`)
+
+2D și 3D sunt două randări diferite ale aceleiași scene: 3D extrudează modele cu perspectivă, lumină și umbre; 2D este o planșă
+plată de sus. `flat::flatten(&mut scene)` (aplicat de `Match::scene_json` și de vederea 2D din GUI) înlocuiește gradientele cu
+culori pline (și fundalul), scoate umbrele (și umbrele „desenate” sub jetoane), ridică textul mic la minimum 10,5 px și setează `scene.flat = true`
+(`"flat":true` în JSON): backend-urile desenează atunci jetoanele ca simboluri plate cu contur gros și glif, cărțile ca fișe
+simple, zarurile / domino ca pătrate conturate, panourile ca casete. Zonele clicabile nu se schimbă.
+
 ## Prezentare 3D (`polytabletop_scene::d3`)
 
 Stratul 3D ia aceeași `Scene` 2D (planul mesei, `z = 0`) și o extrudează: celule/dreptunghiuri =
@@ -19,7 +27,7 @@ let mut cam = Camera::default();          // vedere 3/4
 cam.orbit(dx, dy);                        // drag: yaw 360°, pitch -90°..+90° (și de sub masă)
 cam.zoom(0.9);                            // rotiță / pinch (dist 0.06..12, 1 = masa încape)
 cam.pan_px(dx, dy, (scene.w, scene.h), (vw, vh)); // click dreapta / două degete
-cam.reset();                              // dublu-click
+cam.reset();                              // dublu-click (camera de bază 0.95; pentru încadrare: d3::home_camera)
 let frame = render3(&scene, &cam, (vw, vh), time_secs, dark);
 let json = frame_json(&frame);
 let hit: Option<usize> = pick(&scene, &cam, (vw, vh), x, y); // index în scene.hits, apoi scene.click(&pick, i)
@@ -40,6 +48,12 @@ let hit: Option<usize> = pick(&scene, &cam, (vw, vh), x, y); // index în scene.
   culorile sunt `[r,g,b,a]`, `stroke` este `0` sau `[[r,g,b,a],lățime]`.
 * WebAssembly (`polytabletop-web`): `Match::scene3d_json(w,h,yaw,pitch,dist,time,dark)`,
   `scene3d_click(x,y,w,h,yaw,pitch,dist)`, `cam3_orbit/zoom/pan/reset/preset/json`.
+
+**Camera de pornire** (`d3::home_camera(&scene, viewport)`, `Camera::home(table, vp)`, `d3::top_camera`): încadrează toată masa
+(colțurile și înălțimea pieselor) cu margine, alege înclinarea din aspectul viewportului și al mesei (0,8–1,2 rad: telefon portret →
+mai de sus, masă înaltă într-o fereastră lată → mai jos), centrează masa încadrată (`pan.1`) și are `dist = 1`. Se recalculează la
+start de joc și la redimensionare cât timp utilizatorul n-a mișcat camera; resetul revine la ea. WebAssembly: `cam3_home(w,h)` (JSON,
+fără a schimba starea) și `cam3_fit(w,h)` (o aplică). `tests/fit_flat.rs` verifică cele 1200 de jocuri la patru viewporturi.
 
 Testele `tests/d3_all.rs` randează cele 1200 de jocuri la zece camere (inclusiv sub masă, pitch ±90°,
 zoom minim/maxim, valori nevalide) și verifică coordonate finite, plafonul de operații, JSON valid și

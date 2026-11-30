@@ -57,5 +57,7 @@ export class Game {
   cam3_reset() { return this.m.cam3_reset(); }
   cam3_preset(top) { return this.m.cam3_preset(top); }
   cam3_json() { return this.m.cam3_json(); }
+  cam3_home(w, h) { return this.m.cam3_home(w, h); }
+  cam3_fit(w, h) { return this.m.cam3_fit(w, h); }
 }
 export const newGame = (id, mode, seed) => new Game(id, mode, seed);

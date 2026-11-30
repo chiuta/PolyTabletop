@@ -326,6 +326,11 @@ struct Anim {
 struct St {
     cam: Camera,
     anim: Option<Anim>,
+    /// utilizatorul a orbitat / dat zoom / mutat vederea: cât timp e `false`, camera e cea de pornire încadrată
+    /// (`d3::home_camera`), recalculată la start de joc și la redimensionare
+    user: bool,
+    /// cerere din bara de vedere: 1 = resetare, 2 = vedere de sus (aplicată în `show`, unde se cunoaște scena)
+    want: u8,
 }
 
 fn state_id(key: &str) -> Id {
@@ -337,6 +342,8 @@ fn load(ctx: &egui::Context, key: &str) -> St {
         .unwrap_or(St {
             cam: Camera::default(),
             anim: None,
+            user: false,
+            want: 0,
         })
 }
 
@@ -373,12 +380,12 @@ pub fn toolbar(ui: &mut egui::Ui, key: &str) {
             let ctx = ui.ctx().clone();
             if ui.button(tr("reset_view")).clicked() {
                 let mut st = load(&ctx, key);
-                go(&ctx, &mut st, Camera::default());
+                st.want = 1;
                 store(&ctx, key, st);
             }
             if ui.button(tr("top_view")).clicked() {
                 let mut st = load(&ctx, key);
-                go(&ctx, &mut st, Camera::top_down());
+                st.want = 2;
                 store(&ctx, key, st);
             }
         }
@@ -415,6 +422,21 @@ pub fn show(ui: &mut egui::Ui, scene: &Scene, key: &str, dark: bool) -> Option<u
     let now = ctx.input(|i| i.time);
     let table = (scene.w.max(1.0), scene.h.max(1.0));
     let mut touched = false;
+    let home = d3::home_camera(scene, vp);
+    match st.want {
+        1 => {
+            st.user = false;
+            go(&ctx, &mut st, home);
+            touched = true;
+        }
+        2 => {
+            st.user = true;
+            go(&ctx, &mut st, d3::top_camera(scene, vp));
+            touched = true;
+        }
+        _ => {}
+    }
+    st.want = 0;
 
     // animația camerei
     if let Some(a) = st.anim {
@@ -427,12 +449,17 @@ pub fn show(ui: &mut egui::Ui, scene: &Scene, key: &str, dark: bool) -> Option<u
         }
     }
 
+    // fără intervenția utilizatorului camera rămâne cea încadrată (la redimensionare / joc nou se recalculează)
+    if !st.user && st.anim.is_none() {
+        st.cam = home;
+    }
     let hovered = resp.hovered() || resp.dragged();
     let shift = ctx.input(|i| i.modifiers.shift);
     if resp.dragged() {
         let d = resp.drag_delta();
         if d != Vec2::ZERO {
             st.anim = None;
+            st.user = true;
             touched = true;
             let pan = shift
                 || resp.dragged_by(egui::PointerButton::Secondary)
@@ -449,12 +476,14 @@ pub fn show(ui: &mut egui::Ui, scene: &Scene, key: &str, dark: bool) -> Option<u
         let pinch = ctx.input(|i| i.zoom_delta());
         if scroll != 0.0 {
             st.anim = None;
+            st.user = true;
             touched = true;
             st.cam.zoom((-scroll * 0.0015).exp());
             ctx.input_mut(|i| i.smooth_scroll_delta = Vec2::ZERO);
         }
         if (pinch - 1.0).abs() > 1e-4 && pinch.is_finite() && pinch > 0.0 {
             st.anim = None;
+            st.user = true;
             touched = true;
             st.cam.zoom(1.0 / pinch);
         }
@@ -475,6 +504,7 @@ pub fn show(ui: &mut egui::Ui, scene: &Scene, key: &str, dark: bool) -> Option<u
             let step = 12.0;
             if l || r || u || dn {
                 st.anim = None;
+                st.user = true;
                 touched = true;
                 st.cam.orbit(
                     if l { -step } else { 0.0 } + if r { step } else { 0.0 },
@@ -483,15 +513,18 @@ pub fn show(ui: &mut egui::Ui, scene: &Scene, key: &str, dark: bool) -> Option<u
             }
             if plus || minus {
                 st.anim = None;
+                st.user = true;
                 touched = true;
                 st.cam.zoom(if plus { 0.88 } else { 1.0 / 0.88 });
             }
             if zero {
-                go(&ctx, &mut st, Camera::default());
+                st.user = false;
+                go(&ctx, &mut st, home);
                 touched = true;
             }
             if top {
-                go(&ctx, &mut st, Camera::top_down());
+                st.user = true;
+                go(&ctx, &mut st, d3::top_camera(scene, vp));
                 touched = true;
             }
         }
@@ -506,7 +539,8 @@ pub fn show(ui: &mut egui::Ui, scene: &Scene, key: &str, dark: bool) -> Option<u
             d3::pick(scene, &st.cam, vp, x, y)
         });
         if on_item.is_none() {
-            go(&ctx, &mut st, Camera::default());
+            st.user = false;
+            go(&ctx, &mut st, home);
             touched = true;
         }
     }

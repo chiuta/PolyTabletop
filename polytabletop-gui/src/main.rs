@@ -539,7 +539,12 @@ impl App {
                 inp.pick = &self.pick;
                 inp.dark = self.dark;
                 inp.width = (ui.available_width() - 24.0).clamp(300.0, 1100.0);
-                Some(polytabletop_scene::build(&inp))
+                let mut sc = polytabletop_scene::build(&inp);
+                // 2D = planșa plată de sus (fără umbre / gradiente); 3D randează modelele cu perspectivă
+                if !want3d {
+                    polytabletop_scene::flat::flatten(&mut sc);
+                }
+                Some(sc)
             };
             let mut clicked: Option<usize> = None;
             egui::ScrollArea::vertical()

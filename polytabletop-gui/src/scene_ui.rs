@@ -124,6 +124,7 @@ fn draw_token(
     glyph: &str,
     st: State,
     mk: &[sc::Color; 5],
+    flat: bool,
 ) {
     let edge = Color32::from_black_alpha(120);
     let poly = |pts: Vec<Pos2>| {
@@ -141,7 +142,66 @@ fn draw_token(
             Stroke::new((r * 0.07).max(1.0), edge),
         ));
     };
+    let lum0 = color.r() as f32 * 0.3 + color.g() as f32 * 0.59 + color.b() as f32 * 0.11;
+    let flat_edge = if lum0 > 150.0 {
+        Color32::from_rgb(0x23, 0x1c, 0x12)
+    } else {
+        Color32::from_rgb(0xfb, 0xf3, 0xe2)
+    };
+    let flat_w = (r * 0.14).max(2.0);
     match shape {
+        _ if flat => {
+            // planșa plată: culoare plină + contur gros, fără umbră / luciu
+            let body: Vec<Pos2> = match shape {
+                TokenShape::Hex => (0..6)
+                    .map(|i| {
+                        let a = (60.0 * i as f32 - 30.0).to_radians();
+                        pt(c, a.cos() * r, a.sin() * r)
+                    })
+                    .collect(),
+                TokenShape::Diamond => vec![
+                    pt(c, 0.0, -r),
+                    pt(c, r * 0.72, 0.0),
+                    pt(c, 0.0, r),
+                    pt(c, -r * 0.72, 0.0),
+                ],
+                TokenShape::Tri => vec![
+                    pt(c, 0.0, -r),
+                    pt(c, r * 0.95, r * 0.8),
+                    pt(c, -r * 0.95, r * 0.8),
+                ],
+                TokenShape::Star(n) => {
+                    let n = n.max(3) as usize;
+                    (0..n * 2)
+                        .map(|i| {
+                            let a = -std::f32::consts::FRAC_PI_2
+                                + i as f32 * std::f32::consts::PI / n as f32;
+                            let rad = if i % 2 == 1 { r * 0.45 } else { r };
+                            pt(c, a.cos() * rad, a.sin() * rad)
+                        })
+                        .collect()
+                }
+                _ => Vec::new(),
+            };
+            if body.is_empty() {
+                if shape == TokenShape::Cube {
+                    let rc = Rect::from_center_size(c, Vec2::splat(r * 1.7));
+                    p.rect_filled(rc, r * 0.2, color);
+                    p.rect_stroke(
+                        rc,
+                        r * 0.2,
+                        Stroke::new(flat_w, flat_edge),
+                        StrokeKind::Inside,
+                    );
+                } else {
+                    p.circle_filled(c, r, color);
+                    p.circle_stroke(c, r, Stroke::new(flat_w, flat_edge));
+                }
+            } else {
+                fan(p, c, &body, |_| color);
+                p.add(Shape::closed_line(body, Stroke::new(flat_w, flat_edge)));
+            }
+        }
         TokenShape::Disc | TokenShape::Piece | TokenShape::Meeple => {
             // umbră + corp + luciu
             p.circle_filled(
@@ -497,6 +557,7 @@ pub fn draw_scene_ex(
                     glyph,
                     *state,
                     &s.marks,
+                    s.flat,
                 );
             }
             Prim::Gauge {

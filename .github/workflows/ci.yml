@@ -63,6 +63,7 @@ jobs:
           node --check docs/play/scene3d.js
           node --check tools/site/smoke_live.mjs   # the post-deploy smoke test of the live site (pages.yml, pages-watchdog.yml)
           node tools/site/test_scene3d.mjs
+          node tools/site/test_scene_flat.mjs   # 2D = flat board (no shadows / gradients), 3D camera auto-fit on start / resize / reset
           node tools/site/test_glyphs.js
       - name: "Site (docs/): verificari statice, crawl de linkuri, CSP, XSS, service worker"
         run: |

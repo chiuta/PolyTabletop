@@ -19,6 +19,7 @@ pub mod cards;
 pub mod compose;
 pub mod d3;
 pub mod doc;
+pub mod flat;
 pub mod gfx;
 pub mod json;
 pub mod kinds;

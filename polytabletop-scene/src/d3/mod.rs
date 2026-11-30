@@ -9,7 +9,7 @@ pub mod lower;
 pub mod mesh;
 pub mod pick;
 
-pub use camera::{Camera, Proj};
+pub use camera::{home_pitch, Camera, Proj};
 pub use lower::MAX_OPS;
 pub use pick::pick;
 
@@ -60,6 +60,34 @@ pub struct Frame3 {
     pub h: f32,
     pub ops: Vec<Op3>,
     pub bg: [[u8; 4]; 2],
+}
+
+/// Lățimea logică la care se construiește scena pentru un viewport 3D `(w, h)`: scena are aproape aceeași formă ca
+/// ecranul (înălțimea ×1,3, ținând cont de scurtarea de perspectivă), nu mereu lățimea ecranului. Pe un ecran lat o
+/// tablă de șah de 540 px ar rămâne altfel mică într-o masă de 1100 px lățime.
+pub fn scene_width(viewport: (f32, f32)) -> f32 {
+    let cap = if viewport.0.is_finite() {
+        viewport.0.clamp(300.0, 1100.0)
+    } else {
+        760.0
+    };
+    let h = if viewport.1.is_finite() {
+        viewport.1
+    } else {
+        600.0
+    };
+    (h * 1.3).max(360.0).min(cap)
+}
+
+/// Camera de pornire a unei scene într-un viewport: încadrează întreaga masă (cu margine și înălțimea pieselor), cu o
+/// înclinare aleasă după aspect. Se recalculează la start de joc și la redimensionare (`dist = 1` e relativ la ea).
+pub fn home_camera(scene: &Scene, viewport: (f32, f32)) -> Camera {
+    Camera::home((scene.w.max(1.0), scene.h.max(1.0)), viewport)
+}
+
+/// Vederea de sus încadrată (vezi [`Camera::top_down_for`]).
+pub fn top_camera(scene: &Scene, viewport: (f32, f32)) -> Camera {
+    Camera::top_down_for((scene.w.max(1.0), scene.h.max(1.0)), viewport)
 }
 
 /// Randează scena din perspectiva camerei. `time` (secunde) animă ușor piesele selectabile.
