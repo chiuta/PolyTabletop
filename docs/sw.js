@@ -1,6 +1,6 @@
 // PolyTabletop service worker (generat de tools/site/gen_pages.py; nu editați manual).
-// Cache-ul e versionat după conținut (05c104da76): la deploy se creează unul nou, cele vechi se șterg la activare.
-const CACHE = "polytabletop-05c104da76";
+// Cache-ul e versionat după conținut (51695d94e1): la deploy se creează unul nou, cele vechi se șterg la activare.
+const CACHE = "polytabletop-51695d94e1";
 const FILES = ["./", "index.html", "jocuri/index.html", "play/", "play/scene.js", "play/scene3d.js", "play/scene_fx.js", "play/pkg/polytabletop_web.js", "jocuri/embed/game.js", "jocuri/embed/player.js", "jocuri/embed/engine.js", "jocuri/embed/dom.js", "jocuri/embed/icons.js", "jocuri/embed/lang.js", "jocuri/embed/player.css", "jocuri/embed/panels.css", "jocuri/embed/i18n/en.json", "manifest.webmanifest", "icon.svg", "icon-192.png", "icon-512.png", "icon-maskable-512.png"];
 const MAX_ENTRIES = 250;   // a visitor browsing 1200 game pages must not fill the quota: oldest non-core entries are evicted (FIFO)
 const CORE = new Set(FILES.map(f => new URL(f, self.registration.scope).pathname));
@@ -8,6 +8,9 @@ async function trim(c) {
   const ks = await c.keys();
   for (const k of ks.slice(0, Math.max(0, ks.length - MAX_ENTRIES))) if (!CORE.has(new URL(k.url).pathname)) await c.delete(k);
 }
+// The engine (play/pkg) is deployed by CI: while it is missing the server answers 404 (never cached: only complete 200 responses are stored) and a host
+// could answer 200 with an HTML page for it; that must never replace a good cached engine, so a pkg/ response that is HTML is not stored either.
+const soft404 = res => /\/play\/pkg\//.test(new URL(res.url).pathname) && /text\/html/i.test(res.headers.get("content-type") || "");
 const OFFLINE = '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PolyTabletop</title><body style="font:16px system-ui;margin:2rem"><h1>PolyTabletop</h1><p>Offline. Reconnect and reload.</p>';
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => Promise.all(FILES.map(f => c.add(f).catch(() => {})))).then(() => self.skipWaiting()));
@@ -31,7 +34,7 @@ self.addEventListener("message", e => {
         const c = await caches.open(wasm ? "polytabletop-wasm" : CACHE);
         if (await c.match(key)) continue;
         const res = await fetch(key);
-        if (res.status !== 200 || res.type !== "basic" || res.redirected) continue;
+        if (res.status !== 200 || res.type !== "basic" || res.redirected || soft404(res)) continue;
         if (wasm) await Promise.all((await c.keys()).map(k => c.delete(k)));
         await c.put(key, res);
         if (!wasm) await trim(c);
@@ -53,7 +56,7 @@ self.addEventListener("fetch", e => {
       const hit = await c.match(key);
       if (hit) return hit;
       const res = await fetch(r);
-      if (res.status === 200 && res.type === "basic" && !res.redirected) {
+      if (res.status === 200 && res.type === "basic" && !res.redirected && !soft404(res)) {
         const copy = res.clone();
         e.waitUntil(c.keys().then(ks => Promise.all(ks.map(k => c.delete(k)))).then(() => c.put(key, copy)).catch(() => {}));
       }
@@ -64,7 +67,7 @@ self.addEventListener("fetch", e => {
   // network first (updates arrive), cache as the offline fallback; ?lang=xx / ?g=id share the page entry.
   // Only complete, same-origin, non-redirected 200 responses are stored (no error pages, no partial content).
   e.respondWith(fetch(r).then(res => {
-    if (res.status === 200 && res.type === "basic" && !res.redirected) {
+    if (res.status === 200 && res.type === "basic" && !res.redirected && !soft404(res)) {
       const copy = res.clone();
       e.waitUntil(caches.open(CACHE).then(c => c.put(key, copy).then(() => trim(c))).catch(() => {}));
     }

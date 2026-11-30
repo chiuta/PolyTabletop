@@ -64,8 +64,12 @@ for (const url of ['/jocuri/chess.html', '/jocuri/chess.html?lang=<img src=x one
 }
 // 3. /play: wasm lipsește -> mesaj, fără excepții; apoi wasm fals cu titluri/categorii/id-uri ostile
 { const pg = await page({ noStorage: true }); await pg.goto(base + '/play/?g=<img src=x onerror=window.__x=1>&lang=ro', { waitUntil: 'networkidle0' });
+  // the engine is retried with backoff first (engine_retry.js, ~11 s), then the message + a translated Retry button appear
+  await pg.waitForSelector('.pt-eng-down button', { timeout: 40000 }).catch(() => {});
   const w = await pg.evaluate(() => document.getElementById('welcome').textContent);
   if (!/WebAssembly/.test(w)) fail('/play fără wasm: mesaj lipsă: ' + w);
+  const rb = await pg.evaluate(() => { const b = document.querySelector('.pt-eng-down button'); return b && [b.textContent, b.getBoundingClientRect().height, document.querySelector('.pt-eng-down p').textContent.slice(0, 20)]; });
+  if (!rb || rb[0] !== 'Reîncearcă' || rb[1] < 44) fail('/play fără wasm: butonul Reîncearcă lipsește / nu e tradus / e sub 44 px: ' + JSON.stringify(rb));
   if (await pg.evaluate(() => window.__x)) fail('XSS /play');
   await pg.close(); }
 const FAKE = `export default async function(){}
@@ -73,6 +77,16 @@ export function set_ai(){}
 export function games_json(){return JSON.stringify([{id:'a"b',title:'<img src=x onerror="window.__x=1">',cat:'<svg onload="window.__x=1">'},{id:"x'y",title:'Normal',cat:'abstract'}])}
 export function rules_text(){return '<img src=x onerror="window.__x=1">'}
 export class Match{constructor(){this.t=0} render(){return '<b>x</b>'} outcome(){return ''} moves(){return JSON.stringify(['"><img src=x onerror="window.__x=1">',"a'b"])} ai_turn(){return false} to_move(){return 1} play(m){return m} scene_json(){throw new Error('no scene')} scene_reset(){}}`;
+// 3a. /play: the engine is 404 for a while (deploy in flight), then served: the Retry button starts it
+{ const pg = await page({ noStorage: true }); await pg.setBypassServiceWorker(true); await pg.setRequestInterception(true);
+  let served = false;
+  pg.on('request', r => r.url().includes('/pkg/polytabletop_web.js') ? (served ? r.respond({ status: 200, contentType: 'text/javascript', body: FAKE }) : r.respond({ status: 404, contentType: 'text/html', body: 'nf' })) : r.continue());
+  await pg.goto(base + '/play/?lang=en', { waitUntil: 'networkidle0' });
+  await pg.waitForSelector('.pt-eng-down button', { timeout: 40000 }).catch(() => fail('/play 404: no Retry button'));
+  served = true;
+  await pg.click('.pt-eng-down button').catch(() => {});
+  await pg.waitForFunction(() => document.querySelectorAll('#list button').length === 2 && !document.querySelector('.pt-eng-down'), { timeout: 20000 }).catch(() => fail('/play: Retry did not start the engine'));
+  await pg.close(); }
 for (const o of [{}, { noStorage: true }, { storage: { ptt_3d: XSS[0], ptt_lang: XSS[1], ptt_gfx: 'zzz', ptt_anim: '{}', ptt_hc: '[' } }]) {
   const pg = await page(o); await pg.setBypassServiceWorker(true); await pg.setRequestInterception(true);
   pg.on('request', r => r.url().includes('/pkg/polytabletop_web.js') ? r.respond({ status: 200, contentType: 'text/javascript', body: FAKE }) : r.continue());

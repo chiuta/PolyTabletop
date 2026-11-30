@@ -12,7 +12,7 @@ let puppeteer;
 for (const m of ['puppeteer-core', 'puppeteer', '/tmp/pp/node_modules/puppeteer-core', '/opt/npm-tools/node_modules/puppeteer-core', '/opt/npm-tools/node_modules/puppeteer']) { try { puppeteer = req(m); break; } catch (e) { /* next */ } }
 const chrome = process.env.CHROME || ['/usr/bin/google-chrome', '/usr/bin/chromium', '/usr/bin/chromium-browser'].find((p) => fs.existsSync(p));
 if (!puppeteer || !chrome) { console.log('SKIP: no puppeteer/Chrome'); process.exit(0); }
-const REAL = fs.existsSync(path.join(DOCS, 'play', 'pkg', 'polytabletop_web.js'));
+const REAL = process.env.PT_REAL_PKG === '1' && fs.existsSync(path.join(DOCS, 'play', 'pkg', 'polytabletop_web.js'));   // the committed snapshot of the engine (docs/play/pkg, see pages.yml) may be days older than the code under test: opt in only
 const GAMES = JSON.parse(fs.readFileSync(path.join(DOCS, 'data', 'games.json'), 'utf8'));
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.webmanifest': 'application/manifest+json', '.css': 'text/css', '.wasm': 'application/wasm', '.md': 'text/plain' };
 const srv = http.createServer((q, r) => {

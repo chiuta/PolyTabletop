@@ -2,7 +2,7 @@
 // One module: router (History API, real URLs), 27-language strings (lazy JSON), theme, search, flat accessible list,
 // minimap, breadcrumbs, the 3D room (room.js) and the game stage (game.js). Plain ES modules, no build step, CSP 'self'.
 import { createRoom, drawMini, miniPick, catColor, rgbCss } from './room.js';
-import { loadEngine } from './engine.js';
+import { loadEngine, onRecover } from './engine.js';
 
 const LANGS = [["en","English","ltr"],["ro","Română","ltr"],["fr","Français","ltr"],["it","Italiano","ltr"],["es","Español","ltr"],["pt","Português","ltr"],["de","Deutsch","ltr"],["hu","Magyar","ltr"],["sq","Shqip","ltr"],["hy","Հայերեն","ltr"],["bg","Български","ltr"],["hr","Hrvatski","ltr"],["cs","Čeština","ltr"],["el","Ελληνικά","ltr"],["yi","ייִדיש","rtl"],["ru","Русский","ltr"],["mk","Македонски","ltr"],["pl","Polski","ltr"],["rmy","Romani čhib","ltr"],["sr","Српски","ltr"],["sk","Slovenčina","ltr"],["tt","Татарча","ltr"],["tr","Türkçe","ltr"],["uk","Українська","ltr"],["rue","Русиньскый","ltr"],["eo","Esperanto","ltr"],["la","Latina","ltr"]];
 const BASE = new URL('./', import.meta.url);
@@ -194,6 +194,16 @@ async function showLobby(r) {
   }
   updateChrome(A.room ? A.room.state() : { level: 'room' }); drawMinis();
 }
+let engineWatch = false;
+/** The engine did not load: message + Retry button (translated, play/engine_retry.js) and a new attempt when the network / the tab comes back. */
+async function engineDown(wrap, id) {
+  wrap.innerHTML = `<div class="g-wait err" role="alert"><span>${esc(t('err'))}</span><a class="btn" href="${BASE.pathname}">‹ ${esc(t('back_room'))}</a></div>`;
+  try {
+    const R = await import(new URL('engine_retry.js', PLAY).href);
+    R.notice(wrap.firstChild, () => showGame(id), A.lang);
+    if (!engineWatch) { engineWatch = true; onRecover(PLAY, async () => { if (A.engine) return true; if (A.view === 'game' && A.gameId === id) await showGame(id); return !!A.engine; }); }
+  } catch (e) { /* the message above is all there is */ }
+}
 async function showGame(id) {
   const g = A.games.find((q) => q.id === id), tok = ++A.token;
   if (!g) { await showLobby({ view: 'lobby' }); return; }
@@ -204,7 +214,7 @@ async function showGame(id) {
   A.level = { level: 'game', cat: g.cat, id }; updateChrome(A.level); drawMinis();
   const wrap = $('gwrap'); wrap.innerHTML = `<div class="g-wait" role="status">${esc(t('load'))}</div>`;
   let engine;
-  try { engine = await loadEngine(PLAY); A.engineErr = false; } catch (e) { console.error(e); A.engineErr = true; if (tok === A.token) wrap.innerHTML = `<div class="g-wait err" role="alert">${esc(t('err'))}<br><a class="btn" href="${BASE.pathname}">‹ ${esc(t('back_room'))}</a></div>`; return; }
+  try { engine = await loadEngine(PLAY); A.engineErr = false; } catch (e) { console.error(e); A.engineErr = true; if (tok === A.token) engineDown(wrap, id); return; }
   if (tok !== A.token) return;
   A.engine = engine;
   await engine.ensureLang(A.lang); if (tok !== A.token) return;

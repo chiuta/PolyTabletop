@@ -319,3 +319,5 @@ play	r3	Restarigi la vidon
 play	t3	Supra vido
 play	k3	3D-vido: trenu por orbiti, rado aŭ pinĉo por zomi, dekstra trenado aŭ du fingroj por ŝovi, duobla klako por restarigi. Klavoj: sagoj orbitas, plus kaj minus zomas, 0 restarigas, T supra vido, B suba vido.
 play	c3	Ludotablo (3D-vido)
+site	pg_eng_down	La ludmotoro ne ŝargiĝis (retproblemo aŭ la retejo estas ĝisdatigata). Ĝi mem reprovas; vi ankaŭ povas premi Reprovi. La reguloj kaj la lernilo plu funkcias.
+site	pg_retry	Reprovi

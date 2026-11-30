@@ -319,3 +319,5 @@ play	r3	Vrati prikaz
 play	t3	Prikaz odozgo
 play	k3	3D prikaz: povucite za kruženje, kotačić ili štipanje za zumiranje, povlačenje desnom tipkom ili dva prsta za pomicanje, dvostruki klik za povratak. Tipke: strelice kruže, plus i minus zumiraju, 0 vraća, T prikaz odozgo, B prikaz odozdo.
 play	c3	Stol za igru (3D prikaz)
+site	pg_eng_down	Pokretač igre nije se učitao (problem s mrežom ili se stranica ažurira). Sam pokušava ponovno; možete i pritisnuti Pokušaj ponovno. Pravila i vodič i dalje rade.
+site	pg_retry	Pokušaj ponovno

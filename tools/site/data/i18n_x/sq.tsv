@@ -319,3 +319,5 @@ play	r3	Rivendos pamjen
 play	t3	Pamje nga sipër
 play	k3	Pamje 3D: tërhiq për të rrotulluar, rrotëza ose pinçi për zmadhim, tërheqje me të djathtën ose dy gishta për zhvendosje, dyklik për rivendosje. Tastet: shigjetat rrotullojnë, plus dhe minus zmadhojnë, 0 rivendos, T pamje nga sipër, B pamje nga poshtë.
 play	c3	Tavolina e lojës (pamje 3D)
+site	pg_eng_down	Motori i lojës nuk u ngarkua (problem rrjeti ose faqja po përditësohet). Provon vetë përsëri; mund të shtypësh edhe Provo përsëri. Rregullat dhe udhëzuesi vazhdojnë të funksionojnë.
+site	pg_retry	Provo përsëri

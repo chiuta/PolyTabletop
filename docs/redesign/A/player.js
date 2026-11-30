@@ -78,8 +78,9 @@ export class Player {
   async open(id) {
     this.id = id; const tok = ++this.token;
     this.dispose(); this.setStatus(t('load')); this.root.classList.add('loading');
+    if (this.down) { this.down.remove(); this.down = null; }
     if (!E.ready()) {
-      try { await E.load(); await E.ensureLang(getLang()); this.hidden = new Map(E.games('en').map((g) => [g.id, !!g.hidden])); } catch (e) { console.error(e); this.setStatus(t('err'), 'bad'); this.root.classList.remove('loading'); return; }
+      try { await E.load(); await E.ensureLang(getLang()); this.hidden = new Map(E.games('en').map((g) => [g.id, !!g.hidden])); } catch (e) { console.error(e); this.engineDown(id); return; }
     }
     if (tok !== this.token) return;
     this.root.classList.remove('loading');
@@ -87,6 +88,15 @@ export class Player {
     this.b3.hidden = !E.has3d();
     this.insp.setGame(id);
     this.start();
+  }
+  /** The engine did not load: translated message + Retry button, and a new attempt when the network / the tab comes back. */
+  async engineDown(id) {
+    this.setStatus(t('err'), 'bad'); this.root.classList.remove('loading');
+    try {
+      const R = await import('../../play/engine_retry.js');
+      if (!this.down) this.down = R.notice(this.root, () => this.open(this.id), getLang());
+      if (!this.watch) this.watch = true, E.onRecover(async () => { if (E.ready()) return true; await this.open(this.id); return E.ready(); });
+    } catch (e) { /* the status line is all there is */ }
   }
   dispose() { clearTimeout(this.aiTimer); this.aiTimer = 0; if (this.G) { this.G.free(); this.G = null; } this.S = null; this.busy = false; this.stage2.reset(); this.stage3.stop(); this.choose.hidden = true; }
   start() {

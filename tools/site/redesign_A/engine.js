@@ -9,15 +9,24 @@ async function ensureLangImpl(W, base, lang) {
   for (const l of new Set(['en', lang])) for (const k of ['t', 'r']) {
     const key = l + '.' + k;
     if (l === 'ro') continue;
-    LD[key] ??= fetch(new URL('pkg/lang/' + key + '.tsv', base)).then((r) => (r.ok ? r.text() : '')).then((x) => { if (x) W.set_lang_data(x); }).catch(() => { delete LD[key]; });
+    LD[key] ??= fetch(new URL('pkg/lang/' + key + '.tsv', base)).then((r) => { if (!r.ok) throw new Error('lang ' + r.status); return r.text(); }).then((x) => { if (x) W.set_lang_data(x); }).catch(() => { delete LD[key]; });
     await LD[key];
   }
 }
+// recovery (retry with backoff, cache bypass, message + Retry button): play/engine_retry.js, loaded only after the first attempt failed
+const RETRY = new URL('../../play/engine_retry.js', import.meta.url).href;
+const recovery = () => import(RETRY).catch(() => import(RETRY + '?x=' + Date.now()));
 export async function load() {
-  W = await import(PKG);
-  await W.default();
+  try {
+    W = await import(PKG);
+    await W.default();
+  } catch (e) {
+    W = await (await recovery()).retryEngine(PKG, e);
+  }
   return true;
 }
+/** fn() runs when the network / the tab comes back; it returns a promise, true stops the watching. */
+export const onRecover = (fn) => recovery().then((m) => m.onRecover(fn));
 export const ensureLang = (lang) => ensureLangImpl(W, new URL('../', PKG), lang);
 export const ready = () => !!W;
 export const has3d = () => !!(W && W.Match && W.Match.prototype.scene3d_json);

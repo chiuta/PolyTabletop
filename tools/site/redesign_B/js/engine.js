@@ -10,17 +10,22 @@ async function ensureLang(W, base, lang) {
   for (const l of new Set(['en', lang])) for (const k of ['t', 'r']) {
     const key = l + '.' + k;
     if (l === 'ro') continue;
-    LD[key] ??= fetch(new URL('pkg/lang/' + key + '.tsv', base)).then((r) => (r.ok ? r.text() : '')).then((x) => { if (x) W.set_lang_data(x); }).catch(() => { delete LD[key]; });
+    LD[key] ??= fetch(new URL('pkg/lang/' + key + '.tsv', base)).then((r) => { if (!r.ok) throw new Error('lang ' + r.status); return r.text(); }).then((x) => { if (x) W.set_lang_data(x); }).catch(() => { delete LD[key]; });
     await LD[key];
   }
 }
 const rulesJson = {};
+// recovery (retry with backoff, cache bypass): play/engine_retry.js, loaded only after the first attempt failed
+const recovery = () => import(ROOT + 'play/engine_retry.js').catch(() => import(ROOT + 'play/engine_retry.js?x=' + Date.now()));
 export async function load() {
-  const m = await import(ROOT + 'play/pkg/polytabletop_web.js');
-  await m.default();
+  const url = ROOT + 'play/pkg/polytabletop_web.js';
+  let m;
+  try { m = await import(url); await m.default(); } catch (e) { m = await (await recovery()).retryEngine(new URL(url, location.href).href, e); }
   W = m;
   return api;
 }
+/** fn() runs when the network / the tab comes back (true stops the watching) */
+export const onRecover = (fn) => recovery().then((r) => r.onRecover(fn));
 class Game {
   constructor(id, mode, seed) { this.raw = new W.Match(id, mode, seed); this.mode = mode; }
   render() { return this.raw.render(); }

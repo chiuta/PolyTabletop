@@ -319,3 +319,5 @@ play	r3	Görünümü sıfırla
 play	t3	Üstten görünüm
 play	k3	3B görünüm: döndürmek için sürükleyin, yakınlaştırmak için tekerlek veya çimdikleme, kaydırmak için sağ tuşla sürükleme veya iki parmak, sıfırlamak için çift tıklama. Tuşlar: oklar döndürür, artı ve eksi yakınlaştırır, 0 sıfırlar, T üstten görünüm, B alttan görünüm.
 play	c3	Oyun masası (3B görünüm)
+site	pg_eng_down	Oyun motoru yüklenemedi (ağ sorunu ya da site güncelleniyor). Kendiliğinden yeniden dener; isterseniz Yeniden dene düğmesine de basabilirsiniz. Kurallar ve öğretici çalışmaya devam eder.
+site	pg_retry	Yeniden dene

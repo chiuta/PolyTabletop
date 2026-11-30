@@ -11,7 +11,7 @@ for (const m of ['puppeteer-core', 'puppeteer', '/tmp/pp/node_modules/puppeteer-
 const chrome = process.env.CHROME || ['/usr/bin/google-chrome', '/usr/bin/chromium', '/usr/bin/chromium-browser'].find((p) => fs.existsSync(p));
 if (!puppeteer || !chrome) { console.log('SKIP: no puppeteer/Chrome'); process.exit(0); }
 const OUT = process.env.SHOTS || '/tmp/adv/game_page'; fs.mkdirSync(OUT, { recursive: true });
-const realPkg = fs.existsSync(path.join(DOCS, 'play', 'pkg', 'polytabletop_web.js'));
+const realPkg = process.env.PT_REAL_PKG === '1' && fs.existsSync(path.join(DOCS, 'play', 'pkg', 'polytabletop_web.js'));   // the committed snapshot of the engine (docs/play/pkg, see pages.yml) may be days older than the code under test: opt in only
 const STUB = path.join(here, 'test_redesign_stub_pkg.js');
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.wasm': 'application/wasm', '.css': 'text/css', '.webmanifest': 'application/manifest+json', '.tsv': 'text/plain' };
 let down = false;   // test 9: the server stops answering (offline)
@@ -42,7 +42,9 @@ async function open(url, vp = [390, 844, true], o = {}) {
   pg.on('console', (m) => { const t = m.text(); if ((m.type() === 'error' || /Content Security Policy|Refused to/i.test(t)) && !NOISE.test(t)) errs.push('console: ' + t.slice(0, 200)); });
   pg.on('response', (r) => { if (r.status() >= 400 && !NOISE.test(r.url()) && !o.allow404) errs.push('http ' + r.status() + ': ' + r.url()); });
   if (o.storage) await pg.evaluateOnNewDocument((s) => { for (const k in s) localStorage.setItem(k, s[k]); }, o.storage);
-  if (o.blockEngine) { await pg.setRequestInterception(true); pg.on('request', (r) => (/\/play\/pkg\//.test(r.url()) ? r.abort() : r.continue())); }
+  if (o.noWasm) await pg.evaluateOnNewDocument(() => { delete window.WebAssembly; });
+  if (o.blockEngine) { pg.blocked = true; await pg.setBypassServiceWorker(true); await pg.setRequestInterception(true);   // (a service worker's own fetches are not visible to the page's interception)
+    pg.on('request', (r) => (pg.blocked && /\/play\/pkg\//.test(r.url()) ? r.respond({ status: 404, contentType: 'text/html', body: 'Not found' }) : r.continue())); }
   await pg.goto(base + url, { waitUntil: 'load' });
   pg.errs = errs; return pg;
 }
@@ -193,16 +195,43 @@ for (const gid of HIDDEN.slice(0, 1)) {
   await pg.close();
 }
 
-// 7. without the wasm engine: a graceful message, Rules / Learn / Info tabs keep working
+// 7. the engine file is missing (404 while a deploy is in flight): "down" state = translated message + Retry button, the Rules / Learn / Info tabs keep
+//    working, the Retry button (and the `online` event) bring the engine back once the file is served again; no WebAssembly at all = permanent "fail" message
 {
   const pg = await open('/jocuri/chess.html', [390, 844, true], { blockEngine: true, allow404: true });
-  try { await pg.waitForFunction(() => document.querySelector('#gp-host')?.dataset.state === 'fail', { timeout: 8000 }); } catch (e) { fail('engine blocked: no failure state: ' + await pg.evaluate(() => document.querySelector('#gp-host').dataset.state) + ' ' + pg.errs.join(' | ')); }
-  const m = await pg.evaluate(() => { const f = document.querySelector('.gp-fail'); return { vis: f && getComputedStyle(f).display !== 'none', text: f && f.textContent, skel: getComputedStyle(document.querySelector('.gp-skel')).display }; });
-  if (!m.vis || !/WebAssembly/.test(m.text)) fail('engine blocked: message not shown: ' + JSON.stringify(m)); if (m.skel !== 'none') fail('engine blocked: skeleton still spinning');
+  try { await pg.waitForFunction(() => document.querySelector('#gp-host')?.dataset.state === 'down', { timeout: 30000 }); } catch (e) { fail('engine 404: no "down" state: ' + await pg.evaluate(() => document.querySelector('#gp-host').dataset.state) + ' ' + pg.errs.join(' | ')); }
+  await new Promise((r) => setTimeout(r, 400));
+  const m = await pg.evaluate(() => { const f = document.querySelector('.gp-down'), b = document.querySelector('.gp-retry'); return { vis: f && getComputedStyle(f).display !== 'none', text: f && f.querySelector('p').textContent, btn: b && b.textContent, bh: b && b.getBoundingClientRect().height, skel: getComputedStyle(document.querySelector('.gp-skel')).display, fail: getComputedStyle(document.querySelector('.gp-fail')).display }; });
+  if (!m.vis || !/did not load/.test(m.text) || m.btn !== 'Retry') fail('engine 404: message / Retry button not shown: ' + JSON.stringify(m)); if (m.skel !== 'none' || m.fail !== 'none') fail('engine 404: skeleton or the WebAssembly message shown');
+  if (!(m.bh >= 44)) fail('engine 404: Retry button smaller than 44 px: ' + m.bh);
+  await pg.evaluate(() => dispatchEvent(new CustomEvent('ptlang', { detail: { l: 'de' } })));
+  await pg.waitForFunction(() => document.querySelector('.gp-retry').textContent === 'Erneut versuchen', { timeout: 5000 }).catch(() => fail('engine 404: the message is not translated on a language switch'));
   await pg.click('#tb-rules'); if (!(await pg.evaluate(() => document.querySelector('#pn-rules .rules').textContent.length > 40))) fail('Rules tab empty without the engine');
   await pg.click('#tb-learn'); if (!(await pg.evaluate(() => document.querySelectorAll('#pn-learn .tu-l li').length > 2))) fail('Learn tab empty without the engine');
   await pg.click('#tb-info'); if (!(await pg.evaluate(() => document.querySelector('#pn-info table, #pn-info code')))) fail('Info tab empty without the engine');
-  ok('no engine: message shown, Rules / Learn / Info keep working');
+  await pg.click('#tb-play');
+  // the file is served again: Retry works
+  pg.blocked = false;
+  await pg.click('.gp-retry');
+  try { await ready(pg, 20000); ok('engine 404: translated message + Retry button; Rules / Learn / Info keep working; Retry brings the engine back'); } catch (e) { fail('engine 404: Retry did not start the game: ' + await pg.evaluate(() => document.querySelector('#gp-host').dataset.state)); }
+  await pg.close();
+}
+{
+  // ... and by itself when the network comes back (the `online` event), without any click
+  const pg = await open('/jocuri/chess.html', [390, 844, true], { blockEngine: true, allow404: true });
+  try { await pg.waitForFunction(() => document.querySelector('#gp-host')?.dataset.state === 'down', { timeout: 30000 }); } catch (e) { fail('engine 404 (auto): no "down" state'); }
+  await new Promise((r) => setTimeout(r, 500));
+  pg.blocked = false;
+  await pg.evaluate(() => dispatchEvent(new Event('online')));
+  try { await ready(pg, 20000); ok('engine 404: the start is retried by itself when the network comes back (online event)'); } catch (e) { fail('engine 404: no automatic retry on `online`: ' + await pg.evaluate(() => document.querySelector('#gp-host').dataset.state)); }
+  await pg.close();
+}
+{
+  const pg = await open('/jocuri/chess.html', [390, 844, true], { noWasm: true, blockEngine: true, allow404: true });
+  try { await pg.waitForFunction(() => document.querySelector('#gp-host')?.dataset.state === 'fail', { timeout: 30000 }); } catch (e) { fail('no WebAssembly: no failure state: ' + await pg.evaluate(() => document.querySelector('#gp-host').dataset.state) + ' ' + pg.errs.join(' | ')); }
+  const m = await pg.evaluate(() => { const f = document.querySelector('.gp-fail'); return { vis: f && getComputedStyle(f).display !== 'none', text: f && f.textContent, skel: getComputedStyle(document.querySelector('.gp-skel')).display }; });
+  if (!m.vis || !/WebAssembly/.test(m.text)) fail('no WebAssembly: message not shown: ' + JSON.stringify(m)); if (m.skel !== 'none') fail('no WebAssembly: skeleton still spinning');
+  ok('no WebAssembly: permanent message shown');
   await pg.close();
 }
 

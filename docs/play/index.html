@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ro">
 <head>
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Y557Hy3U1UvabpBzThyoBN46PWIuURTaR8znrCW325g=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self'; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-F54Gox1d+Mcmduln20mrYAJWm7cVBeJy/JSw2llqBZU=' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self'; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="modulepreload" href="pkg/polytabletop_web.js"><link rel="preload" href="pkg/polytabletop_web_bg.wasm" as="fetch" type="application/wasm" crossorigin><link rel="preload" href="../data/games.json" as="fetch" crossorigin>
 <title>PolyTabletop — joacă în browser</title>
 <meta name="description" content="PolyTabletop: 1200 table-top games playable in your browser, offline, no account.">
@@ -120,7 +120,7 @@ $('level').innerHTML=t.lv.map((l,i)=>`<option value="${i}"${i==1?' selected':''}
 if(!cur)$('welcome').textContent=t.pick;$('home').href='../?lang='+lang;$('l_anim').textContent=t.anim;$('l_hc').textContent=t.hc;$('kbdhint').textContent=t.kbd;$('viewtgl').textContent=gfx?t.txt:t.gfx;$('kbdhint3').textContent=t.k3;$('v3reset').textContent=t.r3;$('v3top').textContent=t.t3;$('v3tgl').textContent=v3?t.d2:t.d3;if(cur&&gfx&&M)paintScene();tutUi()}
 $('lang').innerHTML=ALL.map(l=>`<option value="${esc(l)}"${l==lang?' selected':''}>${esc(NAT[l])}</option>`).join('');
 // the engine embeds no translations: titles (small) are fetched per language at start / language change, rules (large) when a game is opened
-const LD={};function langData(l,k){if(!W||typeof W.set_lang_data!=='function'||l==='ro')return Promise.resolve();const key=l+'.'+k;return LD[key]??=fetch('pkg/lang/'+key+'.tsv').then(r=>r.ok?r.text():'').then(t=>{if(t)W.set_lang_data(t)}).catch(()=>{delete LD[key]})}
+const LD={};function langData(l,k){if(!W||typeof W.set_lang_data!=='function'||l==='ro')return Promise.resolve();const key=l+'.'+k;return LD[key]??=fetch('pkg/lang/'+key+'.tsv').then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{if(t)W.set_lang_data(t)}).catch(()=>{delete LD[key]})}
 const dataFor=(l,k)=>Promise.all([langData('en',k),langData(l,k)]);
 $('lang').onchange=async e=>{const l=e.target.value;if(!await loadLang(l)){e.target.value=lang;return}await dataFor(l,'t');lang=l;LS.set('ptt_lang',lang);ui();if(ready){loadList();if(cur)select(cur.id,true)}else renderList()};
 function loadList(){games=JSON.parse(W.games_json(lang));renderList()}
@@ -211,8 +211,17 @@ if(!T[lang]&&!await loadLang(lang))lang='en';
 ui();setGfx(gfx);$('welcome').textContent=tr().load;
 // time to interactive: the engine (wasm) is the big download; meanwhile the list of games (English titles, from data/games.json) is shown so the visitor can browse, search and pick
 fetch('../data/games.json').then(r=>r.ok?r.json():[]).then(a=>{if(ready||!Array.isArray(a)||!a.length)return;games=a.map(([id,cat,title])=>({id,cat,title:String(title),hidden:false}));renderList()}).catch(()=>{});
-try{W=await import('./pkg/polytabletop_web.js');await W.default();await dataFor(lang,'t');if(v3&&!can3())setV3(false);ready=true;loadList();$('welcome').textContent=tr().pick+' ('+games.length+' '+tr().cnt+')';
-const g=pending||qs.get('g');if(g)select(g)}catch(e){console.error(e);games=[];renderList();$('welcome').textContent=tr().err}
+// the engine is published by CI (the site can be served without it for a while after a deploy): retry with backoff (engine_retry.js, loaded only on failure),
+// then a message with a Retry button, and a new attempt when the network or the tab comes back
+let down=null,watch=false;
+async function boot(){
+if(down){down.remove();down=null}
+try{
+try{W=await import('./pkg/polytabletop_web.js');await W.default()}catch(e){W=await(await import('./engine_retry.js')).retryEngine(new URL('pkg/polytabletop_web.js',location.href).href,e)}
+await dataFor(lang,'t');if(v3&&!can3())setV3(false);ready=true;loadList();$('welcome').textContent=tr().pick+' ('+games.length+' '+tr().cnt+')';
+const g=pending||qs.get('g');if(g)select(g);return true}catch(e){console.error(e);games=[];renderList();$('welcome').textContent=tr().err;engineDown();return false}}
+async function engineDown(){try{const R=await import('./engine_retry.js');if(!down)down=R.notice($('welcome').parentNode,boot,lang);if(!watch){watch=true;R.onRecover(async()=>{if(ready)return true;return await boot()})}}catch(e){}}
+await boot()
 </script>
 </body>
 </html>

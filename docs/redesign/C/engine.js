@@ -11,17 +11,22 @@ async function ensureLang(W, base, lang) {
   for (const l of new Set(['en', lang])) for (const k of ['t', 'r']) {
     const key = l + '.' + k;
     if (l === 'ro') continue;
-    LD[key] ??= fetch(new URL('pkg/lang/' + key + '.tsv', base)).then((r) => (r.ok ? r.text() : '')).then((x) => { if (x) W.set_lang_data(x); }).catch(() => { delete LD[key]; });
+    LD[key] ??= fetch(new URL('pkg/lang/' + key + '.tsv', base)).then((r) => { if (!r.ok) throw new Error('lang ' + r.status); return r.text(); }).then((x) => { if (x) W.set_lang_data(x); }).catch(() => { delete LD[key]; });
     await LD[key];
   }
 }
+
+const recovery = (playBase) => { const u = new URL('engine_retry.js', playBase).href; return import(u).catch(() => import(u + '?x=' + Date.now())); };
+/** fn() runs when the network / the tab comes back (true stops the watching) */
+export const onRecover = (playBase, fn) => recovery(playBase).then((r) => r.onRecover(fn));
 
 /** Loads the engine once. Resolves to a facade; rejects if the wasm package is missing or cannot start. */
 export function loadEngine(playBase) {
   if (!cached) {
     cached = (async () => {
-      const W = await import(new URL('pkg/polytabletop_web.js', playBase).href);
-      await W.default();
+      const url = new URL('pkg/polytabletop_web.js', playBase).href;
+      let W;
+      try { W = await import(url); await W.default(); } catch (e) { W = await (await recovery(playBase)).retryEngine(url, e); }
       return facade(W, playBase);
     })();
     cached.catch(() => { cached = null; });

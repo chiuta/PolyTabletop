@@ -1,23 +1,35 @@
 name: pages
-# Publishes docs/ plus the WebAssembly engine (docs/play/pkg, built only here).
+# Publishes docs/ plus the WebAssembly engine (docs/play/pkg, built here).
 #
-# Why this is more than "build + deploy": while Settings -> Pages -> Source is "Deploy from a branch", GitHub also runs its
-# own implicit workflow ("pages build and deployment") on every push. That one publishes docs/ WITHOUT docs/play/pkg and can
-# land after this workflow, which would silently remove the engine from the site. (A `workflow_run` trigger on the implicit
-# workflow does not fire: it is a dynamic workflow.) Without needing any repository setting this workflow therefore
-#   1. waits, right before deploying, until the implicit deploy of the same commit has finished,
-#   2. deploys,
-#   3. verifies from outside that /play/pkg is really being served, and if not re-dispatches itself (max 3 attempts).
-# One-click permanent fix: Settings -> Pages -> Build and deployment -> Source: "GitHub Actions" (the implicit workflow
-# then no longer exists, and steps 1 and 3 become no-ops).
+# THE PROBLEM THIS DESIGN SOLVES. While Settings -> Pages -> Source is "Deploy from a branch", GitHub also runs its own implicit workflow
+# ("pages build and deployment") on EVERY push. It publishes the files of docs/ as they are in git, within ~1 minute, while this workflow needs
+# ~7 minutes (engine build). Whatever finishes last wins, so after every push the live site was without /play/pkg for those minutes (every game page,
+# /play and /redesign/* lost their engine), and whenever the implicit deploy ended last the engine stayed lost. (A `workflow_run` trigger on the
+# implicit workflow does not fire: it is a dynamic workflow; the repository setting cannot be changed from here.)
+#
+# THE DESIGN (no repository setting needed; any of the layers is enough to bring the engine back):
+#   1. docs/play/pkg is ALSO committed: after a successful deploy the job "snapshot" commits the freshly built engine to main when the committed one
+#      is older than SNAPSHOT_DAYS (or on request: dispatch input snapshot=true). The implicit branch deploy then carries an engine too (at worst a few
+#      days old; the pages are written to degrade, see embed/engine.js), so there is no window without it. The commit is pushed with GITHUB_TOKEN, which
+#      does not start another workflow run, so there is no loop; history grows by ~3 MB per snapshot, hence the age limit.
+#   2. build.sh builds in target/pkg-build and replaces docs/play/pkg only after its smoke test: a failed build keeps the committed engine.
+#   3. this workflow waits for the implicit deploy of the same commit before it deploys (so it normally ends last), and the job "verify" runs
+#      tools/site/smoke_live.mjs against the live site afterwards (engine glue + wasm + lang files, game page, /play, redesign, sitemaps, sw.js ...),
+#      re-dispatching this workflow (max 3 attempts) and failing loudly if the engine is still missing.
+#   4. .github/workflows/pages-watchdog.yml runs the same smoke test every 15 minutes and after every run of this workflow, and re-dispatches this one.
+# Permanent one-click fix (optional): Settings -> Pages -> Build and deployment -> Source: "GitHub Actions"; steps 3 and 4 then never find anything to repair.
 on:
   push:
     branches: [main]
   workflow_dispatch:
     inputs:
       attempt:
-        description: "Internal: re-deploy attempt counter (the verify job sets it)"
+        description: "Internal: re-deploy attempt counter (the verify job and the watchdog set it)"
         default: "1"
+      snapshot:
+        description: "Commit the engine built by this run to main now (otherwise only when the committed one is older than 7 days)"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -29,6 +41,7 @@ concurrency:
 
 env:
   ATTEMPT: ${{ github.event.inputs.attempt || '1' }}
+  SNAPSHOT_DAYS: "7"
 
 jobs:
   deploy:
@@ -39,6 +52,7 @@ jobs:
       pages: write       # deploy-pages
       id-token: write    # deploy-pages (OIDC)
       actions: read      # look at the implicit "pages build and deployment" run
+      contents: write    # snapshot: commit the built engine to main (docs/play/pkg only)
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -79,43 +93,85 @@ jobs:
           done
       - id: deployment
         uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4.0.5
+      # Layer 1 (see the top): keep a committed copy of the engine, so that the implicit branch deploy of any push serves an engine too.
+      # Runs after the deploy and never fails the run (continue-on-error): the site is already published.
+      - name: Snapshot the engine into docs/play/pkg on main (at most every SNAPSHOT_DAYS days)
+        if: steps.wasm.outcome == 'success' && github.ref == 'refs/heads/main'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FORCE: ${{ github.event.inputs.snapshot }}
+        run: |
+          set -euo pipefail
+          last=$(gh api "repos/$GITHUB_REPOSITORY/commits?sha=main&path=docs/play/pkg&per_page=1" --jq '.[0].commit.committer.date // empty')
+          age=999999999
+          [ -n "$last" ] && age=$(( $(date +%s) - $(date -d "$last" +%s) ))
+          echo "last engine snapshot: ${last:-none} (${age}s ago)"
+          if [ "$FORCE" != "true" ] && [ "$age" -lt $(( SNAPSHOT_DAYS * 86400 )) ]; then echo "snapshot is recent enough; not committing"; exit 0; fi
+          cp -r docs/play/pkg /tmp/pkg-new
+          AUTH="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for try in 1 2 3 4 5; do
+            git -c "http.extraheader=$AUTH" fetch --depth=1 origin main
+            git checkout -q -f -B snapshot FETCH_HEAD
+            rm -rf docs/play/pkg && cp -r /tmp/pkg-new docs/play/pkg
+            git add -A docs/play/pkg
+            if git diff --cached --quiet; then echo "the committed engine is already this one"; exit 0; fi
+            git commit -q -m "engine snapshot (CI): docs/play/pkg built from $GITHUB_SHA" -m "Committed so that the implicit branch deploy of GitHub Pages also serves the engine (see .github/workflows/pages.yml). Written by the pages workflow; do not edit."
+            if git -c "http.extraheader=$AUTH" push origin HEAD:main; then echo "engine snapshot pushed"; exit 0; fi
+            echo "push rejected (main moved), retry $try/5"; sleep $((try * 5))
+          done
+          echo "::warning::engine snapshot not pushed"
 
-  # From outside: is the engine really served? A later implicit deploy (of a newer push) can still replace the site.
+  # From outside: is the engine (and the rest of the site) really served? A later implicit deploy (of a newer push) can still replace the site.
   verify:
     needs: deploy
     if: always() && needs.deploy.result == 'success'
     runs-on: ubuntu-26.04
-    timeout-minutes: 30
+    timeout-minutes: 40
     permissions:
       contents: read
       actions: write     # re-dispatch this workflow
     steps:
-      - name: /play/pkg is served (only when the engine was built)
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+          filter: tree:0              # no file contents: the smoke test only needs the list of files (git ls-tree) and its own script
+          sparse-checkout: tools/site
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: 24
+      - name: Let the implicit deploy of this commit finish (it can overwrite ours)
+        continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
-          URL: ${{ needs.deploy.outputs.page_url }}
-          WASM: ${{ needs.deploy.outputs.wasm }}
         run: |
-          case "$ATTEMPT" in ''|*[!0-9]*) ATTEMPT=1;; esac   # the dispatch input is untrusted text: digits only
-          if [ "$WASM" != "success" ]; then echo "::warning::engine build failed in this run: the site is published without /play/pkg"; exit 0; fi
-          # let any implicit deploy of this commit finish first (same wait as before the deploy)
           for i in $(seq 1 40); do
             n=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs?head_sha=$GITHUB_SHA&event=dynamic&per_page=30" \
                   --jq '[.workflow_runs[] | select(.name | test("pages build")) | select(.status != "completed")] | length' 2>/dev/null || echo 0)
             [ "$n" = "0" ] && break
             sleep 15
           done
-          sleep 20   # CDN propagation
-          ok=0
-          for i in 1 2 3 4 5 6; do
-            if curl -fsS -o /dev/null --max-time 20 "${URL%/}/play/pkg/polytabletop_web.js"; then ok=1; break; fi
-            sleep 20
-          done
-          if [ "$ok" = 1 ]; then echo "engine is served at ${URL%/}/play/pkg/"; exit 0; fi
+      - name: Smoke test of the live site (engine, game page, /play, redesign, sitemaps, service worker, sample of docs/)
+        id: smoke
+        continue-on-error: true
+        env:
+          URL: ${{ needs.deploy.outputs.page_url }}
+          WASM: ${{ needs.deploy.outputs.wasm }}
+        run: |
+          if [ "$WASM" != "success" ]; then echo "::warning::engine build failed in this run (the committed snapshot of the engine is what is served)"; fi
+          node tools/site/smoke_live.mjs "${URL:-https://polytabletop.chiuta.ro}" --wait 150
+      - name: Re-deploy (max 3 attempts) or fail loudly
+        if: steps.smoke.outcome != 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          case "$ATTEMPT" in ''|*[!0-9]*) ATTEMPT=1;; esac   # the dispatch input is untrusted text: digits only
           if [ "$ATTEMPT" -lt 3 ]; then
-            echo "::warning::/play/pkg missing after deploy (overwritten by the implicit branch deploy?); re-deploying, attempt $((ATTEMPT+1))/3"
+            echo "::warning::the live site is incomplete after the deploy (overwritten by the implicit branch deploy?); re-deploying, attempt $((ATTEMPT+1))/3"
             gh workflow run pages.yml --repo "$GITHUB_REPOSITORY" --ref "${GITHUB_REF_NAME}" -f attempt="$((ATTEMPT+1))"
-          else
-            echo "::error::/play/pkg is still missing after 3 attempts. Permanent fix: Settings -> Pages -> Source = GitHub Actions"
-            exit 1
+            exit 0
           fi
+          echo "::error::the live site is still incomplete after 3 attempts (see the smoke test output above); pages-watchdog.yml keeps trying every 15 minutes"
+          exit 1

@@ -28,7 +28,13 @@ export async function initGame(id) {
   onTheme(() => stage && stage.paint());
   matchMedia('(prefers-reduced-motion: reduce)').addEventListener?.('change', () => {});
   const q = new URLSearchParams(location.search).get('v'); if (q === '3') v3 = true; else if (q === '2') v3 = false;
-  try { E = await eng.load(); } catch (e) { console.error(e); fail(); return; }
+  await bootEngine(id);
+}
+/** Starts the engine and the game; on failure a message with a Retry button (and a retry when the network / the tab comes back) instead of a dead end. */
+async function bootEngine(id) {
+  document.body.dataset.engine = 'loading';
+  try { E = await eng.load(); } catch (e) { console.error(e); fail(id); return; }
+  document.querySelectorAll('.pt-eng-down').forEach((n) => n.remove());
   await E.ensureLang(lang);
   const info = E.games(lang).find((g) => g.id === id); G = info || { id, title: titleOf(gm), cat: gm.cat, hidden: false };
   setV3(v3 && E.can3(), true);
@@ -36,7 +42,15 @@ export async function initGame(id) {
   loadRules();
   document.body.dataset.engine = 'ready';
 }
-function fail() { $('status').textContent = t('err'); $('status').append(' ', el('a', { href: ROOT + 'jocuri/' + gm.id + '.html' }, '→')); document.body.dataset.engine = 'error'; }
+let watching = false;
+async function fail(id) {
+  $('status').textContent = t('err'); $('status').append(' ', el('a', { href: ROOT + 'jocuri/' + gm.id + '.html' }, '→')); document.body.dataset.engine = 'error';
+  try {
+    const R = await import(ROOT + 'play/engine_retry.js');
+    if (!document.querySelector('.pt-eng-down')) R.notice($('status').parentNode, () => bootEngine(id), lang);
+    if (!watching) { watching = true; eng.onRecover(async () => { if (document.body.dataset.engine === 'ready') return true; await bootEngine(id); return document.body.dataset.engine === 'ready'; }); }
+  } catch (e) { /* the status line above is all there is */ }
+}
 
 function seg(id, ic, label, on) { return el('button', { type: 'button', id, class: 'dk', 'aria-label': label }, icon(ic), el('span', { class: 'lb' })); }
 function build() {

@@ -319,3 +319,5 @@ play	r3	Aspectum restitue
 play	t3	Aspectus desuper
 play	k3	Aspectus 3D: trahe ut vertas, rota vel pinctio ad magnitudinem, tractio dextra vel duo digiti ad movendum, duplex pressio ad restituendum. Claves: sagittae vertunt, plus et minus magnitudinem mutant, 0 restituit, T desuper, B subtus.
 play	c3	Mensa ludi (aspectus 3D)
+site	pg_eng_down	Machina ludi non est onerata (vitium retis, aut situs renovatur). Ipsa iterum temptat; potes etiam premere Itera. Regulae et institutio manent.
+site	pg_retry	Itera

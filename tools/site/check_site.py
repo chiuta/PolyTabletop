@@ -36,7 +36,7 @@ for f in pages:
         if '/media/' in tgt.replace('\\', '/'):
             if not os.path.exists(tgt): media_missing.add(os.path.relpath(tgt, docs))
             continue
-        if '/play/pkg/' in tgt.replace('\\', '/'): continue   # the wasm engine is built only by CI (pages.yml) and is not in the repository
+        if '/play/pkg/' in tgt.replace('\\', '/'): continue   # the wasm engine is built by CI (pages.yml); the repository holds only an occasional snapshot of it, so links into it are not checked
         if os.path.isdir(tgt): tgt = os.path.join(tgt, 'index.html')
         if not os.path.exists(tgt): err.append(f'{os.path.relpath(f, docs)}: {k}={v} lipsește'); continue
 for f in glob.glob(f'{docs}/**/*.json', recursive=True) + glob.glob(f'{root}/tools/site/data/*.json') + [f'{docs}/manifest.webmanifest']:

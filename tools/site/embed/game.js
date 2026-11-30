@@ -40,10 +40,28 @@ function fromHash() {
 addEventListener('hashchange', () => { if (location.hash) sel(fromHash(), false, false); });
 
 const dark = () => (root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches);
+// state "fail": no WebAssembly in this browser (permanent). state "down": the engine file did not load (network, or the site is being updated): a translated
+// message with a Retry button; the start is also retried by itself when the network or the tab comes back (engine.js -> play/engine_retry.js).
+let watching = false;
 function fail(e) {
   failed = true; if (e) console.warn('player unavailable', e && e.message);
-  const h = $('#gp-host'); if (h) h.dataset.state = 'fail';
+  const h = $('#gp-host'); if (!h) return;
+  h.dataset.state = typeof WebAssembly === 'object' ? 'down' : 'fail';
+  if (h.dataset.state === 'down') label();
+  if (h.dataset.state === 'down' && !watching) { watching = true; E.onRecover(async () => { if (!failed) return true; await retry(); return !failed; }).catch(() => { watching = false; }); }
 }
+/** the message and the button come in English with the page; the language of the page is applied from play/engine_retry.js */
+function label(l) {
+  E.strings(l || root.lang || 'en').then((s) => { const p = $('.gp-down p'), b = $('.gp-retry'); if (p) p.textContent = s.pg_eng_down; if (b) b.textContent = s.pg_retry; }).catch(() => {});
+}
+function retry() {
+  if (!failed) return Promise.resolve();
+  failed = false; starting = null;
+  const h = $('#gp-host'); if (h) h.dataset.state = 'loading';
+  start();
+  return starting || Promise.resolve();
+}
+const rb = $('.gp-retry'); if (rb) rb.addEventListener('click', () => { rb.disabled = true; retry().finally(() => { rb.disabled = false; }); });
 function css(name = 'player') {
   return new Promise((ok) => {
     if ($(`link[data-gp=${name}]`)) return ok();
@@ -82,6 +100,7 @@ function keepOffline() {
 addEventListener('ptlang', async (e) => {
   await setLang(e.detail.l);
   if (player) player.relabel();
+  if (failed && $('#gp-host').dataset.state === 'down') label(e.detail.l);
 });
 sel(fromHash(), false, false);
 (window.requestIdleCallback || setTimeout)(() => setTimeout(lazy, 1500));

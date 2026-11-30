@@ -319,3 +319,5 @@ play	r3	Obnovit pohled
 play	t3	Pohled shora
 play	k3	3D pohled: tažením otáčíte, kolečkem nebo štípnutím přibližujete, tažením pravým tlačítkem nebo dvěma prsty posouváte, dvojklikem obnovíte. Klávesy: šipky otáčejí, plus a mínus přibližují, 0 obnoví, T pohled shora, B pohled zdola.
 play	c3	Herní stůl (3D pohled)
+site	pg_eng_down	Herní jádro se nenačetlo (problém se sítí nebo se web právě aktualizuje). Zkouší to samo znovu; můžete také stisknout Zkusit znovu. Pravidla a návod nadále fungují.
+site	pg_retry	Zkusit znovu

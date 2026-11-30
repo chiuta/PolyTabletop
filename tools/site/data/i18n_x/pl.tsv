@@ -319,3 +319,5 @@ play	r3	Resetuj widok
 play	t3	Widok z góry
 play	k3	Widok 3D: przeciągnij, aby obracać, kółko lub szczypanie — powiększenie, przeciąganie prawym przyciskiem lub dwoma palcami — przesuwanie, dwukrotne kliknięcie — reset. Klawisze: strzałki obracają, plus i minus powiększają, 0 resetuje, T widok z góry, B widok z dołu.
 play	c3	Stół do gry (widok 3D)
+site	pg_eng_down	Silnik gry nie załadował się (problem z siecią lub strona jest aktualizowana). Próbuje ponownie sam; możesz też nacisnąć Spróbuj ponownie. Zasady i samouczek nadal działają.
+site	pg_retry	Spróbuj ponownie

@@ -1,0 +1,68 @@
+name: pages-watchdog
+# Self-healing of the published site (see the top of pages.yml for why the engine docs/play/pkg can go missing). Every 15 minutes, after every run of
+# the pages workflow and on demand it requests the live site (tools/site/smoke_live.mjs: engine glue + wasm + language files, game page, /play, redesign
+# A/B/C, sitemaps, service worker, a sample of docs/) and, when something is missing, re-dispatches pages.yml. No human has to click anything.
+# Bounded: nothing is done while a deploy is in flight, and at most 4 re-deploys per hour are started (then this run fails loudly instead of looping).
+# Uses only GITHUB_TOKEN (actions: write to dispatch pages.yml). Scheduled workflows run on the default branch only.
+on:
+  schedule:
+    - cron: "7,22,37,52 * * * *"
+  workflow_run:
+    workflows: [pages]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-watchdog
+  cancel-in-progress: false
+
+jobs:
+  probe:
+    # a cancelled pages run (superseded by a newer push) is not a reason to look: the newer run will deploy
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion != 'cancelled'
+    runs-on: ubuntu-26.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      actions: write     # dispatch pages.yml
+    env:
+      GH_TOKEN: ${{ github.token }}
+      DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+          filter: tree:0              # the smoke test needs its own script and the list of files only
+          sparse-checkout: tools/site
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: 24
+      - name: A deploy in flight? (its own verify job looks at the result)
+        id: busy
+        run: |
+          n=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow pages.yml --limit 20 --json status --jq '[.[] | select(.status != "completed")] | length')
+          echo "pages runs in flight: $n"
+          echo "n=$n" >> "$GITHUB_OUTPUT"
+      - name: Settle (the implicit Pages deploy and the CDN need a moment after a deploy)
+        if: steps.busy.outputs.n == '0' && github.event_name == 'workflow_run'
+        run: sleep 150
+      - name: Smoke test of the live site
+        id: smoke
+        if: steps.busy.outputs.n == '0'
+        continue-on-error: true
+        run: node tools/site/smoke_live.mjs --wait 90
+      - name: Re-deploy (bounded)
+        if: steps.busy.outputs.n == '0' && steps.smoke.outcome == 'failure'
+        run: |
+          since=$(date -u -d '1 hour ago' +%Y-%m-%dT%H:%M:%SZ)
+          n=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow pages.yml --event workflow_dispatch --limit 30 --json createdAt --jq "[.[] | select(.createdAt >= \"$since\")] | length")
+          echo "pages re-deploys started in the last hour: $n"
+          if [ "$n" -ge 4 ]; then
+            echo "::error::the live site is incomplete and 4 re-deploys in the last hour did not repair it: look at the pages workflow (engine build failing?)"
+            exit 1
+          fi
+          gh workflow run pages.yml --repo "$GITHUB_REPOSITORY" --ref "$DEFAULT_BRANCH" -f attempt=1
+          echo "::warning::the live site was incomplete: pages.yml re-dispatched"

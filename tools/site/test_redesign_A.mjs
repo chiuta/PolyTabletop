@@ -16,7 +16,7 @@ const OUT = process.env.SHOTS || '/tmp/adv/redesign_A'; fs.mkdirSync(OUT, { recu
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.webmanifest': 'application/manifest+json', '.css': 'text/css', '.wasm': 'application/wasm' };
 
 // ---- engine: real pkg | native bridge | none
-const realPkg = fs.existsSync(path.join(DOCS, 'play', 'pkg', 'polytabletop_web.js'));
+const realPkg = process.env.PT_REAL_PKG === '1' && fs.existsSync(path.join(DOCS, 'play', 'pkg', 'polytabletop_web.js'));   // the committed snapshot of the engine (docs/play/pkg, see pages.yml) may be days older than the code under test: opt in only
 let bridge = null, bridgePort = 0;
 if (!realPkg) {
   const bin = process.env.PT_BRIDGE || '/tmp/tgt_S/debug/polytabletop-bridge';

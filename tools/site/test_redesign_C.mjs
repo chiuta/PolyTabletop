@@ -12,7 +12,7 @@ for (const m of ['puppeteer-core', 'puppeteer', '/tmp/pp/node_modules/puppeteer-
 const chrome = process.env.CHROME || ['/usr/bin/google-chrome', '/usr/bin/chromium', '/usr/bin/chromium-browser'].find((p) => fs.existsSync(p));
 if (!puppeteer || !chrome) { console.log('SKIP: no puppeteer/Chrome'); process.exit(0); }
 const SHOTS = '/tmp/adv/redesign_C'; fs.mkdirSync(SHOTS, { recursive: true });
-const realPkg = fs.existsSync(path.join(DOCS, 'play', 'pkg', 'polytabletop_web.js'));
+const realPkg = process.env.PT_REAL_PKG === '1' && fs.existsSync(path.join(DOCS, 'play', 'pkg', 'polytabletop_web.js'));   // the committed snapshot of the engine (docs/play/pkg, see pages.yml) may be days older than the code under test: opt in only
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.webmanifest': 'application/manifest+json', '.wasm': 'application/wasm', '.xml': 'application/xml', '.css': 'text/css' };
 const srv = http.createServer((q, r) => {
   const p = decodeURIComponent(q.url.split('?')[0]).replace(/\/$/, '/index.html');

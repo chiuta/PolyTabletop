@@ -369,7 +369,7 @@ fetch("tut/"+D.id+".json").then(r=>r.ok?r.json():{}).then(d=>{cache=d||{};if(cur
 
 # CSS of the game page (tabs, previous/next, skeleton); the player's own CSS is a separate cached file (embed/player.css)
 _GC = """
-.gtabs,.gp-skel,.gp-fail{display:none}
+.gtabs,.gp-skel,.gp-fail,.gp-down{display:none}
 .gjs .gtabs{display:flex}
 .gjs .gpanel:not(.on){display:none}
 .gpn{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.5rem;margin:.5rem 0}
@@ -401,6 +401,8 @@ html[dir=rtl] .gpn-ar{transform:scaleX(-1)}
 @keyframes gpp{to{opacity:.5}}
 @media(prefers-reduced-motion:reduce){.gp-skel i{animation:none}}
 .gp-host[data-state=fail] .gp-fail{display:block;padding:1rem;border:1px solid var(--line);border-radius:12px;background:var(--surf)}
+.gp-host[data-state=down] .gp-down{display:block;padding:1rem;border:1px solid var(--line);border-radius:12px;background:var(--surf)}
+.gp-down p{margin:0 0 .7rem}.gp-retry{min-height:48px;min-width:48px;padding:.4rem 1.3rem;font:inherit;font-weight:650;color:var(--tx);background:var(--surf2);border:1px solid var(--acc);border-radius:10px;cursor:pointer}.gp-retry:disabled{opacity:.6;cursor:progress}
 .gp-alt{margin:.5rem 0 0;font-size:.92rem}.gp-alt a{display:inline-flex;align-items:center;min-height:44px}
 """
 GAME_CSS = re.sub(r'\s*([{};,>])\s*', r'\1', _GC).replace(';}', '}').replace('\n', ' ').strip()
@@ -455,7 +457,8 @@ for gid, _, cat in games:
         return f'<div class="gpanel{" one" if one else ""}{" on" if k == "play" else ""}" id="pn-{k}" role="tabpanel" aria-labelledby="tb-{k}">{body}</div>'
     play_panel = (f'<div class="gp-host" id="gp-host" data-g="{gid}" data-state="loading">'
                   f'<div class="gp-skel" aria-hidden="true"><i></i><span data-i="pg_load">{esc(UI["en"]["pg_load"])}</span></div>'
-                  f'<p class="gp-fail" role="alert" data-i="pg_eng_err">{esc(UI["en"]["pg_eng_err"])}</p></div>'
+                  f'<p class="gp-fail" role="alert" data-i="pg_eng_err">{esc(UI["en"]["pg_eng_err"])}</p>'
+                  f'<div class="gp-down" role="alert"><p>{esc(UI["en"]["pg_eng_down"])}</p><button type="button" class="gp-retry">{esc(UI["en"]["pg_retry"])}</button></div></div>'   # English here; translated by game.js from play/engine_retry.js (27 languages, loaded only on failure)
                   f'<p class="gp-alt"><a href="../play/?g={gid}" data-lk data-i="pg_play_web">▶ Play in your browser</a></p>')
     rules_panel = f'''<section id="rules" aria-labelledby="rules-h">
 <h2 id="rules-h" data-i="pg_rules_h">Rules in short</h2>
@@ -616,6 +619,10 @@ for name, ps in parts:
     open(f'{docs}/{name}', 'w', encoding='utf8', newline='\n').write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset {NS}>\n' + '\n'.join(url(p, IMGS.get(p, ())) for p in ps) + '\n</urlset>\n')
 open(f'{docs}/sitemap.xml', 'w', encoding='utf8', newline='\n').write('<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + '\n'.join(f'  <sitemap>\n    <loc>{SITE}/{n}</loc>\n    <lastmod>{LASTMOD}</lastmod>\n  </sitemap>' for n, _ in parts) + '\n</sitemapindex>\n')
 open(f'{docs}/robots.txt', 'w', encoding='utf8', newline='\n').write('User-agent: *\nAllow: /\n\n# Paginile jocurilor: /jocuri/<id>.html; capturile și clipurile sunt în /media/<id>/ (nu sunt puse în cache de service worker).\n# sitemap.xml este un index: sitemap-pages.xml + sitemap-games-<n>.xml.\nSitemap: https://polytabletop.chiuta.ro/sitemap.xml\n')
+# ---------- engine recovery module (docs/play/engine_retry.js): strings of ui_i18n in 27 languages + tools/site/engine_retry.js; loaded only when the engine failed to start
+_ER = {l: {k: UI[l][k] for k in ('pg_eng_down', 'pg_retry')} for l in LANGS}
+os.makedirs(f'{docs}/play', exist_ok=True)
+open(f'{docs}/play/engine_retry.js', 'w', encoding='utf8', newline='\n').write(open(f'{root}/tools/site/engine_retry.js', encoding='utf8').read().replace('/*@@STRINGS@@*/ {}', json.dumps(_ER, ensure_ascii=False, sort_keys=True, indent=0, separators=(',', ':'))))
 # ---------- service worker (generat integral; numele cache-ului depinde de conținutul paginilor-cheie, deci fiecare deploy invalidează cache-ul vechi)
 import hashlib
 _h = hashlib.sha1()
@@ -632,6 +639,9 @@ async function trim(c) {
   const ks = await c.keys();
   for (const k of ks.slice(0, Math.max(0, ks.length - MAX_ENTRIES))) if (!CORE.has(new URL(k.url).pathname)) await c.delete(k);
 }
+// The engine (play/pkg) is deployed by CI: while it is missing the server answers 404 (never cached: only complete 200 responses are stored) and a host
+// could answer 200 with an HTML page for it; that must never replace a good cached engine, so a pkg/ response that is HTML is not stored either.
+const soft404 = res => /\/play\/pkg\//.test(new URL(res.url).pathname) && /text\/html/i.test(res.headers.get("content-type") || "");
 const OFFLINE = '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PolyTabletop</title><body style="font:16px system-ui;margin:2rem"><h1>PolyTabletop</h1><p>Offline. Reconnect and reload.</p>';
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => Promise.all(FILES.map(f => c.add(f).catch(() => {})))).then(() => self.skipWaiting()));
@@ -655,7 +665,7 @@ self.addEventListener("message", e => {
         const c = await caches.open(wasm ? "polytabletop-wasm" : CACHE);
         if (await c.match(key)) continue;
         const res = await fetch(key);
-        if (res.status !== 200 || res.type !== "basic" || res.redirected) continue;
+        if (res.status !== 200 || res.type !== "basic" || res.redirected || soft404(res)) continue;
         if (wasm) await Promise.all((await c.keys()).map(k => c.delete(k)));
         await c.put(key, res);
         if (!wasm) await trim(c);
@@ -677,7 +687,7 @@ self.addEventListener("fetch", e => {
       const hit = await c.match(key);
       if (hit) return hit;
       const res = await fetch(r);
-      if (res.status === 200 && res.type === "basic" && !res.redirected) {
+      if (res.status === 200 && res.type === "basic" && !res.redirected && !soft404(res)) {
         const copy = res.clone();
         e.waitUntil(c.keys().then(ks => Promise.all(ks.map(k => c.delete(k)))).then(() => c.put(key, copy)).catch(() => {}));
       }
@@ -688,7 +698,7 @@ self.addEventListener("fetch", e => {
   // network first (updates arrive), cache as the offline fallback; ?lang=xx / ?g=id share the page entry.
   // Only complete, same-origin, non-redirected 200 responses are stored (no error pages, no partial content).
   e.respondWith(fetch(r).then(res => {
-    if (res.status === 200 && res.type === "basic" && !res.redirected) {
+    if (res.status === 200 && res.type === "basic" && !res.redirected && !soft404(res)) {
       const copy = res.clone();
       e.waitUntil(caches.open(CACHE).then(c => c.put(key, copy).then(() => trim(c))).catch(() => {}));
     }
