@@ -12,6 +12,8 @@ const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.
 const srv = http.createServer((q, r) => {
   let p = decodeURIComponent(q.url.split('?')[0]); if (p.endsWith('/')) p += 'index.html';
   const f = path.join(DOCS, p);
+  // this test drives the engine through fakes: the committed snapshot of the real engine (docs/play/pkg) is not served
+  if (p.startsWith('/play/pkg/')) { r.writeHead(404); r.end('nf'); return; }
   if (!f.startsWith(DOCS) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) {   // like GitHub Pages: docs/404.html with status 404
     const nf = path.join(DOCS, '404.html');
     if (/\.(html?|\/)$/.test(q.url.split('?')[0]) && fs.existsSync(nf)) { r.writeHead(404, { 'Content-Type': MIME['.html'] }); fs.createReadStream(nf).pipe(r); return; }
