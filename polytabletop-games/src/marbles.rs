@@ -86,7 +86,7 @@ impl Game for Marbles {
     fn ai_view(&self, viewer: Player) -> Marbles {
         let mut v = self.clone();
         if v.hidden.is_some() && v.holder != viewer {
-            let max = v.stock[v.holder.idx()].min(MAX_HIDE).max(1) as u64;
+            let max = v.stock[v.holder.idx()].clamp(1, MAX_HIDE) as u64;
             let key = format!("{:?}{}{}{:?}", v.stock, v.round, v.holder.idx(), v.guess);
             v.hidden = Some(1 + (crate::p3_comun::fnv(&key) % max) as u8);
         }
@@ -222,7 +222,7 @@ mod tests {
             |_| Marbles::new(),
             |g, me, s| {
                 if g.hidden.is_some() && g.holder != me {
-                    let max = g.stock[g.holder.idx()].min(MAX_HIDE).max(1) as u64;
+                    let max = g.stock[g.holder.idx()].clamp(1, MAX_HIDE) as u64;
                     g.hidden = Some(1 + (s % max) as u8);
                 }
             },

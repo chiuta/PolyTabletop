@@ -14,7 +14,7 @@ struct Wide {
 impl Game for Wide {
     type Move = u8;
     fn to_move(&self) -> Player {
-        if self.n % 2 == 0 {
+        if self.n.is_multiple_of(2) {
             Player::One
         } else {
             Player::Two
