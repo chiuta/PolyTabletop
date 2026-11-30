@@ -29,6 +29,7 @@ export async function initGame(id) {
   matchMedia('(prefers-reduced-motion: reduce)').addEventListener?.('change', () => {});
   const q = new URLSearchParams(location.search).get('v'); if (q === '3') v3 = true; else if (q === '2') v3 = false;
   try { E = await eng.load(); } catch (e) { console.error(e); fail(); return; }
+  await E.ensureLang(lang);
   const info = E.games(lang).find((g) => g.id === id); G = info || { id, title: titleOf(gm), cat: gm.cat, hidden: false };
   setV3(v3 && E.can3(), true);
   start();
