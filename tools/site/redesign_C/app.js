@@ -4,7 +4,7 @@
 import { createRoom, drawMini, miniPick, catColor, rgbCss } from './room.js';
 import { loadEngine } from './engine.js';
 
-const LANGS = __LANGS__;
+const LANGS = [["en","English","ltr"],["ro","Română","ltr"],["fr","Français","ltr"],["it","Italiano","ltr"],["es","Español","ltr"],["pt","Português","ltr"],["de","Deutsch","ltr"],["hu","Magyar","ltr"],["sq","Shqip","ltr"],["hy","Հայերեն","ltr"],["bg","Български","ltr"],["hr","Hrvatski","ltr"],["cs","Čeština","ltr"],["el","Ελληνικά","ltr"],["yi","ייִדיש","rtl"],["ru","Русский","ltr"],["mk","Македонски","ltr"],["pl","Polski","ltr"],["rmy","Romani čhib","ltr"],["sr","Српски","ltr"],["sk","Slovenčina","ltr"],["tt","Татарча","ltr"],["tr","Türkçe","ltr"],["uk","Українська","ltr"],["rue","Русиньскый","ltr"],["eo","Esperanto","ltr"],["la","Latina","ltr"]];
 const BASE = new URL('./', import.meta.url);
 const ROOT = new URL('../../', BASE);
 const PLAY = new URL('play/', ROOT);
@@ -206,6 +206,7 @@ async function showGame(id) {
   let engine;
   try { engine = await loadEngine(PLAY); A.engineErr = false; } catch (e) { console.error(e); A.engineErr = true; if (tok === A.token) wrap.innerHTML = `<div class="g-wait err" role="alert">${esc(t('err'))}<br><a class="btn" href="${BASE.pathname}">‹ ${esc(t('back_room'))}</a></div>`; return; }
   if (tok !== A.token) return;
+  await engine.ensureLang(A.lang); if (tok !== A.token) return;
   const meta = engine.list(A.lang).find((x) => x.id === id) || {};
   const { mountGame } = await import('./game.js'); if (tok !== A.token) return;
   wrap.textContent = '';

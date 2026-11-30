@@ -2,11 +2,23 @@
 // so a change of the pkg API (e.g. set_lang_data) only touches this file. The rest of the shell talks to `Game`.
 const PKG = new URL('../../play/pkg/polytabletop_web.js', import.meta.url).href;
 let W = null;
+// the engine embeds no translations: titles/rules of a language are fetched from play/pkg/lang/<code>.{t,r}.tsv (en is the fallback)
+const LD = {};
+async function ensureLangImpl(W, base, lang) {
+  if (!W || typeof W.set_lang_data !== 'function') return;
+  for (const l of new Set(['en', lang])) for (const k of ['t', 'r']) {
+    const key = l + '.' + k;
+    if (l === 'ro') continue;
+    LD[key] ??= fetch(new URL('pkg/lang/' + key + '.tsv', base)).then((r) => (r.ok ? r.text() : '')).then((x) => { if (x) W.set_lang_data(x); }).catch(() => { delete LD[key]; });
+    await LD[key];
+  }
+}
 export async function load() {
   W = await import(PKG);
   await W.default();
   return true;
 }
+export const ensureLang = (lang) => ensureLangImpl(W, new URL('../', PKG), lang);
 export const ready = () => !!W;
 export const has3d = () => !!(W && W.Match && W.Match.prototype.scene3d_json);
 export const games = (lang) => JSON.parse(W.games_json(lang));

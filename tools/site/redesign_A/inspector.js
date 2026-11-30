@@ -51,7 +51,7 @@ export class Inspector {
     this.id = id; this.logBox.textContent = ''; this.movesBox.textContent = ''; this.rulesText();
     if (this.tab === 'learn') this.renderLearn();
   }
-  rulesText() { this.rulesBox.textContent = this.id && E.ready() ? E.rules(this.id, getLang()) || E.rules(this.id, 'en') : ''; this.rulesBox.setAttribute('lang', getLang()); }
+  rulesText() { const id = this.id, l = getLang(); const put = () => { if (id === this.id) this.rulesBox.textContent = id && E.ready() ? E.rules(id, l) || E.rules(id, 'en') : ''; }; put(); this.rulesBox.setAttribute('lang', l); if (id && E.ready()) E.ensureLang(l).then(put); }
   pushLog(s) { this.logBox.prepend(el('li', { text: s })); }
   setMoves(list, enabled) {
     this.movesBox.textContent = ''; this.dl.textContent = '';
