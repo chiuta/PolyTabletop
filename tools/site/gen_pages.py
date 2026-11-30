@@ -119,8 +119,8 @@ STYLE += """
 article{padding-bottom:2rem}article section{padding:1.6rem 0}article section:first-of-type{border-top:0}
 .pg-h1{font-size:clamp(2rem,6vw,3rem);letter-spacing:-.02em;margin:.2rem 0 .6rem}
 .rules{font-size:1.05rem;max-width:75ch}
-.opts{display:grid;gap:.4rem;margin:.6rem 0}.opts dt{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-weight:700}.opts dd{margin:0 0 .5rem;color:var(--mut)}
-@media(min-width:700px){.opts{grid-template-columns:max-content 1fr;gap:.3rem 1.2rem}.opts dd{margin:0}}
+.opts{display:grid;grid-template-columns:minmax(0,1fr);gap:.4rem;margin:.6rem 0}.opts dt{overflow-wrap:anywhere;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-weight:700}.opts dd{margin:0 0 .5rem;color:var(--mut)}
+@media(min-width:700px){.opts{grid-template-columns:fit-content(24rem) minmax(0,1fr);gap:.3rem 1.2rem}.opts dd{margin:0}}
 .gal{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));margin:.8rem 0;padding:0;list-style:none}
 .gal img{width:100%;height:auto;display:block;border-radius:10px;border:1px solid var(--line);background:#111}
 video{width:100%;max-width:960px;height:auto;display:block;border-radius:10px;background:#111;margin:.8rem 0}
@@ -172,9 +172,10 @@ shell = open(f'{root}/tools/site/page_template.html', encoding='utf8').read()
 def J(o):
     return json.dumps(o, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
 def hreflang(path):
-    o = [f'<link rel="alternate" hreflang="x-default" href="{SITE}/{path}">']
-    o += [f'<link rel="alternate" hreflang="{l}" href="{SITE}/{path}?lang={l}">' for l in LANGS]
-    return '\n'.join(o)
+    """Paginile de joc/listă își schimbă limba cu JS la ACELAȘI URL (?lang= e doar o preferință; canonicalul rămâne fără parametru).
+    hreflang trebuie să indice URL-uri canonice și indexabile, deci nu se emit alternative ?lang=xx (ne-canonice, ignorate de motoare);
+    singurele alternative reale sunt paginile de aterizare /<cod>/ (gen_landing.py)."""
+    return ''
 def subset(html_text, extra=()):
     keys = set(re.findall(r'data-(?:i|ia|ialt|ialc)="(\w+)"', html_text)) | set(extra) | {'pg_copy', 'pg_copied'}
     for m in re.finditer(r'data-a=\'([^\']*)\'', html_text):
@@ -533,12 +534,12 @@ for ck_ in CKORD:
 lm = LASTMOD
 def url(path, imgs=()):
     loc = f'{SITE}/{path}'
-    alt = '\n'.join(f'    <xhtml:link rel="alternate" hreflang="{l}" href="{loc}?lang={l}"/>' for l in LANGS) + f'\n    <xhtml:link rel="alternate" hreflang="x-default" href="{loc}"/>'
+    alt = ''   # fără alternative ?lang= (vezi hreflang())
     if path == '' or path.endswith('/'):   # pagini de aterizare per limbă (gen_landing.py): alternative = celelalte pagini de aterizare
         loc = f'{SITE}/{path}'
         alt = '\n'.join(f'    <xhtml:link rel="alternate" hreflang="{l}" href="{SITE}/{l}/"/>' for l in LANGS) + f'\n    <xhtml:link rel="alternate" hreflang="x-default" href="{SITE}/"/>'
     im = ''.join(f'\n    <image:image><image:loc>{SITE}/{i}</image:loc></image:image>' for i in imgs)
-    return f'  <url>\n    <loc>{loc}</loc>\n    <lastmod>{lm}</lastmod>\n{alt}{im}\n  </url>'
+    return f'  <url>\n    <loc>{loc}</loc>\n    <lastmod>{lm}</lastmod>' + (f'\n{alt}' if alt else '') + f'{im}\n  </url>'
 IMGS = {f'jocuri/{gid}.html': [f'jocuri/img/{gid}/s{n}.svg' for n in TU_SNAPS.get(gid, [])] for gid, _, _ in games}
 # index de sitemap (sitemap.xml) -> sitemap-pages.xml + sitemap-games-<n>.xml (câte SM_CHUNK jocuri; fiecare fișier < 5 MB și < 10000 de URL-uri)
 SM_CHUNK = 400
@@ -562,6 +563,12 @@ SW = """// PolyTabletop service worker (generat de tools/site/gen_pages.py; nu e
 // Cache-ul e versionat după conținut (@@VER@@): la deploy se creează unul nou, cele vechi se șterg la activare.
 const CACHE = "polytabletop-@@VER@@";
 const FILES = ["./", "index.html", "jocuri/index.html", "play/", "play/scene.js", "play/scene3d.js", "play/scene_fx.js", "manifest.webmanifest", "icon.svg", "icon-192.png", "icon-512.png", "icon-maskable-512.png"];
+const MAX_ENTRIES = 250;   // a visitor browsing 1200 game pages must not fill the quota: oldest non-core entries are evicted (FIFO)
+const CORE = new Set(FILES.map(f => new URL(f, self.registration.scope).pathname));
+async function trim(c) {
+  const ks = await c.keys();
+  for (const k of ks.slice(0, Math.max(0, ks.length - MAX_ENTRIES))) if (!CORE.has(new URL(k.url).pathname)) await c.delete(k);
+}
 const OFFLINE = '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PolyTabletop</title><body style="font:16px system-ui;margin:2rem"><h1>PolyTabletop</h1><p>Offline. Reconnect and reload.</p>';
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => Promise.all(FILES.map(f => c.add(f).catch(() => {})))).then(() => self.skipWaiting()));
@@ -596,7 +603,7 @@ self.addEventListener("fetch", e => {
   e.respondWith(fetch(r).then(res => {
     if (res.status === 200 && res.type === "basic" && !res.redirected) {
       const copy = res.clone();
-      e.waitUntil(caches.open(CACHE).then(c => c.put(key, copy)).catch(() => {}));
+      e.waitUntil(caches.open(CACHE).then(c => c.put(key, copy).then(() => trim(c))).catch(() => {}));
     }
     return res;
   }).catch(async () => (await caches.match(key)) || (r.mode === "navigate" && key.includes("/jocuri/") ? await caches.match("jocuri/index.html") : null) || (r.mode === "navigate" ? await caches.match("index.html") : null) || (r.mode === "navigate" ? new Response(OFFLINE, { status: 503, headers: { "Content-Type": "text/html; charset=utf-8" } }) : Response.error())));

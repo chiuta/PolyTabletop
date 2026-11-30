@@ -45,7 +45,7 @@ CSS = ('body{margin:0;font:1rem/1.65 system-ui,-apple-system,"Segoe UI",Roboto,"
        '.g{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));padding:0;list-style:none}'
        '.card{background:#fff;border:1px solid #d9d5cb;border-radius:10px;padding:.7rem .9rem}.card b{display:block}'
        'nav ul{display:flex;flex-wrap:wrap;gap:.3rem .9rem;list-style:none;padding:0;margin:.8rem 0}nav a[aria-current]{font-weight:800;text-decoration:none}'
-       'pre,code{direction:ltr;unicode-bidi:isolate}footer{padding:2rem 0;opacity:.85}.skip{position:absolute;left:-9999px}')
+       'pre,code{direction:ltr;unicode-bidi:isolate}pre{overflow-x:auto;max-width:100%}footer{padding:2rem 0;opacity:.85}.skip{position:absolute;inset-inline-start:-9999px}.skip:focus{inset-inline-start:.5rem;top:.5rem;background:#fff;color:#000;padding:.6rem 1rem;z-index:20}')
 
 def page(l, t, n_games):
     d = 'rtl' if l in ui_i18n.RTL else 'ltr'

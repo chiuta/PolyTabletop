@@ -161,7 +161,10 @@ idx = open(f'{docs}/index.html', encoding='utf8').read()
 for pth, txt in (('index.html', idx), ('jocuri/index.html', open(f'{docs}/jocuri/index.html', encoding='utf8').read())):
     sel = re.search(r'<select id="lang"[^>]*>(.*?)</select>', txt, re.S).group(1)
     if re.findall(r'value="(\w+)"', sel) != LANGS: err.append(f'{pth}: selectorul de limbă ≠ cele 27 de limbi')
-    if sorted(re.findall(r'hreflang="([\w-]+)"', txt)) != sorted(LANGS + ['x-default']): err.append(f'{pth}: hreflang ≠ 27 + x-default')
+    hl_ = re.findall(r'<link rel="alternate" hreflang="([\w-]+)" href="([^"]*)"', txt)
+    if any('?' in h for _, h in hl_): err.append(f'{pth}: hreflang spre URL cu ?lang= (ne-canonic)')
+    if pth == 'index.html' and sorted(x for x, _ in hl_) != sorted(LANGS + ['x-default']): err.append(f'{pth}: hreflang ≠ 27 + x-default')
+    if pth != 'index.html' and hl_: err.append(f'{pth}: pagina își schimbă limba la același URL, nu are alternative hreflang')
     if '"yi"' not in txt or 'dir=RTL' in txt: pass
     if 'RTL=["yi"]' not in txt: err.append(f'{pth}: lipsește RTL pentru idiș')
 if '<b>27</b>' not in idx: err.append('index.html: numărul de limbi nu e 27')
@@ -183,7 +186,9 @@ sm27 = sm
 for l in LANGS:
     if f'<loc>https://polytabletop.chiuta.ro/{l}/</loc>' not in sm27: err.append(f'sitemap: lipsește {l}/')
 for blk in re.findall(r'<url>.*?</url>', sm27, re.S):
-    if len(re.findall(r'hreflang="', blk)) != 28: err.append('sitemap: un URL nu are 27 + x-default alternative'); break
+    n_ = len(re.findall(r'hreflang="', blk)); landing_ = re.search(r'<loc>https://polytabletop\.chiuta\.ro/(\w*/)?</loc>', blk) is not None
+    if n_ != (28 if landing_ else 0): err.append('sitemap: alternative hreflang doar la pagini de aterizare (27 + x-default), niciuna la restul'); break
+    if '?lang=' in blk: err.append('sitemap: alternativă ?lang= (ne-canonică)'); break
 # README.<cod>.md: toate cele 27, cu numărul de jocuri și categoriile din README.md
 rm = open(f'{root}/README.md', encoding='utf8').read()
 n_games = re.search(r'(\d+) playable games', rm).group(1)

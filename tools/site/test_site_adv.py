@@ -107,8 +107,10 @@ for f in html_files:
 def key(h):
     u = urlsplit(h); return (u.path, u.query)
 for f, p in parsed.items():
-    if len(p.hreflang) < 2: continue
     rel = os.path.relpath(f, DOCS)
+    for l, h in p.hreflang.items():
+        if "?" in h: err(f"{rel}: hreflang {l} points to a non-canonical ?query URL {h}")
+    if len(p.hreflang) < 2: continue
     langs = [l for l in p.hreflang if l != "x-default"]
     if sorted(langs) != sorted(LANGS): err(f"{rel}: hreflang set != 27 languages ({len(langs)})")
     if "x-default" not in p.hreflang: err(f"{rel}: no x-default")
@@ -159,7 +161,10 @@ if os.path.exists(sm):
     for root in roots:
         for u in root.findall("s:url", ns):
             hl = sorted(a.get("hreflang") for a in u.findall(XH))
-            if hl != sorted(LANGS + ["x-default"]): err(f"sitemap: {u.find('s:loc', ns).text} hreflang set"); break
+            lc = u.find('s:loc', ns).text
+            landing = re.fullmatch(re.escape(BASE) + r"(\w+/)?", lc) is not None   # / and /<lang>/ carry the 27 + x-default alternates; JS-switched pages carry none
+            if hl != (sorted(LANGS + ["x-default"]) if landing else []): err(f"sitemap: {lc} hreflang set"); break
+            if any("?" in (a.get("href") or "") for a in u.findall(XH)): err(f"sitemap: {lc} non-canonical ?lang= alternate"); break
     rb = open(os.path.join(DOCS, "robots.txt"), encoding="utf-8").read()
     if "Sitemap: " + BASE + "sitemap.xml" not in rb or "Disallow: /\n" in rb: err("robots.txt: must point at the sitemap index and not block the site")
     # no stale sitemap files, none unreferenced
@@ -350,6 +355,18 @@ for l in LANGS:   # numarul de jocuri din paginile de aterizare = numarul real (
     raw = _read(f"{l}/index.html")
     if not re.search(r"(?<!\d)%d(?!\d)" % len(games), raw.split("</head>")[0]) : err(f"{l}/index.html: head does not mention {len(games)} games")
     if re.search(r"(?<![\d.])0 (?:playable|jeux|giochi|Spiele)", raw): err(f"{l}/index.html: '0 games'")
+
+# n4 round 2: RTL-safe hidden elements (left:-9999px makes an RTL page scroll 10000 px sideways), mobile overflow guards, bounded SW cache
+for f in html_files:
+    rel = os.path.relpath(f, DOCS).replace(os.sep, "/")
+    if rel.startswith("media/"): continue
+    raw_ = open(f, encoding="utf-8").read()
+    if "left:-9999px" in raw_: err(f"{rel}: left:-9999px (use inset-inline-start; RTL pages become 10000 px wide)")
+gp = _read("jocuri/chess.html")
+if "grid-template-columns:max-content" in gp or "grid-template-columns:minmax(0,1fr)" not in gp: err("game page: .opts grid can overflow narrow screens (long --lang list)")
+if "pre{overflow-x:auto" not in _read("de/index.html"): err("landing page: <pre> must scroll instead of widening the page")
+_sw = _read("sw.js")
+if "MAX_ENTRIES" not in _sw or "trim(c)" not in _sw: err("sw.js: runtime cache is unbounded")
 
 if ERR:
     import collections
