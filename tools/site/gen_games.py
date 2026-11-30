@@ -124,7 +124,7 @@ for k in CATIDS:
     RANK['c-' + k] = [[x['r'], x['n'], x['c'], x['x'], x['s'], x['g']] for x in L]
 ctabs = '\n'.join(f'<button type="button" role="tab" id="rankings-c-{k}" aria-controls="rkp-c-{k}" aria-selected="false" tabindex="{0 if i == 0 else -1}" data-lid="c-{k}" data-i18n="cat_{k}">{k}</button>' for i, k in enumerate(CATIDS))
 cpanels = '\n'.join(f'<div id="rkp-c-{k}" role="tabpanel" aria-labelledby="rankings-c-{k}" tabindex="0" hidden></div>' for k in CATIDS)
-PREF = ('cat_rpg', 'cat_kids', 'nav_rank', 'rk_', 'th_', 'st_', 'stl_', 'idx_media')
+PREF = ('cat_rpg', 'cat_kids', 'nav_rank', 'rk_', 'th_', 'st_', 'stl_', 'idx_media', 'lp_')
 TX = {l: {k: v for k, v in ui_i18n.UI[l].items() if k.startswith(PREF)} for l in ui_i18n.OLD}
 rkjs = open(f'{root}/tools/site/rank.js', encoding='utf8').read()
 has_media = bool(glob.glob(f'{root}/docs/media/*/*.webp') or glob.glob(f'{root}/docs/media/*/*.png') or glob.glob(f'{root}/docs/media/*/*.mp4'))
@@ -142,13 +142,16 @@ cnt = {}
 for d in out:
     cnt[d['c']] = cnt.get(d['c'], 0) + 1
 fallback = ''.join(f'<li><a href="jocuri/cat/{k}.html" data-lk>{ui_i18n.UI["en"]["cat_" + k]}</a> <span class="k">({cnt[k]})</span></li>' for k in sorted(cnt, key=lambda k: ui_i18n.UI['en']['cat_' + k]))
-html = (tpl.replace('<!--RK_CAT_TABS-->', ctabs).replace('<!--RK_CAT_PANELS-->', cpanels).replace('<!--HERO_SVG-->', hero_svg())
+html = (tpl.replace('<!--RK_CAT_TABS-->', ctabs).replace('<!--RK_CAT_PANELS-->', cpanels).replace('<!--HERO_SVG-->', '')
         .replace('<!--GLIST_FALLBACK-->', f'<li>{N_GAMES} games (JavaScript adds search and filters):</li>' + fallback)
         .replace('/*TX_JSON*/{}', J(TX)).replace('/*RANK_JS*/', rkjs).replace('<!--MEDIA_NOTE-->', note))
 _t = f'PolyTabletop — table games without borders'
 _d = f'{N_GAMES} playable table games, clean-room, in Rust, {len(LANGS)} languages.'
 from site_common import SITE as _SITE, og_block, ld_site
-html = html.replace('<!--OGMETA-->', og_block(_t, _d, _SITE + '/', 'en')).replace('<!--LDJSON-->', ld_site('en', _t, _d, _SITE + '/', N_GAMES, LANGS))
+import landing_ui as LU
+_tt = dict(T_ALL['en']); _tt.update(ui_i18n.UI['en'])
+html = html.replace('<!--LP_TOP-->', LU.top(_tt, 'en', '', True)).replace('<!--LP_BOTTOM-->', LU.bottom(_tt, 'en', '', True))
+html = html.replace('<!--OGMETA-->', og_block(_t, _d, _SITE + '/', 'en')).replace('<!--LDJSON-->', ld_site('en', _t, _d, _SITE + '/', N_GAMES, LANGS) + LU.faq_ld(_tt))
 html = html.replace('__N__', str(N_GAMES))
 open(f'{root}/docs/index.html', 'w', encoding='utf8').write(html)
 # cele 19 limbi adăugate: dicționare încărcate la cerere (docs/i18n/<cod>.js), ca să nu umfle paginile

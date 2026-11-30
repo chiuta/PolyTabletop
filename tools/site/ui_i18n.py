@@ -3,6 +3,7 @@ Ordinea în fiecare tuplu din _S: en, ro, fr, it, es, pt, de, hu (OLD). Celelalt
 tools/site/data/i18n_x/<cod>.tsv (ns=site). Traducerile nu au fost revizuite de vorbitori nativi.
 Limba cu scriere de la dreapta la stânga: RTL = {'yi'}."""
 import os
+import lp_i18n   # first-page strings (data/lp_i18n.txt); merged into load_x() for the 19 new languages and into _S for the 8 old ones
 OLD = ['en', 'ro', 'fr', 'it', 'es', 'pt', 'de', 'hu']
 NEW = ['sq', 'hy', 'bg', 'hr', 'cs', 'el', 'yi', 'ru', 'mk', 'pl', 'rmy', 'sr', 'sk', 'tt', 'tr', 'uk', 'rue', 'eo', 'la']
 LANGS = OLD + NEW
@@ -22,6 +23,7 @@ def load_x(code):
                 continue
             ns, k, t = line.rstrip('\n').split('\t', 2)
             out[ns][k] = t
+    out['site'].update(lp_i18n.LP[code])
     return out
 X = {c: load_x(c) for c in NEW}
 _S = {
@@ -221,6 +223,9 @@ _S = {
 'pg_load': ("Loading engine…", "Se încarcă motorul…", "Chargement du moteur…", "Caricamento del motore…", "Cargando el motor…", "A carregar o motor…", "Engine wird geladen…", "A motor betöltése…"),
 'pg_eng_err': ("The game engine could not start here (WebAssembly is unavailable). The rules and the tutorial still work.", "Motorul jocului nu a putut porni aici (WebAssembly nu este disponibil). Regulile și tutorialul funcționează în continuare.", "Le moteur de jeu n'a pas pu démarrer ici (WebAssembly indisponible). Les règles et le tutoriel restent disponibles.", "Il motore di gioco non è partito qui (WebAssembly non disponibile). Regole e tutorial funzionano comunque.", "El motor del juego no pudo iniciarse aquí (WebAssembly no está disponible). Las reglas y el tutorial siguen funcionando.", "O motor do jogo não conseguiu arrancar aqui (WebAssembly indisponível). As regras e o tutorial continuam a funcionar.", "Die Spiel-Engine konnte hier nicht starten (WebAssembly ist nicht verfügbar). Regeln und Anleitung funktionieren weiterhin.", "A játékmotor itt nem indult el (a WebAssembly nem érhető el). A szabályok és az útmutató továbbra is működnek."),
 }
+assert set(lp_i18n.LP) == set(OLD + NEW), set(lp_i18n.LP) ^ set(OLD + NEW)
+for _k in lp_i18n.KEYS:
+    _S[_k] = tuple(lp_i18n.LP[_l][_k] for _l in OLD)
 for k, v in _S.items():
     assert len(v) == 8, (k, len(v))
 UI = {l: {k: v[i] for k, v in _S.items()} for i, l in enumerate(OLD)}

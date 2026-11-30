@@ -739,6 +739,7 @@
 <meta property="og:site_name" content="PolyTabletop">
 <!--OGMETA-->
 <!--LDJSON-->
+<link rel="stylesheet" href="assets/land.css">
 <style>
 :root{--bg:#f5f3ee;--surf:#fff;--surf2:#ebe8e0;--tx:#1b2230;--mut:#4a5565;--acc:#0a6a57;--onacc:#fff;--line:#d6d2c8;--code:#eef0f2;--focus:#0b57d0;
 --sq1:#e9dfc8;--sq2:#8aa38f;--frame:#1b2230;--pcl:#fbf8f0;--pcd:#1f2a38;--pcs:#1f2a38;--go:#e0b968;--goline:#6b4f1d;--stb:#151a22;--stw:#fbfaf6;--hx1:#0a6a57;--hx2:#c7892b;--hx3:#3b5b8c;--wood:#9a6b3a;--pit:#6b4623;--s0:#f2e7c9;--s1:#d9503f;--s2:#3b8fb5;--die:#fbf8f0;--pip:#1b2230;--card:#fbf8f0;--ink:#b3342a;--ink2:#1b2230;--bd1b:#dff3ea;--bd1t:#0b4d3c;--bd2b:#e3ecfa;--bd2t:#17407a;--bd3b:#fbeccc;--bd3t:#6a4300;--bd4b:#eceae4;--bd4t:#3f444d;--bd5b:#efe3f5;--bd5t:#54296b}
@@ -891,26 +892,8 @@ select option{color:#1b2230;background:#fff}
 </div>
 </header>
 <main id="main">
+<!--LP_TOP-->
 <div class="wrap">
-<section class="hero" id="top">
-<div>
-<p class="eyebrow" data-i18n="eyebrow">Open source · Rust · works offline</p>
-<h1>PolyTabletop</h1>
-<p class="tag" data-i18n="tagline">Table games without borders.</p>
-<p class="lead" data-i18n="lead">__N__ playable games from around the world in one small program.</p>
-<div class="cta">
-<a class="btn pri" href="#install" data-i18n="cta_install">Install</a>
-<a class="btn sec" href="https://github.com/chiuta/PolyTabletop" rel="noopener" data-i18n="cta_gh">View on GitHub</a>
-</div>
-<ul class="stats">
-<li><b>__N__</b><span data-i18n="st_games">playable games</span></li>
-<li><b>27</b><span data-i18n="st_langs">languages</span></li>
-<li><b>0</b><span data-i18n="st_deps">external dependencies in the engine</span></li>
-</ul>
-</div>
-<!--HERO_SVG-->
-</section>
-
 <section id="what" aria-labelledby="what-h">
 <h2 id="what-h" data-i18n="what_h">What is PolyTabletop?</h2>
 <p data-i18n="what_p1"></p>
@@ -1056,6 +1039,7 @@ polytabletop host chess        # polytabletop join 192.168.1.20:7878</code></pre
 <p><span data-i18n="contact_l">Contact</span>: <a href="mailto:alexio@trom.tf">alexio@trom.tf</a> · <a href="https://github.com/chiuta/PolyTabletop" rel="noopener" data-i18n="src_l">Source code and issues</a></p>
 </section>
 </div>
+<!--LP_BOTTOM-->
 </main>
 <footer>
 <div class="wrap row">
@@ -1220,6 +1204,8 @@ function apply(l,persist){
   $$("[data-i18n]").forEach(e=>{const v=t[e.dataset.i18n];if(v!=null)e.textContent=v});
   $$("[data-i18n-aria]").forEach(e=>{const v=t[e.dataset.i18nAria];if(v)e.setAttribute("aria-label",v)});
   $$("[data-i18n-ph]").forEach(e=>{const v=t[e.dataset.i18nPh];if(v)e.placeholder=v});
+  $$("[data-i18n-alt]").forEach(e=>{const v=t[e.dataset.i18nAlt];if(v)e.alt=v});
+  window.PT_L=t;document.dispatchEvent(new CustomEvent("ptlang",{detail:l}));
   $("#games-p").textContent=fmt(t.games_p,{t:GAMES.length});
   $("#rk-pages-p").textContent=fmt(t.rk_pages_p,{t:GAMES.length});
   $("#guide").href="https://github.com/chiuta/PolyTabletop/blob/main/docs/INSTALL."+l+".md";
@@ -1257,5 +1243,6 @@ go(pick(),false);
 if("serviceWorker" in navigator&&location.protocol.startsWith("http"))addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 })();
 </script>
+<script src="assets/land.js" defer></script>
 </body>
 </html>

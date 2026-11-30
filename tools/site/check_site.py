@@ -173,7 +173,7 @@ for pth, txt in (('index.html', idx), ('jocuri/index.html', open(f'{docs}/jocuri
     if pth != 'index.html' and hl_: err.append(f'{pth}: pagina își schimbă limba la același URL, nu are alternative hreflang')
     if '"yi"' not in txt or 'dir=RTL' in txt: pass
     if 'RTL=["yi"]' not in txt: err.append(f'{pth}: lipsește RTL pentru idiș')
-if '<b>27</b>' not in idx: err.append('index.html: numărul de limbi nu e 27')
+if '<b data-n="27">27</b>' not in idx: err.append('index.html: numărul de limbi nu e 27')
 if not re.search(r'const LANGS=\[%s\]' % ','.join('"%s"' % l for l in LANGS), idx): err.append('index.html: LANGS ≠ 27')
 if re.findall(r'value="(\w+)"', re.search(r'const ALL=(\[.*?\])', pl).group(1).replace('"', 'value="', 1)) is None: pass
 if json.loads(re.search(r'const ALL=(\[.*?\])', pl).group(1)) != LANGS: err.append('play/index.html: ALL ≠ 27 de limbi')
@@ -186,7 +186,7 @@ for l in LANGS:
     if f'<html lang="{l}" dir="{want_dir}">' not in t: err.append(f'{l}/index.html: <html lang/dir>')
     if f'<link rel="canonical" href="https://polytabletop.chiuta.ro/{l}/">' not in t: err.append(f'{l}/index.html: canonical')
     if sorted(re.findall(r'<link rel="alternate" hreflang="([\w-]+)"', t)) != sorted(LANGS + ['x-default']): err.append(f'{l}/index.html: hreflang')
-    if len(re.findall(r'<li><a href="\.\./\w+/" hreflang', t)) != 27: err.append(f'{l}/index.html: selector de limbi')
+    if len(re.findall(r'<li><a href="\.\./(\w+)/" lang="\1" hreflang="\1" data-lp-lang', t)) != 54: err.append(f'{l}/index.html: selector de limbi (27 in the ribbon + 27 in the grid)')
     if '__N__' in t or '{t}' in t: err.append(f'{l}/index.html: substituție nerezolvată')
 sm27 = sm
 for l in LANGS:

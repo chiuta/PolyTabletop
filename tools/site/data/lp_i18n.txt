@@ -1,0 +1,1324 @@
+# Landing-page ("first page") strings, 27 languages. One section per language: "## <code>" then exactly 48 lines, in the order of KEYS in tools/site/lp_i18n.py.
+## en
+Free · Offline · Trade-free
+Every table game in the world, on one table.
+1200 table-top games. Play now in your browser, in 2D and 3D, in 27 languages. Free, offline, trade-free.
+Play now
+Random game
+Chess
+Continue
+Browse 1200 games
+Download v1.2.0
+Interactive 3D table with a chessboard, go stones, dice and playing cards. Drag to turn it.
+Drag to orbit
+Pause motion
+Resume motion
+table games
+categories
+languages
+ads, trackers or accounts
+12 categories × 100 games
+From abstract classics to role-playing: swipe through the whole catalog.
+100 games
+See it in action
+Real screenshots of the desktop app: the same engine runs in your browser.
+Screenshot of the PolyTabletop app
+Nine top-100 lists and twelve category rankings, with what you can play today.
+Open the rankings
+Move the camera, not the game
+Drag to orbit
+Turn the table in any direction, even to look from below.
+Scroll or pinch to zoom
+Lean in on a single piece or take in the whole board.
+Tap to play
+Pick a piece or a card just like at a real table.
+Download v1.2.0
+Native apps for every desktop. No account, no tracking, no installer wizard to fight.
+Recommended for your system
+All downloads and checksums
+Questions, answered
+Is it really free?
+Yes. Open source (MIT or Apache-2.0), with no ads, no accounts and no purchases.
+Does it work offline?
+Yes. The desktop apps need no internet, and the web version keeps working offline after the first visit.
+Does the AI cheat?
+No. The computer sees only what a human player would see: hidden cards stay hidden.
+Which devices are supported?
+Windows, macOS and Linux, plus any modern browser on a phone, tablet or computer.
+Are these copies of commercial games?
+No. Everything is written from scratch, clean-room, from public rules: no code, art or trademarks are copied.
+Choose your language
+## ro
+Gratuit · Offline · Trade-free
+Toate jocurile de masă ale lumii, pe o singură masă.
+1200 de jocuri de masă. Joacă acum în browser, în 2D și 3D, în 27 de limbi. Gratuit, offline, trade-free.
+Joacă acum
+Joc la întâmplare
+Șah
+Continuă
+Răsfoiește 1200 de jocuri
+Descarcă v1.2.0
+Masă 3D interactivă cu tablă de șah, pietre de go, zaruri și cărți de joc. Trage pentru a o roti.
+Trage pentru a roti
+Oprește mișcarea
+Pornește mișcarea
+jocuri de masă
+categorii
+limbi
+reclame, urmăritoare sau conturi
+12 categorii × 100 de jocuri
+De la clasicele abstracte la jocurile de rol: derulează tot catalogul.
+100 de jocuri
+Vezi-l în acțiune
+Capturi reale din aplicația desktop: același motor rulează și în browser.
+Captură din aplicația PolyTabletop
+Nouă topuri de câte 100 și douăsprezece clasamente pe categorii, cu ce poți juca astăzi.
+Deschide clasamentele
+Mișcă camera, nu jocul
+Trage pentru a roti
+Întoarce masa în orice direcție, chiar și ca să privești de dedesubt.
+Derulează sau ciupește pentru zoom
+Apropie-te de o singură piesă sau cuprinde toată tabla.
+Atinge pentru a juca
+Alege o piesă sau o carte la fel ca la o masă adevărată.
+Descarcă v1.2.0
+Aplicații native pentru orice desktop. Fără cont, fără urmărire, fără vrăjitori de instalare.
+Recomandat pentru sistemul tău
+Toate descărcările și sumele de control
+Întrebări, cu răspunsuri
+Chiar este gratuit?
+Da. Cod deschis (MIT sau Apache-2.0), fără reclame, fără conturi și fără achiziții.
+Funcționează offline?
+Da. Aplicațiile desktop nu cer internet, iar versiunea web continuă să meargă offline după prima vizită.
+Înșală inteligența artificială?
+Nu. Calculatorul vede doar ce ar vedea un jucător uman: cărțile ascunse rămân ascunse.
+Ce dispozitive sunt acceptate?
+Windows, macOS și Linux, plus orice browser modern pe telefon, tabletă sau calculator.
+Sunt copii ale unor jocuri comerciale?
+Nu. Totul este scris de la zero, clean-room, după reguli publice: nu se copiază cod, grafică sau mărci.
+Alege limba
+## fr
+Gratuit · Hors ligne · Trade-free
+Tous les jeux de société du monde, sur une seule table.
+1200 jeux de société. Jouez maintenant dans votre navigateur, en 2D et 3D, en 27 langues. Gratuit, hors ligne, trade-free.
+Jouer maintenant
+Jeu au hasard
+Échecs
+Reprendre
+Parcourir 1200 jeux
+Télécharger v1.2.0
+Table 3D interactive avec échiquier, pierres de go, dés et cartes à jouer. Faites-la tourner en la faisant glisser.
+Glisser pour tourner
+Mettre en pause
+Reprendre l'animation
+jeux de société
+catégories
+langues
+publicités, traceurs ou comptes
+12 catégories × 100 jeux
+Des classiques abstraits aux jeux de rôle : faites défiler tout le catalogue.
+100 jeux
+Voir en action
+Vraies captures de l'application de bureau : le même moteur tourne dans votre navigateur.
+Capture d'écran de l'application PolyTabletop
+Neuf classements de 100 jeux et douze classements par catégorie, avec ce que vous pouvez jouer dès aujourd'hui.
+Ouvrir les classements
+Déplacez la caméra, pas la partie
+Glisser pour tourner
+Tournez la table dans tous les sens, même pour la regarder par en dessous.
+Molette ou pincement pour zoomer
+Approchez-vous d'un seul pion ou embrassez tout le plateau.
+Toucher pour jouer
+Prenez une pièce ou une carte comme à une vraie table.
+Télécharger v1.2.0
+Des applications natives pour tous les ordinateurs. Sans compte, sans pistage, sans assistant d'installation pénible.
+Recommandé pour votre système
+Tous les téléchargements et sommes de contrôle
+Vos questions, nos réponses
+Est-ce vraiment gratuit ?
+Oui. Open source (MIT ou Apache-2.0), sans publicité, sans compte et sans achat.
+Cela fonctionne-t-il hors ligne ?
+Oui. Les applications de bureau n'ont pas besoin d'internet, et la version web continue de fonctionner hors ligne après la première visite.
+L'IA triche-t-elle ?
+Non. L'ordinateur ne voit que ce que verrait un joueur humain : les cartes cachées restent cachées.
+Quels appareils sont pris en charge ?
+Windows, macOS et Linux, ainsi que tout navigateur récent sur téléphone, tablette ou ordinateur.
+Ce sont des copies de jeux commerciaux ?
+Non. Tout est écrit de zéro, en clean-room, d'après des règles publiques : ni code, ni illustrations, ni marques copiés.
+Choisissez votre langue
+## it
+Gratis · Offline · Trade-free
+Tutti i giochi da tavolo del mondo, su un solo tavolo.
+1200 giochi da tavolo. Gioca subito nel browser, in 2D e 3D, in 27 lingue. Gratis, offline, trade-free.
+Gioca ora
+Gioco casuale
+Scacchi
+Continua
+Sfoglia 1200 giochi
+Scarica v1.2.0
+Tavolo 3D interattivo con scacchiera, pietre del go, dadi e carte da gioco. Trascina per girarlo.
+Trascina per ruotare
+Metti in pausa
+Riprendi il movimento
+giochi da tavolo
+categorie
+lingue
+pubblicità, tracker o account
+12 categorie × 100 giochi
+Dai classici astratti ai giochi di ruolo: scorri tutto il catalogo.
+100 giochi
+Guardalo in azione
+Schermate reali dell'app desktop: lo stesso motore funziona nel browser.
+Schermata dell'app PolyTabletop
+Nove classifiche da 100 e dodici classifiche per categoria, con ciò che puoi giocare oggi.
+Apri le classifiche
+Muovi la camera, non la partita
+Trascina per ruotare
+Gira il tavolo in ogni direzione, anche per guardarlo da sotto.
+Scorri o pizzica per zoomare
+Avvicinati a un singolo pezzo o abbraccia tutta la scacchiera.
+Tocca per giocare
+Prendi un pezzo o una carta come a un vero tavolo.
+Scarica v1.2.0
+App native per ogni desktop. Nessun account, nessun tracciamento, nessuna procedura guidata fastidiosa.
+Consigliato per il tuo sistema
+Tutti i download e i checksum
+Domande e risposte
+È davvero gratis?
+Sì. Open source (MIT o Apache-2.0), senza pubblicità, senza account e senza acquisti.
+Funziona offline?
+Sì. Le app desktop non richiedono internet e la versione web continua a funzionare offline dopo la prima visita.
+L'IA bara?
+No. Il computer vede solo ciò che vedrebbe un giocatore umano: le carte nascoste restano nascoste.
+Quali dispositivi sono supportati?
+Windows, macOS e Linux, più qualsiasi browser moderno su telefono, tablet o computer.
+Sono copie di giochi commerciali?
+No. Tutto è scritto da zero, clean-room, da regole pubbliche: nessun codice, grafica o marchio copiato.
+Scegli la tua lingua
+## es
+Gratis · Sin conexión · Trade-free
+Todos los juegos de mesa del mundo, en una sola mesa.
+1200 juegos de mesa. Juega ahora en tu navegador, en 2D y 3D, en 27 idiomas. Gratis, sin conexión, trade-free.
+Jugar ahora
+Juego aleatorio
+Ajedrez
+Continuar
+Explorar 1200 juegos
+Descargar v1.2.0
+Mesa 3D interactiva con tablero de ajedrez, piedras de go, dados y naipes. Arrastra para girarla.
+Arrastra para orbitar
+Pausar el movimiento
+Reanudar el movimiento
+juegos de mesa
+categorías
+idiomas
+anuncios, rastreadores o cuentas
+12 categorías × 100 juegos
+De los clásicos abstractos a los juegos de rol: recorre todo el catálogo.
+100 juegos
+Míralo en acción
+Capturas reales de la aplicación de escritorio: el mismo motor funciona en tu navegador.
+Captura de la aplicación PolyTabletop
+Nueve listas de 100 y doce clasificaciones por categoría, con lo que puedes jugar hoy.
+Abrir las clasificaciones
+Mueve la cámara, no la partida
+Arrastra para orbitar
+Gira la mesa en cualquier dirección, incluso para mirarla desde abajo.
+Rueda o pellizco para el zoom
+Acércate a una sola pieza o abarca todo el tablero.
+Toca para jugar
+Elige una pieza o una carta como en una mesa de verdad.
+Descargar v1.2.0
+Aplicaciones nativas para cada escritorio. Sin cuenta, sin rastreo, sin asistentes de instalación molestos.
+Recomendado para tu sistema
+Todas las descargas y sumas de verificación
+Preguntas con respuesta
+¿Es de verdad gratis?
+Sí. Código abierto (MIT o Apache-2.0), sin anuncios, sin cuentas y sin compras.
+¿Funciona sin conexión?
+Sí. Las aplicaciones de escritorio no necesitan internet y la versión web sigue funcionando sin conexión tras la primera visita.
+¿Hace trampas la IA?
+No. El ordenador solo ve lo que vería un jugador humano: las cartas ocultas siguen ocultas.
+¿Qué dispositivos son compatibles?
+Windows, macOS y Linux, además de cualquier navegador moderno en móvil, tableta u ordenador.
+¿Son copias de juegos comerciales?
+No. Todo está escrito desde cero, clean-room, a partir de reglas públicas: no se copia código, arte ni marcas.
+Elige tu idioma
+## pt
+Grátis · Offline · Trade-free
+Todos os jogos de tabuleiro do mundo, numa só mesa.
+1200 jogos de mesa. Jogue agora no navegador, em 2D e 3D, em 27 idiomas. Grátis, offline, trade-free.
+Jogar agora
+Jogo aleatório
+Xadrez
+Continuar
+Explorar 1200 jogos
+Descarregar v1.2.0
+Mesa 3D interativa com tabuleiro de xadrez, pedras de go, dados e cartas. Arraste para a rodar.
+Arraste para orbitar
+Pausar o movimento
+Retomar o movimento
+jogos de mesa
+categorias
+idiomas
+anúncios, rastreadores ou contas
+12 categorias × 100 jogos
+Dos clássicos abstratos aos jogos de interpretação: percorra todo o catálogo.
+100 jogos
+Veja em ação
+Capturas reais da aplicação de secretária: o mesmo motor corre no seu navegador.
+Captura de ecrã da aplicação PolyTabletop
+Nove listas de 100 e doze classificações por categoria, com o que pode jogar hoje.
+Abrir as classificações
+Mova a câmara, não o jogo
+Arraste para orbitar
+Rode a mesa em qualquer direção, até para a ver por baixo.
+Roda ou pinça para ampliar
+Aproxime-se de uma só peça ou abarque o tabuleiro inteiro.
+Toque para jogar
+Escolha uma peça ou uma carta como numa mesa a sério.
+Descarregar v1.2.0
+Aplicações nativas para todos os computadores. Sem conta, sem rastreio, sem assistentes de instalação chatos.
+Recomendado para o seu sistema
+Todas as transferências e somas de verificação
+Perguntas com resposta
+É mesmo grátis?
+Sim. Código aberto (MIT ou Apache-2.0), sem anúncios, sem contas e sem compras.
+Funciona offline?
+Sim. As aplicações de secretária não precisam de internet e a versão web continua a funcionar offline após a primeira visita.
+A IA faz batota?
+Não. O computador só vê o que veria um jogador humano: as cartas escondidas continuam escondidas.
+Que dispositivos são suportados?
+Windows, macOS e Linux, e qualquer navegador moderno em telemóvel, tablet ou computador.
+São cópias de jogos comerciais?
+Não. Tudo é escrito de raiz, clean-room, a partir de regras públicas: não se copia código, arte nem marcas.
+Escolha o idioma
+## de
+Kostenlos · Offline · Trade-free
+Alle Brettspiele der Welt an einem Tisch.
+1200 Tischspiele. Jetzt im Browser spielen, in 2D und 3D, in 27 Sprachen. Kostenlos, offline, trade-free.
+Jetzt spielen
+Zufallsspiel
+Schach
+Weiterspielen
+1200 Spiele durchstöbern
+v1.2.0 herunterladen
+Interaktiver 3D-Tisch mit Schachbrett, Go-Steinen, Würfeln und Spielkarten. Zum Drehen ziehen.
+Ziehen zum Drehen
+Bewegung anhalten
+Bewegung fortsetzen
+Tischspiele
+Kategorien
+Sprachen
+Werbung, Tracker oder Konten
+12 Kategorien × 100 Spiele
+Von abstrakten Klassikern bis zu Rollenspielen: der ganze Katalog zum Durchwischen.
+100 Spiele
+In Aktion erleben
+Echte Screenshots der Desktop-App: Dieselbe Engine läuft in Ihrem Browser.
+Screenshot der PolyTabletop-App
+Neun Top-100-Listen und zwölf Kategorie-Ranglisten, dazu was Sie heute schon spielen können.
+Ranglisten öffnen
+Bewegen Sie die Kamera, nicht das Spiel
+Ziehen zum Drehen
+Drehen Sie den Tisch in jede Richtung, sogar um von unten zu schauen.
+Scrollen oder Zwei-Finger-Zoom
+Gehen Sie nah an eine einzelne Figur heran oder überblicken Sie das ganze Brett.
+Tippen zum Spielen
+Nehmen Sie eine Figur oder Karte wie an einem echten Tisch.
+v1.2.0 herunterladen
+Native Apps für jeden Desktop. Kein Konto, kein Tracking, kein lästiger Installationsassistent.
+Empfohlen für Ihr System
+Alle Downloads und Prüfsummen
+Fragen und Antworten
+Ist es wirklich kostenlos?
+Ja. Open Source (MIT oder Apache-2.0), ohne Werbung, ohne Konten und ohne Käufe.
+Funktioniert es offline?
+Ja. Die Desktop-Apps brauchen kein Internet, und die Web-Version läuft nach dem ersten Besuch offline weiter.
+Schummelt die KI?
+Nein. Der Computer sieht nur, was ein menschlicher Spieler sehen würde: verdeckte Karten bleiben verdeckt.
+Welche Geräte werden unterstützt?
+Windows, macOS und Linux sowie jeder moderne Browser auf Smartphone, Tablet oder Computer.
+Sind das Kopien kommerzieller Spiele?
+Nein. Alles ist von Grund auf neu geschrieben, Clean-Room, nach öffentlichen Regeln: Weder Code noch Grafik oder Marken werden kopiert.
+Sprache wählen
+## hu
+Ingyenes · Offline · Trade-free
+A világ összes asztali játéka egyetlen asztalon.
+1200 asztali játék. Játssz most a böngészőben, 2D-ben és 3D-ben, 27 nyelven. Ingyenes, offline, trade-free.
+Játék most
+Véletlen játék
+Sakk
+Folytatás
+Böngéssz 1200 játék közt
+v1.2.0 letöltése
+Interaktív 3D-asztal sakktáblával, go-kövekkel, kockákkal és kártyákkal. Húzással forgathatod.
+Húzd a forgatáshoz
+Mozgás szüneteltetése
+Mozgás folytatása
+asztali játék
+kategória
+nyelv
+reklám, követő vagy fiók
+12 kategória × 100 játék
+Az absztrakt klasszikusoktól a szerepjátékokig: görgesd végig az egész katalógust.
+100 játék
+Működés közben
+Valódi képernyőképek az asztali alkalmazásból: ugyanez a motor fut a böngésződben is.
+Képernyőkép a PolyTabletop alkalmazásról
+Kilenc top-100 lista és tizenkét kategóriarangsor, azzal, amit ma már játszhatsz.
+Rangsorok megnyitása
+A kamerát mozgasd, ne a játékot
+Húzd a forgatáshoz
+Forgasd az asztalt bármerre, akár alulról is nézheted.
+Görgetés vagy csípés a nagyításhoz
+Menj közel egyetlen bábuhoz, vagy fogd át az egész táblát.
+Érintsd a játékhoz
+Válassz bábut vagy kártyát, mint egy igazi asztalnál.
+v1.2.0 letöltése
+Natív alkalmazások minden asztali gépre. Nincs fiók, nincs követés, nincs macerás telepítővarázsló.
+Ajánlott a rendszeredhez
+Minden letöltés és ellenőrzőösszeg
+Kérdések és válaszok
+Tényleg ingyenes?
+Igen. Nyílt forrású (MIT vagy Apache-2.0), reklám, fiók és vásárlás nélkül.
+Működik offline?
+Igen. Az asztali alkalmazásoknak nem kell internet, a webes változat pedig az első látogatás után offline is működik.
+Csal a mesterséges intelligencia?
+Nem. A gép csak azt látja, amit egy emberi játékos látna: a rejtett lapok rejtve maradnak.
+Mely eszközök támogatottak?
+Windows, macOS és Linux, valamint bármely modern böngésző telefonon, táblagépen vagy számítógépen.
+Kereskedelmi játékok másolatai?
+Nem. Minden a nulláról íródott, clean-room módszerrel, nyilvános szabályokból: kódot, grafikát vagy védjegyet nem másolunk.
+Válaszd ki a nyelvet
+## sq
+Falas · Pa internet · Trade-free
+Të gjitha lojërat e tavolinës së botës, në një tavolinë të vetme.
+1200 lojëra tavoline. Luaj tani në shfletues, në 2D dhe 3D, në 27 gjuhë. Falas, pa internet, trade-free.
+Luaj tani
+Lojë e rastësishme
+Shahu
+Vazhdo
+Shfleto 1200 lojëra
+Shkarko v1.2.0
+Tavolinë 3D ndërvepruese me tabelë shahu, gurë go, zare dhe letra. Tërhiqe për ta rrotulluar.
+Tërhiq për të rrotulluar
+Ndalo lëvizjen
+Rifillo lëvizjen
+lojëra tavoline
+kategori
+gjuhë
+reklama, gjurmues ose llogari
+12 kategori × 100 lojëra
+Nga klasikët abstraktë te lojërat me role: kalo nëpër gjithë katalogun.
+100 lojëra
+Shihe në veprim
+Pamje të vërteta nga aplikacioni për kompjuter: i njëjti motor punon në shfletuesin tënd.
+Pamje nga aplikacioni PolyTabletop
+Nëntë lista top-100 dhe dymbëdhjetë renditje sipas kategorive, me atë që mund të luash sot.
+Hap renditjet
+Lëvize kamerën, jo lojën
+Tërhiq për të rrotulluar
+Rrotulloje tavolinën në çdo drejtim, edhe për ta parë nga poshtë.
+Rrotullo ose pre me gishta për zmadhim
+Afrohu te një figurë e vetme ose përqafo gjithë tabelën.
+Prek për të luajtur
+Zgjidh një figurë ose letër si në një tavolinë të vërtetë.
+Shkarko v1.2.0
+Aplikacione natyrale për çdo kompjuter. Pa llogari, pa gjurmim, pa ndihmës instalimi të bezdisshëm.
+Rekomandohet për sistemin tënd
+Të gjitha shkarkimet dhe shumat kontrolluese
+Pyetje me përgjigje
+A është vërtet falas?
+Po. Kod i hapur (MIT ose Apache-2.0), pa reklama, pa llogari dhe pa blerje.
+A funksionon pa internet?
+Po. Aplikacionet për kompjuter nuk kërkojnë internet dhe versioni web vazhdon të punojë pa internet pas vizitës së parë.
+A mashtron inteligjenca artificiale?
+Jo. Kompjuteri sheh vetëm atë që do të shihte një lojtar njeri: letrat e fshehura mbeten të fshehura.
+Cilat pajisje mbështeten?
+Windows, macOS dhe Linux, si dhe çdo shfletues modern në telefon, tablet ose kompjuter.
+A janë kopje të lojërave komerciale?
+Jo. Gjithçka është shkruar nga e para, clean-room, nga rregulla publike: nuk kopjohet kod, grafikë apo marka.
+Zgjidh gjuhën
+## hy
+Անվճար · Առանց ինտերնետի · Trade-free
+Աշխարհի բոլոր սեղանի խաղերը՝ մեկ սեղանի վրա։
+1200 սեղանի խաղ։ Խաղացեք հիմա զննարկչում՝ 2D և 3D, 27 լեզվով։ Անվճար, առանց ինտերնետի, trade-free։
+Խաղալ հիմա
+Պատահական խաղ
+Շախմատ
+Շարունակել
+Դիտել 1200 խաղ
+Ներբեռնել v1.2.0
+Ինտերակտիվ 3D սեղան՝ շախմատի տախտակով, գո-քարերով, զառերով և խաղաթղթերով։ Քաշեք՝ պտտելու համար։
+Քաշեք՝ պտտելու համար
+Դադարեցնել շարժումը
+Վերսկսել շարժումը
+սեղանի խաղ
+կատեգորիա
+լեզու
+գովազդ, հետևող կամ հաշիվ
+12 կատեգորիա × 100 խաղ
+Վերացական դասականներից մինչև դերային խաղեր՝ թերթեք ամբողջ կատալոգը։
+100 խաղ
+Տեսեք գործողության մեջ
+Աշխատասեղանի հավելվածի իրական էկրանապատկերներ. նույն շարժիչը աշխատում է ձեր զննարկչում։
+PolyTabletop հավելվածի էկրանապատկեր
+Ինը լավագույն-100 ցուցակ և տասներկու վարկանիշ ըստ կատեգորիաների՝ այն ամենով, ինչ կարող եք խաղալ այսօր։
+Բացել վարկանիշները
+Շարժեք տեսախցիկը, ոչ թե խաղը
+Քաշեք՝ պտտելու համար
+Պտտեք սեղանը ցանկացած ուղղությամբ, նույնիսկ ներքևից նայելու համար։
+Գլորեք կամ սեղմեք երկու մատով՝ մեծացնելու համար
+Մոտեցեք մեկ խաղաքարի կամ ընդգրկեք ամբողջ տախտակը։
+Հպեք՝ խաղալու համար
+Վերցրեք խաղաքար կամ թուղթ՝ ինչպես իսկական սեղանի շուրջ։
+Ներբեռնել v1.2.0
+Բնիկ հավելվածներ ամեն համակարգչի համար։ Առանց հաշվի, առանց հետևման, առանց անհարմար տեղադրման օգնականի։
+Խորհուրդ է տրվում ձեր համակարգի համար
+Բոլոր ներբեռնումները և ստուգիչ գումարները
+Հարցեր և պատասխաններ
+Իսկապե՞ս անվճար է։
+Այո։ Բաց կոդով (MIT կամ Apache-2.0), առանց գովազդի, առանց հաշիվների և առանց գնումների։
+Աշխատո՞ւմ է առանց ինտերնետի։
+Այո։ Աշխատասեղանի հավելվածներին ինտերնետ պետք չէ, իսկ վեբ տարբերակը առաջին այցից հետո շարունակում է աշխատել առանց ինտերնետի։
+Արհեստական բանականությունը խարդախո՞ւմ է։
+Ոչ։ Համակարգիչը տեսնում է միայն այն, ինչ կտեսներ մարդ խաղացողը. թաքնված թղթերը մնում են թաքնված։
+Ո՞ր սարքերն են աջակցվում։
+Windows, macOS և Linux, ինչպես նաև ցանկացած ժամանակակից զննարկիչ հեռախոսում, պլանշետում կամ համակարգչում։
+Առևտրային խաղերի պատճե՞նն են։
+Ոչ։ Ամեն ինչ գրված է զրոյից, clean-room եղանակով, հանրային կանոններից. կոդ, գրաֆիկա կամ ապրանքանիշեր չեն պատճենվում։
+Ընտրեք լեզուն
+## bg
+Безплатно · Офлайн · Trade-free
+Всички настолни игри на света на една маса.
+1200 настолни игри. Играйте сега в браузъра, в 2D и 3D, на 27 езика. Безплатно, офлайн, trade-free.
+Играй сега
+Случайна игра
+Шах
+Продължи
+Разгледай 1200 игри
+Изтегли v1.2.0
+Интерактивна 3D маса с шахматна дъска, камъни за го, зарове и карти. Плъзнете, за да я завъртите.
+Плъзнете за завъртане
+Спри движението
+Продължи движението
+настолни игри
+категории
+езика
+реклами, проследяване или акаунти
+12 категории × 100 игри
+От абстрактните класики до ролевите игри: прелистете целия каталог.
+100 игри
+Вижте го в действие
+Истински снимки на екрана от настолното приложение: същият двигател работи във вашия браузър.
+Снимка на екрана на приложението PolyTabletop
+Девет класации топ 100 и дванадесет по категории, с това, което можете да играете още днес.
+Отвори класациите
+Движете камерата, не играта
+Плъзнете за завъртане
+Въртете масата във всяка посока, дори за да я погледнете отдолу.
+Превъртете или щипнете за мащаб
+Приближете една фигура или обгърнете цялата дъска.
+Докоснете, за да играете
+Вземете фигура или карта като на истинска маса.
+Изтегли v1.2.0
+Нативни приложения за всеки компютър. Без акаунт, без проследяване, без досаден инсталатор.
+Препоръчано за вашата система
+Всички изтегляния и контролни суми
+Въпроси и отговори
+Наистина ли е безплатно?
+Да. С отворен код (MIT или Apache-2.0), без реклами, без акаунти и без покупки.
+Работи ли офлайн?
+Да. Настолните приложения не искат интернет, а уеб версията продължава да работи офлайн след първото посещение.
+Мами ли изкуственият интелект?
+Не. Компютърът вижда само това, което би видял човек: скритите карти остават скрити.
+Кои устройства се поддържат?
+Windows, macOS и Linux, както и всеки съвременен браузър на телефон, таблет или компютър.
+Копия ли са на търговски игри?
+Не. Всичко е написано от нулата, clean-room, по публични правила: не се копират код, графики или марки.
+Изберете език
+## hr
+Besplatno · Izvan mreže · Trade-free
+Sve društvene igre svijeta, na jednom stolu.
+1200 društvenih igara. Igrajte odmah u pregledniku, u 2D i 3D, na 27 jezika. Besplatno, izvan mreže, trade-free.
+Igraj odmah
+Nasumična igra
+Šah
+Nastavi
+Pregledaj 1200 igara
+Preuzmi v1.2.0
+Interaktivni 3D stol sa šahovskom pločom, go kamenčićima, kockicama i kartama. Povucite da ga zavrtite.
+Povuci za okretanje
+Zaustavi kretanje
+Nastavi kretanje
+društvenih igara
+kategorija
+jezika
+oglasa, pratitelja ili računa
+12 kategorija × 100 igara
+Od apstraktnih klasika do igara uloga: prelistajte cijeli katalog.
+100 igara
+Pogledajte u akciji
+Prave snimke zaslona desktop aplikacije: isti motor radi i u vašem pregledniku.
+Snimka zaslona aplikacije PolyTabletop
+Devet ljestvica top 100 i dvanaest po kategorijama, uz ono što možete igrati već danas.
+Otvori ljestvice
+Pomičite kameru, ne igru
+Povuci za okretanje
+Okrenite stol u bilo kojem smjeru, čak i da ga pogledate odozdo.
+Kotačić ili štipanje za zumiranje
+Priđite jednoj figuri ili obuhvatite cijelu ploču.
+Dodirni za igru
+Uzmite figuru ili kartu kao za pravim stolom.
+Preuzmi v1.2.0
+Izvorne aplikacije za svako računalo. Bez računa, bez praćenja, bez dosadnog čarobnjaka za instalaciju.
+Preporučeno za vaš sustav
+Sva preuzimanja i kontrolni zbrojevi
+Pitanja i odgovori
+Je li doista besplatno?
+Da. Otvoreni kôd (MIT ili Apache-2.0), bez oglasa, bez računa i bez kupnje.
+Radi li izvan mreže?
+Da. Desktop aplikacije ne trebaju internet, a web inačica nastavlja raditi izvan mreže nakon prvog posjeta.
+Vara li umjetna inteligencija?
+Ne. Računalo vidi samo ono što bi vidio ljudski igrač: skrivene karte ostaju skrivene.
+Koji su uređaji podržani?
+Windows, macOS i Linux te svaki moderni preglednik na mobitelu, tabletu ili računalu.
+Jesu li to kopije komercijalnih igara?
+Ne. Sve je napisano od nule, clean-room, prema javnim pravilima: ne kopira se kôd, grafika ni zaštitni znakovi.
+Odaberite jezik
+## cs
+Zdarma · Offline · Trade-free
+Všechny stolní hry světa na jednom stole.
+1200 stolních her. Hrajte hned v prohlížeči, ve 2D i 3D, ve 27 jazycích. Zdarma, offline, trade-free.
+Hrát hned
+Náhodná hra
+Šachy
+Pokračovat
+Procházet 1200 her
+Stáhnout v1.2.0
+Interaktivní 3D stůl se šachovnicí, kameny go, kostkami a hracími kartami. Tažením jej otočíte.
+Tažením otáčejte
+Zastavit pohyb
+Obnovit pohyb
+stolních her
+kategorií
+jazyků
+reklam, sledovačů či účtů
+12 kategorií × 100 her
+Od abstraktních klasik po hry na hrdiny: projděte celý katalog.
+100 her
+Podívejte se v akci
+Skutečné snímky obrazovky desktopové aplikace: stejný engine běží i ve vašem prohlížeči.
+Snímek obrazovky aplikace PolyTabletop
+Devět žebříčků top 100 a dvanáct podle kategorií, s tím, co můžete hrát už dnes.
+Otevřít žebříčky
+Hýbejte kamerou, ne hrou
+Tažením otáčejte
+Otáčejte stolem libovolným směrem, klidně se na něj podívejte zespodu.
+Kolečko nebo štípnutí pro zoom
+Přibližte se k jediné figurce, nebo obsáhněte celou desku.
+Klepnutím hrajte
+Vezměte figurku či kartu jako u skutečného stolu.
+Stáhnout v1.2.0
+Nativní aplikace pro každý počítač. Bez účtu, bez sledování, bez otravného instalátoru.
+Doporučeno pro váš systém
+Všechna stahování a kontrolní součty
+Otázky a odpovědi
+Je to opravdu zdarma?
+Ano. Open source (MIT nebo Apache-2.0), bez reklam, bez účtů a bez nákupů.
+Funguje to offline?
+Ano. Desktopové aplikace internet nepotřebují a webová verze po první návštěvě funguje i offline.
+Podvádí umělá inteligence?
+Ne. Počítač vidí jen to, co by viděl lidský hráč: skryté karty zůstávají skryté.
+Která zařízení jsou podporována?
+Windows, macOS a Linux a také každý moderní prohlížeč v telefonu, tabletu či počítači.
+Jsou to kopie komerčních her?
+Ne. Vše je napsáno od nuly, clean-room, podle veřejných pravidel: nekopíruje se kód, grafika ani ochranné známky.
+Vyberte jazyk
+## el
+Δωρεάν · Χωρίς σύνδεση · Trade-free
+Όλα τα επιτραπέζια παιχνίδια του κόσμου, σε ένα τραπέζι.
+1200 επιτραπέζια παιχνίδια. Παίξτε τώρα στον περιηγητή σας, σε 2D και 3D, σε 27 γλώσσες. Δωρεάν, χωρίς σύνδεση, trade-free.
+Παίξτε τώρα
+Τυχαίο παιχνίδι
+Σκάκι
+Συνέχεια
+Δείτε 1200 παιχνίδια
+Λήψη v1.2.0
+Διαδραστικό τρισδιάστατο τραπέζι με σκακιέρα, πέτρες γκο, ζάρια και τραπουλόχαρτα. Σύρετε για να το γυρίσετε.
+Σύρετε για περιστροφή
+Παύση κίνησης
+Συνέχιση κίνησης
+επιτραπέζια παιχνίδια
+κατηγορίες
+γλώσσες
+διαφημίσεις, ιχνηλάτες ή λογαριασμοί
+12 κατηγορίες × 100 παιχνίδια
+Από τα αφηρημένα κλασικά έως τα παιχνίδια ρόλων: περιηγηθείτε σε όλο τον κατάλογο.
+100 παιχνίδια
+Δείτε το σε δράση
+Πραγματικά στιγμιότυπα της εφαρμογής υπολογιστή: η ίδια μηχανή τρέχει στον περιηγητή σας.
+Στιγμιότυπο της εφαρμογής PolyTabletop
+Εννέα λίστες top-100 και δώδεκα κατατάξεις ανά κατηγορία, με ό,τι μπορείτε να παίξετε σήμερα.
+Άνοιγμα κατατάξεων
+Κινήστε την κάμερα, όχι το παιχνίδι
+Σύρετε για περιστροφή
+Γυρίστε το τραπέζι προς κάθε κατεύθυνση, ακόμη και για να το δείτε από κάτω.
+Κύλιση ή τσίμπημα για ζουμ
+Πλησιάστε ένα πιόνι ή δείτε ολόκληρη τη σκακιέρα.
+Πατήστε για να παίξετε
+Πιάστε ένα πιόνι ή ένα χαρτί όπως σε πραγματικό τραπέζι.
+Λήψη v1.2.0
+Εγγενείς εφαρμογές για κάθε υπολογιστή. Χωρίς λογαριασμό, χωρίς παρακολούθηση, χωρίς ενοχλητικό οδηγό εγκατάστασης.
+Προτείνεται για το σύστημά σας
+Όλες οι λήψεις και τα αθροίσματα ελέγχου
+Ερωτήσεις και απαντήσεις
+Είναι πραγματικά δωρεάν;
+Ναι. Ανοιχτός κώδικας (MIT ή Apache-2.0), χωρίς διαφημίσεις, λογαριασμούς και αγορές.
+Λειτουργεί χωρίς σύνδεση;
+Ναι. Οι εφαρμογές υπολογιστή δεν χρειάζονται internet και η διαδικτυακή έκδοση συνεχίζει να λειτουργεί εκτός σύνδεσης μετά την πρώτη επίσκεψη.
+Κλέβει η τεχνητή νοημοσύνη;
+Όχι. Ο υπολογιστής βλέπει μόνο ό,τι θα έβλεπε ένας άνθρωπος: τα κρυφά χαρτιά μένουν κρυφά.
+Ποιες συσκευές υποστηρίζονται;
+Windows, macOS και Linux, καθώς και κάθε σύγχρονος περιηγητής σε κινητό, tablet ή υπολογιστή.
+Είναι αντίγραφα εμπορικών παιχνιδιών;
+Όχι. Όλα γράφτηκαν από το μηδέν, clean-room, από δημόσιους κανόνες: δεν αντιγράφεται κώδικας, γραφικά ή εμπορικά σήματα.
+Επιλέξτε γλώσσα
+## yi
+פֿרײַ · אָפֿליין · Trade-free
+אַלע טיש־שפּילן פֿון דער וועלט, אויף איין טיש.
+1200 טיש־שפּילן. שפּילט איצט אין דעם בלעטערער, אין 2D און 3D, אין 27 שפּראַכן. פֿרײַ, אָפֿליין, trade-free.
+שפּילט איצט
+צופֿעליק שפּיל
+שאַך
+פֿאָרזעצן
+בלעטערט דורך 1200 שפּילן
+אַראָפּלאָדן v1.2.0
+אינטעראַקטיווער 3D־טיש מיט אַ שאַכברעט, גאָ־שטײנער, קוביות און קאַרטן. שלעפּט עס צו דרייען.
+שלעפּט צו דרייען
+האַלט אָפּ די באַוועגונג
+גיט ווײַטער די באַוועגונג
+טיש־שפּילן
+קאַטעגאָריעס
+שפּראַכן
+רעקלאַמעס, נאָכגײערס אָדער קאָנטעס
+12 קאַטעגאָריעס × 100 שפּילן
+פֿון אַבסטראַקטע קלאַסיקער ביז ראָלן־שפּילן: בלעטערט דורך דעם גאַנצן קאַטאַלאָג.
+100 שפּילן
+זעט עס אין אַקציע
+עכטע בילדער פֿון דער דעסקטאָפּ־אַפּליקאַציע: דער זעלביקער מאָטאָר לויפֿט אין אײַער בלעטערער.
+בילד פֿון דער PolyTabletop־אַפּליקאַציע
+נײַן ראַנגלישטן פֿון 100 און צוועלף לויט קאַטעגאָריעס, מיט דעם וואָס איר קענט שפּילן הײַנט.
+עפֿנט די ראַנגלישטן
+באַוועגט די קאַמעראַ, נישט דאָס שפּיל
+שלעפּט צו דרייען
+דרייט דעם טיש אין יעדער ריכטונג, אַפֿילו כּדי צו קוקן פֿון אונטן.
+סקראָלט אָדער קלעמט צו פֿאַרגרעסערן
+קומט נענטער צו איין פֿיגור אָדער באַטראַכט דאָס גאַנצע ברעט.
+טאַפּט צו שפּילן
+נעמט אַ פֿיגור אָדער אַ קאַרטל ווי בײַ אַן עכטן טיש.
+אַראָפּלאָדן v1.2.0
+נאַטיווע אַפּליקאַציעס פֿאַר יעדן קאָמפּיוטער. אָן קאָנטע, אָן נאָכגײן, אָן לעסטיקן אינסטאַלאַציע־העלפֿער.
+רעקאָמענדירט פֿאַר אײַער סיסטעם
+אַלע אַראָפּלאָדנס און קאָנטראָל־סומען
+פֿראַגעס מיט ענטפֿערס
+איז עס טאַקע פֿרײַ?
+יע. אָפֿענער קאָד (MIT אָדער Apache-2.0), אָן רעקלאַמע, אָן קאָנטעס און אָן קויפֿן.
+אַרבעט עס אָפֿליין?
+יע. די דעסקטאָפּ־אַפּליקאַציעס דאַרפֿן נישט קײן אינטערנעט, און די וועב־ווערסיע אַרבעט װײַטער אָפֿליין נאָך דעם ערשטן באַזוך.
+שווינדלט די קינסטלעכע אינטעליגענץ?
+ניין. דער קאָמפּיוטער זעט נאָר דאָס וואָס אַ מענטש־שפּילער וואָלט געזען: באַהאַלטענע קאַרטן בלײַבן באַהאַלטן.
+וועלכע מכשירים ווערן געשטיצט?
+Windows, macOS און Linux, און יעדער מאָדערנער בלעטערער אויף אַ טעלעפֿאָן, טאַבלעט אָדער קאָמפּיוטער.
+זענען עס קאָפּיעס פֿון האַנדלס־שפּילן?
+ניין. אַלץ איז געשריבן פֿון גאָרנישט, clean-room, לויט עפֿנטלעכע כּללים: קײן קאָד, גראַפֿיק אָדער האַנדל־צײכנס ווערן נישט קאָפּירט.
+קלײַבט אויס אַ שפּראַך
+## ru
+Бесплатно · Офлайн · Trade-free
+Все настольные игры мира — за одним столом.
+1200 настольных игр. Играйте прямо сейчас в браузере, в 2D и 3D, на 27 языках. Бесплатно, офлайн, trade-free.
+Играть сейчас
+Случайная игра
+Шахматы
+Продолжить
+Просмотреть 1200 игр
+Скачать v1.2.0
+Интерактивный 3D-стол с шахматной доской, камнями го, костями и игральными картами. Потяните, чтобы повернуть.
+Тяните, чтобы вращать
+Остановить движение
+Возобновить движение
+настольных игр
+категорий
+языков
+рекламы, трекеров или аккаунтов
+12 категорий × 100 игр
+От абстрактной классики до ролевых игр: пролистайте весь каталог.
+100 игр
+Посмотрите в действии
+Настоящие скриншоты настольного приложения: тот же движок работает в вашем браузере.
+Скриншот приложения PolyTabletop
+Девять рейтингов топ-100 и двенадцать по категориям — с тем, во что можно сыграть уже сегодня.
+Открыть рейтинги
+Двигайте камеру, а не игру
+Тяните, чтобы вращать
+Поворачивайте стол в любую сторону, даже чтобы взглянуть снизу.
+Колесо или щипок для масштаба
+Приблизьтесь к одной фигуре или охватите всю доску.
+Коснитесь, чтобы играть
+Берите фигуру или карту, как за настоящим столом.
+Скачать v1.2.0
+Нативные приложения для любого компьютера. Без аккаунта, без слежки, без нудного мастера установки.
+Рекомендуем для вашей системы
+Все загрузки и контрольные суммы
+Вопросы и ответы
+Это правда бесплатно?
+Да. Открытый код (MIT или Apache-2.0), без рекламы, аккаунтов и покупок.
+Работает ли это офлайн?
+Да. Настольным приложениям интернет не нужен, а веб-версия продолжает работать офлайн после первого посещения.
+ИИ жульничает?
+Нет. Компьютер видит только то, что видел бы игрок-человек: скрытые карты остаются скрытыми.
+Какие устройства поддерживаются?
+Windows, macOS и Linux, а также любой современный браузер на телефоне, планшете или компьютере.
+Это копии коммерческих игр?
+Нет. Всё написано с нуля, clean-room, по публичным правилам: код, графика и товарные знаки не копируются.
+Выберите язык
+## mk
+Бесплатно · Офлајн · Trade-free
+Сите друштвени игри на светот, на една маса.
+1200 друштвени игри. Играјте веднаш во прелистувачот, во 2D и 3D, на 27 јазици. Бесплатно, офлајн, trade-free.
+Играј сега
+Случајна игра
+Шах
+Продолжи
+Разгледај 1200 игри
+Преземи v1.2.0
+Интерактивна 3D маса со шаховска табла, камења за го, коцки и карти. Повлечете за да ја завртите.
+Влечете за вртење
+Запри го движењето
+Продолжи го движењето
+друштвени игри
+категории
+јазици
+реклами, следачи или сметки
+12 категории × 100 игри
+Од апстрактните класици до игри со улоги: прелистајте го целиот каталог.
+100 игри
+Погледнете во акција
+Вистински слики од екранот на апликацијата за компјутер: истиот мотор работи во вашиот прелистувач.
+Слика од екранот на апликацијата PolyTabletop
+Девет листи топ 100 и дванаесет по категории, со она што можете да го играте веќе денес.
+Отвори ги листите
+Движете ја камерата, не играта
+Влечете за вртење
+Вртете ја масата во секоја насока, дури и за да ја погледнете одоздола.
+Тркалце или штипнување за зум
+Доближете се до една фигура или опфатете ја целата табла.
+Допрете за да играте
+Земете фигура или карта како на вистинска маса.
+Преземи v1.2.0
+Изворни апликации за секој компјутер. Без сметка, без следење, без досаден водич за инсталација.
+Препорачано за вашиот систем
+Сите преземања и контролни збирови
+Прашања и одговори
+Дали е навистина бесплатно?
+Да. Отворен код (MIT или Apache-2.0), без реклами, без сметки и без купување.
+Дали работи офлајн?
+Да. Апликациите за компјутер не бараат интернет, а веб-верзијата продолжува да работи офлајн по првата посета.
+Дали вештачката интелигенција мами?
+Не. Компјутерот гледа само она што би го видел човек: скриените карти остануваат скриени.
+Кои уреди се поддржани?
+Windows, macOS и Linux, како и секој современ прелистувач на телефон, таблет или компјутер.
+Дали се копии на комерцијални игри?
+Не. Сѐ е напишано од нула, clean-room, според јавни правила: не се копираат код, графика или трговски марки.
+Изберете јазик
+## pl
+Za darmo · Offline · Trade-free
+Wszystkie gry planszowe świata, przy jednym stole.
+1200 gier stołowych. Graj teraz w przeglądarce, w 2D i 3D, w 27 językach. Za darmo, offline, trade-free.
+Graj teraz
+Losowa gra
+Szachy
+Kontynuuj
+Przeglądaj 1200 gier
+Pobierz v1.2.0
+Interaktywny stół 3D z szachownicą, kamieniami go, kośćmi i kartami do gry. Przeciągnij, aby go obrócić.
+Przeciągnij, aby obracać
+Zatrzymaj ruch
+Wznów ruch
+gier stołowych
+kategorii
+języków
+reklam, śledzenia lub kont
+12 kategorii × 100 gier
+Od abstrakcyjnych klasyków po gry fabularne: przewiń cały katalog.
+100 gier
+Zobacz w akcji
+Prawdziwe zrzuty ekranu aplikacji na komputer: ten sam silnik działa w Twojej przeglądarce.
+Zrzut ekranu aplikacji PolyTabletop
+Dziewięć rankingów top 100 i dwanaście według kategorii, z tym, w co zagrasz już dziś.
+Otwórz rankingi
+Ruszaj kamerą, nie grą
+Przeciągnij, aby obracać
+Obracaj stół w dowolnym kierunku, nawet by spojrzeć od spodu.
+Przewiń lub uszczypnij, aby przybliżyć
+Zbliż się do jednego pionka albo obejmij całą planszę.
+Dotknij, aby grać
+Weź pionek lub kartę jak przy prawdziwym stole.
+Pobierz v1.2.0
+Natywne aplikacje na każdy komputer. Bez konta, bez śledzenia, bez irytującego kreatora instalacji.
+Polecane dla Twojego systemu
+Wszystkie pliki i sumy kontrolne
+Pytania i odpowiedzi
+Czy naprawdę jest za darmo?
+Tak. Otwarte oprogramowanie (MIT lub Apache-2.0), bez reklam, kont i zakupów.
+Czy działa offline?
+Tak. Aplikacje na komputer nie potrzebują internetu, a wersja webowa działa offline po pierwszej wizycie.
+Czy sztuczna inteligencja oszukuje?
+Nie. Komputer widzi tylko to, co widziałby gracz-człowiek: ukryte karty pozostają ukryte.
+Jakie urządzenia są obsługiwane?
+Windows, macOS i Linux oraz każda nowoczesna przeglądarka na telefonie, tablecie lub komputerze.
+Czy to kopie gier komercyjnych?
+Nie. Wszystko napisano od zera, metodą clean-room, na podstawie publicznych zasad: nie kopiujemy kodu, grafik ani znaków towarowych.
+Wybierz język
+## rmy
+Bi love · Bi internetosko · Trade-free
+Sa le khelimata pe skamind e lumjako, pe jek skamind.
+1200 khelimata pe skamind. Khel akana ando browseri, ando 2D thaj 3D, ando 27 čhiba. Bi love, bi internetosko, trade-free.
+Khel akana
+Khelipen sar avel
+Šah
+Kerdal maj dur
+Dikh 1200 khelimata
+Ladin v1.2.0
+Interaktivno 3D skamind le šahoskere tablaça, go bar, zaria thaj kartença. Ađav te rotirines les.
+Ađav te rotirines
+Ačhav o mišcipen
+Ankal o mišcipen
+khelimata pe skamind
+kategoriji
+čhiba
+reklami, pal-dikhne ja akaunturi
+12 kategoriji × 100 khelimata
+Katar e abstraktne klasikura dži ki roluri: dikh sa o katalogo.
+100 khelimata
+Dikh les ando kamipen
+Čačipnaske ekrane katar e aplikacija le kompjuterosko: o ista motori bučhal ando browseri.
+Ekrani katar e PolyTabletop aplikacija
+Nava klasifikaciji la 100 thaj dešuduj pal kategoriji, thaj so šaj khelés ađes.
+Putar e klasifikaciji
+Mišcar e kamera, na o khelipen
+Ađav te rotirines
+Rotiri o skamind ando sa o droma, hem te dikhes les telal.
+Rotiri ja ćhiv duj angušta pe zoom
+Avri paše ko jek kotor ja dikh sa e tabla.
+Čiv te khelés
+Lel jek bar ja jek karta sar pe čačuno skamind.
+Ladin v1.2.0
+Nativne aplikaciji vaś sa o kompjuteri. Bi akaunt, bi dikhipen, bi pharo instalacijako pomoćniko.
+Sikavdo vaś ćiro sistemi
+Sa o ladimata thaj o kontrolne suma
+Phučimata thaj phenimata
+Si čačes bi love?
+Va. Putardo kodo (MIT ja Apache-2.0), bi reklami, bi akaunturi thaj bi kinipen.
+Bučhal bi internetosko?
+Va. E aplikaciji vaś o kompjuteri na trubun internet, thaj e web versija bučhal bi internetosko palal o prvo avipen.
+Corel e kerdo godi?
+Na. O kompjuteri dikhel samo so dikhela jek manuš: garude karte ačhen garude.
+Save aparata si?
+Windows, macOS thaj Linux, thaj sa o neve browseri pe telefoni, tableta ja kompjuteri.
+Si kopiji le komercijalne khelimatengiri?
+Na. Sa si ćhindo katar o zero, clean-room, katar e puter reguli: na kopirinas kodo, grafika ja markakere.
+Cin ćhib
+## sr
+Бесплатно · Офлајн · Trade-free
+Све друштвене игре света, за једним столом.
+1200 друштвених игара. Играјте одмах у прегледачу, у 2D и 3D, на 27 језика. Бесплатно, офлајн, trade-free.
+Играј одмах
+Насумична игра
+Шах
+Настави
+Прегледај 1200 игара
+Преузми v1.2.0
+Интерактивни 3D сто са шаховском таблом, го каменчићима, коцкама и картама. Превуците да га окренете.
+Превуци за окретање
+Заустави кретање
+Настави кретање
+друштвених игара
+категорија
+језика
+реклама, пратилаца или налога
+12 категорија × 100 игара
+Од апстрактних класика до игара улога: прелистајте цео каталог.
+100 игара
+Погледајте у акцији
+Прави снимци екрана десктоп апликације: исти мотор ради и у вашем прегледачу.
+Снимак екрана апликације PolyTabletop
+Девет листа топ 100 и дванаест по категоријама, уз оно што можете играти већ данас.
+Отвори листе
+Померајте камеру, не игру
+Превуци за окретање
+Окрените сто у било ком смеру, чак и да га погледате одоздо.
+Точкић или штипање за зум
+Приђите једној фигури или обухватите целу таблу.
+Додирни за игру
+Узмите фигуру или карту као за правим столом.
+Преузми v1.2.0
+Изворне апликације за сваки рачунар. Без налога, без праћења, без досадног чаробњака за инсталацију.
+Препоручено за ваш систем
+Сва преузимања и контролни збирови
+Питања и одговори
+Да ли је заиста бесплатно?
+Да. Отворени код (MIT или Apache-2.0), без реклама, без налога и без куповине.
+Да ли ради офлајн?
+Да. Десктоп апликације не требају интернет, а веб верзија наставља да ради офлајн после прве посете.
+Да ли вештачка интелигенција вара?
+Не. Рачунар види само оно што би видео људски играч: скривене карте остају скривене.
+Који уређаји су подржани?
+Windows, macOS и Linux, као и сваки савремени прегледач на телефону, таблету или рачунару.
+Да ли су то копије комерцијалних игара?
+Не. Све је написано од нуле, clean-room, према јавним правилима: не копира се код, графика ни жигови.
+Изаберите језик
+## sk
+Zadarmo · Offline · Trade-free
+Všetky stolové hry sveta pri jednom stole.
+1200 stolových hier. Hrajte hneď v prehliadači, v 2D aj 3D, v 27 jazykoch. Zadarmo, offline, trade-free.
+Hrať hneď
+Náhodná hra
+Šach
+Pokračovať
+Prehliadať 1200 hier
+Stiahnuť v1.2.0
+Interaktívny 3D stôl so šachovnicou, kameňmi go, kockami a hracími kartami. Ťahaním ho otočíte.
+Ťahaním otáčajte
+Zastaviť pohyb
+Obnoviť pohyb
+stolových hier
+kategórií
+jazykov
+reklám, sledovačov či účtov
+12 kategórií × 100 hier
+Od abstraktných klasík po hry na hrdinov: prejdite celý katalóg.
+100 hier
+Pozrite si to v akcii
+Skutočné snímky obrazovky desktopovej aplikácie: rovnaký engine beží aj vo vašom prehliadači.
+Snímka obrazovky aplikácie PolyTabletop
+Deväť rebríčkov top 100 a dvanásť podľa kategórií, s tým, čo môžete hrať už dnes.
+Otvoriť rebríčky
+Hýbte kamerou, nie hrou
+Ťahaním otáčajte
+Otáčajte stolom ľubovoľným smerom, aj keď sa naň chcete pozrieť zospodu.
+Koliesko alebo štipnutie na zoom
+Priblížte sa k jedinej figúrke alebo obsiahnite celú dosku.
+Ťuknutím hrajte
+Vezmite figúrku či kartu ako pri skutočnom stole.
+Stiahnuť v1.2.0
+Natívne aplikácie pre každý počítač. Bez účtu, bez sledovania, bez otravného inštalátora.
+Odporúčané pre váš systém
+Všetky stiahnutia a kontrolné súčty
+Otázky a odpovede
+Je to naozaj zadarmo?
+Áno. Open source (MIT alebo Apache-2.0), bez reklám, bez účtov a bez nákupov.
+Funguje to offline?
+Áno. Desktopové aplikácie internet nepotrebujú a webová verzia po prvej návšteve funguje aj offline.
+Podvádza umelá inteligencia?
+Nie. Počítač vidí len to, čo by videl ľudský hráč: skryté karty zostávajú skryté.
+Ktoré zariadenia sú podporované?
+Windows, macOS a Linux a tiež každý moderný prehliadač v telefóne, tablete či počítači.
+Sú to kópie komerčných hier?
+Nie. Všetko je napísané od nuly, clean-room, podľa verejných pravidiel: nekopíruje sa kód, grafika ani ochranné známky.
+Vyberte jazyk
+## tt
+Бушлай · Оффлайн · Trade-free
+Дөньядагы бөтен өстәл уеннары — бер өстәлдә.
+1200 өстәл уены. Хәзер үк браузерда уйнагыз: 2D һәм 3D, 27 телдә. Бушлай, оффлайн, trade-free.
+Хәзер уйнарга
+Очраклы уен
+Шахмат
+Дәвам итәргә
+1200 уенны карарга
+v1.2.0 йөкләргә
+Шахмат тактасы, го ташлары, кубиклар һәм уен карталары белән интерактив 3D өстәл. Әйләндерер өчен сөйрәгез.
+Әйләндерер өчен сөйрәгез
+Хәрәкәтне туктатырга
+Хәрәкәтне дәвам итәргә
+өстәл уены
+категория
+тел
+реклама, күзәтүчеләр яки аккаунтлар
+12 категория × 100 уен
+Абстракт классикадан рольле уеннарга кадәр: бөтен каталогны карап чыгыгыз.
+100 уен
+Эштә күрегез
+Эш өстәле кушымтасының чын скриншотлары: шул ук двигатель браузерыгызда эшли.
+PolyTabletop кушымтасының скриншоты
+Тугыз топ-100 исемлеге һәм унике категория рейтингы — бүген үк уйнап була торганнары белән.
+Рейтингларны ачарга
+Камераны хәрәкәтләндерегез, уенны түгел
+Әйләндерер өчен сөйрәгез
+Өстәлне теләсә кайсы якка әйләндерегез, хәтта аскы яктан карар өчен дә.
+Зур-кечерәйтер өчен тәгәрмәч яки чеметү
+Бер фигурага якынлашыгыз яки бөтен тактаны күрегез.
+Уйнар өчен басыгыз
+Фигураны яки картаны чын өстәлдәге кебек алыгыз.
+v1.2.0 йөкләргә
+Һәр компьютер өчен үз кушымталар. Аккаунтсыз, күзәтүсез, туйдыра торган урнаштыру остасыннан башка.
+Системагыз өчен тәкъдим ителә
+Барлык йөкләүләр һәм тикшерү суммалары
+Сораулар һәм җаваплар
+Чыннан да бушламы?
+Әйе. Ачык чыганаклы (MIT яки Apache-2.0), рекламасыз, аккаунтларсыз һәм сатып алусыз.
+Оффлайн эшлиме?
+Әйе. Эш өстәле кушымталарына интернет кирәкми, ә веб-версия беренче керүдән соң да оффлайн эшли.
+Ясалма акыл алдаламы?
+Юк. Компьютер кеше уенчы күрә торганны гына күрә: яшерен карталар яшерен кала.
+Нинди җайланмалар хуплана?
+Windows, macOS һәм Linux, шулай ук телефонда, планшетта яки компьютерда теләсә кайсы заманча браузер.
+Коммерция уеннарының күчермәләрме?
+Юк. Барысы да нульдән, clean-room ысулы белән, ачык кагыйдәләрдән язылган: код, график яки сәүдә билгеләре күчерелми.
+Телне сайлагыз
+## tr
+Ücretsiz · Çevrimdışı · Trade-free
+Dünyanın tüm masa oyunları, tek bir masada.
+1200 masa oyunu. Hemen tarayıcınızda oynayın: 2D ve 3D, 27 dilde. Ücretsiz, çevrimdışı, trade-free.
+Şimdi oyna
+Rastgele oyun
+Satranç
+Devam et
+1200 oyuna göz at
+v1.2.0 indir
+Satranç tahtası, go taşları, zarlar ve iskambil kartlarıyla etkileşimli 3D masa. Döndürmek için sürükleyin.
+Döndürmek için sürükle
+Hareketi durdur
+Hareketi sürdür
+masa oyunu
+kategori
+dil
+reklam, izleyici veya hesap
+12 kategori × 100 oyun
+Soyut klasiklerden rol yapma oyunlarına: tüm kataloğu kaydırın.
+100 oyun
+İş başında görün
+Masaüstü uygulamasından gerçek ekran görüntüleri: aynı motor tarayıcınızda da çalışır.
+PolyTabletop uygulamasının ekran görüntüsü
+Dokuz ilk-100 listesi ve kategorilere göre on iki sıralama; bugün oynayabileceklerinizle birlikte.
+Sıralamaları aç
+Kamerayı oynatın, oyunu değil
+Döndürmek için sürükle
+Masayı her yöne çevirin, hatta altından bile bakın.
+Yakınlaştırmak için kaydırın veya çimdikleyin
+Tek bir taşa yaklaşın ya da tüm tahtayı kucaklayın.
+Oynamak için dokunun
+Gerçek bir masadaki gibi bir taş veya kart seçin.
+v1.2.0 indir
+Her masaüstü için yerel uygulamalar. Hesap yok, izleme yok, can sıkıcı kurulum sihirbazı yok.
+Sisteminiz için önerilen
+Tüm indirmeler ve sağlama toplamları
+Sorular ve cevaplar
+Gerçekten ücretsiz mi?
+Evet. Açık kaynak (MIT veya Apache-2.0), reklamsız, hesapsız ve satın alma olmadan.
+Çevrimdışı çalışır mı?
+Evet. Masaüstü uygulamaları internet gerektirmez; web sürümü de ilk ziyaretten sonra çevrimdışı çalışmayı sürdürür.
+Yapay zekâ hile yapar mı?
+Hayır. Bilgisayar yalnızca insan oyuncunun göreceğini görür: gizli kartlar gizli kalır.
+Hangi cihazlar destekleniyor?
+Windows, macOS ve Linux; ayrıca telefon, tablet veya bilgisayardaki her modern tarayıcı.
+Ticari oyunların kopyası mı?
+Hayır. Her şey sıfırdan, clean-room yöntemiyle, herkese açık kurallardan yazıldı: kod, grafik veya marka kopyalanmaz.
+Dilinizi seçin
+## uk
+Безкоштовно · Офлайн · Trade-free
+Усі настільні ігри світу — за одним столом.
+1200 настільних ігор. Грайте просто зараз у браузері, у 2D і 3D, 27 мовами. Безкоштовно, офлайн, trade-free.
+Грати зараз
+Випадкова гра
+Шахи
+Продовжити
+Переглянути 1200 ігор
+Завантажити v1.2.0
+Інтерактивний 3D-стіл із шаховою дошкою, камінням го, кубиками та гральними картами. Потягніть, щоб повернути.
+Тягніть, щоб обертати
+Зупинити рух
+Відновити рух
+настільних ігор
+категорій
+мов
+реклами, трекерів чи акаунтів
+12 категорій × 100 ігор
+Від абстрактної класики до рольових ігор: перегляньте весь каталог.
+100 ігор
+Подивіться в дії
+Справжні знімки екрана настільного застосунку: той самий рушій працює у вашому браузері.
+Знімок екрана застосунку PolyTabletop
+Дев'ять рейтингів топ-100 і дванадцять за категоріями — з тим, у що можна зіграти вже сьогодні.
+Відкрити рейтинги
+Рухайте камеру, а не гру
+Тягніть, щоб обертати
+Повертайте стіл у будь-який бік, навіть щоб глянути знизу.
+Коліщатко або щипок для масштабу
+Наблизьтеся до однієї фігури або охопіть усю дошку.
+Торкніться, щоб грати
+Беріть фігуру чи карту, як за справжнім столом.
+Завантажити v1.2.0
+Нативні застосунки для будь-якого комп'ютера. Без акаунта, без стеження, без набридливого майстра встановлення.
+Рекомендовано для вашої системи
+Усі завантаження та контрольні суми
+Запитання та відповіді
+Це справді безкоштовно?
+Так. Відкритий код (MIT або Apache-2.0), без реклами, акаунтів і покупок.
+Чи працює це офлайн?
+Так. Настільним застосункам інтернет не потрібен, а вебверсія й далі працює офлайн після першого візиту.
+ШІ шахраює?
+Ні. Комп'ютер бачить лише те, що бачив би гравець-людина: приховані карти залишаються прихованими.
+Які пристрої підтримуються?
+Windows, macOS і Linux, а також будь-який сучасний браузер на телефоні, планшеті чи комп'ютері.
+Це копії комерційних ігор?
+Ні. Усе написано з нуля, clean-room, за публічними правилами: код, графіка й торгові марки не копіюються.
+Оберіть мову
+## rue
+Задарьмо · Офлайн · Trade-free
+Усі столовы гры світа — коло одного стола.
+1200 столовых гор. Грайте зараз у браузері, в 2D і 3D, 27 языками. Задарьмо, офлайн, trade-free.
+Грати зараз
+Припадна гра
+Шахы
+Продовжити
+Проглядати 1200 гор
+Звантажыти v1.2.0
+Інтерактівный 3D стіл зо шаховницёв, каменями го, кошткамі і картами. Потягніть, жебы го обернути.
+Тягніть на обертаня
+Запынити рух
+Обновити рух
+столовых гор
+катеґорій
+языків
+реклам, слїдователів ці конт
+12 катеґорій × 100 гор
+Од абстрактных клясик по ролёвы гры: перелистайте цїлый каталоґ.
+100 гор
+Позрийте в дїі
+Правдивы знимкы екрана апліката про компьютер: тот самый мотор роботать у вашім браузері.
+Знимок екрана апліката PolyTabletop
+Девять рейтінґів топ-100 і дванадцять по катеґоріях — з тым, што мож грати уж днесь.
+Одкрыти рейтінґы
+Рушайте камерув, не гру
+Тягніть на обертаня
+Обертайте стіл куды хочете, ай жебы позерати здолу.
+Колесо ці щипок на зум
+Приближте ся ку єдній фігурі або обхопте цїлу дошку.
+Дотикніть ся і грайте
+Беріт фіґуру або карту як коло правдивого стола.
+Звантажыти v1.2.0
+Рідны апліката про кажде компьютер. Без конта, без слїдованя, без надокучного маґістра інсталації.
+Рекомендуєме про вашу сістему
+Вшыткы звантажіня і контрольны суммы
+Питаня і одповіді
+Є то справды задарьмо?
+Ай. Одперта шыфра (MIT або Apache-2.0), без реклам, конт і купованя.
+Робит то офлайн?
+Ай. Апліката про компьютер не потребують інтернет, а веб-верзія роботать далї офлайн по першім одвіданю.
+Ошукує штучна інтелігенція?
+Нї. Компьютер видить лем то, што бы видїл людьскый гравець: сховани карты зостають сховани.
+Яке прилады підтримуют ся?
+Windows, macOS і Linux, а ай кажде новочасне браузер на телефонї, таблетї або компьютерї.
+Суть то копії комерчных гор?
+Нї. Вшытко є написане од нуля, clean-room, подля явных правил: шыфра, ґрафіка ці торговы назвы ся не копіюють.
+Выберьте язык
+## eo
+Senpaga · Eksterrete · Trade-free
+Ĉiuj tablludoj de la mondo, ĉe unu tablo.
+1200 tablludoj. Ludu nun en via retumilo, en 2D kaj 3D, en 27 lingvoj. Senpage, eksterrete, trade-free.
+Ludi nun
+Hazarda ludo
+Ŝako
+Daŭrigi
+Foliumi 1200 ludojn
+Elŝuti v1.2.0
+Interaga 3D tablo kun ŝakotabulo, goaj ŝtonoj, ĵetkuboj kaj kartoj. Treŝu por turni ĝin.
+Treŝu por turni
+Paŭzigi movon
+Daŭrigi movon
+tablludoj
+kategorioj
+lingvoj
+reklamoj, spuriloj aŭ kontoj
+12 kategorioj × 100 ludoj
+De abstraktaj klasikaĵoj ĝis rolludoj: trairu la tutan katalogon.
+100 ludoj
+Vidu ĝin en ago
+Veraj ekrankopioj de la labortabla aplikaĵo: la sama motoro funkcias en via retumilo.
+Ekrankopio de la aplikaĵo PolyTabletop
+Naŭ supraj-100 listoj kaj dek du rangotabeloj laŭ kategorioj, kun tio, kion vi povas ludi hodiaŭ.
+Malfermi la rangotabelojn
+Movu la kameraon, ne la ludon
+Treŝu por turni
+Turnu la tablon en ajna direkto, eĉ por rigardi de sube.
+Rulumu aŭ pinĉu por zomi
+Alproksimiĝu al unu peco aŭ ampleksu la tutan tabulon.
+Tuŝu por ludi
+Prenu pecon aŭ karton kiel ĉe vera tablo.
+Elŝuti v1.2.0
+Denaskaj aplikaĵoj por ĉiu komputilo. Sen konto, sen spurado, sen ĝena instala asistanto.
+Rekomendita por via sistemo
+Ĉiuj elŝutoj kaj kontrolsumoj
+Demandoj kaj respondoj
+Ĉu ĝi vere estas senpaga?
+Jes. Malfermitkoda (MIT aŭ Apache-2.0), sen reklamoj, sen kontoj kaj sen aĉetoj.
+Ĉu ĝi funkcias eksterrete?
+Jes. La labortablaj aplikaĵoj ne bezonas interreton, kaj la reta versio daŭre funkcias eksterrete post la unua vizito.
+Ĉu la artefarita inteligento trompas?
+Ne. La komputilo vidas nur tion, kion vidus homa ludanto: kaŝitaj kartoj restas kaŝitaj.
+Kiuj aparatoj estas subtenataj?
+Windows, macOS kaj Linux, kaj ĉiu moderna retumilo en telefono, tabulkomputilo aŭ komputilo.
+Ĉu tiuj estas kopioj de komercaj ludoj?
+Ne. Ĉio estas verkita de nulo, clean-room, laŭ publikaj reguloj: neniu kodo, grafiko aŭ varmarko estas kopiita.
+Elektu vian lingvon
+## la
+Gratis · Sine rete · Trade-free
+Omnes ludi tabulares mundi, in una mensa.
+1200 ludi tabulares. Lude nunc in navigatro, in 2D et 3D, in 27 linguis. Gratis, sine rete, trade-free.
+Ludere nunc
+Ludus fortuitus
+Scacci
+Continuare
+1200 ludos perlustrare
+v1.2.0 deponere
+Mensa 3D interactiva cum tabula scaccorum, lapillis go, tesseris et chartis lusoriis. Trahe ut vertas.
+Trahe ad vertendum
+Motum sistere
+Motum resumere
+ludi tabulares
+genera
+linguae
+publicitates, indagatores aut rationes
+12 genera × 100 ludi
+Ab abstractis classicis ad ludos partium: totum catalogum percurre.
+100 ludi
+Vide in actu
+Imagines verae applicationis pro computatro: idem motor in navigatro tuo operatur.
+Imago applicationis PolyTabletop
+Novem indices centenorum et duodecim ordines per genera, cum eis quae hodie ludere potes.
+Ordines aperire
+Cameram move, non ludum
+Trahe ad vertendum
+Mensam in omnem partem verte, etiam ut ab infra spectes.
+Rotula aut compressio ad amplificandum
+Accede ad unum calculum aut totam tabulam complectere.
+Tange ut ludas
+Calculum aut chartam sume sicut ad veram mensam.
+v1.2.0 deponere
+Applicationes nativae pro omni computatro. Sine ratione, sine indagatione, sine molesto adiutore instituendi.
+Pro systemate tuo commendatum
+Omnia deposita et summae probationis
+Quaestiones et responsa
+Estne vere gratis?
+Ita. Fons apertus (MIT vel Apache-2.0), sine publicitate, sine rationibus, sine emptionibus.
+Operaturne sine rete?
+Ita. Applicationes pro computatro rete non egent, et versio interretialis post primam visitationem sine rete pergit.
+Fraudatne intellegentia artificialis?
+Minime. Computator ea sola videt quae humanus lusor videret: chartae occultae occultae manent.
+Quae instrumenta sustinentur?
+Windows, macOS et Linux, atque omnis navigator recens in telephono, tabula aut computatro.
+Suntne exemplaria ludorum mercatoriorum?
+Minime. Omnia ab initio scripta sunt, clean-room, ex regulis publicis: nullus codex, nulla pictura, nulla nota mercatoria exscribitur.
+Linguam elige

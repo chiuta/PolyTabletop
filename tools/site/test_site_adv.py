@@ -364,7 +364,7 @@ for f in html_files:
     if "left:-9999px" in raw_: err(f"{rel}: left:-9999px (use inset-inline-start; RTL pages become 10000 px wide)")
 gp = _read("jocuri/chess.html")
 if "grid-template-columns:max-content" in gp or "grid-template-columns:minmax(0,1fr)" not in gp: err("game page: .opts grid can overflow narrow screens (long --lang list)")
-if "pre{overflow-x:auto" not in _read("de/index.html"): err("landing page: <pre> must scroll instead of widening the page")
+if "pre{overflow-x:auto" not in _read("assets/land.css") or "assets/land.css" not in _read("de/index.html"): err("landing page: <pre> must scroll instead of widening the page")
 _sw = _read("sw.js")
 if "MAX_ENTRIES" not in _sw or "trim(c)" not in _sw: err("sw.js: runtime cache is unbounded")
 
