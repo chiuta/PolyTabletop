@@ -37,8 +37,25 @@ fn num<T: std::str::FromStr>(s: &str, what: &str) -> Result<T, String> {
     s.parse::<T>().map_err(|_| format!("{what} invalid: {s}"))
 }
 
-fn read(p: &str) -> Result<String, String> {
-    std::fs::read_to_string(p).map_err(|e| format!("{p}: {e}"))
+/// Largest file the CLI will read (bytes): a character sheet, table or journal is far smaller.
+pub(crate) const MAX_FILE: u64 = 4 << 20;
+
+/// Reads a text file, refusing anything above `MAX_FILE` (also stops endless
+/// sources such as `/dev/zero` instead of exhausting memory).
+pub(crate) fn read(p: &str) -> Result<String, String> {
+    use std::io::Read;
+    let f = std::fs::File::open(p).map_err(|e| format!("{p}: {e}"))?;
+    let mut buf = Vec::new();
+    f.take(MAX_FILE + 1)
+        .read_to_end(&mut buf)
+        .map_err(|e| format!("{p}: {e}"))?;
+    if buf.len() as u64 > MAX_FILE {
+        return Err(format!(
+            "{p}: fișier prea mare (max {} MiB)",
+            MAX_FILE >> 20
+        ));
+    }
+    String::from_utf8(buf).map_err(|_| format!("{p}: UTF-8 invalid"))
 }
 
 impl Session {

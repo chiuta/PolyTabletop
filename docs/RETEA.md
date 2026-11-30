@@ -1,11 +1,16 @@
 # Joc în rețea (doi oameni)
 
 ```
-polytabletop host ID [--port P] [--seed N] [--side 1|2|random] [--timeout SECUNDE]
-polytabletop join HOST:PORT
+polytabletop host ID [--port P] [--seed N] [--side 1|2|random] [--timeout SECUNDE] [--bind ADRESA] [--token T]
+polytabletop join HOST:PORT [--token T]
 ```
 
-`host` ascultă pe `0.0.0.0:P` (implicit 7878), joacă el însuși ca Jucătorul 1 (sau 2 / aleatoriu cu `--side`)
+`host` ascultă implicit doar pe `127.0.0.1:P` (implicit 7878; mod sigur: nimeni din rețea nu se poate conecta). Pentru un adversar
+de pe altă mașină: `--bind 0.0.0.0` (sau IP-ul interfeței) și, recomandat, `--token SECRET` (sau variabila `POLYTABLETOP_TOKEN`,
+ca secretul să nu apară în lista de procese); adversarul rulează `join HOST:PORT --token SECRET`. Fără token, serverul deschis rețelei
+afișează un avertisment: protocolul nu are altă autentificare și nu este criptat (tokenul circulă în clar; pe internet folosiți un tunel SSH/VPN).
+Tokenul: 1-128 caractere fără spații; se compară în timp constant; un token greșit primește `ERR` și conexiunea se închide.
+Host-ul joacă el însuși ca Jucătorul 1 (sau 2 / aleatoriu cu `--side`)
 și așteaptă un client. `join` se conectează și primește cealaltă latură. În terminal: o mutare, `?` (mutările legale),
 `state`, `chat TEXT`, `q`. Fiecare parte vede doar informația ei privată (`set_viewer(Some(latură))`).
 Atenție: jocurile care nu implementează `set_viewer` (vezi `HOTSEAT_SAFE`) pot arăta informație privată în STATE.
@@ -14,7 +19,7 @@ Atenție: jocurile care nu implementează `set_viewer` (vezi `HOTSEAT_SAFE`) pot
 
 Linii UTF-8 terminate cu `\n`; comenzile nu țin cont de majuscule; linie de la client maxim 1024 octeți.
 
-Client → server: `HELLO polytabletop/1`, `MOVE text`, `LEGAL` (doar la rândul tău), `STATE` (retrimite starea), `chat TEXT`
+Client → server: `HELLO polytabletop/1 [TOKEN]`, `MOVE text`, `LEGAL` (doar la rândul tău), `STATE` (retrimite starea), `chat TEXT`
 (max 200 caractere, retransmis adversarului), `QUIT`.
 
 Server → client:

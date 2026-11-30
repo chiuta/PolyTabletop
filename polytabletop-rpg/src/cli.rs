@@ -329,7 +329,7 @@ impl Session {
             }
             "load" => {
                 let p = rest.first().ok_or("folosire: sheet load FIȘIER")?;
-                let t = std::fs::read_to_string(p).map_err(|e| e.to_string())?;
+                let t = crate::cli_ext::read(p)?;
                 self.sheet = Some(Sheet::from_text(&t)?);
                 out("încărcat\n")
             }
@@ -407,7 +407,7 @@ impl Session {
     fn table_cmd(&mut self, a: &[&str]) -> Result<Output, String> {
         match a {
             ["load", p] => {
-                let t = std::fs::read_to_string(p).map_err(|e| e.to_string())?;
+                let t = crate::cli_ext::read(p)?;
                 self.tables = TableSet::from_text(&t)?;
                 out(format!("{} tabele\n", self.tables.tables.len()))
             }
@@ -430,7 +430,7 @@ impl Session {
     fn bestiary_cmd(&mut self, a: &[&str]) -> Result<Output, String> {
         match a {
             ["load", p] => {
-                let t = std::fs::read_to_string(p).map_err(|e| e.to_string())?;
+                let t = crate::cli_ext::read(p)?;
                 self.compendium = Compendium::parse(&t)?;
                 out(format!(
                     "{} creaturi, {} obiecte\n",
@@ -508,7 +508,7 @@ impl Session {
                 out("salvat\n")
             }
             ["load", p] => {
-                let t = std::fs::read_to_string(p).map_err(|e| e.to_string())?;
+                let t = crate::cli_ext::read(p)?;
                 self.journal = Journal::from_text(&t)?;
                 out(format!("{} intrări\n", self.journal.len()))
             }

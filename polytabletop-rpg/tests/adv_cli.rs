@@ -318,3 +318,26 @@ fn files_from_the_cli_are_bounded_and_safe() {
     assert!(s.exec(&format!("sheet load {}", f.display())).is_ok());
     let _ = std::fs::remove_dir_all(&d);
 }
+
+#[test]
+fn oversize_and_endless_files_are_refused() {
+    let d = std::env::temp_dir().join(format!("pt-adv-rpg-big-{}", std::process::id()));
+    std::fs::create_dir_all(&d).unwrap();
+    let big = d.join("big.txt");
+    std::fs::File::create(&big)
+        .unwrap()
+        .set_len(9 << 20)
+        .unwrap(); // sparse
+    let mut s = Session::new(4);
+    let mut paths = vec![big.display().to_string()];
+    if std::path::Path::new("/dev/zero").exists() {
+        paths.push("/dev/zero".into());
+    }
+    for p in paths {
+        for cmd in ["sheet load", "table load", "bestiary load", "log load"] {
+            let r = s.exec(&format!("{cmd} {p}"));
+            assert!(r.is_err(), "{cmd} {p} must be refused");
+        }
+    }
+    let _ = std::fs::remove_dir_all(&d);
+}

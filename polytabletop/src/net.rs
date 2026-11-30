@@ -54,6 +54,8 @@ pub struct ServerCfg {
     /// Chat lines per second a connection may send; each one above it counts as a bad line.
     /// (Other commands are request/response and only cost the sender's own time.)
     pub max_chat_rate: u32,
+    /// Shared secret: when set, `HELLO polytabletop/1 TOKEN` must carry it (see docs/RETEA.md).
+    pub token: Option<String>,
     pub spy: Option<Spy>,
 }
 
@@ -66,6 +68,7 @@ impl Default for ServerCfg {
             wait_timeout: None,
             max_bad: 30,
             max_chat_rate: 20,
+            token: None,
             spy: None,
         }
     }
@@ -167,7 +170,24 @@ impl Drop for PendingGuard {
     }
 }
 
-fn handshake(s: TcpStream, to: Duration, tx: &mpsc::SyncSender<Ev>) {
+/// Comparison whose time does not depend on where the strings first differ.
+fn ct_eq(a: &str, b: &str) -> bool {
+    let (a, b) = (a.as_bytes(), b.as_bytes());
+    let mut d = (a.len() ^ b.len()) as u32;
+    for i in 0..a.len().max(b.len()) {
+        d |= (*a.get(i).unwrap_or(&0) ^ *b.get(i).unwrap_or(&0)) as u32;
+    }
+    d == 0
+}
+
+/// A token travels as one HELLO word: 1..=128 visible, non-space characters.
+pub fn valid_token(t: &str) -> bool {
+    !t.is_empty()
+        && t.chars().count() <= 128
+        && !t.chars().any(|c| c.is_whitespace() || c.is_control())
+}
+
+fn handshake(s: TcpStream, to: Duration, token: Option<&str>, tx: &mpsc::SyncSender<Ev>) {
     let _ = s.set_write_timeout(Some(Duration::from_secs(5)));
     let _ = s.set_nodelay(true);
     let Ok(rs) = s.try_clone() else { return };
@@ -179,6 +199,14 @@ fn handshake(s: TcpStream, to: Duration, tx: &mpsc::SyncSender<Ev>) {
     match read_line_capped(&mut r, MAX_LINE) {
         Ok(Line::Text(t)) => match parse_client(&t) {
             Ok(ClientMsg::Hello(v)) if v.split_whitespace().next() == Some(VERSION) => {
+                if let Some(want) = token {
+                    let got = v.split_whitespace().nth(1).unwrap_or("");
+                    if !ct_eq(got, want) {
+                        send(&mut w, &ServerMsg::Err("token lipsă sau greșit".into()));
+                        let _ = w.shutdown(std::net::Shutdown::Both);
+                        return;
+                    }
+                }
                 send(&mut w, &ServerMsg::Hello);
                 r.get_mut().deadline = None;
                 let _ = w.set_read_timeout(None);
@@ -291,6 +319,7 @@ pub fn serve(
     listener.set_nonblocking(true)?;
     {
         let (tx, stop, to) = (tx.clone(), stop.clone(), cfg.hello_timeout);
+        let token: Option<Arc<str>> = cfg.token.clone().map(Arc::from);
         let pending = Arc::new(AtomicUsize::new(0));
         let per_ip: PerIp = Arc::new(Mutex::new(HashMap::new()));
         std::thread::spawn(move || {
@@ -320,13 +349,14 @@ pub fn serve(
                             continue;
                         }
                         pending.fetch_add(1, Ordering::SeqCst);
-                        let (tx, g) = (
+                        let (tx, g, token) = (
                             tx.clone(),
                             PendingGuard(pending.clone(), per_ip.clone(), ip),
+                            token.clone(),
                         );
                         let spawned = std::thread::Builder::new().spawn(move || {
                             let _g = g;
-                            handshake(s, to, &tx)
+                            handshake(s, to, token.as_deref(), &tx)
                         });
                         let _ = spawned; // on failure the guard dropped with the closure
                     }
@@ -585,6 +615,20 @@ where
     R: BufRead + Send + 'static,
     W: Write,
 {
+    run_client_with(addr, None, input, out)
+}
+
+/// Like `run_client`, sending `token` in the HELLO line when the server requires one.
+pub fn run_client_with<R, W>(
+    addr: &str,
+    token: Option<&str>,
+    input: R,
+    out: &mut W,
+) -> io::Result<GameResult>
+where
+    R: BufRead + Send + 'static,
+    W: Write,
+{
     // Every resolved address is tried (`localhost` may give ::1 before 127.0.0.1).
     let mut last = io::Error::new(io::ErrorKind::InvalidInput, "adresă invalidă");
     let mut conn = None;
@@ -601,7 +645,11 @@ where
     let _ = s.set_nodelay(true);
     let mut w = s.try_clone()?;
     let mut r = BufReader::new(s);
-    write_client(&mut w, &format!("HELLO {VERSION}"))?;
+    match token {
+        Some(t) if valid_token(t) => write_client(&mut w, &format!("HELLO {VERSION} {t}"))?,
+        Some(_) => return Err(io::Error::new(io::ErrorKind::InvalidInput, "token invalid")),
+        None => write_client(&mut w, &format!("HELLO {VERSION}"))?,
+    }
     // A server that accepts but never answers must not hang the client forever.
     let _ = w.set_read_timeout(Some(Duration::from_secs(10)));
     let hello = read_server(&mut r);
@@ -708,11 +756,11 @@ fn opt<'a>(args: &'a [String], name: &str) -> Option<&'a str> {
         .map(|w| w[1].as_str())
 }
 
-/// `polytabletop host ID [--port P] [--seed N] [--side 1|2|random] [--timeout SECS]`
+/// `polytabletop host ID [--port P] [--seed N] [--side 1|2|random] [--timeout SECS] [--bind ADDR] [--token T]`
 pub fn cmd_host(args: &[String]) -> i32 {
     let Some(id) = args.first() else {
         eprintln!(
-            "Folosire: polytabletop host ID [--port P] [--seed N] [--side 1|2|random] [--timeout SECS]"
+            "Folosire: polytabletop host ID [--port P] [--seed N] [--side 1|2|random] [--timeout SECS] [--bind ADDR] [--token T]"
         );
         return 2;
     };
@@ -753,28 +801,62 @@ pub fn cmd_host(args: &[String]) -> i32 {
             return 2;
         }
     };
+    // Safe by default: only this machine can connect. `--bind 0.0.0.0` opens the game to the
+    // network (use it with `--token`).
+    let bind = opt(args, "--bind").unwrap_or("127.0.0.1");
+    let Ok(bind_ip) = bind.parse::<IpAddr>() else {
+        eprintln!("--bind așteaptă o adresă IP (ex. 127.0.0.1, 0.0.0.0, ::).");
+        return 2;
+    };
+    let token = opt(args, "--token").map(str::to_string).or_else(|| {
+        std::env::var("POLYTABLETOP_TOKEN")
+            .ok()
+            .filter(|t| !t.is_empty())
+    });
+    if let Some(t) = &token {
+        if !valid_token(t) {
+            eprintln!("--token: 1-128 caractere fără spații sau caractere de control.");
+            return 2;
+        }
+    }
     Rng::set_global_seed(Some(seed));
-    let listener = match TcpListener::bind(("0.0.0.0", port)) {
+    let listener = match TcpListener::bind((bind_ip, port)) {
         Ok(l) => l,
         Err(e) => {
-            eprintln!("Nu pot asculta pe portul {port}: {e}");
+            eprintln!("Nu pot asculta pe {bind}:{port}: {e}");
             return 1;
         }
     };
+    if !bind_ip.is_loopback() && token.is_none() {
+        eprintln!(
+            "Atenție: serverul este deschis rețelei fără --token; oricine ajunge la port poate juca."
+        );
+    }
     let local = listener.local_addr().map(|a| a.port()).unwrap_or(port);
     let cfg = ServerCfg {
         host_side,
         turn_timeout: Duration::from_secs(timeout),
+        token: token.clone(),
         ..ServerCfg::default()
     };
     let id2 = id.clone();
     let srv = std::thread::spawn(move || serve(listener, &id2, seed, cfg));
     // The host plays through its own connection, made first so it takes the host seat.
-    let addr = format!("127.0.0.1:{local}");
+    let own_ip: IpAddr = match (bind_ip.is_unspecified(), bind_ip.is_ipv6()) {
+        (false, _) => bind_ip,
+        (true, true) => IpAddr::V6(std::net::Ipv6Addr::LOCALHOST),
+        (true, false) => IpAddr::V4(std::net::Ipv4Addr::LOCALHOST),
+    };
+    let addr = std::net::SocketAddr::new(own_ip, local).to_string();
     println!(
         "Aștept adversarul pe portul {local}; el rulează: polytabletop join <IP-ul-tău>:{local}"
     );
-    let res = run_client(&addr, BufReader::new(io::stdin()), &mut io::stdout());
+    let res = run_client_with(
+        &addr,
+        token.as_deref(),
+        BufReader::new(io::stdin()),
+        &mut io::stdout(),
+    );
     match res {
         Ok(_) => {
             let _ = srv.join();
@@ -791,10 +873,20 @@ pub fn cmd_host(args: &[String]) -> i32 {
 /// `polytabletop join HOST:PORT`
 pub fn cmd_join(args: &[String]) -> i32 {
     let Some(addr) = args.first() else {
-        eprintln!("Folosire: polytabletop join HOST:PORT");
+        eprintln!("Folosire: polytabletop join HOST:PORT [--token T]");
         return 2;
     };
-    match run_client(addr, BufReader::new(io::stdin()), &mut io::stdout()) {
+    let token = opt(args, "--token").map(str::to_string).or_else(|| {
+        std::env::var("POLYTABLETOP_TOKEN")
+            .ok()
+            .filter(|t| !t.is_empty())
+    });
+    match run_client_with(
+        addr,
+        token.as_deref(),
+        BufReader::new(io::stdin()),
+        &mut io::stdout(),
+    ) {
         Ok(_) => 0,
         Err(e) => {
             eprintln!("Eroare de rețea: {e}");
