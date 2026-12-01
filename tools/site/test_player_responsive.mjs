@@ -3,6 +3,7 @@
 // toolbar + bottom sheets on phones, side column on wide screens and landscape phones), 3D touch-action (page scroll not hijacked), zoom (buttons, keyboard,
 // Ctrl+wheel), tap vs swipe on touch, resize / rotation, reduced motion.
 // Engine: the stub test_redesign_stub_pkg.js (same JS API) unless PT_REAL_PKG=1 and docs/play/pkg exists (then 8 different games are sampled).
+// The standalone /play page (docs/play/index.html, generated from tools/site/play/play_index.html) gets the same checks in section 6 below.
 // Run: node tools/site/test_player_responsive.mjs   (skips with exit 0 without Chrome/puppeteer)   Screenshots: $SHOTS or /tmp/adv/player_responsive/
 import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import { createRequire } from 'node:module'; import { fileURLToPath } from 'node:url';
 const here = path.dirname(fileURLToPath(import.meta.url)), DOCS = path.join(here, '..', '..', 'docs');
@@ -16,7 +17,7 @@ const realPkg = process.env.PT_REAL_PKG === '1' && fs.existsSync(path.join(DOCS,
 const STUB = path.join(here, 'test_redesign_stub_pkg.js');
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.wasm': 'application/wasm', '.css': 'text/css', '.tsv': 'text/plain' };
 const srv = http.createServer((q, r) => {
-  const p = decodeURIComponent(q.url.split('?')[0]); let f = path.join(DOCS, p);
+  let p = decodeURIComponent(q.url.split('?')[0]); if (p.endsWith('/')) p += 'index.html'; let f = path.join(DOCS, p);
   if (!realPkg && p === '/play/pkg/polytabletop_web.js') f = STUB;
   if (!f.startsWith(DOCS) && f !== STUB) { r.writeHead(403); r.end(); return; }
   if (!fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); r.end('nf'); return; }
@@ -146,6 +147,58 @@ for (const vp of VPS) {
   const pg = await open('/jocuri/chess.html', [390, 844, 2], { reduced: true });
   const a = await pg.evaluate(() => window.__PTA.player.anim); if (a) fail('prefers-reduced-motion: animations should start off'); else ok('prefers-reduced-motion starts with animations off');
   await pg.close();
+}
+
+// 6. the standalone /play page: same adaptive scheme (stacked + sticky bar + bottom sheets on phones, side column on wide / landscape, fullscreen), dvh, safe-area, 44 px targets
+for (const [w, h, dpr, name] of VPS) {
+  const vp = [w, h, dpr], tag = `/play ${name} ${w}x${h}`, bad0 = bad, touch = w < 1000;
+  const ctx = await browser.createBrowserContext(); const pg = await ctx.newPage(); const errs = [];
+  await pg.setViewport({ width: w, height: h, deviceScaleFactor: dpr, hasTouch: touch, isMobile: touch });
+  pg.on('pageerror', (e) => errs.push('pageerror: ' + e.message)); pg.on('console', (m) => { const t = m.text(); if ((m.type() === 'error' || /Content Security Policy|Refused to/i.test(t)) && !NOISE.test(t)) errs.push('console: ' + t.slice(0, 200)); });
+  await pg.evaluateOnNewDocument(() => { localStorage.setItem('ptt_3d', '0'); localStorage.setItem('ptt_gfx', '1'); });
+  await pg.goto(base + '/play/?g=chess', { waitUntil: 'load' });
+  try { await pg.waitForFunction(() => !document.querySelector('#play').hidden && document.querySelector('#cv').width > 50, { timeout: 20000 }); } catch (e) { fail(tag + ': the page did not start'); await ctx.close(); continue; }
+  await sleep(500);
+  const m = await pg.evaluate(() => {
+    const R = (e) => { const r = e.getBoundingClientRect(); return { l: r.left, t: r.top, w: r.width, h: r.height, r: r.right, b: r.bottom }; };
+    const vis = (e) => { const r = e.getBoundingClientRect(); const cs = getComputedStyle(e); return r.width > 0 && r.height > 0 && cs.visibility !== 'hidden' && cs.display !== 'none' && !e.closest('[hidden]'); };
+    const small = [...(innerWidth < 1000 ? document : document.querySelector('#bar')).querySelectorAll('a[href], button, select, input:not([type=checkbox]), summary, label:has(input[type=checkbox])')].filter(vis).filter((e) => { const r = e.getBoundingClientRect(); return r.width < 43.5 || r.height < 43.5; }).map((e) => e.id || e.tagName.toLowerCase() + '.' + e.className);
+    const cv = document.querySelector('#cv'), bar = document.querySelector('#bar');
+    return { small, cv: R(cv), px: [cv.width, cv.height], bar: R(bar), barPos: getComputedStyle(bar).position, sw: document.documentElement.scrollWidth, vw: innerWidth, vh: innerHeight, vp: document.querySelector('meta[name=viewport]').content, fs: !document.querySelector('#bfs').hidden };
+  });
+  if (!/viewport-fit=cover/.test(m.vp)) fail(tag + ': no viewport-fit=cover');
+  if (m.sw > m.vw + 1) fail(`${tag}: horizontal overflow (${m.sw} > ${m.vw})`);
+  if (m.small.length) fail(`${tag}: ${m.small.length} controls under 44 px: ${m.small.slice(0, 6).join(',')}`);
+  const aspect = (m.px[0] / m.px[1]) / (m.cv.w / m.cv.h); if (Math.abs(aspect - 1) > 0.02) fail(`${tag}: canvas squashed (${aspect.toFixed(3)})`);
+  if (m.cv.r > m.vw + 1 || m.cv.l < -1) fail(tag + ': canvas outside the viewport');
+  const side = expectSide(w, h);
+  if (side && !(m.bar.l >= m.cv.r - 1)) fail(`${tag}: side layout but the toolbar is not beside the board`);
+  if (side && m.cv.b > m.vh) fail(`${tag}: side layout: the board does not fit the viewport height (${Math.round(m.cv.b)} > ${m.vh})`);
+  if (!side && !(m.bar.t >= m.cv.b - 1) && m.barPos !== 'sticky') fail(tag + ': stacked layout but the toolbar is not under the board');
+  if (!side && m.barPos !== 'sticky') fail(tag + ': the toolbar is not sticky on a phone / portrait tablet');
+  if (!side && m.cv.b > m.bar.t + 1) fail(`${tag}: the sticky toolbar covers the board (${Math.round(m.cv.b)} > ${Math.round(m.bar.t)})`);
+  if (pg.errs?.length || errs.length) fail(`${tag}: ${errs.join(' | ')}`);
+  if (!side) {   // the settings and the game list are bottom sheets
+    await pg.click('#bset'); await sleep(150);
+    const sh = await pg.evaluate(() => { const e = document.querySelector('#set'), r = e.getBoundingClientRect(); return { pos: getComputedStyle(e).position, b: r.bottom, vh: innerHeight, w: r.width, vw: innerWidth, h: r.height }; });
+    if (sh.pos !== 'fixed' || Math.abs(sh.b - sh.vh) > 2 || Math.abs(sh.w - sh.vw) > 2 || sh.h > sh.vh * 0.8) fail(`${tag}: settings is not a bottom sheet: ${JSON.stringify(sh)}`);
+    await pg.keyboard.press('Escape'); await sleep(100);
+    if (await pg.evaluate(() => getComputedStyle(document.querySelector('#set')).display !== 'none')) fail(tag + ': Escape did not close the settings sheet');
+    await pg.click('#bgames'); await sleep(150);
+    const ls = await pg.evaluate(() => { const e = document.querySelector('#lp'), r = e.getBoundingClientRect(); return { pos: getComputedStyle(e).position, b: r.bottom, vh: innerHeight, w: r.width, vw: innerWidth, h: r.height, sw: document.documentElement.scrollWidth }; });
+    if (ls.pos !== 'fixed' || Math.abs(ls.b - ls.vh) > 2 || Math.abs(ls.w - ls.vw) > 2 || ls.h > ls.vh * 0.8 || ls.sw > ls.vw + 1) fail(`${tag}: the game list is not a bottom sheet: ${JSON.stringify(ls)}`);
+    await pg.click('#lpx'); await sleep(100);
+    if (await pg.evaluate(() => getComputedStyle(document.querySelector('#lp')).display !== 'none')) fail(tag + ': the close button did not close the list sheet');
+  } else if (await pg.evaluate(() => getComputedStyle(document.querySelector('#set')).position !== 'static')) fail(tag + ': side layout: the settings must be inline');
+  if (m.fs) {   // fullscreen board: fits the screen
+    await pg.click('#bfs'); await sleep(600);
+    const f = await pg.evaluate(() => { const c = document.querySelector('#cv').getBoundingClientRect(); return { on: !!document.fullscreenElement, b: c.bottom, r: c.right, vh: innerHeight, vw: innerWidth, sw: document.documentElement.scrollWidth }; });
+    if (f.on && (f.b > f.vh + 1 || f.r > f.vw + 1 || f.sw > f.vw + 1)) fail(`${tag}: fullscreen board does not fit: ${JSON.stringify(f)}`);
+    if (f.on) await pg.evaluate(() => document.exitFullscreen());
+  }
+  if (process.env.SHOT_ALL || process.env.SHOT) await pg.screenshot({ path: path.join(OUT, ('play_' + name).replace(/\W+/g, '_') + '.png') });
+  if (bad === bad0) ok(tag + `: ${side ? 'side' : 'stacked'}, canvas ${Math.round(m.cv.w)}x${Math.round(m.cv.h)}`);
+  await ctx.close();
 }
 await browser.close(); srv.close();
 if (bad) { console.log(bad + ' FAILED (engine: ' + (realPkg ? 'real wasm' : 'stub') + ')'); process.exit(1); }

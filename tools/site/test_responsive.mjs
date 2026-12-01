@@ -37,8 +37,7 @@ for (const [w, h, name] of VPS) {
       const hv = []; for (const s of document.styleSheets) { try { for (const r of s.cssRules) { if (r.style && /(^|\s)100vh/.test(r.style.height + ' ' + r.style.minHeight) && r.selectorText) hv.push(r.selectorText); } } catch (e) {} }
       return { over, small, vp, fixed, noSize, hv, dir: de.dir, lang: de.lang, vw };
     }, touch);
-    const tag = `${url} @${name}`; const isPlay = url.startsWith('/play/'); // the player page is owned by the in-game UI work: overflow/RTL/errors only here
-    if (isPlay) { m.small = []; m.vp = 'viewport-fit=cover'; }
+    const tag = `${url} @${name}`;
     if (m.over.length) fail(`${tag}: horizontal overflow ${m.over.join(' ')}`);
     if (m.small.length) fail(`${tag}: ${m.small.length} tap targets < 44px: ${m.small.slice(0, 5).join(' | ')}`);
     if (!/viewport-fit=cover/.test(m.vp)) fail(`${tag}: viewport meta lacks viewport-fit=cover`);
