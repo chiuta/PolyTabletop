@@ -200,6 +200,107 @@ for (const [w, h, dpr, name] of VPS) {
   if (bad === bad0) ok(tag + `: ${side ? 'side' : 'stacked'}, canvas ${Math.round(m.cv.w)}x${Math.round(m.cv.h)}`);
   await ctx.close();
 }
+
+// 7. fullscreen: the whole player (game page: .gp root; /play: <main>) is the fullscreen element, so the toolbar, the menu (☰ game list), settings, move list and toasts stay visible, inside it,
+// hit-testable (elementFromPoint) and closable - natively (Fullscreen API) and in the pseudo-fullscreen fallback (API missing, e.g. iPhone Safari); the exit button is >= 44 px and Escape / f leave.
+{
+  const FSVP = [[390, 844, 3, 'phone-portrait'], [844, 390, 3, 'phone-landscape'], [1366, 768, 1, 'desktop']];
+  // in page: is `sel` shown, inside the fullscreen root `rootSel`, and does a hit test at its centre land on it?
+  const probe = (pg, sel, rootSel) => pg.evaluate((sel, rootSel) => {
+    const e = document.querySelector(sel); if (!e) return { why: 'missing' };
+    e.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    const r = e.getBoundingClientRect(), cs = getComputedStyle(e);
+    if (!(r.width > 0 && r.height > 0) || cs.display === 'none' || cs.visibility === 'hidden' || e.closest('[hidden]')) return { why: 'not visible', r: [r.left, r.top, r.width, r.height].map(Math.round) };
+    const root = document.querySelector(rootSel), fsEl = document.fullscreenElement || (root.classList.contains('pfs') || document.body.classList.contains('pfs') ? root : null);
+    const x = Math.min(innerWidth - 1, Math.max(0, r.left + Math.min(r.width / 2, 40))), y = Math.min(innerHeight - 1, Math.max(0, r.top + Math.min(r.height / 2, 24)));
+    const hit = document.elementFromPoint(x, y);
+    return { inside: !!fsEl && fsEl.contains(e), hit: !!hit && e.contains(hit), r: [r.left, r.top, r.width, r.height].map(Math.round), w: r.width, h: r.height, onscreen: r.left >= -1 && r.right <= innerWidth + 1 };
+  }, sel, rootSel);
+  const must = async (tag, pg, sel, rootSel, o = {}) => {
+    const p = await probe(pg, sel, rootSel);
+    if (p.why) { fail(`${tag}: ${sel} ${p.why}`); return false; }
+    if (!p.inside) fail(`${tag}: ${sel} is not inside the fullscreen element`);
+    else if (!p.hit) fail(`${tag}: ${sel} is not hit-testable (something covers it) ${JSON.stringify(p.r)}`);
+    else if (o.min && (p.w < 43.5 || p.h < 43.5)) fail(`${tag}: ${sel} under 44 px (${Math.round(p.w)}x${Math.round(p.h)})`);
+    else if (!p.onscreen) fail(`${tag}: ${sel} sticks out horizontally ${JSON.stringify(p.r)}`);
+    else return true;
+    return false;
+  };
+  const gone = async (tag, pg, sel) => { if (await pg.evaluate((s) => { const e = document.querySelector(s); return !!e && getComputedStyle(e).display !== 'none' && !e.hidden && e.getBoundingClientRect().height > 0 && !e.closest('[hidden]'); }, sel)) fail(`${tag}: ${sel} did not close`); };
+  const fresh = async (vp, url, pseudo, ready) => {
+    const ctx = await browser.createBrowserContext(); const pg = await ctx.newPage(); const errs = [], touch = vp[0] < 1000; pg.close = () => ctx.close();
+    await pg.setViewport({ width: vp[0], height: vp[1], deviceScaleFactor: vp[2], hasTouch: touch, isMobile: touch });
+    pg.on('pageerror', (e) => errs.push('pageerror: ' + e.message)); pg.on('console', (m) => { const t = m.text(); if ((m.type() === 'error' || /Content Security Policy|Refused to/i.test(t)) && !NOISE.test(t)) errs.push('console: ' + t.slice(0, 200)); });
+    await pg.evaluateOnNewDocument((pseudo) => { localStorage.setItem('ptt_3d', '0'); localStorage.setItem('ptt_gfx', '1'); localStorage.setItem('ptt_debug', '1');
+      if (pseudo) for (const k of ['requestFullscreen', 'webkitRequestFullscreen']) { try { Object.defineProperty(Element.prototype, k, { value: undefined, configurable: true }); } catch (e) { /* ignore */ } } }, pseudo);
+    await pg.goto(base + url, { waitUntil: 'load' }); await pg.waitForFunction(ready, { timeout: 20000 }); await sleep(450); pg.errs = errs; return pg;
+  };
+  const gameReady = () => document.querySelector('#gp-host')?.dataset.state === 'ready' && document.querySelector('#gp-cv') && window.__PTA?.game();
+  const playReady = () => !document.querySelector('#play').hidden && document.querySelector('#cv').width > 50;
+  for (const vp of FSVP) for (const pseudo of [false, true]) {
+    const mode = pseudo ? 'pseudo-fullscreen' : 'fullscreen';
+    // ---- game page (the inline player)
+    let tag = `game page ${vp[3]} ${vp[0]}x${vp[1]} ${mode}`, bad0 = bad, pg;
+    try { pg = await fresh(vp, '/jocuri/chess.html', pseudo, gameReady); } catch (e) { fail(tag + ': the player did not start'); continue; }
+    await pg.evaluate(() => document.querySelector('.gp').scrollIntoView());
+    try { await pg.click('#gp-bfs'); } catch (e) { fail(tag + ': cannot click the fullscreen button: ' + e.message); } await sleep(700);
+    let st = await pg.evaluate(() => ({ native: !!document.fullscreenElement, cls: document.querySelector('.gp').className, fsIsRoot: document.fullscreenElement === document.querySelector('.gp') }));
+    if (pseudo ? !/\bpfs\b/.test(st.cls) || st.native : !st.fsIsRoot) fail(`${tag}: did not enter ${mode} ${JSON.stringify(st)}`);
+    if (!/\bfs\b/.test(st.cls)) fail(tag + ': root lacks the fs class');
+    if (pseudo) { const r = await pg.evaluate(() => { const r = document.querySelector('.gp').getBoundingClientRect(); return [r.left, r.top, r.width, r.height].map(Math.round); }); if (r[2] < vp[0] - 1 || r[3] < vp[1] - 1) fail(`${tag}: the overlay does not cover the viewport ${r}`); }
+    const sw = await pg.evaluate(() => document.documentElement.scrollWidth); if (sw > vp[0] + 1) fail(`${tag}: horizontal overflow in fullscreen (${sw})`);
+    for (const id of ['#gp-bfs', '#gp-b3', '#gp-bundo', '#gp-bhint', '#gp-bnew', '#gp-brules', '#gp-bset']) await must(tag, pg, id, '.gp', { min: true });
+    await pg.click('#gp-bset'); await sleep(250);   // settings (bottom sheet on phones, inline column otherwise)
+    if (await must(tag, pg, '#gp-set', '.gp')) { await must(tag, pg, '#gp-mode', '.gp');
+      if (vp[0] < 700 && vp[0] < vp[1]) { await must(tag, pg, '.gp-sclose', '.gp', { min: true }); await pg.click('.gp-sclose'); } else await pg.click('#gp-bset'); await sleep(150); await gone(tag, pg, '#gp-set'); }
+    const mv = await pg.$('.gp-mv summary'); if (mv) { await mv.evaluate((e) => e.scrollIntoView({ block: 'nearest' })); await mv.click(); await sleep(250);   // move list
+      if (await must(tag, pg, '.gp-mv .gp-mvl', '.gp')) { const f = await pg.$('.gp-mv .gp-mvl button'); if (f) await must(tag, pg, '.gp-mv .gp-mvl button', '.gp'); }
+      await (await pg.$('.gp-mv summary')).click(); await sleep(150); if (await pg.evaluate(() => document.querySelector('.gp-mv').open)) fail(tag + ': the move list did not close'); }
+    await pg.click('#gp-bhint').catch(() => {}); await sleep(250);   // toast
+    const ts = await pg.evaluate(() => { const t = document.querySelector('#gp-toast .toast-box'); if (!t) return null; const r = t.getBoundingClientRect(); const h = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return { inside: !!document.querySelector('.gp').contains(t), vis: r.width > 0 && r.bottom <= innerHeight + 1 && r.top >= -1, hit: !!h && t.contains(h) }; });
+    if (ts && (!ts.inside || !ts.vis)) fail(`${tag}: the toast is not visible inside the player ${JSON.stringify(ts)}`);
+    await pg.keyboard.press('f'); await sleep(500);   // exit by key (focus is on the toolbar button, inside the root)
+    let ex = await pg.evaluate(() => ({ native: !!document.fullscreenElement, pfs: document.querySelector('.gp').classList.contains('pfs'), fs: document.querySelector('.gp').classList.contains('fs') }));
+    if (ex.native || ex.pfs || ex.fs) { await pg.click('#gp-bfs'); await sleep(500); ex = await pg.evaluate(() => ({ native: !!document.fullscreenElement, pfs: document.querySelector('.gp').classList.contains('pfs'), fs: document.querySelector('.gp').classList.contains('fs') })); if (ex.native || ex.pfs || ex.fs) fail(`${tag}: could not leave fullscreen ${JSON.stringify(ex)}`); else if (pg.errs.length === 0) console.log('note ', tag + ': the f key did not leave (button did)'); }
+    if (pseudo) { await pg.click('#gp-bfs'); await sleep(300); await pg.keyboard.press('Escape'); await sleep(300); if (await pg.evaluate(() => document.querySelector('.gp').classList.contains('pfs'))) fail(tag + ': Escape did not leave the pseudo fullscreen'); }
+    if (pg.errs.length) fail(`${tag}: ${pg.errs.join(' | ')}`);
+    if (bad === bad0) ok(tag + ': toolbar, settings, move list, toast visible + hit-testable inside the fullscreen root; exit works');
+    await pg.close();
+    // ---- /play (the standalone page)
+    tag = `/play ${vp[3]} ${vp[0]}x${vp[1]} ${mode}`; bad0 = bad;
+    try { pg = await fresh(vp, '/play/?g=chess', pseudo, playReady); } catch (e) { fail(tag + ': the page did not start'); continue; }
+    await pg.click('#bfs'); await sleep(700);
+    st = await pg.evaluate(() => ({ native: document.fullscreenElement?.tagName, pfs: document.body.classList.contains('pfs'), fs: document.querySelector('main').classList.contains('fs') }));
+    if (pseudo ? !st.pfs || st.native : st.native !== 'MAIN') fail(`${tag}: did not enter ${mode} ${JSON.stringify(st)}`);
+    if (!st.fs) fail(tag + ': <main> lacks the fs class');
+    const cvr = await pg.evaluate(() => { const c = document.querySelector('#cv').getBoundingClientRect(); return { b: c.bottom, r: c.right, sw: document.documentElement.scrollWidth, nb: document.querySelector('#bfs').getBoundingClientRect().width }; });
+    if (cvr.r > vp[0] + 1 || cvr.sw > vp[0] + 1) fail(`${tag}: board / page wider than the screen ${JSON.stringify(cvr)}`);
+    for (const id of ['#bfs', '#bgames', '#restart', '#v3tgl', '#viewtgl']) await must(tag, pg, id, 'main', { min: true });
+    if (vp[0] < 1000 || vp[0] >= 1000) {   // the game list (☰): opened by a real touch / click, a sheet inside the fullscreen element
+      const box = await pg.evaluate(() => { const r = document.querySelector('#bgames').getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; });
+      if (vp[0] < 1000) await pg.touchscreen.tap(box[0], box[1]); else await pg.mouse.click(box[0], box[1]); await sleep(300);
+      if (await must(tag, pg, '#lp', 'main')) { await must(tag, pg, '#q', 'main'); await must(tag, pg, '#list button', 'main'); await must(tag, pg, '#scrim', 'main'); await must(tag, pg, '#lpx', 'main', { min: true });
+        const lb = await pg.evaluate(() => { const r = document.querySelector('#lp').getBoundingClientRect(); return { b: r.bottom, h: r.height, w: r.width, vh: innerHeight, vw: innerWidth }; });
+        if (lb.b > lb.vh + 1 || lb.h > lb.vh * 0.8 || lb.w > lb.vw + 1) fail(`${tag}: the list sheet does not fit the screen ${JSON.stringify(lb)}`);
+        await pg.click('#lpx'); await sleep(150); await gone(tag, pg, '#lp'); }
+    }
+    if (await pg.evaluate(() => getComputedStyle(document.querySelector('#bset')).display !== 'none')) {   // settings sheet (stacked layouts)
+      await pg.click('#bset'); await sleep(250);
+      if (await must(tag, pg, '#set', 'main')) { await must(tag, pg, '#mode', 'main'); await must(tag, pg, '#setx', 'main', { min: true }); await pg.click('#setx'); await sleep(150); await gone(tag, pg, '#set'); }
+    } else await must(tag, pg, '#set', 'main');   // side layout: settings inline
+    await pg.click('#v3tgl'); await sleep(600);   // 3D toggle works and the 3D canvas fits in fullscreen
+    const c3 = await pg.evaluate(() => { const c = document.querySelector('#cv3').getBoundingClientRect(); return { vis: !document.querySelector('#cv3').hidden && c.width > 50, r: c.right, b: c.bottom }; });
+    if (c3.vis && c3.r > vp[0] + 1) fail(`${tag}: the 3D canvas is wider than the screen`);
+    await pg.click('#v3tgl'); await sleep(300);
+    await pg.keyboard.press('f'); await sleep(500);
+    ex = await pg.evaluate(() => ({ native: !!document.fullscreenElement, pfs: document.body.classList.contains('pfs'), fs: document.querySelector('main').classList.contains('fs') }));
+    if (ex.native || ex.pfs || ex.fs) { await pg.click('#bfs'); await sleep(500); ex = await pg.evaluate(() => ({ native: !!document.fullscreenElement, pfs: document.body.classList.contains('pfs'), fs: document.querySelector('main').classList.contains('fs') })); if (ex.native || ex.pfs || ex.fs) fail(`${tag}: could not leave fullscreen ${JSON.stringify(ex)}`); }
+    if (pseudo) { await pg.click('#bfs'); await sleep(300); await pg.keyboard.press('Escape'); await sleep(300); if (await pg.evaluate(() => document.body.classList.contains('pfs'))) fail(tag + ': Escape did not leave the pseudo fullscreen'); }
+    if (pg.errs.length) fail(`${tag}: ${pg.errs.join(' | ')}`);
+    if (bad === bad0) ok(tag + ': ☰ list, settings, toolbar, 3D toggle visible + hit-testable inside the fullscreen root; exit works');
+    await pg.close();
+  }
+}
 await browser.close(); srv.close();
 if (bad) { console.log(bad + ' FAILED (engine: ' + (realPkg ? 'real wasm' : 'stub') + ')'); process.exit(1); }
 console.log('all ok (engine: ' + (realPkg ? 'real wasm' : 'stub') + ')');

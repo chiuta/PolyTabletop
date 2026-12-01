@@ -75,3 +75,8 @@ html[data-theme=dark] .gp-status.bad{color:#ff9d8f}
 @media(min-width:1500px){.gp-host:has(.gp.side){width:min(96vw,1900px);margin-inline:calc(50% - min(96vw,1900px)/2)}}
 @media(max-height:520px) and (orientation:landscape){.gp-status{min-height:40px}}
 .gp-board:focus-within{outline:0}
+/* pseudo fullscreen (no Fullscreen API, e.g. iPhone Safari): the player root is a fixed overlay; sheets / toasts are its children so they stay on top of it */
+.gp.pfs{position:fixed;inset:0;z-index:2147483000;width:auto;height:auto;padding:max(8px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))}
+html.gp-nosc,html.gp-nosc body{overflow:hidden}
+.gp.fs .gp-cam{inset-block-start:max(8px,env(safe-area-inset-top));inset-inline-end:max(8px,env(safe-area-inset-right))}
+.gp.fs{padding:max(8px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))}

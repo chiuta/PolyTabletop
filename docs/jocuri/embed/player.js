@@ -35,7 +35,7 @@ export class Player {
     this.brst = this.fb('reset', 'r3', () => (this.v3 ? this.stage3.reset() : this.zoomReset()), 'gp-brst', 'gp-cb');
     this.btop = this.fb('top', 't3', () => this.stage3.top(), 'gp-btop', 'gp-cb');
     this.bgrab = this.fb('hand', 'grab3', () => this.setGrab(!this.grab), 'gp-bgrab', 'gp-cb'); this.bgrab.setAttribute('aria-pressed', String(this.grab));
-    this.bfs = this.fb('fs', 'fs', () => this.toggleFs(), 'gp-bfs', 'gp-cb'); this.bfs.hidden = !(document.fullscreenEnabled || document.webkitFullscreenEnabled);
+    this.bfs = this.fb('fs', 'fs', () => this.toggleFs(), 'gp-bfs', 'gp-cb'); this.bfs.setAttribute('aria-pressed', 'false');   // always offered: without the Fullscreen API (iPhone Safari) it is a fixed overlay (pseudo fullscreen)
     this.btop.hidden = this.bgrab.hidden = true;
     this.cam = el('div', { class: 'gp-cam', role: 'toolbar' }, this.bzin, this.bzout, this.brst, this.btop, this.bgrab, this.bfs);
     this.board = el('div', { class: 'gp-board' }, this.c2, this.c3, this.cover, this.cam, this.kh, this.kh3);
@@ -44,7 +44,8 @@ export class Player {
     this.b3 = this.fb('square', 'd3', () => this.setView(!this.v3), 'gp-b3');
     this.bundo = this.fb('undo', 'undo', () => this.undo(), 'gp-bundo'); this.bhint = this.fb('hint', 'hint', () => this.hint(), 'gp-bhint');
     this.bnew = this.fb('reset', 'restart', () => this.restart(), 'gp-bnew');
-    this.brules = this.fb('rules', 'rules', () => this.env.onRules(), 'gp-brules'); this.bset = this.fb('gear', 'settings', () => this.toggleSettings(), 'gp-bset');
+    this.brules = this.fb('rules', 'rules', () => { if (this.isFs()) this.exitFs(); this.env.onRules(); }, 'gp-brules');   // the rules live outside the player: leave fullscreen first
+    this.bset = this.fb('gear', 'settings', () => this.toggleSettings(), 'gp-bset');
     this.bar = el('div', { class: 'gp-bar', role: 'toolbar' }, this.b3, this.bundo, this.bhint, this.bnew, this.brules, this.bset);
     const sel = (id, n, f) => el('select', { id, autocomplete: 'off', onchange: f }, ...Array.from({ length: n }, (_, i) => el('option', { value: String(i) })));
     this.selMode = sel('gp-mode', 3, () => { this.mode = +this.selMode.value; LS.set('ptt_a_mode', this.mode); this.restart(); });
@@ -113,6 +114,7 @@ export class Player {
       this.pinchTo(this.z * Math.exp(-dy * (e.ctrlKey ? 0.01 : 0.002)), e.clientX, e.clientY);
     }, { passive: false });
     this.root.addEventListener('keydown', (e) => this.keys(e));
+    this.root.addEventListener('keydown', (e) => { if (e.key === 'Escape' && this.root.classList.contains('pfs') && !e.defaultPrevented && !(this.settings.hidden === false && getComputedStyle(this.settings).position === 'fixed')) { e.preventDefault(); this.exitFs(); } });   // native fullscreen leaves on Escape by itself
     this.root.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !this.settings.hidden && getComputedStyle(this.settings).position === 'fixed') { this.toggleSettings(false); this.bset.focus(); } });
     // size: window resize / rotation / mobile browser bars (visualViewport) / board box; coalesced into one repaint per frame-ish
     let rz = 0, lw = 0, lh = 0;
@@ -121,16 +123,27 @@ export class Player {
     addEventListener('resize', () => relayout());
     addEventListener('orientationchange', () => relayout({ rotated: true }));
     if (window.visualViewport) window.visualViewport.addEventListener('resize', () => relayout());
-    document.addEventListener('fullscreenchange', () => { this.root.classList.toggle('fs', this.isFs()); relayout({ now: true }); });
-    document.addEventListener('webkitfullscreenchange', () => { this.root.classList.toggle('fs', this.isFs()); relayout({ now: true }); });
+    const fsChanged = () => { const on = this.isFs(); this.root.classList.toggle('fs', on); this.bfs.setAttribute('aria-pressed', String(on)); if (!on) { try { screen.orientation && screen.orientation.unlock && screen.orientation.unlock(); } catch (e) { /* never locked by us; ignore */ } } relayout({ now: true }); setTimeout(() => relayout({ now: true }), 250); };   // re-fit board + camera now and once more after the browser bars settle
+    document.addEventListener('fullscreenchange', fsChanged);
+    document.addEventListener('webkitfullscreenchange', fsChanged);
+    this.fsChanged = fsChanged;
     this.layout();
     if (LS.get('ptt_debug') === '1') window.__PTA = { scene: () => this.S, game: () => this.G, stage3: () => this.stage3, hist: () => this.hist, player: this };
   }
-  isFs() { return (document.fullscreenElement || document.webkitFullscreenElement) === this.root; }
-  toggleFs() {
-    if (this.isFs()) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
-    else { const f = this.root.requestFullscreen || this.root.webkitRequestFullscreen; if (f) { const r = f.call(this.root); if (r && r.catch) r.catch(() => {}); } }
+  nativeFs() { return document.fullscreenElement || document.webkitFullscreenElement || null; }
+  isFs() { return this.nativeFs() === this.root || this.root.classList.contains('pfs'); }
+  /** Fullscreen = the whole player root (board, toolbar, settings / move-list sheets, toasts), so every popup stays inside it. Without the Fullscreen API (iPhone Safari) or when it refuses: fixed overlay (.pfs). */
+  enterFs() {
+    const f = this.root.requestFullscreen || this.root.webkitRequestFullscreen;
+    const pseudo = () => { this.root.classList.add('pfs'); document.documentElement.classList.add('gp-nosc'); this.fsChanged && this.fsChanged(); };
+    if (!f) return pseudo();
+    try { const r = f.call(this.root, { navigationUI: 'hide' }); if (r && r.then) r.then(null, pseudo); } catch (e) { pseudo(); }
   }
+  exitFs() {
+    if (this.root.classList.contains('pfs')) { this.root.classList.remove('pfs'); document.documentElement.classList.remove('gp-nosc'); this.fsChanged && this.fsChanged(); return; }
+    if (this.nativeFs()) { try { const r = (document.exitFullscreen || document.webkitExitFullscreen).call(document); if (r && r.catch) r.catch(() => {}); } catch (e) { /* already out */ } }
+  }
+  toggleFs() { if (this.isFs()) this.exitFs(); else this.enterFs(); }
   /** Adaptive layout: phones / portrait tablets stack (board, status, sticky toolbar, panels as bottom sheets); wide windows and landscape phones put the
    *  controls in a side column next to a tall board. `--gp-h` = height of the board (visual viewport: follows the mobile URL bar). */
   layout(o = {}) {
