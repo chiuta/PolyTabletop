@@ -624,6 +624,8 @@ open(f'{docs}/robots.txt', 'w', encoding='utf8', newline='\n').write('User-agent
 _ER = {l: {k: UI[l][k] for k in ('pg_eng_down', 'pg_retry')} for l in LANGS}
 os.makedirs(f'{docs}/play', exist_ok=True)
 open(f'{docs}/play/engine_retry.js', 'w', encoding='utf8', newline='\n').write(open(f'{root}/tools/site/engine_retry.js', encoding='utf8').read().replace('/*@@STRINGS@@*/ {}', json.dumps(_ER, ensure_ascii=False, sort_keys=True, indent=0, separators=(',', ':'))))
+# ---------- docs/play/index.html: the in-browser player page, written by hand in tools/site/play/play_index.html (edit the source, never the output); gen_csp.py adds the CSP meta afterwards
+open(f'{docs}/play/index.html', 'w', encoding='utf8', newline='').write(open(f'{root}/tools/site/play/play_index.html', encoding='utf8', newline='').read())
 # ---------- service worker (generat integral; numele cache-ului depinde de conținutul paginilor-cheie, deci fiecare deploy invalidează cache-ul vechi)
 import hashlib
 _h = hashlib.sha1()

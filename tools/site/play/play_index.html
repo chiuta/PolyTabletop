@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="modulepreload" href="pkg/polytabletop_web.js"><link rel="preload" href="pkg/polytabletop_web_bg.wasm" as="fetch" type="application/wasm" crossorigin><link rel="preload" href="../data/games.json" as="fetch" crossorigin>
+<title>PolyTabletop — joacă în browser</title>
+<meta name="description" content="PolyTabletop: 1200 table-top games playable in your browser, offline, no account.">
+<style>
+:root{--bg:#14161c;--pn:#1d2029;--fg:#e2e6ee;--dim:#8a93a3;--ac:#7dcdff;--bd:#2c3140;--ok:#7be0a0;--bad:#ff6973}
+@media (prefers-color-scheme:light){:root{--bg:#f4f5f8;--pn:#fff;--fg:#1b1e26;--dim:#5b6475;--ac:#0b6fb8;--bd:#d5d9e2;--ok:#127a3d;--bad:#c0212f}}
+[hidden]{display:none!important}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.45 system-ui,sans-serif}
+header{display:flex;gap:.8rem;align-items:center;padding:.6rem 1rem;border-bottom:1px solid var(--bd);flex-wrap:wrap}
+header h1{font-size:1.05rem;margin:0}header a{color:var(--ac)}
+main{display:grid;grid-template-columns:minmax(220px,300px) 1fr;gap:1rem;padding:1rem;max-width:1200px;margin:auto}
+@media(max-width:760px){main{grid-template-columns:1fr}}
+.pn{background:var(--pn);border:1px solid var(--bd);border-radius:10px;padding:.8rem}
+input,select,button{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--bd);border-radius:6px;padding:.35rem .55rem}
+button{cursor:pointer}button:hover{border-color:var(--ac)}button.pri{background:var(--ac);color:#06121c;border-color:var(--ac);font-weight:600}
+#list{max-height:60vh;overflow:auto;margin-top:.5rem}
+#list button{display:block;width:100%;text-align:left;margin:2px 0;border-color:transparent;background:transparent}
+#list button:hover{background:var(--bg)}#list .cat{color:var(--dim);font-size:.8rem;margin:.6rem 0 .1rem}
+#cvw{margin:.5rem 0;position:relative}
+#cv,#cv3{display:block;width:100%;border-radius:12px;touch-action:manipulation;-webkit-tap-highlight-color:transparent;box-shadow:0 2px 14px rgba(0,0,0,.25)}
+#choose{display:flex;flex-wrap:wrap;gap:.4rem;margin:.4rem 0}#choose button{border-color:var(--ac)}
+.vtg{margin-left:auto}
+pre#board{margin:.5rem 0;padding:.7rem;background:#0c0e13;color:#dfe5ee;border-radius:8px;overflow:auto;font:13px/1.25 ui-monospace,Menlo,Consolas,monospace;max-height:60vh}
+#moves{display:flex;flex-wrap:wrap;gap:.35rem;margin:.5rem 0}
+#status{font-weight:600;min-height:1.4em}.win{color:var(--ok)}.lose{color:var(--bad)}
+.row{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;margin:.4rem 0}
+details{margin-top:.5rem;color:var(--dim)}details pre{white-space:pre-wrap;font:inherit;color:var(--fg)}
+#log{color:var(--dim);font-size:.85rem;max-height:7rem;overflow:auto}
+#cv,#cv3{max-width:100%;height:auto;outline-offset:3px}#cv:focus-visible,#cv3:focus-visible{outline:3px solid var(--ac)}#cv3{touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none}#cv3:active{cursor:grabbing}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.opts{display:flex;flex-wrap:wrap;gap:.3rem .9rem;font-size:.85rem;color:var(--dim);margin:.3rem 0}.opts label{display:inline-flex;gap:.35rem;align-items:center;min-height:28px}
+body.hc{--bg:#000;--pn:#0a0a0a;--fg:#fff;--dim:#e0e0e0;--ac:#ffe14d;--bd:#fff}body.hc #cv,body.hc #cv3{box-shadow:0 0 0 2px #fff}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+@media(pointer:coarse){button,select,input{min-height:44px}#list button{min-height:44px}.opts label{min-height:44px}}
+@media(max-width:760px){#list{max-height:34vh}main{padding:.5rem;gap:.6rem}}
+#tutp{margin:.6rem 0}#tutp .row{justify-content:space-between}
+#tutt{display:flex;gap:.4rem}#tutt button[aria-selected=true]{border-color:var(--ac);font-weight:700;box-shadow:inset 0 -3px 0 var(--ac)}
+#tutl{list-style:none;margin:.5rem 0 0;padding:0;display:grid;gap:.8rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,15rem),1fr))}
+#tutl li{border:1px solid var(--bd);border-radius:10px;padding:.5rem;display:flex;flex-direction:column;gap:.4rem;background:var(--bg)}
+#tutl li::before{content:attr(data-n);align-self:flex-start;min-width:1.7rem;height:1.7rem;line-height:1.7rem;text-align:center;border-radius:50%;background:var(--ac);color:#06121c;font-weight:700}
+#tutl img{width:100%;height:auto;max-height:18rem;object-fit:contain;border-radius:6px;background:#fff}#tutl p{margin:0}
+@media print{#tutt,#tutclose{display:none}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><h1>PolyTabletop</h1><a id="home" href="../">←</a><span style="flex:1"></span>
+<select id="lang" autocomplete="off"></select></header>
+<main>
+<section class="pn"><input id="q" type="search" style="width:100%"><div id="list"></div></section>
+<section class="pn" id="game"><div id="welcome"></div>
+<div id="play" hidden>
+<div class="row"><h2 id="gtitle" style="margin:0;font-size:1.15rem"></h2></div>
+<div class="row"><label><span id="l_mode"></span> <select id="mode" autocomplete="off"></select></label>
+<label><span id="l_level"></span> <select id="level" autocomplete="off"></select></label>
+<button id="restart" class="pri"></button>
+<button id="tutbtn" type="button" aria-expanded="false" aria-controls="tutp" hidden></button></div>
+<div id="tutp" class="pn" role="region" aria-labelledby="tutbtn" hidden><div class="row"><div id="tutt" role="group"><button type="button" id="tut5" aria-selected="true" data-lv="eli5"></button><button type="button" id="tut10" aria-selected="false" data-lv="eli10"></button></div><button type="button" id="tutclose"></button></div><ol id="tutl"></ol></div>
+<div class="row"><div id="status" style="flex:1"></div><button id="v3reset" type="button" class="d3c" hidden></button><button id="v3top" type="button" class="d3c" hidden></button><button id="v3tgl" type="button" aria-pressed="false"></button><button id="viewtgl" class="vtg" type="button" aria-pressed="true"></button></div>
+<div class="opts"><label><input type="checkbox" id="o_anim"><span id="l_anim"></span></label><label><input type="checkbox" id="o_hc"><span id="l_hc"></span></label></div>
+<div id="cvw"><canvas id="cv" role="application" tabindex="0" aria-describedby="kbdhint"></canvas><canvas id="cv3" role="application" tabindex="0" aria-describedby="kbdhint3" hidden></canvas><span id="kbdhint3" class="sr"></span><span id="kbdhint" class="sr"></span></div><div id="live" class="sr" role="status" aria-live="polite" aria-atomic="true"></div><div id="choose" hidden></div>
+<pre id="board" hidden></pre><div id="moves"></div>
+<div class="row"><input id="mv" list="mvl" style="flex:1;min-width:10rem"><datalist id="mvl"></datalist><button id="go"></button></div>
+<div id="log"></div><details><summary id="l_rules"></summary><pre id="rules"></pre></details>
+</div></section>
+</main>
+<noscript><p style="padding:1rem">This page needs JavaScript and WebAssembly to run the games. / Pagina are nevoie de JavaScript și WebAssembly. <a href="../">PolyTabletop</a></p></noscript>
+<script type="module">
+import {drawScene,hitAt} from './scene.js';
+import {createStage,hitNear,prefersReducedMotion} from './scene_fx.js';
+import {createStage3} from './scene3d.js';
+const T={
+ro:{t:"joacă în browser",search:"Caută un joc…",all:"Toate",mode:"Mod",m0:"Joc primul contra AI",m1:"Joc al doilea contra AI",m2:"Doi oameni (același ecran)",level:"Nivel AI",lv:["Ușor","Normal","Greu","Expert"],restart:"Partidă nouă",go:"Joacă",ph:"Scrie o mutare…",rules:"Reguli",your:"Rândul tău",ai:"Mută AI-ul…",p:"Rândul jucătorului",win:"Ai câștigat!",lose:"A câștigat AI-ul.",wp:"A câștigat jucătorul",draw:"Remiză.",load:"Se încarcă motorul…",err:"Motorul WebAssembly nu s-a putut încărca.",pick:"Alege un joc din listă.",cnt:"jocuri",hot:"Jucătorul 2: apasă pentru a vedea mâna",show:"Arată mâna",gfx:"Grafic",txt:"Text",cvl:"Tabla jocului (desen)",pickfirst:"Alege destinația…"},
+en:{t:"play in your browser",search:"Search a game…",all:"All",mode:"Mode",m0:"I play first vs AI",m1:"I play second vs AI",m2:"Two humans (same screen)",level:"AI level",lv:["Easy","Normal","Hard","Expert"],restart:"New game",go:"Play",ph:"Type a move…",rules:"Rules",your:"Your move",ai:"AI is thinking…",p:"Player to move:",win:"You won!",lose:"The AI won.",wp:"Winner: player",draw:"Draw.",load:"Loading engine…",err:"Could not load the WebAssembly engine.",pick:"Pick a game from the list.",cnt:"games",hot:"",show:"Show hand",gfx:"Graphic",txt:"Text",cvl:"Game board (drawing)",pickfirst:""},
+fr:{t:"jouer dans le navigateur",search:"Chercher un jeu…",all:"Tous",mode:"Mode",m0:"Je joue en premier contre l'IA",m1:"Je joue en second contre l'IA",m2:"Deux humains (même écran)",level:"Niveau IA",lv:["Facile","Normal","Difficile","Expert"],restart:"Nouvelle partie",go:"Jouer",ph:"Saisir un coup…",rules:"Règles",your:"À vous de jouer",ai:"L'IA réfléchit…",p:"Joueur au trait :",win:"Vous avez gagné !",lose:"L'IA a gagné.",wp:"Gagnant : joueur",draw:"Match nul.",load:"Chargement du moteur…",err:"Impossible de charger le moteur WebAssembly.",pick:"Choisissez un jeu dans la liste.",cnt:"jeux",hot:"",show:"Montrer la main",gfx:"Graphique",txt:"Texte",cvl:"Plateau de jeu (dessin)",pickfirst:""},
+it:{t:"gioca nel browser",search:"Cerca un gioco…",all:"Tutti",mode:"Modalità",m0:"Gioco per primo contro l'IA",m1:"Gioco per secondo contro l'IA",m2:"Due persone (stesso schermo)",level:"Livello IA",lv:["Facile","Normale","Difficile","Esperto"],restart:"Nuova partita",go:"Gioca",ph:"Scrivi una mossa…",rules:"Regole",your:"Tocca a te",ai:"L'IA sta pensando…",p:"Tocca al giocatore:",win:"Hai vinto!",lose:"Ha vinto l'IA.",wp:"Vince il giocatore",draw:"Pareggio.",load:"Caricamento del motore…",err:"Impossibile caricare il motore WebAssembly.",pick:"Scegli un gioco dall'elenco.",cnt:"giochi",hot:"",show:"Mostra la mano",gfx:"Grafica",txt:"Testo",cvl:"Tavolo di gioco (disegno)",pickfirst:""},
+es:{t:"jugar en el navegador",search:"Buscar un juego…",all:"Todos",mode:"Modo",m0:"Juego primero contra la IA",m1:"Juego segundo contra la IA",m2:"Dos personas (misma pantalla)",level:"Nivel de IA",lv:["Fácil","Normal","Difícil","Experto"],restart:"Partida nueva",go:"Jugar",ph:"Escribe una jugada…",rules:"Reglas",your:"Tu turno",ai:"La IA piensa…",p:"Turno del jugador:",win:"¡Has ganado!",lose:"Ganó la IA.",wp:"Gana el jugador",draw:"Tablas.",load:"Cargando el motor…",err:"No se pudo cargar el motor WebAssembly.",pick:"Elige un juego de la lista.",cnt:"juegos",hot:"",show:"Mostrar la mano",gfx:"Gráfico",txt:"Texto",cvl:"Tablero de juego (dibujo)",pickfirst:""},
+pt:{t:"jogar no navegador",search:"Procurar um jogo…",all:"Todos",mode:"Modo",m0:"Jogo primeiro contra a IA",m1:"Jogo em segundo contra a IA",m2:"Duas pessoas (mesmo ecrã)",level:"Nível da IA",lv:["Fácil","Normal","Difícil","Especialista"],restart:"Novo jogo",go:"Jogar",ph:"Escreva uma jogada…",rules:"Regras",your:"A sua vez",ai:"A IA está a pensar…",p:"Vez do jogador:",win:"Ganhou!",lose:"A IA ganhou.",wp:"Vence o jogador",draw:"Empate.",load:"A carregar o motor…",err:"Não foi possível carregar o motor WebAssembly.",pick:"Escolha um jogo da lista.",cnt:"jogos",hot:"",show:"Mostrar a mão",gfx:"Gráfico",txt:"Texto",cvl:"Tabuleiro (desenho)",pickfirst:""},
+de:{t:"im Browser spielen",search:"Spiel suchen…",all:"Alle",mode:"Modus",m0:"Ich beginne gegen die KI",m1:"Ich ziehe als Zweiter gegen die KI",m2:"Zwei Menschen (ein Bildschirm)",level:"KI-Stufe",lv:["Leicht","Normal","Schwer","Experte"],restart:"Neue Partie",go:"Ziehen",ph:"Zug eingeben…",rules:"Regeln",your:"Du bist am Zug",ai:"Die KI überlegt…",p:"Am Zug ist Spieler",win:"Du hast gewonnen!",lose:"Die KI hat gewonnen.",wp:"Sieger: Spieler",draw:"Unentschieden.",load:"Engine wird geladen…",err:"Die WebAssembly-Engine konnte nicht geladen werden.",pick:"Wähle ein Spiel aus der Liste.",cnt:"Spiele",hot:"",show:"Hand zeigen",gfx:"Grafik",txt:"Text",cvl:"Spielbrett (Zeichnung)",pickfirst:""},
+hu:{t:"játék a böngészőben",search:"Játék keresése…",all:"Mind",mode:"Mód",m0:"Én kezdek az MI ellen",m1:"Én vagyok a második az MI ellen",m2:"Két ember (egy képernyő)",level:"MI-szint",lv:["Könnyű","Normál","Nehéz","Szakértő"],restart:"Új játszma",go:"Lépés",ph:"Írj egy lépést…",rules:"Szabályok",your:"Te jössz",ai:"Az MI gondolkodik…",p:"Soron lévő játékos:",win:"Nyertél!",lose:"Az MI nyert.",wp:"Nyertes: játékos",draw:"Döntetlen.",load:"A motor betöltése…",err:"A WebAssembly-motor nem tölthető be.",pick:"Válassz egy játékot a listából.",cnt:"játék",hot:"",show:"Kéz mutatása",gfx:"Grafikus",txt:"Szöveg",cvl:"Játéktábla (rajz)",pickfirst:""}};
+const X={
+en:{anim:"Animations",hc:"High contrast",kbd:"Arrow keys move between actions, Enter plays the focused one, Escape clears the selection.",last:"Last move:",foc:"Focused:",sel:"Choose how to play:",sc:"Selected"},
+ro:{anim:"Animații",hc:"Contrast ridicat",kbd:"Săgețile mută între acțiuni, Enter joacă acțiunea selectată, Escape anulează selecția.",last:"Ultima mutare:",foc:"În focus:",sel:"Alege cum joci:",sc:"Selectat"},
+fr:{anim:"Animations",hc:"Contraste élevé",kbd:"Les flèches changent d'action, Entrée joue l'action ciblée, Échap annule la sélection.",last:"Dernier coup :",foc:"Ciblé :",sel:"Choisissez comment jouer :",sc:"Sélectionné"},
+it:{anim:"Animazioni",hc:"Contrasto elevato",kbd:"Le frecce cambiano azione, Invio gioca quella evidenziata, Esc annulla la selezione.",last:"Ultima mossa:",foc:"In evidenza:",sel:"Scegli come giocare:",sc:"Selezionato"},
+es:{anim:"Animaciones",hc:"Alto contraste",kbd:"Las flechas cambian de acción, Intro juega la enfocada, Esc borra la selección.",last:"Última jugada:",foc:"Enfocado:",sel:"Elige cómo jugar:",sc:"Seleccionado"},
+pt:{anim:"Animações",hc:"Alto contraste",kbd:"As setas mudam de ação, Enter joga a focada, Esc limpa a seleção.",last:"Última jogada:",foc:"Em foco:",sel:"Escolha como jogar:",sc:"Selecionado"},
+de:{anim:"Animationen",hc:"Hoher Kontrast",kbd:"Pfeiltasten wechseln die Aktion, Eingabe spielt die fokussierte, Esc hebt die Auswahl auf.",last:"Letzter Zug:",foc:"Fokus:",sel:"Wähle, wie du ziehst:",sc:"Ausgewählt"},
+hu:{anim:"Animációk",hc:"Magas kontraszt",kbd:"A nyilak váltanak a műveletek között, az Enter lejátssza a kijelöltet, az Esc törli a választást.",last:"Utolsó lépés:",foc:"Fókuszban:",sel:"Válaszd ki a lépést:",sc:"Kijelölve"}};
+for(const l in X)Object.assign(T[l],X[l]);
+const Y={
+en:{d3:"3D view",d2:"2D view",r3:"Reset view",t3:"Top view",k3:"3D view: drag to orbit, wheel or pinch to zoom, right-drag or two fingers to pan, double-click to reset. Keys: arrows orbit, plus and minus zoom, 0 resets, T top view, B view from below.",c3:"Game table (3D view)"},
+ro:{d3:"Vedere 3D",d2:"Vedere 2D",r3:"Resetează vederea",t3:"Vedere de sus",k3:"Vedere 3D: trage pentru a roti, rotița sau ciupirea pentru zoom, click dreapta sau două degete pentru deplasare, dublu-click pentru resetare. Taste: săgeți = rotire, plus și minus = zoom, 0 = resetare, T = de sus, B = de jos.",c3:"Masa de joc (vedere 3D)"},
+fr:{d3:"Vue 3D",d2:"Vue 2D",r3:"Réinitialiser la vue",t3:"Vue de dessus",k3:"Vue 3D : glisser pour orbiter, molette ou pincement pour zoomer, clic droit ou deux doigts pour déplacer, double-clic pour réinitialiser. Touches : flèches = orbite, plus et moins = zoom, 0 = réinitialiser, T = vue de dessus, B = vue de dessous.",c3:"Table de jeu (vue 3D)"},
+it:{d3:"Vista 3D",d2:"Vista 2D",r3:"Reimposta la vista",t3:"Vista dall'alto",k3:"Vista 3D: trascina per ruotare, rotella o pizzico per lo zoom, clic destro o due dita per spostare, doppio clic per reimpostare. Tasti: frecce = rotazione, più e meno = zoom, 0 = reimposta, T = dall'alto, B = dal basso.",c3:"Tavolo di gioco (vista 3D)"},
+es:{d3:"Vista 3D",d2:"Vista 2D",r3:"Restablecer la vista",t3:"Vista superior",k3:"Vista 3D: arrastra para orbitar, rueda o pellizco para el zoom, clic derecho o dos dedos para desplazar, doble clic para restablecer. Teclas: flechas = orbitar, más y menos = zoom, 0 = restablecer, T = vista superior, B = desde abajo.",c3:"Mesa de juego (vista 3D)"},
+pt:{d3:"Vista 3D",d2:"Vista 2D",r3:"Repor a vista",t3:"Vista de cima",k3:"Vista 3D: arraste para orbitar, roda ou pinça para o zoom, clique direito ou dois dedos para deslocar, duplo clique para repor. Teclas: setas = orbitar, mais e menos = zoom, 0 = repor, T = vista de cima, B = vista de baixo.",c3:"Mesa de jogo (vista 3D)"},
+de:{d3:"3D-Ansicht",d2:"2D-Ansicht",r3:"Ansicht zurücksetzen",t3:"Ansicht von oben",k3:"3D-Ansicht: Ziehen zum Drehen, Mausrad oder Pinch zum Zoomen, Rechtsklick-Ziehen oder zwei Finger zum Verschieben, Doppelklick zum Zurücksetzen. Tasten: Pfeile drehen, Plus und Minus zoomen, 0 setzt zurück, T Ansicht von oben, B von unten.",c3:"Spieltisch (3D-Ansicht)"},
+hu:{d3:"3D nézet",d2:"2D nézet",r3:"Nézet visszaállítása",t3:"Nézet felülről",k3:"3D nézet: húzással forgatható, görgővel vagy csippentéssel nagyítható, jobb gombos húzással vagy két ujjal eltolható, dupla kattintással visszaáll. Billentyűk: nyilak = forgatás, plusz és mínusz = nagyítás, 0 = visszaállítás, T = felülnézet, B = alulnézet.",c3:"Játékasztal (3D nézet)"}};
+for(const l in Y)Object.assign(T[l],Y[l]);
+const $=id=>document.getElementById(id);
+// localStorage can throw (blocked cookies, private mode, sandbox) or hold junk: every access goes through LS
+const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const qs=new URLSearchParams(location.search);
+// 27 languages: the first 8 are inline (T); the other 19 are loaded on demand from ../i18n/<code>.js
+const ALL=["en", "ro", "fr", "it", "es", "pt", "de", "hu", "sq", "hy", "bg", "hr", "cs", "el", "yi", "ru", "mk", "pl", "rmy", "sr", "sk", "tt", "tr", "uk", "rue", "eo", "la"],NAT={"en": "English", "ro": "Română", "fr": "Français", "it": "Italiano", "es": "Español", "pt": "Português", "de": "Deutsch", "hu": "Magyar", "sq": "Shqip", "hy": "Հայերեն", "bg": "Български", "hr": "Hrvatski", "cs": "Čeština", "el": "Ελληνικά", "yi": "ייִדיש", "ru": "Русский", "mk": "Македонски", "pl": "Polski", "rmy": "Romani čhib", "sr": "Српски", "sk": "Slovenčina", "tt": "Татарча", "tr": "Türkçe", "uk": "Українська", "rue": "Русиньскый", "eo": "Esperanto", "la": "Latina"},RTLS=['yi'];
+let lang=String(qs.get('lang')||LS.get('ptt_lang')||navigator.language||'en').split(/[-_]/)[0].toLowerCase();
+if(!ALL.includes(lang))lang='en';
+function addLang(l){const d=window.PT_I18N&&PT_I18N[l];if(T[l])return true;if(!d)return false;const p=d.play;T[l]=Object.assign({},T.en,p,{lv:[p.lv0,p.lv1,p.lv2,p.lv3]});return true}
+function loadLang(l){return new Promise(r=>{if(T[l])return r(true);const s=document.createElement('script');s.src='../i18n/'+l+'.js';s.onload=()=>r(addLang(l));s.onerror=()=>r(false);document.head.appendChild(s)})}
+let W,games=[],cur=null,M=null,busy=false,ready=false,pending=null;
+const tr=()=>T[lang];
+function ui(){const t=tr();document.documentElement.lang=lang;document.documentElement.dir=RTLS.includes(lang)?'rtl':'ltr';document.title='PolyTabletop — '+t.t;
+$('q').placeholder=t.search;$('l_mode').textContent=t.mode;$('l_level').textContent=t.level;$('restart').textContent=t.restart;$('go').textContent=t.go;$('mv').placeholder=t.ph;$('l_rules').textContent=t.rules;
+$('mode').innerHTML=[0,1,2].map(i=>`<option value="${i}">${esc(t['m'+i])}</option>`).join('');
+$('level').innerHTML=t.lv.map((l,i)=>`<option value="${i}"${i==1?' selected':''}>${esc(l)}</option>`).join('');
+if(!cur)$('welcome').textContent=t.pick;$('home').href='../?lang='+lang;$('l_anim').textContent=t.anim;$('l_hc').textContent=t.hc;$('kbdhint').textContent=t.kbd;$('viewtgl').textContent=gfx?t.txt:t.gfx;$('kbdhint3').textContent=t.k3;$('v3reset').textContent=t.r3;$('v3top').textContent=t.t3;$('v3tgl').textContent=v3?t.d2:t.d3;if(cur&&gfx&&M)paintScene();tutUi()}
+$('lang').innerHTML=ALL.map(l=>`<option value="${esc(l)}"${l==lang?' selected':''}>${esc(NAT[l])}</option>`).join('');
+// the engine embeds no translations: titles (small) are fetched per language at start / language change, rules (large) when a game is opened
+const LD={};function langData(l,k){if(!W||typeof W.set_lang_data!=='function'||l==='ro')return Promise.resolve();const key=l+'.'+k;return LD[key]??=fetch('pkg/lang/'+key+'.tsv').then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{if(t)W.set_lang_data(t)}).catch(()=>{delete LD[key]})}
+const dataFor=(l,k)=>Promise.all([langData('en',k),langData(l,k)]);
+$('lang').onchange=async e=>{const l=e.target.value;if(!await loadLang(l)){e.target.value=lang;return}await dataFor(l,'t');lang=l;LS.set('ptt_lang',lang);ui();if(ready){loadList();if(cur)select(cur.id,true)}else renderList()};
+function loadList(){games=JSON.parse(W.games_json(lang));renderList()}
+function renderList(){const f=$('q').value.trim().toLowerCase();const by={};
+for(const g of games){if(f&&!g.title.toLowerCase().includes(f)&&!g.id.includes(f))continue;(by[g.cat]??=[]).push(g)}
+let h='';for(const c of Object.keys(by).sort()){h+=`<div class="cat">${esc(c)} (${by[c].length})</div>`;for(const g of by[c].sort((a,b)=>a.title.localeCompare(b.title,lang)))h+=`<button data-id="${esc(g.id)}">${esc(g.title)}</button>`}
+$('list').innerHTML=h||'—'}
+$('q').oninput=renderList;
+$('list').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(!ready){pending=b.dataset.id;$('welcome').textContent=tr().load;return}select(b.dataset.id)};
+function select(id,keep){cur=games.find(g=>g.id==id);if(!cur)return;try{history.replaceState(null,'','?g='+encodeURIComponent(cur.id)+'&lang='+lang)}catch(e){}
+$('welcome').hidden=true;$('play').hidden=false;$('gtitle').textContent=cur.title;tutReset();
+$('rules').textContent=W.rules_text(id,lang);const L=lang;dataFor(L,'r').then(()=>{if(cur&&cur.id==id&&lang==L)$('rules').textContent=W.rules_text(id,lang)});start()}
+function start(){stage.reset();const mode=+$('mode').value;W.set_ai(+$('level').value,400);
+M=new W.Match(cur.id,mode,Math.floor(Math.random()*9007199254740991));$('log').textContent='';refresh()}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;')}
+function log(s){$('log').innerHTML=esc(s)+'<br>'+$('log').innerHTML;announce(s.startsWith('AI: ')?tr().last+' '+s:s.replace('› ',tr().last+' '))}
+const pref=(k,d)=>{const v=LS.get(k);return v==='1'?true:v==='0'?false:d};
+let animOn=pref('ptt_anim',!prefersReducedMotion()),hcOn=pref('ptt_hc',matchMedia('(prefers-contrast: more)').matches);
+const stage=createStage($('cv'),{getAnim:()=>animOn,getHc:()=>hcOn,onActivate:i=>activate(i),onFocus:(i,h)=>announce(h.l||h.t||'')});
+function announce(s){$('live').textContent='';setTimeout(()=>{$('live').textContent=s},30)}
+$('o_anim').checked=animOn;$('o_hc').checked=hcOn;document.body.classList.toggle('hc',hcOn);
+$('o_anim').onchange=e=>{animOn=e.target.checked;LS.set('ptt_anim',animOn?'1':'0')};
+$('o_hc').onchange=e=>{hcOn=e.target.checked;LS.set('ptt_hc',hcOn?'1':'0');document.body.classList.toggle('hc',hcOn);redrawScene()};
+let S=null,hov=-1,gfx=LS.get('ptt_gfx')!=='0';
+let v3=LS.get('ptt_3d')==='1';
+const dark=()=>matchMedia('(prefers-color-scheme: dark)').matches;
+const stage3=createStage3($('cv3'),{getMatch:()=>M,getDark:dark,getAnim:()=>animOn,canClick:()=>!!M&&!busy,onResult:r=>result(r,-1),getHeight:w=>Math.max(260,Math.min(Math.round(w*0.75),Math.round(innerHeight*0.8)))});
+function can3(){return !!(W&&W.Match&&W.Match.prototype.scene3d_json)}
+function paint3(){$('cv').hidden=true;$('cv3').hidden=false;$('cv3').setAttribute('aria-label',tr().c3+': '+M.render().split('\n')[0]);stage3.sync();stage3.render()}
+function setV3(on){if(on&&W&&!can3())on=false;v3=on;LS.set('ptt_3d',on?'1':'0');const t=tr();$('v3tgl').textContent=on?t.d2:t.d3;$('v3tgl').setAttribute('aria-pressed',String(on));$('v3reset').hidden=$('v3top').hidden=!on||!gfx;
+if(!on){$('cv3').hidden=true;$('cv').hidden=false;stage3.stop()}if(gfx&&M)paintScene();$('moves').hidden=gfx&&(on||S!=null)}
+$('v3tgl').onclick=()=>setV3(!v3);$('v3reset').onclick=()=>stage3.reset();$('v3top').onclick=()=>stage3.top();
+function paintScene(){if(!M||!gfx){return}if(v3){paint3();return}$('cv').hidden=false;$('cv3').hidden=true;stage3.stop();const cv=$('cv');const w=Math.max(300,Math.min(1100,Math.floor($('cvw').clientWidth||600)));
+try{S=JSON.parse(M.scene_json(w,dark(),cur?cur.title:''))}catch(e){console.error(e);S=null;setGfx(false);return}
+const dpr=window.devicePixelRatio||1;cv.width=Math.round(S.w*dpr);cv.height=Math.round(S.h*dpr);cv.style.width=S.w+'px';cv.style.height=S.h+'px';
+cv.setAttribute('aria-label',tr().cvl+': '+M.render().split('\n')[0]);stage.setScene(S)}
+function redrawScene(){if(!S)return;stage.hover=hov;stage.render()}
+function setGfx(on){gfx=on;LS.set('ptt_gfx',on?'1':'0');const t=tr();$('cvw').hidden=!on;$('board').hidden=on;$('viewtgl').textContent=on?t.txt:t.gfx;$('viewtgl').setAttribute('aria-pressed',on);$('moves').hidden=on&&(v3||S!=null);$('v3reset').hidden=$('v3top').hidden=!(on&&v3);if(on)paintScene()}
+$('viewtgl').onclick=()=>setGfx(!gfx);
+function lpos(e){const r=$('cv').getBoundingClientRect();return[(e.clientX-r.left)*(S.w/r.width),(e.clientY-r.top)*(S.h/r.height)]}
+$('cv').onpointermove=e=>{if(!S)return;const[x,y]=lpos(e);const h=hitAt(S,x,y);if(h!==hov){hov=h;$('cv').style.cursor=h>=0?'pointer':'default';redrawScene()}};
+$('cv').onpointerleave=()=>{hov=-1;redrawScene()};
+function activate(h){if(!S||!M||busy)return;if(h<0||!S.hits[h]){M.scene_reset();$('choose').hidden=true;paintScene();return}
+result(JSON.parse(M.scene_click(h)),h)}
+function result(r,h){$('choose').hidden=true;
+if(r.a==='play')doMove(r.m);
+else if(r.a==='choose'){$('choose').innerHTML=r.c.map(m=>`<button data-m="${esc(m)}">${esc(m)}</button>`).join('');$('choose').hidden=false;announce(tr().sel+' '+r.c.join(', '));paintScene()}
+else{announce(tr().sc+(S&&S.hits[h]?' '+(S.hits[h].l||''):''));paintScene()}}
+$('cv').onpointerdown=e=>{if(!S||!M||busy)return;const[x,y]=lpos(e);const h=hitNear(S,x,y,e.pointerType==='touch'?18:0);stage.pressed=h;stage.render();if(h<0){activate(-1);return}activate(h)};
+const unpress=()=>{if(stage.pressed>=0){stage.pressed=-1;stage.render()}};
+$('cv').onpointerup=$('cv').onpointercancel=unpress;
+$('choose').onclick=e=>{const b=e.target.closest('button');if(b){M.scene_reset();$('choose').hidden=true;doMove(b.dataset.m)}};
+let rz=0;new ResizeObserver(()=>{clearTimeout(rz);rz=setTimeout(()=>{if(gfx&&M)paintScene()},120)}).observe($('cvw'));
+matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',()=>paintScene());
+function refresh(){const t=tr();$('board').textContent=M.render();const out=M.outcome();const mode=+$('mode').value;
+const mv=JSON.parse(M.moves());$('mvl').innerHTML=mv.map(m=>`<option value="${esc(m)}">`).join('');
+$('moves').innerHTML=out||M.ai_turn()?'':(mv.length<=80?mv.map(m=>`<button data-m="${esc(m)}">${esc(m)}</button>`).join(''):'');
+$('choose').hidden=true;paintScene();$('moves').hidden=gfx&&(v3||S!=null);
+const st=$('status');st.className='';
+if(out){if(out=='d')st.textContent=t.draw;else if(mode==2)st.textContent=t.wp+' '+out;else{const me=mode==0?'1':'2';st.textContent=out==me?t.win:t.lose;st.className=out==me?'win':'lose'}return}
+if(M.ai_turn()){st.textContent=t.ai;busy=true;setTimeout(()=>{const m=M.ai_step();if(m)log('AI: '+m);busy=false;refresh()},40)}
+else st.textContent=mode==2?t.p+' '+M.to_move():t.your}
+async function doMove(m){if(busy||!M)return;const r=M.play(m);if(r.startsWith('!')){$('status').textContent=r.slice(1);return}log('› '+r);$('mv').value='';refresh()}
+$('moves').onclick=e=>{const b=e.target.closest('button');if(b)doMove(b.dataset.m)};
+$('go').onclick=()=>doMove($('mv').value);$('mv').onkeydown=e=>{if(e.key=='Enter')doMove($('mv').value)};
+$('restart').onclick=()=>cur&&start();$('mode').onchange=$('level').onchange=()=>cur&&start();
+// ---- panoul „Cum se joacă” (ELI5 / ELI10): tutorials.json + tut_<lang>.json, încărcate leneș
+let TUI=null,tlv='eli5';const TD={};
+async function tj(f){if(!TD[f]){try{const r=await fetch(f);TD[f]=r.ok?await r.json():{}}catch(e){TD[f]={}}}return TD[f]}
+const tu=()=>(TUI&&(TUI.ui[lang]||TUI.ui.en))||{};
+function tutUi(){const u=tu();$('tutbtn').textContent=u.btn||'';$('tutbtn').hidden=!(TUI&&cur&&TUI.n[cur.id]);$('tutclose').textContent=u.close||'';$('tut5').textContent=u.eli5||'';$('tut10').textContent=u.eli10||'';$('tutt').setAttribute('aria-label',u.tabs||'');if(!$('tutp').hidden)tutRender()}
+function tutReset(){$('tutp').hidden=true;$('tutbtn').setAttribute('aria-expanded','false');tutUi()}
+async function tutRender(){if(!cur)return;const id=cur.id,lv=tlv,lg=lang,u=tu(),ol=$('tutl');
+$('tut5').setAttribute('aria-selected',String(lv==='eli5'));$('tut10').setAttribute('aria-selected',String(lv==='eli10'));
+ol.textContent=u.loading||'';
+const en=await tj('tut_en.json'),lo=lg==='en'?en:await tj('tut_'+lg+'.json');
+if(!cur||cur.id!==id||tlv!==lv||lang!==lg)return;
+const a=(en[id]||{})[lv]||[],b=(lo[id]||{})[lv]||[];
+if(!a.length){ol.textContent=u.none||'';return}
+ol.textContent='';
+a.forEach((r,i)=>{const li=document.createElement('li');li.dataset.n=i+1;const im=document.createElement('img');im.src='../jocuri/img/'+id+'/s'+r[0]+'.svg';im.loading='lazy';im.width=560;im.height=420;im.alt=(u.alt||'').replace('{n}',i+1);
+const p=document.createElement('p');const t=(b[i]&&b[i][1])||r[1];p.textContent=t;if(lg!=='en'&&b[i]&&b[i][1])p.lang=lg;li.append(im,p);ol.appendChild(li)})}
+$('tutbtn').onclick=()=>{const open=$('tutp').hidden;$('tutp').hidden=!open;$('tutbtn').setAttribute('aria-expanded',String(open));if(open){tutRender();$('tutp').scrollIntoView?.({block:'nearest'})}};
+$('tutclose').onclick=()=>{$('tutp').hidden=true;$('tutbtn').setAttribute('aria-expanded','false');$('tutbtn').focus()};
+$('tut5').onclick=()=>{tlv='eli5';tutRender()};$('tut10').onclick=()=>{tlv='eli10';tutRender()};
+fetch('tutorials.json').then(r=>r.ok?r.json():null).then(j=>{TUI=j;tutUi()}).catch(()=>{});
+if(!T[lang]&&!await loadLang(lang))lang='en';
+ui();setGfx(gfx);$('welcome').textContent=tr().load;
+// time to interactive: the engine (wasm) is the big download; meanwhile the list of games (English titles, from data/games.json) is shown so the visitor can browse, search and pick
+fetch('../data/games.json').then(r=>r.ok?r.json():[]).then(a=>{if(ready||!Array.isArray(a)||!a.length)return;games=a.map(([id,cat,title])=>({id,cat,title:String(title),hidden:false}));renderList()}).catch(()=>{});
+// the engine is published by CI (the site can be served without it for a while after a deploy): retry with backoff (engine_retry.js, loaded only on failure),
+// then a message with a Retry button, and a new attempt when the network or the tab comes back
+let down=null,watch=false;
+async function boot(){
+if(down){down.remove();down=null}
+try{
+try{W=await import('./pkg/polytabletop_web.js');await W.default()}catch(e){W=await(await import('./engine_retry.js')).retryEngine(new URL('pkg/polytabletop_web.js',location.href).href,e)}
+await dataFor(lang,'t');if(v3&&!can3())setV3(false);ready=true;loadList();$('welcome').textContent=tr().pick+' ('+games.length+' '+tr().cnt+')';
+const g=pending||qs.get('g');if(g)select(g);return true}catch(e){console.error(e);games=[];renderList();$('welcome').textContent=tr().err;engineDown();return false}}
+async function engineDown(){try{const R=await import('./engine_retry.js');if(!down)down=R.notice($('welcome').parentNode,boot,lang);if(!watch){watch=true;R.onRecover(async()=>{if(ready)return true;return await boot()})}}catch(e){}}
+await boot()
+</script>
+</body>
+</html>
