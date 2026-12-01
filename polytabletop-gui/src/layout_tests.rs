@@ -847,7 +847,7 @@ fn share_link_restores_the_identical_position_for_every_game() {
     let n = playable().len();
     let mut rig = Rig::new("chess");
     let mut bad = Vec::new();
-    let (mut full, mut other) = (0, 0);
+    let (mut full, mut other, mut hidden) = (0, 0, 0);
     for i in 0..n {
         rig.app.sel = i;
         rig.app.human = None; // ambii jucători: mutările le facem noi
@@ -869,6 +869,16 @@ fn share_link_restores_the_identical_position_for_every_game() {
             rig.app.handover = None;
         }
         let (link, note) = rig.app.position_link_kind();
+        // informație privată + doi jucători la același ecran: doar legătura jocului (SHARE_LINKS.md, secțiunea 7)
+        if session::hotseat_hides(&rig.app.games[i]) {
+            if note != access_ui::Note::Hidden || link != share::game_link(id) {
+                bad.push(format!(
+                    "{id}: informație privată în „la masă”, legătura: {link}"
+                ));
+            }
+            hidden += 1;
+            continue;
+        }
         if note != access_ui::Note::Full {
             other += 1;
             bad.push(format!(
@@ -899,10 +909,82 @@ fn share_link_restores_the_identical_position_for_every_game() {
             Err(e) => bad.push(format!("{id}: {e}")),
         }
     }
-    eprintln!("legături complete: {full}, altfel: {other}");
+    eprintln!("legături complete: {full}, altfel: {other}, informație privată: {hidden}");
     assert!(
-        full * 100 >= n * 90,
-        "prea puține jocuri reproductibile: {full}/{n}"
+        full * 100 >= (n - hidden) * 90,
+        "prea puține jocuri reproductibile: {full}/{}",
+        n - hidden
     );
     report(bad);
+}
+
+/// Legăturile făcute de playerul web (vectorii de aur din `tools/share/vectors.json`, citiți și de testele Rust / JavaScript ale codecului)
+/// se deschid în aplicație: aceeași poziție, din toate formele (fragment, pagina jocului, comprimat de browser sau de Rust).
+#[test]
+fn web_links_open_in_the_app() {
+    let _g = SERIAL.lock().unwrap_or_else(|e| e.into_inner());
+    gui_i18n::set_lang(Lang::En);
+    let text = include_str!("../../tools/share/vectors.json");
+    let field = |line: &str, key: &str| -> Option<String> {
+        let k = format!("\"{key}\":\"");
+        let i = line.find(&k)? + k.len();
+        Some(line[i..i + line[i..].find('"')?].to_string())
+    };
+    let (mut opened, mut refused) = (0, 0);
+    for line in text.lines().filter(|l| l.contains("\"engine\":true")) {
+        let name = field(line, "name").unwrap();
+        let plain = share::parse_link(&field(line, "plain").unwrap())
+            .unwrap_or_else(|e| panic!("{name}: {e:?}"));
+        for key in ["game_page", "compressed_rust", "compressed_js"] {
+            let other = share::parse_link(&field(line, key).unwrap())
+                .unwrap_or_else(|e| panic!("{name} {key}: {e:?}"));
+            assert_eq!(other, plain, "{name} {key}");
+        }
+        let mut app = App::new();
+        let idx = app
+            .games
+            .iter()
+            .position(|g| g.id == plain.id)
+            .unwrap_or_else(|| panic!("{name}: no game {}", plain.id));
+        if plain.human.is_none() && session::hotseat_hides(&app.games[idx]) {
+            assert!(
+                app.open_shared(&plain).is_err(),
+                "{name}: private hands in hot-seat are refused"
+            );
+            refused += 1;
+            continue;
+        }
+        app.open_shared(&plain)
+            .unwrap_or_else(|e| panic!("{name}: {e}"));
+        assert_eq!(
+            (app.moves.clone(), app.seed, app.human),
+            (plain.moves.clone(), Some(plain.seed), plain.human),
+            "{name}"
+        );
+        // the app writes the same position back: its own link restores the same moves
+        let (l, note) = app.position_link_kind();
+        if note == access_ui::Note::Full {
+            assert_eq!(share::parse_link(&l).unwrap().moves, plain.moves, "{name}");
+        }
+        opened += 1;
+    }
+    assert!(opened >= 8, "{opened} opened, {refused} refused");
+    // a link altered after it was made is refused with its own message
+    let l = share::position_link(
+        "nim",
+        "ro",
+        5,
+        Some(polytabletop_core::Player::One),
+        &["d6".to_string()],
+    )
+    .unwrap()
+    .0;
+    assert_eq!(
+        share::parse_link(&l.replacen("d6", "d5", 1)),
+        Err(share::BadLink::Tampered)
+    );
+    assert_eq!(
+        share::BadLink::Tampered.message(),
+        gui_i18n::tr("share_tampered")
+    );
 }

@@ -1,25 +1,21 @@
 //! Partajare fără rețea și fără telemetrie: legături către poziție / joc, export text, deschidere în browser
-//! sau e-mail prin programe fixe (fără shell). Legătura de poziție folosește parametrii paginii `/play/`
-//! (`?g=ID&lang=xx`) la care adaugă `seed`, `h`, `mv` (mutările, codificate procentual, separate prin `~`)
-//! și `c` (verificare FNV a stării).
+//! sau e-mail prin programe fixe (fără shell).
 //!
-//! Format: `https://polytabletop.chiuta.ro/play/?g=ID&lang=ro&seed=N&h=1&mv=e2e4~e7e5&c=0123456789abcdef`
-//! unde `seed` este valoarea dată lui `Rng::set_global_seed` înainte de crearea jocului.
+//! Formatul legăturii este cel canonic, comun cu playerul web (specificația: `SHARE_LINKS.md`; codul comun:
+//! `polytabletop_core::link`; vectori de test: `tools/share/vectors.json`):
+//! `https://polytabletop.chiuta.ro/play/#play&v=1&g=ID&lang=ro&s=N&h=1&mv=e2e4~e7e5&c=0123456789abcdef`
+//! unde `s` este valoarea dată lui `Rng::set_global_seed` înainte de crearea jocului. Se citesc și legăturile vechi
+//! ale GUI (`?g=&seed=&h=&mv=&c=`) și ale paginii web (`#play&s=&m=&l=&mv=a,b`).
 
 use crate::gui_i18n::{tr, trf};
 use crate::journal::fnv;
+use polytabletop_core::link::{self, Kind, LinkError, Pos, Side, Source};
 use polytabletop_core::rng::Rng;
 use polytabletop_core::{GameObj, Player};
 use polytabletop_games::Playable;
 use std::sync::Mutex;
 
-pub const BASE: &str = "https://polytabletop.chiuta.ro";
-/// Cea mai lungă legătură de poziție produsă (caractere); peste, se oferă doar legătura cu sămânța.
-pub const MAX_LINK: usize = 6000;
-/// Cele mai multe mutări acceptate dintr-o legătură.
-pub const MAX_MOVES: usize = 5000;
-/// Cea mai lungă legătură citită.
-pub const MAX_IN: usize = 200_000;
+pub const BASE: &str = link::ORIGIN;
 
 /// Poziția dintr-o legătură.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -29,7 +25,10 @@ pub struct Shared {
     pub human: Option<Player>,
     pub moves: Vec<String>,
     pub lang: Option<String>,
+    /// doar la legăturile vechi ale GUI: verificarea stării randate (se compară după reluare); 0 = lipsește
     pub check: u64,
+    /// legătura canonică are suma de control a legăturii, deja verificată la citire
+    pub canonical: bool,
 }
 
 // ───────────── sămânță ─────────────
@@ -45,7 +44,8 @@ pub fn set_cli_seed(s: Option<u64>) {
 /// Sămânță nouă pentru o partidă.
 pub fn new_seed() -> u64 {
     let _g = GLOBAL.lock().unwrap_or_else(|e| e.into_inner());
-    Rng::from_clock().next_u64()
+    // cel mult 2^53 - 1: la fel de exact în browser (număr JavaScript) ca aici
+    Rng::from_clock().next_u64() & link::MAX_SEED
 }
 
 /// Creează jocul cu amestecări / zaruri derivate din `seed`.
@@ -83,155 +83,89 @@ pub fn replay_seeded(p: &Playable, seed: u64, moves: &[String]) -> Result<Replay
 
 // ───────────── codificare ─────────────
 
-fn unreserved(b: u8) -> bool {
-    b.is_ascii_alphanumeric() || matches!(b, b'-' | b'_' | b'.')
-}
+pub use link::enc;
 
-/// Codificare procentuală strictă (tot ce nu e `A-Za-z0-9-_.` devine `%XX`, inclusiv `~`).
-pub fn enc(s: &str) -> String {
-    let mut o = String::with_capacity(s.len() + 8);
-    for &b in s.as_bytes() {
-        if unreserved(b) {
-            o.push(b as char);
-        } else {
-            o.push_str(&format!("%{b:02X}"));
-        }
-    }
-    o
-}
-
-pub fn dec(s: &str) -> Option<String> {
-    let b = s.as_bytes();
-    let mut out = Vec::with_capacity(b.len());
-    let mut i = 0;
-    while i < b.len() {
-        match b[i] {
-            b'%' => {
-                let h = s.get(i + 1..i + 3)?;
-                out.push(u8::from_str_radix(h, 16).ok()?);
-                i += 3;
-            }
-            b'+' => {
-                out.push(b' ');
-                i += 1;
-            }
-            c => {
-                out.push(c);
-                i += 1;
-            }
-        }
-    }
-    String::from_utf8(out).ok()
-}
-
-fn human_code(h: Option<Player>) -> &'static str {
+fn side_of(h: Option<Player>) -> Side {
     match h {
-        Some(Player::One) => "1",
-        Some(Player::Two) => "2",
-        None => "b",
+        Some(Player::One) => Side::One,
+        Some(Player::Two) => Side::Two,
+        None => Side::Both,
     }
 }
 
-fn valid_id(id: &str) -> bool {
-    !id.is_empty()
-        && id.len() <= 64
-        && id
-            .bytes()
-            .all(|b| b.is_ascii_alphanumeric() || b == b'_' || b == b'-')
+fn human_of(s: Side) -> Option<Player> {
+    match s {
+        Side::One => Some(Player::One),
+        Side::Two => Some(Player::Two),
+        Side::Both => None,
+    }
 }
 
 // ───────────── legături ─────────────
 
 /// Legătura către pagina jocului.
 pub fn game_link(id: &str) -> String {
-    format!("{BASE}/jocuri/{}.html", enc(id))
+    link::game_link(id)
 }
 
-/// Legătura către joc cu sămânța (fără mutări): aceeași împărțire / aceleași zaruri.
-pub fn seed_link(id: &str, lang: &str, seed: u64, human: Option<Player>) -> String {
-    format!(
-        "{BASE}/play/?g={}&lang={}&seed={seed}&h={}",
-        enc(id),
-        enc(lang),
-        human_code(human)
-    )
-}
-
-/// Legătura către poziție: joc + sămânță + toate mutările + verificare.
-/// `None` dacă ar depăși [`MAX_LINK`] (atunci se folosește [`seed_link`]).
+/// Legătura canonică către o poziție (`moves` poate fi gol: doar sămânța). Întoarce legătura de oferit și felul ei
+/// (regula din SHARE_LINKS.md, secțiunea 6): `Plain` / `Compressed` ≤ 2000 de caractere, `Long` (se oferă și ca text / fișier),
+/// `SeedOnly` (prea lungă chiar comprimată). Seminți peste 2^53 - 1 nu pot fi refăcute în browser: doar legătura jocului.
 pub fn position_link(
     id: &str,
     lang: &str,
     seed: u64,
     human: Option<Player>,
     moves: &[String],
-    check: u64,
-) -> Option<String> {
-    let mut s = seed_link(id, lang, seed, human);
-    if !moves.is_empty() {
-        s.push_str("&mv=");
-        s.push_str(&moves.iter().map(|m| enc(m)).collect::<Vec<_>>().join("~"));
+) -> Option<(String, Kind)> {
+    if seed > link::MAX_SEED || !link::valid_id(id) || !moves.iter().all(|m| link::valid_move(m)) {
+        return None;
     }
-    s.push_str(&format!("&c={check:016x}"));
-    (s.len() <= MAX_LINK).then_some(s)
+    let mut p = Pos::new(id, seed, side_of(human), moves.to_vec());
+    p.lang = Some(lang.to_string())
+        .filter(|l| l.len() <= 3 && l.bytes().all(|b| b.is_ascii_lowercase()));
+    Some(link::best(&p, &link::play_base()))
 }
 
 /// Legătură ilizibilă.
 #[derive(Debug, PartialEq, Eq)]
-pub struct BadLink;
+pub enum BadLink {
+    /// nu e o legătură PolyTabletop
+    Bad,
+    /// legătura e bine formată, dar suma de control nu se potrivește (modificată / tăiată / deteriorată)
+    Tampered,
+}
 
-/// Citește o legătură (URL întreg, doar interogarea, sau `#...`).
+impl From<LinkError> for BadLink {
+    fn from(e: LinkError) -> BadLink {
+        match e {
+            LinkError::Tampered => BadLink::Tampered,
+            _ => BadLink::Bad,
+        }
+    }
+}
+
+impl BadLink {
+    /// Mesajul tradus pentru utilizator.
+    pub fn message(&self) -> String {
+        match self {
+            BadLink::Bad => tr("share_bad_link").to_string(),
+            BadLink::Tampered => tr("share_tampered").to_string(),
+        }
+    }
+}
+
+/// Citește o legătură (URL întreg, doar `#...` / `?...`, sau un text care conține o legătură).
 pub fn parse_link(text: &str) -> Result<Shared, BadLink> {
-    let t = text.trim();
-    if t.is_empty() || t.len() > MAX_IN {
-        return Err(BadLink);
-    }
-    let q = match t.find('?') {
-        Some(i) => &t[i + 1..],
-        None => t.trim_start_matches('#'),
-    };
-    let q = q.split('#').next().unwrap_or("");
-    let (mut id, mut seed, mut human, mut mv, mut lang, mut check) =
-        (None, None, Some(Player::One), None::<String>, None, 0u64);
-    for kv in q.split('&') {
-        let Some((k, v)) = kv.split_once('=') else {
-            continue;
-        };
-        match k {
-            "g" => id = dec(v),
-            "seed" => seed = v.parse::<u64>().ok(),
-            "h" => {
-                human = match v {
-                    "1" => Some(Player::One),
-                    "2" => Some(Player::Two),
-                    "b" => None,
-                    _ => return Err(BadLink),
-                }
-            }
-            "mv" => mv = Some(v.to_string()),
-            "lang" => lang = dec(v).filter(|l| l.len() <= 8),
-            "c" => check = u64::from_str_radix(v, 16).map_err(|_| BadLink)?,
-            _ => {}
-        }
-    }
-    let id = id.filter(|i| valid_id(i)).ok_or(BadLink)?;
-    let seed = seed.ok_or(BadLink)?;
-    let mut moves = Vec::new();
-    if let Some(mv) = mv.filter(|m| !m.is_empty()) {
-        for part in mv.split('~') {
-            if moves.len() >= MAX_MOVES {
-                return Err(BadLink);
-            }
-            moves.push(dec(part).ok_or(BadLink)?);
-        }
-    }
+    let p = link::parse(text)?;
     Ok(Shared {
-        id,
-        seed,
-        human,
-        moves,
-        lang,
-        check,
+        id: p.game,
+        seed: p.seed,
+        human: human_of(p.side),
+        moves: p.moves,
+        lang: p.lang,
+        check: p.state_check,
+        canonical: p.source == Source::Canonical,
     })
 }
 
@@ -351,22 +285,14 @@ mod tests {
     use super::*;
 
     #[test]
-    fn encoding_round_trips() {
-        for s in ["e2e4", "a b~c%d", "ț ă 日本", "x&y=z?#", "", "~~"] {
-            assert_eq!(dec(&enc(s)).as_deref(), Some(s), "{s}");
-            assert!(!enc(s).contains(['~', '&', '=', '?', '#', ' ']));
-        }
-        assert_eq!(dec("%zz"), None);
-        assert_eq!(dec("%4"), None);
-        assert_eq!(dec("%ff"), None, "UTF-8 invalid");
-    }
-
-    #[test]
     fn link_round_trip_and_hostile_input() {
         let moves: Vec<String> = ["e2e4", "e7e5", "a ~b"].map(String::from).to_vec();
-        let l = position_link("chess", "ro", 42, Some(Player::Two), &moves, 0xdead_beef).unwrap();
+        let (l, kind) = position_link("chess", "ro", 42, Some(Player::Two), &moves).unwrap();
+        assert_eq!(kind, Kind::Plain);
         assert!(
-            l.starts_with("https://polytabletop.chiuta.ro/play/?g=chess&lang=ro&seed=42&h=2&mv="),
+            l.starts_with(
+                "https://polytabletop.chiuta.ro/play/#play&v=1&g=chess&lang=ro&s=42&h=2&mv="
+            ),
             "{l}"
         );
         let s = parse_link(&l).unwrap();
@@ -378,11 +304,36 @@ mod tests {
                 human: Some(Player::Two),
                 moves,
                 lang: Some("ro".into()),
-                check: 0xdead_beef
+                check: 0,
+                canonical: true
             }
         );
+        // legăturile vechi (GUI și web) se citesc în continuare
+        let old = parse_link(
+            "https://polytabletop.chiuta.ro/play/?g=chess&lang=ro&seed=42&h=2&mv=e2e4~e7e5&c=beef",
+        )
+        .unwrap();
+        assert_eq!(
+            (
+                old.seed,
+                old.human,
+                old.moves.len(),
+                old.check,
+                old.canonical
+            ),
+            (42, Some(Player::Two), 2, 0xbeef, false)
+        );
+        let web = parse_link(
+            "https://polytabletop.chiuta.ro/jocuri/chess.html#play&g=chess&s=42&m=1&mv=e2e4,e7e5",
+        )
+        .unwrap();
+        assert_eq!((web.human, web.moves.len()), (Some(Player::Two), 2));
         assert_eq!(parse_link("?g=go&seed=7").unwrap().moves.len(), 0);
-        assert_eq!(parse_link("#g=go&seed=7").unwrap().seed, 7);
+        // modificată: mesaj tradus separat
+        assert_eq!(
+            parse_link(&l.replacen("&h=2", "&h=1", 1)),
+            Err(BadLink::Tampered)
+        );
         for bad in [
             "",
             "https://x/play/?g=&seed=1",
@@ -391,14 +342,21 @@ mod tests {
             "?g=go&seed=-1",
             "?g=go&seed=1&h=9",
             "?g=go&seed=1&mv=%zz",
-            "?g=go&seed=1&c=xyz",
         ] {
-            assert!(parse_link(bad).is_err(), "{bad}");
+            assert_eq!(parse_link(bad), Err(BadLink::Bad), "{bad}");
         }
-        assert!(parse_link(&"a".repeat(MAX_IN + 1)).is_err());
-        // prea lung: nu se produce
-        let long: Vec<String> = (0..2000).map(|i| format!("move{i}")).collect();
-        assert!(position_link("chess", "ro", 1, None, &long, 0).is_none());
+        // sămânță prea mare pentru browser: fără legătură de poziție
+        assert!(position_link("chess", "ro", link::MAX_SEED + 1, None, &[]).is_none());
+        assert!(new_seed() <= link::MAX_SEED);
+        // prea lung: comprimat sau cel puțin text lung, niciodată o legătură ruptă
+        let long: Vec<String> = (0..2000).map(|i| format!("move{}", i * 7 % 13)).collect();
+        let (l, kind) = position_link("chess", "ro", 1, None, &long).unwrap();
+        assert!(
+            matches!(kind, Kind::Compressed | Kind::Long),
+            "{kind:?} {}",
+            l.len()
+        );
+        assert_eq!(parse_link(&l).unwrap().moves, long);
     }
 
     #[test]

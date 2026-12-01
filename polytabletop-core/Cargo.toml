@@ -8,3 +8,5 @@ authors.workspace = true
 
 [dependencies]
 web-time = "1"
+# raw deflate for the compressed share links (SHARE_LINKS.md); already in Cargo.lock (pulled by the GUI image stack)
+miniz_oxide = { version = "0.9", default-features = false, features = ["with-alloc"] }

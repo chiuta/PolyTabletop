@@ -2,7 +2,8 @@
 //  1. auto-fit: 8 viewports, 2D board fills its box on open and after resize / rotation / language change; Auto toggle (on by default, off after a manual zoom, remembered, back on with the button);
 //     /play (board + text view), redesign A/B/C and the landing page carry the same buttons
 //  2. share: navigator.share stub (title / url / text of the game and language), copy link (+ toast), mail / WhatsApp / Telegram / X / Facebook / Reddit / LinkedIn intent links
-//     (noopener noreferrer), QR code, "this exact position" deep link that the player restores (game page and /play), a bad link falls back, end-of-game share
+//     (noopener noreferrer), QR code, "this exact position" deep link that the player restores (game page and /play), a bad / altered link falls back with its own message,
+//     the native app's link forms (SHARE_LINKS.md: canonical fragment, query, older GUI query, compressed moves) restore the same position, end-of-game share
 //  3. accessibility panel: focus trap, Esc, focus return, text size up to 200 %, high contrast, theme, dyslexia font, line spacing, reduce motion, colour-blind patterns, large pointer,
 //     underline links, focus ring, read aloud (speechSynthesis stub), haptics, shortcuts help, skip link, keyboard play, persistence (localStorage), defaults from prefers-* media
 //  4. axe-like checks: roles / accessible names / ids / lang, contrast >= 4.5 (widgets, and the whole page in high-contrast mode) on sample pages; 7 languages incl. yi (RTL)
@@ -31,6 +32,7 @@ let bad = 0, n = 0; const fail = (m) => { bad++; console.log('FAIL', m); }; cons
 const check = (c, m) => (c ? ok(m) : fail(m));
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const NOISE = /favicon|sw\.js|ServiceWorker|polytabletop_web_bg|pkg\/lang|Failed to load resource|speechSynthesis/i;
+const L = await import(path.join(DOCS, 'ptx', 'ptl.js'));   // the codec of the share links (docs/ptx/ptl.js, built from tools/site/ptx/ptl.js)
 const STR = (l) => JSON.parse(fs.readFileSync(path.join(DOCS, 'ptx', 'i18n', l + '.json'), 'utf8'));
 
 // stubs installed before any page script: navigator.share, clipboard, speechSynthesis, vibrate; debug hook of the player
@@ -129,7 +131,7 @@ if (realPkg) {   // dense boards: the smallest target stays comfortable on phone
   await press(pg, '#ptx-share'); await pg.waitForSelector('.ptx-dlg.ptx-share'); await sleep(400);
   const d = await pg.evaluate(() => ({ role: document.querySelector('.ptx-dlg').getAttribute('role'), modal: document.querySelector('.ptx-dlg').getAttribute('aria-modal'), title: document.querySelector('#ptx-dlg-t').textContent, url: document.querySelector('#ptx-url').value }));
   check(d.role === 'dialog' && d.modal === 'true', `${tag}: dialog role + aria-modal`); check(d.title === STR('ro').share_t, `${tag}: Romanian title (${d.title})`);
-  check(/\/jocuri\/chess\.html\?lang=ro#play&s=\d+&m=\d&l=\d/.test(d.url), `${tag}: link has the game page, the language and the position (${d.url.slice(-60)})`);
+  check(/\/jocuri\/chess\.html\?lang=ro#play&v=1&g=chess&lang=ro&s=\d+&h=[12b](&l=\d)?(&mv=[^&]+)?&c=[0-9a-f]{16}$/.test(d.url), `${tag}: link has the game page, the language and the position, in the canonical format (${d.url.slice(-60)})`);
   await press(pg, '#ptx-native'); await sleep(100); const sh = await pg.evaluate(() => window.__sh[0]);
   check(sh && sh.title === 'Șah' && /Șah/.test(sh.text) && /Joac/.test(sh.text) && /\/jocuri\/chess\.html/.test(sh.url) && /lang=ro/.test(sh.url), `${tag}: navigator.share gets title / text / url of the game and language (${JSON.stringify(sh)})`);
   await press(pg, '#ptx-copy'); await sleep(300);
@@ -152,7 +154,7 @@ if (realPkg) {   // dense boards: the smallest target stays comfortable on phone
   for (let i = 0; i < 3; i++) { await pg.evaluate(() => document.querySelector('.gp-mb')?.click()); await sleep(150); }
   const board0 = await pg.evaluate(() => window.__PTA.game().render()); const moves0 = await pg.evaluate(() => window.__PTA.hist().length);
   await press(pg, '#ptx-share'); await pg.waitForSelector('#ptx-url'); await sleep(300); const url = await pg.evaluate(() => document.querySelector('#ptx-url').value);
-  check(/&mv=[^&]+,[^&]+,[^&]+$/.test(url) && /&m=2&/.test(url), `${tag}: link carries seed, mode and three moves (${url.slice(-50)})`);
+  check(/&mv=[^&~]+~[^&~]+~[^&~]+&c=[0-9a-f]{16}$/.test(url) && /&h=b&/.test(url) && /&v=1&g=chess&/.test(url), `${tag}: link carries game, seed, side and three moves with a check value (${url.slice(-50)})`);
   await pg.keyboard.press('Escape');
   const ctx2 = await browser.createBrowserContext(); const p2 = await open(url.replace(/^https?:\/\/[^/]+/, ''), [1366, 768], { ctx: ctx2 });
   const board1 = await p2.evaluate(() => window.__PTA.game().render()), moves1 = await p2.evaluate(() => window.__PTA.hist().length);
@@ -160,8 +162,25 @@ if (realPkg) {   // dense boards: the smallest target stays comfortable on phone
   const toast = await p2.evaluate(() => document.querySelector('.ptx-toast')?.textContent || ''); check(toast === STR('en').n_restored, `${tag}: "position restored" announced (${toast})`);
   const act = await p2.evaluate(() => document.querySelector('.gtabs [aria-selected=true]')?.dataset.k); check(act === 'play', `${tag}: Play tab is the open tab`);
   noErrs(p2, tag); await ctx2.close();
-  const ctx3 = await browser.createBrowserContext(); const p3 = await open(url.replace(/&mv=.*$/, '&mv=zz,qq').replace(/^https?:\/\/[^/]+/, ''), [1366, 768], { ctx: ctx3 });
-  const bad3 = await p3.evaluate(() => ({ t: document.querySelector('.ptx-toast')?.textContent || '', n: window.__PTA.hist().length })); check(bad3.t === STR('en').n_bad && bad3.n === 1, `${tag}: a bad link falls back to a new game with a message (${bad3.t})`); noErrs(p3, tag + ' bad'); await ctx3.close();
+  const rel = (u) => u.replace(/^https?:\/\/[^/]+/, '');
+  const pos0 = L.parse(url).pos;
+  { // a well-formed link whose moves the engine rejects, and a link whose check value does not match: both fall back to a new game, with different messages
+    const ctx3 = await browser.createBrowserContext(); const p3 = await open(rel(L.urlPlain({ ...pos0, mv: ['zz', 'qq'] }, new URL(url).origin + new URL(url).pathname + new URL(url).search)), [1366, 768], { ctx: ctx3 });
+    const bad3 = await p3.evaluate(() => ({ t: document.querySelector('.ptx-toast')?.textContent || '', n: window.__PTA.hist().length })); check(bad3.t === STR('en').n_bad && bad3.n === 1, `${tag}: a link the engine rejects falls back to a new game with a message (${bad3.t})`); noErrs(p3, tag + ' bad'); await ctx3.close();
+    const ctx5 = await browser.createBrowserContext(); const p5 = await open(rel(url.replace(/&c=[0-9a-f]{16}$/, '&c=0000000000000000')), [1366, 768], { ctx: ctx5 });
+    const bad5 = await p5.evaluate(() => ({ t: document.querySelector('.ptx-toast')?.textContent || '', n: window.__PTA.hist().length })); check(bad5.t === STR('en').n_tamper && bad5.n === 1, `${tag}: an altered link is refused with its own message (${bad5.t})`); noErrs(p5, tag + ' tampered'); await ctx5.close();
+  }
+  { // the native app's links (SHARE_LINKS.md): canonical fragment on /play/, the same in the query, the older query form with a state check, compressed moves; all restore the same position
+    const origin = new URL(url).origin, g = { g: 'chess', s: pos0.s, h: 'b', l: 1, lang: 'ro', mv: pos0.mv };
+    const forms = { canonical: L.urlPlain(g, origin + '/jocuri/chess.html'), 'canonical query': L.urlPlain(g, origin + '/jocuri/chess.html').replace('#play&', '?'), 'older GUI query': `${origin}/jocuri/chess.html?g=chess&lang=ro&seed=${g.s}&h=b&mv=${g.mv.map(L.enc).join('~')}&c=0123456789abcdef`, compressed: await L.urlCompressed(g, origin + '/jocuri/chess.html') };
+    for (const [name, u] of Object.entries(forms)) {
+      const cx = await browser.createBrowserContext(); const pp = await open(rel(u), [1366, 768], { ctx: cx });
+      const r = await pp.evaluate(() => ({ b: window.__PTA.game().render(), n: window.__PTA.hist().length, t: document.querySelector('.ptx-toast')?.textContent || '' }));
+      check(r.b === board0 && r.n === moves0 && [STR('en').n_restored, STR('ro').n_restored].includes(r.t), `${tag}: ${name} link restores the position (${r.n} entries, ${r.t})`); noErrs(pp, tag + ' ' + name); await cx.close();
+    }
+    const cx = await browser.createBrowserContext(); const pp = await open(rel(L.urlPlain({ ...g, g: 'go' }, origin + '/jocuri/chess.html')), [1366, 768], { ctx: cx });
+    check(await pp.evaluate(() => window.__PTA.hist().length === 1 && /./.test(document.querySelector('.ptx-toast')?.textContent || '')), `${tag}: a link of another game is not applied`); await cx.close();
+  }
   // end of game: three in a row in the stub (hot-seat: X a1 a2 a3, O b1 b2) on a fresh page
   if (!realPkg) {
     const ctx4 = await browser.createBrowserContext(); const p4 = await open('/jocuri/chess.html', [1366, 768], { ctx: ctx4, ls: { ptt_a_mode: '2' } });
@@ -172,15 +191,41 @@ if (realPkg) {   // dense boards: the smallest target stays comfortable on phone
   }
   await ctx1.close();
 }
+{ // a long game (hundreds of moves): compressed link when it fits 2000 characters, otherwise the long link as text / file and the page link for chat apps, mail and QR
+  const pg = await open('/jocuri/chess.html', [1366, 768], { ctx: await browser.createBrowserContext() }); const tag = 'long link';
+  const mk = (n, mode) => pg.evaluate((n, mode) => { let x = 7; const mv = []; for (let i = 0; i < n; i++) { x = (x * 1103515245 + 12345) & 0x7fffffff; mv.push('m' + (x % 4000).toString(36) + (i % 7)); } window.PTX.provide(() => ({ title: 'Chess', game: 'Chess', pos: { g: 'chess', s: 123, m: mode, l: 1, mv } })); }, n, mode);
+  const open1 = async () => { await press(pg, '#ptx-share'); await pg.waitForSelector('#ptx-url'); await sleep(500); return pg.evaluate(() => ({ url: document.querySelector('#ptx-url').value, note: document.querySelector('#ptx-long').textContent, file: !!document.querySelector('#ptx-file'), mail: document.querySelector('#ptx-mail').href, wa: document.querySelector('#ptx-n-whatsapp').href })); };
+  await mk(400, 0); let d = await open1();
+  check(/&mz=[A-Za-z0-9_-]+&c=[0-9a-f]{16}$/.test(d.url) && d.url.length <= 2000 && !d.note && !d.file, `${tag}: 400 moves -> a compressed link of ${d.url.length} characters, no warning ${JSON.stringify([d.note, d.file, d.url.slice(-40)])}`);
+  const r = await L.parseFull(d.url); check(r.ok && r.pos.mv.length === 400, `${tag}: the compressed link reads back`);
+  await pg.keyboard.press('Escape'); await sleep(200);
+  await mk(2500, 2); d = await open1();
+  check(d.url.length > 2000 && !!d.note && d.note.includes(String(d.url.length)) && d.file, `${tag}: 2500 moves -> a long link (${d.url.length}) with a warning and a text-file button (${d.note.slice(0, 50)})`);
+  check(!decodeURIComponent(d.mail).includes('&c=') && !decodeURIComponent(d.wa).includes('&mz=') && !decodeURIComponent(d.wa).includes('&mv='), `${tag}: mail and chat links get the page link, not the long link`);
+  const d2 = await pg.evaluate(() => { document.querySelector('#ptx-file').click(); return 1; }); check(d2 === 1, `${tag}: the text-file button works`);
+  noErrs(pg, tag); await pg.close();
+}
 { // /play: share + restore
   const pg = await open('/play/?g=chess', [1366, 768], { ls: { ptt_a_mode: '2' } });
   await pg.evaluate(() => { document.querySelector('#mode').value = '2'; document.querySelector('#mode').dispatchEvent(new Event('change')); }); await sleep(400);
   for (let i = 0; i < 2; i++) { await pg.evaluate(() => document.querySelector('#moves button')?.click()); await sleep(150); }
   const b0 = await pg.evaluate(() => document.querySelector('#board').textContent);
   await press(pg, '#ptx-share'); await pg.waitForSelector('#ptx-url'); await sleep(300); const url = await pg.evaluate(() => document.querySelector('#ptx-url').value);
-  check(/\/play\/\?g=chess&lang=\w+#play&s=\d+&m=2&l=\d&mv=[^,&]+,[^,&]+$/.test(url), `/play share: link has game, language, seed, mode, moves (${url.replace(/^https?:\/\/[^/]+/, '')})`);
+  check(/\/play\/\?g=chess&lang=\w+#play&v=1&g=chess&lang=\w+&s=\d+&h=b(&l=\d)?&mv=[^~&]+~[^~&]+&c=[0-9a-f]{16}$/.test(url), `/play share: link has game, language, seed, side, moves, check (${url.replace(/^https?:\/\/[^/]+/, '')})`);
   const ctx2 = await browser.createBrowserContext(); const p2 = await open(url.replace(/^https?:\/\/[^/]+/, ''), [1366, 768], { ctx: ctx2 });
-  const b1 = await p2.evaluate(() => document.querySelector('#board').textContent); check(b0 === b1, '/play: the shared position is restored'); noErrs(p2, '/play restore'); await ctx2.close(); await pg.close();
+  const b1 = await p2.evaluate(() => document.querySelector('#board').textContent); check(b0 === b1, '/play: the shared position is restored'); noErrs(p2, '/play restore'); await ctx2.close();
+  { // the native app's link forms on /play/ (no ?g= needed: the game comes from the link)
+    const pos = L.parse(url).pos, origin = new URL(url).origin;
+    const forms = { 'GUI canonical': L.urlPlain(pos, origin + '/play/'), 'GUI canonical query': L.urlPlain(pos, origin + '/play/').replace('#play&', '?'), 'older GUI query': `${origin}/play/?g=chess&lang=ro&seed=${pos.s}&h=b&mv=${pos.mv.map(L.enc).join('~')}&c=0123456789abcdef`, compressed: await L.urlCompressed(pos, origin + '/play/') };
+    for (const [name, u] of Object.entries(forms)) {
+      const cx = await browser.createBrowserContext(); const pp = await open(u.replace(/^https?:\/\/[^/]+/, ''), [1366, 768], { ctx: cx }); await sleep(300);
+      const r = await pp.evaluate(() => ({ b: document.querySelector('#board').textContent, t: document.querySelector('.ptx-toast')?.textContent || '', g: document.querySelector('#gtitle')?.textContent || '' }));
+      check(r.b === b0 && [STR('en').n_restored, STR('ro').n_restored].includes(r.t), `/play: ${name} link restores the position (${r.t})`); noErrs(pp, '/play ' + name); await cx.close();
+    }
+    const cx = await browser.createBrowserContext(); const pp = await open(url.replace(/&c=[0-9a-f]{16}$/, '&c=ffffffffffffffff').replace(/^https?:\/\/[^/]+/, ''), [1366, 768], { ctx: cx }); await sleep(300);
+    check(await pp.evaluate((m) => (document.querySelector('.ptx-toast')?.textContent || '') === m, STR('en').n_tamper), '/play: an altered link is refused with its own message'); await cx.close();
+  }
+  await pg.close();
 }
 
 // ---------------------------------------------------------------- 3. accessibility panel

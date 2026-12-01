@@ -8,6 +8,7 @@ use crate::gui_i18n::{self, game_title, tr, trf};
 use crate::share;
 use crate::{layout, session, settings, App};
 use eframe::egui::{self, Rect, Sense, Stroke, StrokeKind, Vec2, WidgetInfo};
+use polytabletop_core::link::Kind;
 use std::sync::{Arc, Mutex};
 
 /// Latura minimă a țintelor din panouri (puncte), indiferent de clasa ferestrei.
@@ -30,10 +31,14 @@ pub struct UiState {
 /// Ce legătură s-a putut produce.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum Note {
-    /// poziția întreagă
+    /// poziția întreagă, într-o legătură de cel mult 2000 de caractere (mutări simple sau comprimate)
     Full,
-    /// prea multe mutări: doar sămânța
+    /// poziția întreagă, dar legătura depășește 2000 de caractere: se oferă și ca text / fișier
+    LongLink,
+    /// prea multe mutări chiar comprimate: doar sămânța
     Long,
+    /// informație privată în modul „la masă”: doar pagina jocului
+    Hidden,
     /// jocul nu poate fi refăcut dintr-o legătură: doar pagina jocului
     NonRep,
 }
@@ -350,15 +355,21 @@ impl App {
         let Some(seed) = self.seed else {
             return (share::game_link(p.id), Note::NonRep);
         };
+        // informație privată + doi jucători la același ecran: legătura ar purta împărțirea ambelor mâini
+        if self.human.is_none() && session::hotseat_hides(p) {
+            return (share::game_link(p.id), Note::Hidden);
+        }
         match share::replay_seeded(p, seed, &self.moves) {
-            Ok((mut g, check, _)) => {
+            Ok((mut g, _, _)) => {
                 session::apply_viewer(g.as_mut(), self.human);
                 if g.render() != self.game.render() {
                     return (share::game_link(p.id), Note::NonRep);
                 }
-                match share::position_link(p.id, lang, seed, self.human, &self.moves, check) {
-                    Some(l) => (l, Note::Full),
-                    None => (share::seed_link(p.id, lang, seed, self.human), Note::Long),
+                match share::position_link(p.id, lang, seed, self.human, &self.moves) {
+                    Some((l, Kind::Plain | Kind::Compressed)) => (l, Note::Full),
+                    Some((l, Kind::Long)) => (l, Note::LongLink),
+                    Some((l, Kind::SeedOnly)) => (l, Note::Long),
+                    None => (share::game_link(p.id), Note::NonRep),
                 }
             }
             Err(_) => (share::game_link(p.id), Note::NonRep),
@@ -371,8 +382,10 @@ impl App {
         ctx.copy_text(link.clone());
         self.ui2.status = match note {
             Note::Full => trf("share_copied", &[&link]),
+            Note::LongLink => trf("share_longlink", &[&link.chars().count().to_string()]),
             Note::Long => tr("share_long").to_string(),
             Note::NonRep => tr("share_nonrep").to_string(),
+            Note::Hidden => tr("share_hidden").to_string(),
         };
     }
 
@@ -400,7 +413,7 @@ impl App {
             None => trf("to_move", &[session::who(self.game.to_move())]),
         };
         let (link, note) = self.position_link_kind();
-        let link = if note == Note::NonRep {
+        let link = if matches!(note, Note::NonRep | Note::Hidden) {
             String::new()
         } else {
             link
@@ -421,8 +434,13 @@ impl App {
             .iter()
             .position(|g| g.id == s.id)
             .ok_or_else(|| trf("unknown_game", &[&s.id]))?;
+        // informație privată + „la masă”: legătura ar purta împărțirea ambelor mâini (nu se produce și nu se citește)
+        if s.human.is_none() && session::hotseat_hides(&self.games[idx]) {
+            return Err(tr("share_bad_link").to_string());
+        }
         let (game, check, plays) = share::replay_seeded(&self.games[idx], s.seed, &s.moves)?;
-        if s.check != 0 && check != s.check {
+        // legăturile vechi ale GUI poartă o sumă a stării randate; cele canonice au fost verificate la citire
+        if !s.canonical && s.check != 0 && check != s.check {
             return Err(tr("share_mismatch").to_string());
         }
         self.sel = idx;
@@ -479,7 +497,11 @@ impl App {
                 }
                 if ui.add(big(tr("share_mail"))).clicked() {
                     let p = &self.games[self.sel];
-                    let (link, _) = self.position_link_kind();
+                    let (mut link, _) = self.position_link_kind();
+                    // corpul unui e-mail se taie la 1500 de caractere: o legătură tăiată n-ar mai fi validă
+                    if link.len() > 1400 {
+                        link = share::game_link(id);
+                    }
                     let url = share::mailto(
                         game_title(p.id, p.title),
                         &format!("{}\n{link}", game_title(p.id, p.title)),
@@ -521,15 +543,16 @@ impl App {
                 }
                 ui.separator();
                 ui.label(tr("share_open"));
+                // legătură sau întregul text exportat (conține legătura): câmp pe mai multe rânduri
                 ui.add(
-                    egui::TextEdit::singleline(&mut self.ui2.import)
+                    egui::TextEdit::multiline(&mut self.ui2.import)
+                        .desired_rows(2)
                         .desired_width(f32::INFINITY)
-                        .min_size(Vec2::new(0.0, HIT))
-                        .align(egui::Align2::LEFT_CENTER),
+                        .min_size(Vec2::new(0.0, HIT)),
                 );
                 if ui.add(big(tr("share_open_btn"))).clicked() {
                     let r = share::parse_link(&self.ui2.import)
-                        .map_err(|_| tr("share_bad_link").to_string())
+                        .map_err(|e| e.message())
                         .and_then(|s| self.open_shared(&s).map(|()| s.moves.len()));
                     self.ui2.status = match r {
                         Ok(n) => trf("share_loaded", &[&n.to_string()]),

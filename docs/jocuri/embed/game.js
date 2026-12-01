@@ -33,7 +33,7 @@ tabs.forEach((b, i) => {
   });
 });
 function fromHash() {
-  let h = ''; try { h = decodeURIComponent(location.hash.slice(1).split('&')[0]).toLowerCase(); } catch (e) { /* malformed escape */ }   // #play&s=..&mv=..: the part after & is a shared position (window.PTX.readPos)
+  let h = ''; try { h = decodeURIComponent(location.hash.slice(1).split('&')[0]).toLowerCase(); } catch (e) { /* malformed escape */ }   // #play&v=1&g=..&s=..&h=..&mv=..&c=..: a shared position (window.PTX.readPos, SHARE_LINKS.md)
   const i = KEY.indexOf(ALIAS[h] || h);
   return i < 0 ? 0 : i;
 }
@@ -84,7 +84,9 @@ function start() {
     p.relabel();
     host.append(p.root);
     host.dataset.state = 'ready';
-    if (!(await p.open(id, window.PTX && window.PTX.readPos ? window.PTX.readPos() : null))) { p.destroy(); p.root.remove(); fail(); return; }
+    let pos = null; try { pos = window.PTX && window.PTX.readPos ? await window.PTX.readPos() : null; } catch (e) { pos = { error: 'bad' }; }   // SHARE_LINKS.md: fragment or query, any of the three formats
+    if (pos && !pos.error && pos.g && pos.g !== id) pos = { error: 'bad' };   // a link of another game
+    if (!(await p.open(id, pos))) { p.destroy(); p.root.remove(); fail(); return; }
     player = p;
     keepOffline();
     new MutationObserver(() => p.repaint()).observe(root, { attributes: true, attributeFilter: ['data-theme'] });

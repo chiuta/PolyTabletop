@@ -34,6 +34,8 @@ jobs:
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
       - run: cargo fmt --all -- --check
       - run: cargo clippy --release --all-targets -- -D warnings   # default-members
+      - name: Share links, Rust side (SHARE_LINKS.md; the same golden vectors as tools/site/test_share_links.mjs in the web job)
+        run: cargo test --release -p polytabletop-games --test share_links && cargo test --release -p polytabletop-core link
       - name: cargo test --release   # default-members; failures are surfaced as annotations
         shell: bash
         run: |
@@ -64,7 +66,8 @@ jobs:
           node --check tools/site/smoke_live.mjs   # the post-deploy smoke test of the live site (pages.yml, pages-watchdog.yml)
           node tools/site/test_scene3d.mjs
           node tools/site/test_scene_flat.mjs   # 2D = flat board (no shadows / gradients), 3D camera auto-fit on start / resize / reset
-          node --check docs/ptx/ptx.js && node --check docs/ptx/ptx-ui.js && node --check docs/ptx/qr.js   # shared share / accessibility / auto-zoom widgets
+          node --check docs/ptx/ptx.js && node --check docs/ptx/ptx-ui.js && node --check docs/ptx/ptl.js && node --check docs/ptx/qr.js   # shared share / accessibility / auto-zoom widgets
+          node tools/site/test_share_links.mjs   # canonical share links (SHARE_LINKS.md): the JavaScript codec against the golden vectors shared with the Rust test
           python3 -I tools/site/test_ptx_qr.py   # the local QR encoder: structure + decoding when OpenCV is present
           node tools/site/test_glyphs.js
       - name: "Site (docs/): verificari statice, crawl de linkuri, CSP, XSS, service worker"

@@ -132,7 +132,7 @@ export class Player {
     // shared widgets (docs/ptx): Auto zoom back on, accessibility changes (patterns / contrast / motion), the position the Share dialog can put in the link
     this.onPtx = (e) => { const d = e.detail || {}; if ((d.k === 'auto' && d.v) || d.k === '*') this.refit(); else if (this.G && ['cb', 'hc', 'rm', 'size', 'dys', 'ls'].includes(d.k)) this.paint(); };
     addEventListener('ptx', this.onPtx);
-    if (window.PTX && window.PTX.provide) window.PTX.provide(() => ({ title: (document.querySelector('h1') || {}).textContent || document.title, game: (document.querySelector('h1') || {}).textContent || '', tab: 'play', pos: this.G && this.replay ? { s: this.seed, m: this.mode, l: this.level, mv: this.hist.slice(1).map((x) => x.m) } : null }));
+    if (window.PTX && window.PTX.provide) window.PTX.provide(() => ({ title: (document.querySelector('h1') || {}).textContent || document.title, game: (document.querySelector('h1') || {}).textContent || '', tab: 'play', pos: this.G && this.replay && !this.hotseatHidden() ? { g: this.id, s: this.seed, m: this.mode, l: this.level, mv: this.hist.slice(1).map((x) => x.m) } : null }));   // no position link for private-hand games in hot-seat (SHARE_LINKS.md, section 7)
     this.layout();
     if (LS.get('ptt_debug') === '1') window.__PTA = { scene: () => this.S, game: () => this.G, stage3: () => this.stage3, hist: () => this.hist, player: this };
   }
@@ -225,6 +225,9 @@ export class Player {
   /** `res` = a shared position { s: seed, m: mode, l: level, mv: [moves] } (the link of the Share dialog): the same deal and the same moves are replayed. */
   start(res) {
     this.dispose();
+    let err = res && res.error ? res.error : '';   // an unreadable / altered link: a fresh game and a message
+    if (err) res = null;
+    if (res && res.m === 2 && this.hidden.get(this.id)) { res = null; err = 'bad'; }   // private hands are never restored for two players on one screen
     if (res) { this.mode = res.m; this.level = res.l; this.selMode.value = String(this.mode); this.selLevel.value = String(this.level); }
     E.setAi(this.level, 400);
     this.seed = res ? res.s : Math.floor(Math.random() * 9007199254740991);
@@ -233,9 +236,10 @@ export class Player {
     this.replay = this.probeReplayable();
     if (res) {
       let ok = this.replay && this.replayMoves(res.mv);
-      if (!ok) { this.start(); setTimeout(() => window.PTX && window.PTX.ui && window.PTX.load().then(() => window.PTX.ui()).then((m) => m.toast(window.PTX.t('n_bad'))).catch(() => {}), 300); return true; }
+      if (!ok) { this.start({ error: 'bad' }); return true; }
       setTimeout(() => window.PTX && window.PTX.load().then(() => window.PTX.ui()).then((m) => m.toast(window.PTX.t('n_restored'))).catch(() => {}), 300);
     }
+    if (err) setTimeout(() => window.PTX && window.PTX.ui && window.PTX.load().then(() => window.PTX.ui()).then((m) => m.toast(window.PTX.t(err === 'tamper' ? 'n_tamper' : 'n_bad'))).catch(() => {}), 300);
     this.setView(this.v3, true); this.refresh();
     return true;
   }

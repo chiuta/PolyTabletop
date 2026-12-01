@@ -101,42 +101,59 @@ const NETS = [
   ['Reddit', (u, x, s) => 'https://www.reddit.com/submit?url=' + encodeURIComponent(u) + '&title=' + encodeURIComponent(s)],
   ['LinkedIn', (u) => 'https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(u)],
 ];
-/** The data of the current page / game / position: { title, text, url, pos } */
-export function shareData(withPos) {
+/** The data of the current page / game / position: { title, text, url, pos, base }. `L` = ptl.js (needed for a position link); the position link is
+ *  <page>?lang=xx#play&v=1&g=..&s=..&h=..&mv=..&c=.. (SHARE_LINKS.md). */
+export function shareData(withPos, L) {
   const i = P.info(), u = new URL(i.url || location.href);
-  u.searchParams.set('lang', P.lang || D.documentElement.lang || 'en');
+  const lang = (P.lang || D.documentElement.lang || 'en').toLowerCase().split('-')[0];
+  u.searchParams.set('lang', lang);
   const tab = (location.hash.replace(/^#/, '').split('&')[0]) || i.tab || '';
-  u.hash = withPos && i.pos ? P.posHash(i.pos, tab || 'play') : tab ? '#' + tab : '';
-  const title = i.title || D.title;
-  const desc = (D.querySelector('meta[name=description]') || {}).content || title;
-  return { title, text: i.game ? t('n_text', { g: i.game }) : desc, url: u.href, hasPos: !!(i.pos && i.pos.s != null) };
+  u.hash = '';
+  const base = u.href, title = i.title || D.title, desc = (D.querySelector('meta[name=description]') || {}).content || title;
+  let pos = null;
+  if (i.pos && i.pos.s != null) {
+    const g = i.pos.g || (location.pathname.match(/\/jocuri\/([\w-]+)\.html$/) || [])[1] || new URLSearchParams(location.search).get('g') || '';
+    if (g) pos = { g, s: i.pos.s, h: ['1', '2', 'b'][i.pos.m | 0], l: i.pos.l, lang, mv: i.pos.mv || [] };
+  }
+  const url = withPos && pos && L ? L.urlPlain(pos, base) : base + (tab ? '#' + tab : '');
+  return { title, text: i.game ? t('n_text', { g: i.game }) : desc, url, hasPos: !!pos, pos, base, kind: 'plain', tab };
 }
 async function copy(text, input) {
   try { await navigator.clipboard.writeText(text); return true; } catch (e) { /* fall back */ }
   try { input.focus(); input.select(); return D.execCommand('copy'); } catch (e) { return false; }
 }
+function save(name, text) {
+  const a = h('a', { href: URL.createObjectURL(new Blob([text], { type: 'text/plain;charset=utf-8' })), download: name });
+  D.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
 function share(body) {
   const d0 = shareData(false), withPos = h('input', { type: 'checkbox', id: 'ptx-pos', checked: d0.hasPos && P.posDefault !== false, onchange: () => refresh() });
   const input = h('input', { type: 'text', id: 'ptx-url', readonly: true, class: 'ptx-url', 'aria-label': t('n_link'), onfocus: (e) => e.target.select() });
   const status = h('p', { class: 'ptx-st', role: 'status', id: 'ptx-st' });
+  const longNote = h('p', { class: 'ptx-st', role: 'status', id: 'ptx-long' });
   const nets = h('div', { class: 'ptx-nets' });
   const qr = h('div', { class: 'ptx-qrw' });
   const main = [];
   const refresh = async () => {
-    const d = shareData(withPos.checked), x = d.text;
-    input.value = d.url; nets.replaceChildren();
+    let L = null; if (withPos.checked) { try { L = await P.ptl(); } catch (e) { L = null; } }
+    const d = shareData(withPos.checked, L);
+    if (withPos.checked && L && d.pos) { const b = await L.best(d.pos, d.base); d.url = b.url; d.kind = b.kind; }
+    // a link above ~2000 characters: copied as it is, but chat apps / mailers / QR codes get the page link, and a text file is offered
+    const long = d.kind === 'long' || d.kind === 'seed', plain = long ? shareData(false) : d, x = d.text;
+    input.value = d.url; nets.replaceChildren(); longNote.textContent = long ? t('n_long', { n: d.url.length }) : '';
     const btn = (label, fn, extra) => h('button', { type: 'button', class: 'ptx-bt', text: label, onclick: fn, ...extra });
-    if (navigator.share) nets.append(btn(t('n_share'), () => navigator.share({ title: d.title, text: x, url: d.url }).catch(() => {}), { id: 'ptx-native' }));
+    if (navigator.share && !long) nets.append(btn(t('n_share'), () => navigator.share({ title: d.title, text: x, url: d.url }).catch(() => {}), { id: 'ptx-native' }));
     nets.append(btn(t('n_copy'), async () => { status.textContent = ''; const ok = await copy(d.url, input); setTimeout(() => { status.textContent = ok ? t('n_copied') : t('n_copyfail'); }, 20); if (ok) toast(t('n_copied')); }, { id: 'ptx-copy' }));
-    nets.append(h('a', { class: 'ptx-bt', id: 'ptx-mail', href: 'mailto:?subject=' + encodeURIComponent(d.title) + '&body=' + encodeURIComponent(x + '\n' + d.url), text: t('n_mail') }));
-    for (const [name, f] of NETS) nets.append(h('a', { class: 'ptx-bt', id: 'ptx-n-' + name.toLowerCase(), href: f(d.url, x, d.title), target: '_blank', rel: 'noopener noreferrer', text: name }));
+    if (long) nets.append(btn(t('n_file'), () => save('polytabletop-' + d.pos.g + '.txt', d.title + '\n\n' + d.url + '\n'), { id: 'ptx-file' }));
+    nets.append(h('a', { class: 'ptx-bt', id: 'ptx-mail', href: 'mailto:?subject=' + encodeURIComponent(d.title) + '&body=' + encodeURIComponent(x + '\n' + plain.url), text: t('n_mail') }));
+    for (const [name, f] of NETS) nets.append(h('a', { class: 'ptx-bt', id: 'ptx-n-' + name.toLowerCase(), href: f(plain.url, x, d.title), target: '_blank', rel: 'noopener noreferrer', text: name }));
     let svg = ''; try { const m = await import('./qr.js'); svg = m.qrSvg(d.url); if (!svg) svg = m.qrSvg(shareData(false).url); } catch (e) { svg = ''; }
     qr.replaceChildren(svg ? h('div', { class: 'ptx-qr', role: 'img', 'aria-label': t('n_qr'), id: 'ptx-qr' }) : '', h('p', { class: 'ptx-qh', text: svg ? t('n_qrh') : '' }));
     if (svg) qr.firstChild.innerHTML = svg;   // our own SVG (numbers and path data only)
   };
   main.push(h('p', { class: 'ptx-gt', text: d0.title }), h('label', { class: 'ptx-lbl', for: 'ptx-url', text: t('n_link') }), input);
   if (d0.hasPos) main.push(h('label', { class: 'ptx-sw', for: 'ptx-pos' }, withPos, h('span', { text: t('n_pos') })));
-  body.append(...main, nets, status, h('h3', { class: 'ptx-h3', text: t('n_qr') }), qr);
+  body.append(...main, longNote, nets, status, h('h3', { class: 'ptx-h3', text: t('n_qr') }), qr);
   refresh();
 }
 

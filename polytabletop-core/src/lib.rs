@@ -7,6 +7,7 @@
 
 pub mod ai;
 pub mod i18n;
+pub mod link;
 pub use i18n::APP_NAME;
 pub mod rng;
 

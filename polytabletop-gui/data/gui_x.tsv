@@ -2977,3 +2977,84 @@ close	uk	Закрити
 close	rue	Замкнути
 close	eo	Fermi
 close	la	Claudere
+share_tampered	en	This link was altered or damaged (its check value does not match), so it was not opened.
+share_tampered	ro	Linkul a fost modificat sau deteriorat (valoarea de control nu se potrivește), deci nu a fost deschis.
+share_tampered	fr	Ce lien a été modifié ou endommagé (sa valeur de contrôle ne correspond pas) ; il n’a donc pas été ouvert.
+share_tampered	it	Questo link è stato modificato o danneggiato (il valore di controllo non corrisponde), quindi non è stato aperto.
+share_tampered	es	Este enlace fue modificado o está dañado (su valor de control no coincide), por eso no se abrió.
+share_tampered	pt	Esta ligação foi alterada ou está danificada (o valor de controlo não coincide), por isso não foi aberta.
+share_tampered	de	Dieser Link wurde verändert oder ist beschädigt (der Prüfwert stimmt nicht), deshalb wurde er nicht geöffnet.
+share_tampered	hu	Ez a link módosult vagy megsérült (az ellenőrző érték nem egyezik), ezért nem nyílt meg.
+share_tampered	sq	Kjo lidhje është ndryshuar ose dëmtuar (vlera e kontrollit nuk përputhet), ndaj nuk u hap.
+share_tampered	hy	Այս հղումը փոփոխվել կամ վնասվել է (ստուգիչ արժեքը չի համապատասխանում), ուստի չի բացվել։
+share_tampered	bg	Връзката е променена или повредена (контролната стойност не съвпада), затова не беше отворена.
+share_tampered	hr	Ova je poveznica izmijenjena ili oštećena (kontrolna vrijednost se ne podudara), pa nije otvorena.
+share_tampered	cs	Tento odkaz byl změněn nebo poškozen (kontrolní hodnota nesouhlasí), proto nebyl otevřen.
+share_tampered	el	Ο σύνδεσμος τροποποιήθηκε ή είναι κατεστραμμένος (η τιμή ελέγχου δεν ταιριάζει), γι’ αυτό δεν άνοιξε.
+share_tampered	yi	דער לינק איז געענדערט אָדער בייש (דער קאָנטראָל־ווערט שטימט נישט), דערפֿאַר איז ער נישט געעפֿנט געוואָרן.
+share_tampered	ru	Ссылка изменена или повреждена (контрольное значение не совпадает), поэтому она не была открыта.
+share_tampered	mk	Врската е изменета или оштетена (контролната вредност не се совпаѓа), затоа не беше отворена.
+share_tampered	pl	Ten link został zmieniony lub uszkodzony (wartość kontrolna się nie zgadza), więc go nie otwarto.
+share_tampered	rmy	O linki ruslo ja phagljo (e kontrolosko valjutipe na si jekh), vaš kova na putardjas.
+share_tampered	sr	Ова веза је измењена или оштећена (контролна вредност се не поклапа), па није отворена.
+share_tampered	sk	Tento odkaz bol zmenený alebo poškodený (kontrolná hodnota nesedí), preto sa neotvoril.
+share_tampered	tt	Бу сылтама үзгәртелгән яки зыян күргән (тикшерү кыйммәте туры килми), шуңа ачылмады.
+share_tampered	tr	Bu bağlantı değiştirilmiş veya bozulmuş (denetim değeri uyuşmuyor), bu yüzden açılmadı.
+share_tampered	uk	Посилання змінено або пошкоджено (контрольне значення не збігається), тому його не відкрито.
+share_tampered	rue	Одказ змінено або пошкоджено (контрольна годнота ся не збігать), тому ся не одкрыв.
+share_tampered	eo	Ĉi tiu ligilo estis ŝanĝita aŭ difektita (ĝia kontrolvaloro ne kongruas), do ĝi ne estis malfermita.
+share_tampered	la	Hic nexus mutatus vel corruptus est (valor probationis non congruit), itaque apertus non est.
+share_longlink	en	Long link ({0} characters): some apps and mailers cut long links. Send it as a text file instead.
+share_longlink	ro	Link lung ({0} de caractere): unele aplicații și programe de e-mail taie linkurile lungi. Trimite-l mai bine ca fișier text.
+share_longlink	fr	Lien long ({0} caractères) : certaines applications et messageries coupent les liens longs. Envoyez-le plutôt comme fichier texte.
+share_longlink	it	Link lungo ({0} caratteri): alcune app e programmi di posta tagliano i link lunghi. Invialo piuttosto come file di testo.
+share_longlink	es	Enlace largo ({0} caracteres): algunas aplicaciones y correos cortan los enlaces largos. Envíalo mejor como archivo de texto.
+share_longlink	pt	Ligação longa ({0} carateres): algumas aplicações e programas de correio cortam ligações longas. Envie-a antes como ficheiro de texto.
+share_longlink	de	Langer Link ({0} Zeichen): Manche Apps und Mailprogramme kürzen lange Links. Sende ihn besser als Textdatei.
+share_longlink	hu	Hosszú link ({0} karakter): egyes alkalmazások és levelezők levágják a hosszú linkeket. Küldd inkább szövegfájlként.
+share_longlink	sq	Lidhje e gjatë ({0} shenja): disa aplikacione dhe programe postare i presin lidhjet e gjata. Dërgoje më mirë si skedar teksti.
+share_longlink	hy	Երկար հղում ({0} նիշ)․ որոշ ծրագրեր կտրում են երկար հղումները։ Ավելի լավ է ուղարկել տեքստային ֆայլով։
+share_longlink	bg	Дълга връзка ({0} знака): някои приложения и пощенски програми режат дългите връзки. По-добре я изпратете като текстов файл.
+share_longlink	hr	Dugačka poveznica ({0} znakova): neke aplikacije i programi za e-poštu skraćuju duge poveznice. Pošaljite je radije kao tekstualnu datoteku.
+share_longlink	cs	Dlouhý odkaz ({0} znaků): některé aplikace a poštovní programy dlouhé odkazy ořezávají. Pošlete jej raději jako textový soubor.
+share_longlink	el	Μακρύς σύνδεσμος ({0} χαρακτήρες): ορισμένες εφαρμογές και προγράμματα αλληλογραφίας κόβουν τους μακρούς συνδέσμους. Στείλτε τον καλύτερα ως αρχείο κειμένου.
+share_longlink	yi	לאַנגער לינק ({0} צייכנס): עטלעכע אַפּס און פּאָסט־פּראָגראַמען שנײַדן אָפּ לאַנגע לינקס. שיקט אים בעסער ווי טעקסט־טעקע.
+share_longlink	ru	Длинная ссылка ({0} символов): некоторые приложения и почтовые программы обрезают длинные ссылки. Лучше отправьте её текстовым файлом.
+share_longlink	mk	Долга врска ({0} знаци): некои апликации и поштенски програми ги режат долгите врски. Подобро испратете ја како текстуална датотека.
+share_longlink	pl	Długi link ({0} znaków): niektóre aplikacje i programy pocztowe obcinają długie linki. Wyślij go raczej jako plik tekstowy.
+share_longlink	rmy	Bari linki ({0} semnuri): varesave aplikaciji thaj e-mailosko programi čhinen e bare linkes. Bičhal les maj mištes sar lil e vakeripnaskoro.
+share_longlink	sr	Дугачка веза ({0} знакова): неке апликације и програми за пошту скраћују дугачке везе. Пошаљите је радије као текстуалну датотеку.
+share_longlink	sk	Dlhý odkaz ({0} znakov): niektoré aplikácie a poštové programy dlhé odkazy orezávajú. Pošlite ho radšej ako textový súbor.
+share_longlink	tt	Озын сылтама ({0} билге): кайбер кушымталар һәм почта программалары озын сылтамаларны кисә. Аны текст файл итеп җибәрегез.
+share_longlink	tr	Uzun bağlantı ({0} karakter): bazı uygulamalar ve e-posta programları uzun bağlantıları keser. Bunun yerine metin dosyası olarak gönderin.
+share_longlink	uk	Довге посилання ({0} символів): деякі застосунки й поштові програми обрізають довгі посилання. Краще надішліть його текстовим файлом.
+share_longlink	rue	Довгый одказ ({0} знаків): дакотры додатки і поштові проґрамы обрізують довгы одказы. Ліпше пошліт го яко текстовый файл.
+share_longlink	eo	Longa ligilo ({0} signoj): iuj aplikaĵoj kaj retpoŝtiloj detranĉas longajn ligilojn. Sendu ĝin prefere kiel tekstdosieron.
+share_longlink	la	Nexus longus ({0} litterae): quaedam applicationes et epistulae nexus longos praecidunt. Mitte potius ut fasciculum textus.
+share_hidden	en	Private cards in hot-seat mode: only the game page link was copied.
+share_hidden	ro	Cărți private în modul „la masă”: s-a copiat doar linkul paginii jocului.
+share_hidden	fr	Cartes privées en mode « à deux sur un écran » : seul le lien de la page du jeu a été copié.
+share_hidden	it	Carte private in modalità «a turno sullo stesso schermo»: copiato solo il link della pagina del gioco.
+share_hidden	es	Cartas privadas en el modo «por turnos en la misma pantalla»: solo se copió el enlace de la página del juego.
+share_hidden	pt	Cartas privadas no modo «à vez no mesmo ecrã»: copiou-se só a ligação da página do jogo.
+share_hidden	de	Private Karten im Hot-Seat-Modus: Es wurde nur der Link zur Spielseite kopiert.
+share_hidden	hu	Privát lapok „egy gépen” módban: csak a játék oldalának linkje lett másolva.
+share_hidden	sq	Letra private në modalitetin «në një ekran»: u kopjua vetëm lidhja e faqes së lojës.
+share_hidden	hy	Գաղտնի թղթեր «մեկ էկրանով» ռեժիմում․ պատճենվեց միայն խաղի էջի հղումը։
+share_hidden	bg	Лични карти в режим „на един екран“: копирана е само връзката към страницата на играта.
+share_hidden	hr	Privatne karte u načinu „na jednom zaslonu“: kopirana je samo poveznica stranice igre.
+share_hidden	cs	Soukromé karty v režimu „u jedné obrazovky“: zkopírován byl jen odkaz na stránku hry.
+share_hidden	el	Ιδιωτικά φύλλα στη λειτουργία «σε μία οθόνη»: αντιγράφηκε μόνο ο σύνδεσμος της σελίδας του παιχνιδιού.
+share_hidden	yi	פּריוואַטע קאַרטן אין «אויף איין עקראַן» מאָדע: נאָר דער לינק פֿון דער שפּיל־זײַט איז קאָפּירט געוואָרן.
+share_hidden	ru	Скрытые карты в режиме «за одним экраном»: скопирована только ссылка на страницу игры.
+share_hidden	mk	Приватни карти во режим „на еден екран“: копирана е само врската до страницата на играта.
+share_hidden	pl	Prywatne karty w trybie „przy jednym ekranie”: skopiowano tylko link do strony gry.
+share_hidden	rmy	Privatna karti ando režimo «pe jekh ekrano»: kopirisardo si numaj o linki e khelimaske lilesko.
+share_hidden	sr	Приватне карте у режиму „на једном екрану“: копирана је само веза странице игре.
+share_hidden	sk	Súkromné karty v režime „pri jednej obrazovke“: skopírovaný bol len odkaz na stránku hry.
+share_hidden	tt	«Бер экранда» режимында шәхси карталар: уен битенең сылтамасы гына күчерелде.
+share_hidden	tr	«Tek ekranda sırayla» kipinde özel kartlar: yalnızca oyun sayfasının bağlantısı kopyalandı.
+share_hidden	uk	Приховані карти в режимі «за одним екраном»: скопійовано лише посилання на сторінку гри.
+share_hidden	rue	Приватны карты в режімі «коло єдного екрана»: скопіровано лем одказ на сторінку гры.
+share_hidden	eo	Privataj kartoj en la reĝimo «ĉe unu ekrano»: kopiiĝis nur la ligilo al la ludpaĝo.
+share_hidden	la	Chartae privatae in modo «ad unam tabulam»: nexus paginae ludi solus exscriptus est.

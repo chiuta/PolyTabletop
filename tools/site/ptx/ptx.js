@@ -72,22 +72,20 @@
   P.ui = function () { return ui || (ui = import(BASE + 'ptx-ui.js').then(function (m) { css(); return m; }, function (e) { ui = null; throw e; })); };
   P.open = function (what, opener) { return Promise.all([P.ui(), P.load()]).then(function (a) { return a[0].open(what, opener || D.activeElement); }); };
   P.share = function (o) { return P.open('share', o && o.opener); };
-  // pages describe the current game / position: PTX.provide(function () { return { title, text?, url?, pos: { s, m, l, mv: [...] } } })
+  // pages describe the current game / position: PTX.provide(function () { return { title, text?, url?, pos: { g: <game id>, s: <seed>, m: <mode 0|1|2>, l: <level>, mv: [...] } } })
   var provider = null;
   P.provide = function (fn) { provider = fn; };
   P.info = function () { var o = {}; try { o = (provider && provider()) || {}; } catch (e) { o = {}; } return o; };
-  // position in the fragment: #play&s=<seed>&m=<mode>&l=<level>&mv=<move>,<move>... (each move percent-encoded)
-  P.posHash = function (pos, tab) {
-    if (!pos || pos.s == null) return '';
-    return '#' + (tab || 'play') + '&s=' + pos.s + '&m=' + (pos.m | 0) + '&l=' + (pos.l | 0) + (pos.mv && pos.mv.length ? '&mv=' + pos.mv.map(encodeURIComponent).join(',') : '');
-  };
-  P.readPos = function (hash) {
-    var h = (hash == null ? location.hash : hash).replace(/^#/, ''), o = {}, seen = false;
-    h.split('&').slice(1).forEach(function (kv) { var i = kv.indexOf('='); if (i < 1) return; o[kv.slice(0, i)] = kv.slice(i + 1); seen = true; });
-    if (!seen || !/^\d{1,16}$/.test(o.s || '')) return null;
-    var mv = []; try { mv = o.mv ? o.mv.split(',').map(decodeURIComponent) : []; } catch (e) { return null; }
-    if (mv.length > 2000 || /^\d+$/.test(o.m || '') === false) return null;
-    return { s: +o.s, m: Math.min(2, +o.m), l: /^\d$/.test(o.l || '') ? +o.l : 1, mv: mv };
+  // position links (SHARE_LINKS.md): the codec is ptl.js (an ES module, loaded when a link is read or made)
+  var ptl = null;
+  P.ptl = function () { return ptl || (ptl = import(BASE + 'ptl.js').catch(function (e) { ptl = null; throw e; })); };
+  // the position the address asks for: Promise of null (none) | { error: 'bad' | 'tamper' } | { g, s, m, l, mv, lang }  (g '' = an older link: the page's own game)
+  P.readPos = function (href) {
+    var u = String(href == null ? location.href : href);
+    if (!/[#?&](?:s|seed)=\d/.test(u)) return Promise.resolve(null);
+    return P.ptl().then(function (L) {
+      return L.parseFull(u).then(function (r) { var p = r.pos; return r.ok ? { g: p.g, s: p.s, m: L.modeOf(p.h), l: p.l, mv: p.mv, lang: p.lang } : { error: r.error }; });
+    }).catch(function () { return { error: 'bad' }; });
   };
   // ---- Auto zoom: boards register here; the button is shared by every page type
   P.stage = function () { P.stages++; place(); };
