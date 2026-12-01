@@ -17,7 +17,7 @@ use eframe::egui::{
     self, epaint::Shadow, Color32, CornerRadius, FontData, FontDefinitions, FontFamily, FontId,
     Stroke, TextStyle,
 };
-use std::sync::atomic::{AtomicU8, Ordering};
+use std::sync::atomic::{AtomicU16, Ordering};
 use std::sync::Arc;
 
 pub const FONT_CORMORANT: &[u8] = include_bytes!("../assets/fonts/CormorantGaramond-SemiBold.ttf");
@@ -49,6 +49,10 @@ pub fn button_family() -> FontFamily {
 /// Familie serif display, subțire (Cormorant Garamond Regular) — subtitluri.
 pub fn display_family() -> FontFamily {
     FontFamily::Name("display".into())
+}
+/// Familie pentru dislexie: DejaVu Sans (litere late, deschise, fără serife) înaintea celorlalte.
+pub fn dyslexia_family() -> FontFamily {
+    FontFamily::Name("dys".into())
 }
 
 /// Instalează fonturile; se apelează o dată la crearea contextului.
@@ -97,6 +101,10 @@ pub fn install_fonts(ctx: &egui::Context) {
         chain(&["LoraMedium", "Lora", "DejaVuSans"], &tail_prop),
     );
     fd.families.insert(
+        dyslexia_family(),
+        chain(&["DejaVuSans", "Lora"], &tail_prop),
+    );
+    fd.families.insert(
         display_family(),
         chain(&["CormorantRegular", "Lora", "DejaVuSans"], &tail_prop),
     );
@@ -137,7 +145,55 @@ pub struct Palette {
     pub bad: Color32,
 }
 
+/// Contrast înalt: negru / alb pur, accent galben (întunecat) sau albastru închis (luminos).
+fn palette_contrast(dark: bool) -> Palette {
+    if dark {
+        Palette {
+            bg: rgb(0x000000),
+            panel: rgb(0x000000),
+            panel2: rgb(0x0a0a0a),
+            panel3: rgb(0x1a1a1a),
+            panel4: rgb(0x333333),
+            text: rgb(0xffffff),
+            muted: rgb(0xe0e0e0),
+            border: rgb(0xffffff),
+            card: rgb(0xffffff),
+            card_edge: rgb(0xffe14d),
+            gold: rgb(0xffe14d),
+            gold2: rgb(0xffff80),
+            gold_line: rgb(0xffe14d),
+            red_suit: rgb(0xc00000),
+            black_suit: rgb(0x000000),
+            ok: rgb(0x66ff99),
+            bad: rgb(0xff8080),
+        }
+    } else {
+        Palette {
+            bg: rgb(0xffffff),
+            panel: rgb(0xffffff),
+            panel2: rgb(0xf5f5f5),
+            panel3: rgb(0xe6e6e6),
+            panel4: rgb(0xcccccc),
+            text: rgb(0x000000),
+            muted: rgb(0x1a1a1a),
+            border: rgb(0x000000),
+            card: rgb(0xffffff),
+            card_edge: rgb(0x000000),
+            gold: rgb(0x003a8c),
+            gold2: rgb(0x002266),
+            gold_line: rgb(0x000000),
+            red_suit: rgb(0xb00000),
+            black_suit: rgb(0x000000),
+            ok: rgb(0x005c2e),
+            bad: rgb(0xa00000),
+        }
+    }
+}
+
 pub fn palette(dark: bool) -> Palette {
+    if crate::access::contrast_on() {
+        return palette_contrast(dark);
+    }
     if dark {
         Palette {
             bg: rgb(0x0d0a08),
@@ -185,12 +241,18 @@ const fn rgb(c: u32) -> Color32 {
     Color32::from_rgb((c >> 16) as u8, (c >> 8) as u8, c as u8)
 }
 
-/// 0 = neaplicat, 1 = întunecat, 2 = luminos (ca să nu reconstruim stilul la fiecare cadru).
-static APPLIED: AtomicU8 = AtomicU8::new(0);
+/// 0 = neaplicat; altfel biți: 1 = întunecat, 2 = luminos, apoi contrast / focalizare / dislexie / spațiere
+/// (ca să nu reconstruim stilul la fiecare cadru).
+static APPLIED: AtomicU16 = AtomicU16::new(0);
 
 /// Aplică tema (vizuale, stiluri de text, spațiere). Ieftină dacă tema nu s-a schimbat.
 pub fn apply(ctx: &egui::Context, dark: bool) {
-    let want = if dark { 1 } else { 2 };
+    let a = crate::access::get();
+    let want: u16 = (if dark { 1 } else { 2 })
+        | (u16::from(a.contrast) << 2)
+        | (u16::from(a.big_focus) << 3)
+        | (u16::from(a.dyslexia) << 4)
+        | (u16::from(a.spacing) << 5);
     if APPLIED.swap(want, Ordering::Relaxed) == want {
         return;
     }
@@ -228,6 +290,18 @@ pub fn apply(ctx: &egui::Context, dark: bool) {
     };
     v.selection.stroke = Stroke::new(1.0, p.gold2);
     v.weak_text_alpha = 0.7;
+    if a.contrast {
+        v.override_text_color = Some(p.text);
+        v.weak_text_alpha = 1.0;
+        v.selection.bg_fill = if dark {
+            Color32::from_rgb(0x00, 0x3a, 0x8c)
+        } else {
+            Color32::from_rgb(0xff, 0xe1, 0x4d)
+        };
+    }
+    if a.big_focus || a.contrast {
+        v.selection.stroke = Stroke::new(if a.big_focus { 4.0 } else { 2.5 }, p.gold2);
+    }
 
     let w = &mut v.widgets;
     w.noninteractive.bg_fill = p.panel;
@@ -256,6 +330,19 @@ pub fn apply(ctx: &egui::Context, dark: bool) {
     w.open.bg_stroke = Stroke::new(1.0, p.gold);
     w.open.fg_stroke = Stroke::new(1.0, p.gold2);
     w.open.corner_radius = r6;
+    if a.contrast {
+        for ws in [
+            &mut w.noninteractive,
+            &mut w.inactive,
+            &mut w.hovered,
+            &mut w.active,
+            &mut w.open,
+        ] {
+            ws.bg_stroke = Stroke::new(2.0, p.border);
+            ws.fg_stroke = Stroke::new(2.0, p.text);
+        }
+        w.hovered.bg_stroke = Stroke::new(3.0, p.gold2);
+    }
     let th = if dark {
         egui::Theme::Dark
     } else {
@@ -264,17 +351,22 @@ pub fn apply(ctx: &egui::Context, dark: bool) {
     ctx.set_theme(th);
     ctx.set_visuals_of(th, v);
 
+    let (head, body, button) = if a.dyslexia {
+        (dyslexia_family(), dyslexia_family(), dyslexia_family())
+    } else {
+        (heading_family(), FontFamily::Proportional, button_family())
+    };
+    // DejaVu Sans are litere mai late: puțin mai mici ca să nu iasă din panouri
+    let k = if a.dyslexia { 0.92 } else { 1.0 };
     ctx.style_mut_of(th, |s| {
         s.text_styles
-            .insert(TextStyle::Heading, FontId::new(25.0, heading_family()));
+            .insert(TextStyle::Heading, FontId::new(25.0 * k, head));
         s.text_styles
-            .insert(TextStyle::Body, FontId::new(15.0, FontFamily::Proportional));
+            .insert(TextStyle::Body, FontId::new(15.0 * k, body.clone()));
         s.text_styles
-            .insert(TextStyle::Button, FontId::new(15.0, button_family()));
-        s.text_styles.insert(
-            TextStyle::Small,
-            FontId::new(12.5, FontFamily::Proportional),
-        );
+            .insert(TextStyle::Button, FontId::new(15.0 * k, button));
+        s.text_styles
+            .insert(TextStyle::Small, FontId::new(12.5 * k, body));
         s.text_styles.insert(
             TextStyle::Monospace,
             FontId::new(14.0, FontFamily::Monospace),

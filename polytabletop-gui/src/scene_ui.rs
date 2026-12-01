@@ -282,6 +282,9 @@ fn draw_token(
             );
         }
     }
+    if crate::access::get().patterns {
+        crate::access::draw_pattern(p, c, r * 0.82, color);
+    }
     if !glyph.is_empty() {
         let lum = color.r() as f32 * 0.3 + color.g() as f32 * 0.59 + color.b() as f32 * 0.11;
         let tc = if lum > 150.0 {
@@ -735,7 +738,7 @@ pub fn hit_near(s: &Scene, x: f32, y: f32, slop: f32) -> Option<usize> {
 
 /// Alocă spațiul scenei, o desenează și întoarce indicele zonei apăsate (dacă există).
 /// Ciupirea (sau Ctrl + rotița) schimbă mărirea; defilarea o face zona de derulare din jur.
-pub fn show(ui: &mut egui::Ui, s: &Scene) -> Option<usize> {
+pub fn show(ui: &mut egui::Ui, s: &Scene, cursor: Option<usize>) -> Option<usize> {
     let (resp, painter) = ui.allocate_painter(Vec2::new(s.w, s.h), egui::Sense::click());
     let slop = crate::layout::hit_slop(crate::layout::touch_seen());
     let local = |q: Pos2| (q.x - resp.rect.min.x, q.y - resp.rect.min.y);
@@ -746,6 +749,7 @@ pub fn show(ui: &mut egui::Ui, s: &Scene) -> Option<usize> {
     if resp.hovered() {
         let dz = ui.ctx().input(|i| i.zoom_delta());
         if dz.is_finite() && dz > 0.0 && (dz - 1.0).abs() > 1e-4 {
+            crate::autofit::manual_zoom();
             set_zoom(ui.ctx(), zoom(ui.ctx()) * dz);
         }
     }
@@ -757,6 +761,24 @@ pub fn show(ui: &mut egui::Ui, s: &Scene) -> Option<usize> {
         None
     };
     crate::scene_fx::overlay(&painter, resp.rect.min, &fr, pressed);
+    if let Some(h) = cursor.and_then(|i| s.hits.get(i)) {
+        let o = resp.rect.min.to_vec2();
+        let col = c32(s.marks[2]);
+        match h.shape {
+            polytabletop_scene::Shape::Rect(x, y, w, hh) => crate::access::cursor_ring(
+                &painter,
+                Rect::from_min_size(Pos2::new(x, y), Vec2::new(w, hh)).translate(o),
+                6.0,
+                col,
+            ),
+            polytabletop_scene::Shape::Circle(x, y, r) => crate::access::cursor_ring(
+                &painter,
+                Rect::from_center_size(Pos2::new(x, y) + o, Vec2::splat(r * 2.0)),
+                r,
+                col,
+            ),
+        }
+    }
     if hover.is_some() {
         ui.ctx().set_cursor_icon(egui::CursorIcon::PointingHand);
     }

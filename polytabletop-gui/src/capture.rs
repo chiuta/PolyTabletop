@@ -356,7 +356,7 @@ fn chunk(out: &mut Vec<u8>, kind: &[u8; 4], data: &[u8]) {
     out.extend_from_slice(&crc32(&body).to_be_bytes());
 }
 
-fn png(w: u32, h: u32, rgb: &[u8]) -> Vec<u8> {
+pub(crate) fn png(w: u32, h: u32, rgb: &[u8]) -> Vec<u8> {
     let mut raw = Vec::with_capacity(rgb.len() + h as usize);
     for row in rgb.chunks(w as usize * 3) {
         raw.push(0);

@@ -1600,3 +1600,1380 @@ text_size	uk	Розмір тексту
 text_size	rue	Розмір тексту
 text_size	eo	Grandeco de teksto
 text_size	la	Magnitudo litterarum
+a11y	en	Accessibility
+a11y	ro	Accesibilitate
+a11y	fr	Accessibilité
+a11y	it	Accessibilità
+a11y	es	Accesibilidad
+a11y	pt	Acessibilidade
+a11y	de	Barrierefreiheit
+a11y	hu	Akadálymentesség
+a11y	sq	Qasshmëria
+a11y	hy	Մատչելիություն
+a11y	bg	Достъпност
+a11y	hr	Pristupačnost
+a11y	cs	Přístupnost
+a11y	el	Προσβασιμότητα
+a11y	yi	צוטריטלעכקייט
+a11y	ru	Специальные возможности
+a11y	mk	Пристапност
+a11y	pl	Dostępność
+a11y	rmy	Lićarimata
+a11y	sr	Приступачност
+a11y	sk	Prístupnosť
+a11y	tt	Үтемлелек
+a11y	tr	Erişilebilirlik
+a11y	uk	Доступність
+a11y	rue	Доступность
+a11y	eo	Alirebleco
+a11y	la	Accessibilitas
+a11y_auto_theme	en	Automatic
+a11y_auto_theme	ro	Automat
+a11y_auto_theme	fr	Automatique
+a11y_auto_theme	it	Automatico
+a11y_auto_theme	es	Automático
+a11y_auto_theme	pt	Automático
+a11y_auto_theme	de	Automatisch
+a11y_auto_theme	hu	Automatikus
+a11y_auto_theme	sq	Automatik
+a11y_auto_theme	hy	Ավտոմատ
+a11y_auto_theme	bg	Автоматично
+a11y_auto_theme	hr	Automatski
+a11y_auto_theme	cs	Automaticky
+a11y_auto_theme	el	Αυτόματο
+a11y_auto_theme	yi	אויטאָמאַטיש
+a11y_auto_theme	ru	Автоматически
+a11y_auto_theme	mk	Автоматски
+a11y_auto_theme	pl	Automatycznie
+a11y_auto_theme	rmy	Automatikano
+a11y_auto_theme	sr	Аутоматски
+a11y_auto_theme	sk	Automaticky
+a11y_auto_theme	tt	Автомат
+a11y_auto_theme	tr	Otomatik
+a11y_auto_theme	uk	Автоматично
+a11y_auto_theme	rue	Автоматічно
+a11y_auto_theme	eo	Aŭtomata
+a11y_auto_theme	la	Automaticus
+a11y_contrast	en	High contrast
+a11y_contrast	ro	Contrast ridicat
+a11y_contrast	fr	Contraste élevé
+a11y_contrast	it	Contrasto elevato
+a11y_contrast	es	Alto contraste
+a11y_contrast	pt	Alto contraste
+a11y_contrast	de	Hoher Kontrast
+a11y_contrast	hu	Nagy kontraszt
+a11y_contrast	sq	Kontrast i lartë
+a11y_contrast	hy	Բարձր կոնտրաստ
+a11y_contrast	bg	Висок контраст
+a11y_contrast	hr	Visoki kontrast
+a11y_contrast	cs	Vysoký kontrast
+a11y_contrast	el	Υψηλή αντίθεση
+a11y_contrast	yi	הויכער קאנטראסט
+a11y_contrast	ru	Высокая контрастность
+a11y_contrast	mk	Висок контраст
+a11y_contrast	pl	Wysoki kontrast
+a11y_contrast	rmy	Bari kontrasto
+a11y_contrast	sr	Висок контраст
+a11y_contrast	sk	Vysoký kontrast
+a11y_contrast	tt	Югары контраст
+a11y_contrast	tr	Yüksek karşıtlık
+a11y_contrast	uk	Високий контраст
+a11y_contrast	rue	Высокый контраст
+a11y_contrast	eo	Alta kontrasto
+a11y_contrast	la	Magnum discrimen
+a11y_dys	en	Dyslexia-friendly font
+a11y_dys	ro	Font pentru dislexie
+a11y_dys	fr	Police adaptée à la dyslexie
+a11y_dys	it	Carattere per la dislessia
+a11y_dys	es	Fuente para dislexia
+a11y_dys	pt	Fonte para dislexia
+a11y_dys	de	Legasthenie-freundliche Schrift
+a11y_dys	hu	Diszlexiabarát betűtípus
+a11y_dys	sq	Shkronja për disleksinë
+a11y_dys	hy	Դիսլեքսիայի համար հարմար տառատեսակ
+a11y_dys	bg	Шрифт за дислексия
+a11y_dys	hr	Font prilagođen disleksiji
+a11y_dys	cs	Písmo pro dyslexii
+a11y_dys	el	Γραμματοσειρά για δυσλεξία
+a11y_dys	yi	שריפֿט פֿאַר דיסלעקסיע
+a11y_dys	ru	Шрифт для дислексии
+a11y_dys	mk	Фонт за дислексија
+a11y_dys	pl	Czcionka dla osób z dysleksją
+a11y_dys	rmy	Font vaš e disleksija
+a11y_dys	sr	Фонт прилагођен дислексији
+a11y_dys	sk	Písmo pre dyslexiu
+a11y_dys	tt	Дислексия өчен шрифт
+a11y_dys	tr	Disleksi dostu yazı tipi
+a11y_dys	uk	Шрифт для дислексії
+a11y_dys	rue	Шріфт про дислексію
+a11y_dys	eo	Tiparo por disleksio
+a11y_dys	la	Littera dyslexiae amica
+a11y_focus	en	Large focus ring and cursor
+a11y_focus	ro	Inel de focalizare și cursor mari
+a11y_focus	fr	Grand cadre de focus et curseur
+a11y_focus	it	Anello di focus e cursore grandi
+a11y_focus	es	Anillo de foco y cursor grandes
+a11y_focus	pt	Anel de foco e cursor grandes
+a11y_focus	de	Großer Fokusrahmen und Cursor
+a11y_focus	hu	Nagy fókuszkeret és kurzor
+a11y_focus	sq	Unazë e madhe fokusi dhe kursor
+a11y_focus	hy	Մեծ ֆոկուսի շրջանակ և կուրսոր
+a11y_focus	bg	Голям фокус и курсор
+a11y_focus	hr	Veliki okvir fokusa i kursor
+a11y_focus	cs	Velký rámeček fokusu a kurzor
+a11y_focus	el	Μεγάλο πλαίσιο εστίασης και δρομέας
+a11y_focus	yi	גרויסער פֿאָקוס־ראַם און קורסאָר
+a11y_focus	ru	Крупная рамка фокуса и курсор
+a11y_focus	mk	Голема рамка на фокусот и курсор
+a11y_focus	pl	Duża ramka fokusu i kursor
+a11y_focus	rmy	Bari ramka thaj kursori
+a11y_focus	sr	Велики оквир фокуса и курсор
+a11y_focus	sk	Veľký rámik fokusu a kurzor
+a11y_focus	tt	Зур фокус рамкасы һәм курсор
+a11y_focus	tr	Büyük odak çerçevesi ve imleç
+a11y_focus	uk	Велика рамка фокуса і курсор
+a11y_focus	rue	Великый рамік фокусу і курсор
+a11y_focus	eo	Granda fokuskadro kaj kursoro
+a11y_focus	la	Magnus focus et cursor
+a11y_motion	en	Reduce motion
+a11y_motion	ro	Mișcare redusă
+a11y_motion	fr	Réduire les animations
+a11y_motion	it	Riduci il movimento
+a11y_motion	es	Reducir el movimiento
+a11y_motion	pt	Reduzir o movimento
+a11y_motion	de	Bewegung reduzieren
+a11y_motion	hu	Mozgás csökkentése
+a11y_motion	sq	Ul lëvizjen
+a11y_motion	hy	Նվազեցնել շարժումը
+a11y_motion	bg	Намалено движение
+a11y_motion	hr	Smanji kretanje
+a11y_motion	cs	Omezit pohyb
+a11y_motion	el	Μείωση κίνησης
+a11y_motion	yi	רעדוצירן באַוועגונג
+a11y_motion	ru	Уменьшить анимацию
+a11y_motion	mk	Намали го движењето
+a11y_motion	pl	Ogranicz ruch
+a11y_motion	rmy	Cida lićaripe
+a11y_motion	sr	Смањи кретање
+a11y_motion	sk	Znížiť pohyb
+a11y_motion	tt	Хәрәкәтне киметү
+a11y_motion	tr	Hareketi azalt
+a11y_motion	uk	Зменшити рух
+a11y_motion	rue	Зменшити рух
+a11y_motion	eo	Malpliigi movon
+a11y_motion	la	Motum minuere
+a11y_palette	en	Colour palette
+a11y_palette	ro	Paletă de culori
+a11y_palette	fr	Palette de couleurs
+a11y_palette	it	Tavolozza dei colori
+a11y_palette	es	Paleta de colores
+a11y_palette	pt	Paleta de cores
+a11y_palette	de	Farbpalette
+a11y_palette	hu	Színpaletta
+a11y_palette	sq	Paleta e ngjyrave
+a11y_palette	hy	Գունապնակ
+a11y_palette	bg	Цветова палитра
+a11y_palette	hr	Paleta boja
+a11y_palette	cs	Barevná paleta
+a11y_palette	el	Παλέτα χρωμάτων
+a11y_palette	yi	פֿאַרב־פּאַלעטע
+a11y_palette	ru	Цветовая палитра
+a11y_palette	mk	Палета на бои
+a11y_palette	pl	Paleta kolorów
+a11y_palette	rmy	Paleta kolorura
+a11y_palette	sr	Палета боја
+a11y_palette	sk	Farebná paleta
+a11y_palette	tt	Төс палитрасы
+a11y_palette	tr	Renk paleti
+a11y_palette	uk	Кольорова палітра
+a11y_palette	rue	Барвна палітра
+a11y_palette	eo	Kolorpaletro
+a11y_palette	la	Color paletta
+a11y_patterns	en	Patterns on pieces (hatching, dots)
+a11y_patterns	ro	Modele pe piese (hașuri, puncte)
+a11y_patterns	fr	Motifs sur les pièces (hachures, points)
+a11y_patterns	it	Motivi sui pezzi (tratteggi, punti)
+a11y_patterns	es	Patrones en las piezas (rayas, puntos)
+a11y_patterns	pt	Padrões nas peças (listras, pontos)
+a11y_patterns	de	Muster auf den Figuren (Schraffur, Punkte)
+a11y_patterns	hu	Minták a bábukon (vonalkázás, pontok)
+a11y_patterns	sq	Modele në gurë (vija, pika)
+a11y_patterns	hy	Նախշեր խաղաքարերի վրա (գծեր, կետեր)
+a11y_patterns	bg	Шарки по фигурите (щриховка, точки)
+a11y_patterns	hr	Uzorci na figurama (šrafura, točkice)
+a11y_patterns	cs	Vzory na figurkách (šrafování, tečky)
+a11y_patterns	el	Μοτίβα στα πιόνια (διαγράμμιση, τελείες)
+a11y_patterns	yi	מוסטערן אויף שטיינער (שטרישן, פּינטלעך)
+a11y_patterns	ru	Узоры на фигурах (штриховка, точки)
+a11y_patterns	mk	Шари на фигурите (шрафура, точки)
+a11y_patterns	pl	Wzory na pionkach (kreskowanie, kropki)
+a11y_patterns	rmy	Šarenipe pe pionura (xramba, ponturi)
+a11y_patterns	sr	Узорци на фигурама (шрафура, тачкице)
+a11y_patterns	sk	Vzory na figúrkach (šrafovanie, bodky)
+a11y_patterns	tt	Фигураларда үрнәкләр (штрихлар, нокталар)
+a11y_patterns	tr	Taşlarda desenler (taramalar, noktalar)
+a11y_patterns	uk	Візерунки на фігурах (штрихування, крапки)
+a11y_patterns	rue	Узоры на фіґурах (штріхованя, крапкы)
+a11y_patterns	eo	Ŝablonoj sur figuroj (strekoj, punktoj)
+a11y_patterns	la	Formae in calculis (lineae, puncta)
+a11y_reset	en	Reset accessibility settings
+a11y_reset	ro	Resetează setările de accesibilitate
+a11y_reset	fr	Réinitialiser l’accessibilité
+a11y_reset	it	Reimposta l’accessibilità
+a11y_reset	es	Restablecer accesibilidad
+a11y_reset	pt	Repor acessibilidade
+a11y_reset	de	Barrierefreiheit zurücksetzen
+a11y_reset	hu	Akadálymentesítés visszaállítása
+a11y_reset	sq	Rivendos qasshmërinë
+a11y_reset	hy	Վերականգնել մատչելիությունը
+a11y_reset	bg	Нулиране на достъпността
+a11y_reset	hr	Vrati pristupačnost
+a11y_reset	cs	Obnovit přístupnost
+a11y_reset	el	Επαναφορά προσβασιμότητας
+a11y_reset	yi	צוריקשטעלן צוטריטלעכקייט
+a11y_reset	ru	Сбросить настройки доступности
+a11y_reset	mk	Ресетирај ја пристапноста
+a11y_reset	pl	Przywróć dostępność
+a11y_reset	rmy	Cirdav i lićarimata
+a11y_reset	sr	Врати приступачност
+a11y_reset	sk	Obnoviť prístupnosť
+a11y_reset	tt	Үтемлелекне ташлау
+a11y_reset	tr	Erişilebilirliği sıfırla
+a11y_reset	uk	Скинути налаштування доступності
+a11y_reset	rue	Скинути наставлїня доступности
+a11y_reset	eo	Restarigi alirebleco
+a11y_reset	la	Accessibilitatem restituere
+a11y_spacing	en	Line spacing
+a11y_spacing	ro	Spațiere între rânduri
+a11y_spacing	fr	Interligne
+a11y_spacing	it	Interlinea
+a11y_spacing	es	Interlineado
+a11y_spacing	pt	Espaçamento entre linhas
+a11y_spacing	de	Zeilenabstand
+a11y_spacing	hu	Sorköz
+a11y_spacing	sq	Hapësira mes rreshtave
+a11y_spacing	hy	Տողերի միջակայք
+a11y_spacing	bg	Междуредие
+a11y_spacing	hr	Razmak redaka
+a11y_spacing	cs	Řádkování
+a11y_spacing	el	Διάστιχο
+a11y_spacing	yi	שורה־ווײַטקייט
+a11y_spacing	ru	Межстрочный интервал
+a11y_spacing	mk	Растојание меѓу редовите
+a11y_spacing	pl	Odstęp między wierszami
+a11y_spacing	rmy	Dur maškar e rindyi
+a11y_spacing	sr	Размак редова
+a11y_spacing	sk	Riadkovanie
+a11y_spacing	tt	Юллар аралыгы
+a11y_spacing	tr	Satır aralığı
+a11y_spacing	uk	Міжрядковий інтервал
+a11y_spacing	rue	Міжрядковый інтервал
+a11y_spacing	eo	Linispaco
+a11y_spacing	la	Interlinium
+a11y_sticky	en	Selection stays until you pick a target
+a11y_sticky	ro	Selecția rămâne până alegi ținta
+a11y_sticky	fr	La sélection reste jusqu’au choix de la cible
+a11y_sticky	it	La selezione resta finché scegli la destinazione
+a11y_sticky	es	La selección se mantiene hasta elegir el destino
+a11y_sticky	pt	A seleção mantém-se até escolher o destino
+a11y_sticky	de	Auswahl bleibt, bis du ein Ziel wählst
+a11y_sticky	hu	A kijelölés marad, amíg célt nem választasz
+a11y_sticky	sq	Zgjedhja mbetet derisa të zgjedhësh synimin
+a11y_sticky	hy	Ընտրությունը մնում է մինչև թիրախ ընտրելը
+a11y_sticky	bg	Изборът остава, докато изберете цел
+a11y_sticky	hr	Odabir ostaje dok ne odaberete cilj
+a11y_sticky	cs	Výběr zůstane, dokud nevyberete cíl
+a11y_sticky	el	Η επιλογή μένει μέχρι να διαλέξετε στόχο
+a11y_sticky	yi	די אויסוואַל בלײַבט ביז איר קלײַבט אַ ציל
+a11y_sticky	ru	Выбор сохраняется, пока вы не выберете цель
+a11y_sticky	mk	Изборот останува додека не изберете цел
+a11y_sticky	pl	Zaznaczenie zostaje, aż wybierzesz cel
+a11y_sticky	rmy	O alosaripe ačhel dži kaj alosares o ciljo
+a11y_sticky	sr	Избор остаје док не изаберете циљ
+a11y_sticky	sk	Výber zostane, kým nevyberiete cieľ
+a11y_sticky	tt	Сайлау максат сайланганчы кала
+a11y_sticky	tr	Hedef seçilene kadar seçim kalır
+a11y_sticky	uk	Вибір лишається, доки ви не оберете ціль
+a11y_sticky	rue	Выбор зістане, покы не выберете ціль
+a11y_sticky	eo	La elekto restas ĝis vi elektas celon
+a11y_sticky	la	Selectio manet donec metam eligas
+af_auto	en	Auto-fit
+af_auto	ro	Potrivire automată
+af_auto	fr	Ajustement auto
+af_auto	it	Adattamento automatico
+af_auto	es	Ajuste automático
+af_auto	pt	Ajuste automático
+af_auto	de	Automatisch einpassen
+af_auto	hu	Automatikus illesztés
+af_auto	sq	Përshtatje automatike
+af_auto	hy	Ավտոմատ համապատասխանեցում
+af_auto	bg	Автоматично побиране
+af_auto	hr	Automatsko prilagođavanje
+af_auto	cs	Automatické přizpůsobení
+af_auto	el	Αυτόματη προσαρμογή
+af_auto	yi	אויטאָמאַטישע אָנפּאַסונג
+af_auto	ru	Автоподгонка
+af_auto	mk	Автоматско прилагодување
+af_auto	pl	Autodopasowanie
+af_auto	rmy	Automatikano pašaripe
+af_auto	sr	Аутоматско прилагођавање
+af_auto	sk	Automatické prispôsobenie
+af_auto	tt	Автомат тоташтыру
+af_auto	tr	Otomatik sığdır
+af_auto	uk	Автопідгонка
+af_auto	rue	Автопідгоньованя
+af_auto	eo	Aŭtomata adaptiĝo
+af_auto	la	Accommodatio automatica
+af_reset	en	Fit to window
+af_reset	ro	Potrivește în fereastră
+af_reset	fr	Ajuster à la fenêtre
+af_reset	it	Adatta alla finestra
+af_reset	es	Ajustar a la ventana
+af_reset	pt	Ajustar à janela
+af_reset	de	An Fenster anpassen
+af_reset	hu	Ablakhoz igazítás
+af_reset	sq	Përshtat me dritaren
+af_reset	hy	Համապատասխանեցնել պատուհանին
+af_reset	bg	Побиране в прозореца
+af_reset	hr	Prilagodi prozoru
+af_reset	cs	Přizpůsobit oknu
+af_reset	el	Προσαρμογή στο παράθυρο
+af_reset	yi	אָנפּאַסן צום פֿענצטער
+af_reset	ru	Подогнать под окно
+af_reset	mk	Прилагоди на прозорецот
+af_reset	pl	Dopasuj do okna
+af_reset	rmy	Pašar ando prozori
+af_reset	sr	Прилагоди прозору
+af_reset	sk	Prispôsobiť oknu
+af_reset	tt	Тәрәзәгә тоташтыру
+af_reset	tr	Pencereye sığdır
+af_reset	uk	Підігнати під вікно
+af_reset	rue	Підігнати під вікно
+af_reset	eo	Adapti al la fenestro
+af_reset	la	Ad fenestram accommodare
+ak_board	en	Game board. Keyboard cursor: {0}
+ak_board	ro	Tabla de joc. Cursor de tastatură: {0}
+ak_board	fr	Plateau de jeu. Curseur clavier : {0}
+ak_board	it	Tavoliere. Cursore da tastiera: {0}
+ak_board	es	Tablero de juego. Cursor de teclado: {0}
+ak_board	pt	Tabuleiro de jogo. Cursor do teclado: {0}
+ak_board	de	Spielbrett. Tastaturcursor: {0}
+ak_board	hu	Játéktábla. Billentyűzetkurzor: {0}
+ak_board	sq	Tabela e lojës. Kursori i tastierës: {0}
+ak_board	hy	Խաղատախտակ։ Ստեղնաշարի կուրսոր՝ {0}
+ak_board	bg	Игрална дъска. Курсор на клавиатурата: {0}
+ak_board	hr	Ploča za igru. Kursor tipkovnice: {0}
+ak_board	cs	Herní deska. Kurzor klávesnice: {0}
+ak_board	el	Ταμπλό παιχνιδιού. Δρομέας πληκτρολογίου: {0}
+ak_board	yi	שפּיל־ברעט. טאַסטאַטור־קורסאָר: {0}
+ak_board	ru	Игровое поле. Курсор клавиатуры: {0}
+ak_board	mk	Табла за игра. Курсор на тастатурата: {0}
+ak_board	pl	Plansza do gry. Kursor klawiatury: {0}
+ak_board	rmy	Plansa e khelimasko. Kursori e tastaturako: {0}
+ak_board	sr	Табла за игру. Курсор тастатуре: {0}
+ak_board	sk	Hracia doska. Kurzor klávesnice: {0}
+ak_board	tt	Уен тактасы. Клавиатура курсоры: {0}
+ak_board	tr	Oyun tahtası. Klavye imleci: {0}
+ak_board	uk	Ігрова дошка. Курсор клавіатури: {0}
+ak_board	rue	Ігровы дошка. Курсор клавіатуры: {0}
+ak_board	eo	Ludtabulo. Klavara kursoro: {0}
+ak_board	la	Tabula ludi. Cursor tabellae clavium: {0}
+ak_selected	en	selected
+ak_selected	ro	selectat
+ak_selected	fr	sélectionné
+ak_selected	it	selezionato
+ak_selected	es	seleccionado
+ak_selected	pt	selecionado
+ak_selected	de	ausgewählt
+ak_selected	hu	kijelölve
+ak_selected	sq	i zgjedhur
+ak_selected	hy	ընտրված
+ak_selected	bg	избрано
+ak_selected	hr	odabrano
+ak_selected	cs	vybráno
+ak_selected	el	επιλεγμένο
+ak_selected	yi	אויסגעקליבן
+ak_selected	ru	выбрано
+ak_selected	mk	избрано
+ak_selected	pl	zaznaczone
+ak_selected	rmy	alosardo
+ak_selected	sr	изабрано
+ak_selected	sk	vybrané
+ak_selected	tt	сайланган
+ak_selected	tr	seçili
+ak_selected	uk	вибрано
+ak_selected	rue	выбрано
+ak_selected	eo	elektita
+ak_selected	la	selectum
+ak_target	en	possible target
+ak_target	ro	țintă posibilă
+ak_target	fr	cible possible
+ak_target	it	destinazione possibile
+ak_target	es	destino posible
+ak_target	pt	destino possível
+ak_target	de	mögliches Ziel
+ak_target	hu	lehetséges cél
+ak_target	sq	synim i mundshëm
+ak_target	hy	հնարավոր թիրախ
+ak_target	bg	възможна цел
+ak_target	hr	moguće odredište
+ak_target	cs	možný cíl
+ak_target	el	πιθανός στόχος
+ak_target	yi	מעגלעכער ציל
+ak_target	ru	возможная цель
+ak_target	mk	можна цел
+ak_target	pl	możliwy cel
+ak_target	rmy	šaj ciljo
+ak_target	sr	могуће одредиште
+ak_target	sk	možný cieľ
+ak_target	tt	мөмкин максат
+ak_target	tr	olası hedef
+ak_target	uk	можлива ціль
+ak_target	rue	можна ціль
+ak_target	eo	ebla celo
+ak_target	la	possibilis meta
+kb_arrows	en	move the cursor over the board
+kb_arrows	ro	mută cursorul peste tablă
+kb_arrows	fr	déplacer le curseur sur le plateau
+kb_arrows	it	sposta il cursore sul tavoliere
+kb_arrows	es	mover el cursor por el tablero
+kb_arrows	pt	mover o cursor pelo tabuleiro
+kb_arrows	de	Cursor über das Brett bewegen
+kb_arrows	hu	a kurzor mozgatása a táblán
+kb_arrows	sq	lëviz kursorin mbi tabelë
+kb_arrows	hy	տեղափոխել կուրսորը տախտակի վրա
+kb_arrows	bg	движение на курсора по дъската
+kb_arrows	hr	pomakni kursor po ploči
+kb_arrows	cs	pohyb kurzoru po desce
+kb_arrows	el	μετακίνηση δρομέα στο ταμπλό
+kb_arrows	yi	באַוועגן דעם קורסאָר איבערן ברעט
+kb_arrows	ru	двигать курсор по полю
+kb_arrows	mk	движи го курсорот по таблата
+kb_arrows	pl	przesuń kursor po planszy
+kb_arrows	rmy	ljav o kursori pe plansa
+kb_arrows	sr	помери курсор по табли
+kb_arrows	sk	pohyb kurzora po doske
+kb_arrows	tt	курсорны тактада күчерү
+kb_arrows	tr	imleci tahta üzerinde gezdir
+kb_arrows	uk	рухати курсор по дошці
+kb_arrows	rue	рухати курсор по дошці
+kb_arrows	eo	movi la kursoron sur la tabulo
+kb_arrows	la	cursorem per tabulam movere
+kb_cancel	en	cancel the selection
+kb_cancel	ro	anulează selecția
+kb_cancel	fr	annuler la sélection
+kb_cancel	it	annulla la selezione
+kb_cancel	es	cancelar la selección
+kb_cancel	pt	cancelar a seleção
+kb_cancel	de	Auswahl aufheben
+kb_cancel	hu	a kijelölés törlése
+kb_cancel	sq	anulo zgjedhjen
+kb_cancel	hy	չեղարկել ընտրությունը
+kb_cancel	bg	отмяна на избора
+kb_cancel	hr	poništi odabir
+kb_cancel	cs	zrušit výběr
+kb_cancel	el	ακύρωση επιλογής
+kb_cancel	yi	אָפּשטעלן די אויסוואַל
+kb_cancel	ru	отменить выбор
+kb_cancel	mk	откажи го изборот
+kb_cancel	pl	anuluj zaznaczenie
+kb_cancel	rmy	anuliserdo o alosaripe
+kb_cancel	sr	поништи избор
+kb_cancel	sk	zrušiť výber
+kb_cancel	tt	сайлауны кире кагу
+kb_cancel	tr	seçimi iptal et
+kb_cancel	uk	скасувати вибір
+kb_cancel	rue	скасовати выбор
+kb_cancel	eo	nuligi la elekton
+kb_cancel	la	selectionem delere
+kb_cursor	en	Keyboard cursor: {0}
+kb_cursor	ro	Cursor de tastatură: {0}
+kb_cursor	fr	Curseur clavier : {0}
+kb_cursor	it	Cursore da tastiera: {0}
+kb_cursor	es	Cursor de teclado: {0}
+kb_cursor	pt	Cursor do teclado: {0}
+kb_cursor	de	Tastaturcursor: {0}
+kb_cursor	hu	Billentyűzetkurzor: {0}
+kb_cursor	sq	Kursori i tastierës: {0}
+kb_cursor	hy	Ստեղնաշարի կուրսոր՝ {0}
+kb_cursor	bg	Курсор на клавиатурата: {0}
+kb_cursor	hr	Kursor tipkovnice: {0}
+kb_cursor	cs	Kurzor klávesnice: {0}
+kb_cursor	el	Δρομέας πληκτρολογίου: {0}
+kb_cursor	yi	טאַסטאַטור־קורסאָר: {0}
+kb_cursor	ru	Курсор клавиатуры: {0}
+kb_cursor	mk	Курсор на тастатурата: {0}
+kb_cursor	pl	Kursor klawiatury: {0}
+kb_cursor	rmy	Kursori e tastaturako: {0}
+kb_cursor	sr	Курсор тастатуре: {0}
+kb_cursor	sk	Kurzor klávesnice: {0}
+kb_cursor	tt	Клавиатура курсоры: {0}
+kb_cursor	tr	Klavye imleci: {0}
+kb_cursor	uk	Курсор клавіатури: {0}
+kb_cursor	rue	Курсор клавіатуры: {0}
+kb_cursor	eo	Klavara kursoro: {0}
+kb_cursor	la	Cursor tabellae clavium: {0}
+kb_help_full	en	help · full screen
+kb_help_full	ro	ajutor · ecran complet
+kb_help_full	fr	aide · plein écran
+kb_help_full	it	aiuto · schermo intero
+kb_help_full	es	ayuda · pantalla completa
+kb_help_full	pt	ajuda · ecrã inteiro
+kb_help_full	de	Hilfe · Vollbild
+kb_help_full	hu	súgó · teljes képernyő
+kb_help_full	sq	ndihmë · ekran i plotë
+kb_help_full	hy	օգնություն · ամբողջ էկրան
+kb_help_full	bg	помощ · цял екран
+kb_help_full	hr	pomoć · cijeli zaslon
+kb_help_full	cs	nápověda · celá obrazovka
+kb_help_full	el	βοήθεια · πλήρης οθόνη
+kb_help_full	yi	הילף · פֿולער עקראַן
+kb_help_full	ru	справка · полный экран
+kb_help_full	mk	помош · цел екран
+kb_help_full	pl	pomoc · pełny ekran
+kb_help_full	rmy	zor · sa o ekrano
+kb_help_full	sr	помоћ · цео екран
+kb_help_full	sk	pomoc · celá obrazovka
+kb_help_full	tt	ярдәм · тулы экран
+kb_help_full	tr	yardım · tam ekran
+kb_help_full	uk	довідка · повний екран
+kb_help_full	rue	поміч · цілый екран
+kb_help_full	eo	helpo · plena ekrano
+kb_help_full	la	auxilium · plenum velum
+kb_panels	en	show or hide the game list and the moves
+kb_panels	ro	arată / ascunde lista de jocuri și mutările
+kb_panels	fr	afficher / masquer la liste des jeux et les coups
+kb_panels	it	mostra / nascondi l’elenco dei giochi e le mosse
+kb_panels	es	mostrar / ocultar la lista de juegos y las jugadas
+kb_panels	pt	mostrar / ocultar a lista de jogos e as jogadas
+kb_panels	de	Spielliste und Züge ein- / ausblenden
+kb_panels	hu	a játéklista és a lépések mutatása / elrejtése
+kb_panels	sq	shfaq / fshih listën e lojërave dhe lëvizjet
+kb_panels	hy	ցուցադրել / թաքցնել խաղերի ցանկը և քայլերը
+kb_panels	bg	показване / скриване на списъка с игри и ходовете
+kb_panels	hr	prikaži / sakrij popis igara i poteze
+kb_panels	cs	zobrazit / skrýt seznam her a tahy
+kb_panels	el	εμφάνιση / απόκρυψη λίστας παιχνιδιών και κινήσεων
+kb_panels	yi	ווײַזן / באַהאַלטן די שפּיל־ליסטע און די ציגן
+kb_panels	ru	показать / скрыть список игр и ходы
+kb_panels	mk	прикажи / сокриј го списокот игри и потезите
+kb_panels	pl	pokaż / ukryj listę gier i ruchy
+kb_panels	rmy	sikav / garav o lil e khelimatengo thaj e ljaripena
+kb_panels	sr	прикажи / сакриј списак игара и потезе
+kb_panels	sk	zobraziť / skryť zoznam hier a ťahy
+kb_panels	tt	уеннар исемлеген һәм атлауларны күрсәтү / яшерү
+kb_panels	tr	oyun listesini ve hamleleri göster / gizle
+kb_panels	uk	показати / сховати список ігор і ходи
+kb_panels	rue	показати / сховати список ігор і хіды
+kb_panels	eo	montri / kaŝi la ludliston kaj la movojn
+kb_panels	la	indicem ludorum et motus ostendere / celare
+kb_prev_next	en	previous / next target
+kb_prev_next	ro	ținta precedentă / următoare
+kb_prev_next	fr	cible précédente / suivante
+kb_prev_next	it	destinazione precedente / successiva
+kb_prev_next	es	destino anterior / siguiente
+kb_prev_next	pt	destino anterior / seguinte
+kb_prev_next	de	vorheriges / nächstes Ziel
+kb_prev_next	hu	előző / következő cél
+kb_prev_next	sq	synimi i mëparshëm / i radhës
+kb_prev_next	hy	նախորդ / հաջորդ թիրախ
+kb_prev_next	bg	предишна / следваща цел
+kb_prev_next	hr	prethodno / sljedeće odredište
+kb_prev_next	cs	předchozí / další cíl
+kb_prev_next	el	προηγούμενος / επόμενος στόχος
+kb_prev_next	yi	פֿריִערדיקער / קומענדיקער ציל
+kb_prev_next	ru	предыдущая / следующая цель
+kb_prev_next	mk	претходна / следна цел
+kb_prev_next	pl	poprzedni / następny cel
+kb_prev_next	rmy	anglo / aver ciljo
+kb_prev_next	sr	претходно / следеће одредиште
+kb_prev_next	sk	predchádzajúci / nasledujúci cieľ
+kb_prev_next	tt	алдагы / киләсе максат
+kb_prev_next	tr	önceki / sonraki hedef
+kb_prev_next	uk	попередня / наступна ціль
+kb_prev_next	rue	попереднёя / наступна ціль
+kb_prev_next	eo	antaŭa / sekva celo
+kb_prev_next	la	meta prior / sequens
+kb_select	en	select (play) at the cursor
+kb_select	ro	alege (joacă) la cursor
+kb_select	fr	choisir (jouer) au curseur
+kb_select	it	scegli (gioca) al cursore
+kb_select	es	elegir (jugar) en el cursor
+kb_select	pt	escolher (jogar) no cursor
+kb_select	de	am Cursor auswählen (spielen)
+kb_select	hu	kijelölés (lépés) a kurzornál
+kb_select	sq	zgjidh (luaj) te kursori
+kb_select	hy	ընտրել (խաղալ) կուրսորի մոտ
+kb_select	bg	избор (ход) при курсора
+kb_select	hr	odaberi (odigraj) na kursoru
+kb_select	cs	vybrat (hrát) na kurzoru
+kb_select	el	επιλογή (παίξιμο) στον δρομέα
+kb_select	yi	אויסקלײַבן (שפּילן) ביים קורסאָר
+kb_select	ru	выбрать (сделать ход) на курсоре
+kb_select	mk	избери (играј) на курсорот
+kb_select	pl	wybierz (zagraj) przy kursorze
+kb_select	rmy	alos (khel) kaj kursori
+kb_select	sr	изабери (одиграј) на курсору
+kb_select	sk	vybrať (hrať) na kurzore
+kb_select	tt	курсорда сайлау (уйнау)
+kb_select	tr	imleçte seç (oyna)
+kb_select	uk	вибрати (зробити хід) на курсорі
+kb_select	rue	выбрати (ходити) на курсорі
+kb_select	eo	elekti (ludi) ĉe la kursoro
+kb_select	la	ad cursorem eligere (ludere)
+kb_title	en	Keyboard shortcuts
+kb_title	ro	Scurtături de tastatură
+kb_title	fr	Raccourcis clavier
+kb_title	it	Scorciatoie da tastiera
+kb_title	es	Atajos de teclado
+kb_title	pt	Atalhos de teclado
+kb_title	de	Tastenkürzel
+kb_title	hu	Billentyűparancsok
+kb_title	sq	Shkurtore tastiere
+kb_title	hy	Ստեղնաշարի դյուրանցումներ
+kb_title	bg	Клавишни комбинации
+kb_title	hr	Tipkovnički prečaci
+kb_title	cs	Klávesové zkratky
+kb_title	el	Συντομεύσεις πληκτρολογίου
+kb_title	yi	קלאַוויאַטור־קיצורים
+kb_title	ru	Горячие клавиши
+kb_title	mk	Кратенки на тастатурата
+kb_title	pl	Skróty klawiszowe
+kb_title	rmy	Tastaturako lokhe droma
+kb_title	sr	Пречице на тастатури
+kb_title	sk	Klávesové skratky
+kb_title	tt	Клавиатура кыска юллары
+kb_title	tr	Klavye kısayolları
+kb_title	uk	Гарячі клавіші
+kb_title	rue	Гарячі клавішы
+kb_title	eo	Klavaraj ŝparvojoj
+kb_title	la	Breves claviaturae
+pal_by	en	Blue–yellow safe (tritanopia)
+pal_by	ro	Sigură albastru–galben (tritanopie)
+pal_by	fr	Adaptée bleu–jaune (tritanopie)
+pal_by	it	Sicura blu–giallo (tritanopia)
+pal_by	es	Segura azul–amarillo (tritanopía)
+pal_by	pt	Segura azul–amarelo (tritanopia)
+pal_by	de	Blau-Gelb-sicher (Tritanopie)
+pal_by	hu	Kék–sárga biztos (tritanópia)
+pal_by	sq	E sigurt blu–verdhë (tritanopi)
+pal_by	hy	Կապույտ–դեղին անվտանգ (տրիտանոպիա)
+pal_by	bg	Безопасна за синьо–жълто (тританопия)
+pal_by	hr	Sigurno za plavo–žuto (tritanopija)
+pal_by	cs	Bezpečná modrá–žlutá (tritanopie)
+pal_by	el	Ασφαλής μπλε–κίτρινο (τριτανοπία)
+pal_by	yi	זיכער בלויַ־געל (טריטאַנאָפּיע)
+pal_by	ru	Для сине-жёлтого (тританопия)
+pal_by	mk	Безбедна за сино–жолто (тританопија)
+pal_by	pl	Bezpieczna niebiesko–żółta (trytanopia)
+pal_by	rmy	Kham kaj kalo–žolto (tritanopija)
+pal_by	sr	Безбедна за плаво–жуто (тританопија)
+pal_by	sk	Bezpečná modrá–žltá (tritanopia)
+pal_by	tt	Зәңгәр–сары өчен (тританопия)
+pal_by	tr	Mavi–sarı güvenli (tritanopi)
+pal_by	uk	Для синьо-жовтого (тританопія)
+pal_by	rue	Про синьо-жовте (тританопія)
+pal_by	eo	Sekura blua–flava (tritanopio)
+pal_by	la	Caerulea–flava tuta (tritanopia)
+pal_default	en	Default
+pal_default	ro	Implicită
+pal_default	fr	Par défaut
+pal_default	it	Predefinita
+pal_default	es	Predeterminada
+pal_default	pt	Predefinida
+pal_default	de	Standard
+pal_default	hu	Alapértelmezett
+pal_default	sq	Parazgjedhur
+pal_default	hy	Լռելյայն
+pal_default	bg	По подразбиране
+pal_default	hr	Zadano
+pal_default	cs	Výchozí
+pal_default	el	Προεπιλογή
+pal_default	yi	געוויינטלעך
+pal_default	ru	По умолчанию
+pal_default	mk	Стандардна
+pal_default	pl	Domyślna
+pal_default	rmy	Sar daj
+pal_default	sr	Подразумевана
+pal_default	sk	Predvolená
+pal_default	tt	Килешенгән
+pal_default	tr	Varsayılan
+pal_default	uk	Типова
+pal_default	rue	Стандартна
+pal_default	eo	Defaŭlta
+pal_default	la	Praedefinita
+pal_mono	en	Monochrome
+pal_mono	ro	Monocromă
+pal_mono	fr	Monochrome
+pal_mono	it	Monocromatica
+pal_mono	es	Monocromática
+pal_mono	pt	Monocromática
+pal_mono	de	Einfarbig
+pal_mono	hu	Egyszínű
+pal_mono	sq	Monokrome
+pal_mono	hy	Միագույն
+pal_mono	bg	Едноцветна
+pal_mono	hr	Jednobojna
+pal_mono	cs	Jednobarevná
+pal_mono	el	Μονόχρωμη
+pal_mono	yi	איינפֿאַרביק
+pal_mono	ru	Одноцветная
+pal_mono	mk	Еднобојна
+pal_mono	pl	Jednobarwna
+pal_mono	rmy	Jekh rango
+pal_mono	sr	Једнобојна
+pal_mono	sk	Jednofarebná
+pal_mono	tt	Бертөсле
+pal_mono	tr	Tek renkli
+pal_mono	uk	Одноколірна
+pal_mono	rue	Єдноцвітна
+pal_mono	eo	Unukolora
+pal_mono	la	Monochroma
+pal_rg	en	Red–green safe (deuteranopia, protanopia)
+pal_rg	ro	Sigură roșu–verde (deuteranopie, protanopie)
+pal_rg	fr	Adaptée rouge–vert (deutéranopie, protanopie)
+pal_rg	it	Sicura rosso–verde (deuteranopia, protanopia)
+pal_rg	es	Segura rojo–verde (deuteranopía, protanopía)
+pal_rg	pt	Segura vermelho–verde (deuteranopia, protanopia)
+pal_rg	de	Rot-Grün-sicher (Deuteranopie, Protanopie)
+pal_rg	hu	Piros–zöld biztos (deuteranópia, protanópia)
+pal_rg	sq	E sigurt kuq–jeshil (deuteranopi, protanopi)
+pal_rg	hy	Կարմիր–կանաչ անվտանգ (դեյտերանոպիա, պրոտանոպիա)
+pal_rg	bg	Безопасна за червено–зелено (деутеранопия, протанопия)
+pal_rg	hr	Sigurno za crveno–zeleno (deuteranopija, protanopija)
+pal_rg	cs	Bezpečná červená–zelená (deuteranopie, protanopie)
+pal_rg	el	Ασφαλής κόκκινο–πράσινο (δευτερανοπία, πρωτανοπία)
+pal_rg	yi	זיכער רויט־גרין (דעוטעראַנאָפּיע, פּראָטאַנאָפּיע)
+pal_rg	ru	Для красно-зелёного (дейтеранопия, протанопия)
+pal_rg	mk	Безбедна за црвено–зелено (деутеранопија, протанопија)
+pal_rg	pl	Bezpieczna czerwono–zielona (deuteranopia, protanopia)
+pal_rg	rmy	Kham kaj lolo–zeleno (deuteranopija, protanopija)
+pal_rg	sr	Безбедна за црвено–зелено (деутеранопија, протанопија)
+pal_rg	sk	Bezpečná červeno–zelená (deuteranopia, protanopia)
+pal_rg	tt	Кызыл–яшел өчен (дейтеранопия, протанопия)
+pal_rg	tr	Kırmızı–yeşil güvenli (döteranopi, protanopi)
+pal_rg	uk	Для червоно-зеленого (дейтеранопія, протанопія)
+pal_rg	rue	Про красно-зелене (дейтеранопія, протанопія)
+pal_rg	eo	Sekura ruĝa–verda (deŭteranopio, protanopio)
+pal_rg	la	Rubra–viridis tuta (deuteranopia, protanopia)
+share	en	Share
+share	ro	Partajează
+share	fr	Partager
+share	it	Condividi
+share	es	Compartir
+share	pt	Partilhar
+share	de	Teilen
+share	hu	Megosztás
+share	sq	Ndaj
+share	hy	Կիսվել
+share	bg	Споделяне
+share	hr	Podijeli
+share	cs	Sdílet
+share	el	Κοινοποίηση
+share	yi	טיילן
+share	ru	Поделиться
+share	mk	Сподели
+share	pl	Udostępnij
+share	rmy	Participin
+share	sr	Подели
+share	sk	Zdieľať
+share	tt	Бүлешү
+share	tr	Paylaş
+share	uk	Поділитися
+share	rue	Поділити ся
+share	eo	Dividi
+share	la	Communicare
+share_bad_link	en	This is not a valid PolyTabletop link.
+share_bad_link	ro	Acesta nu este un link PolyTabletop valid.
+share_bad_link	fr	Ce n’est pas un lien PolyTabletop valide.
+share_bad_link	it	Questo non è un link PolyTabletop valido.
+share_bad_link	es	Este no es un enlace de PolyTabletop válido.
+share_bad_link	pt	Esta não é uma ligação PolyTabletop válida.
+share_bad_link	de	Das ist kein gültiger PolyTabletop-Link.
+share_bad_link	hu	Ez nem érvényes PolyTabletop-link.
+share_bad_link	sq	Kjo nuk është lidhje e vlefshme PolyTabletop.
+share_bad_link	hy	Սա վավեր PolyTabletop հղում չէ։
+share_bad_link	bg	Това не е валидна връзка на PolyTabletop.
+share_bad_link	hr	Ovo nije valjana PolyTabletop poveznica.
+share_bad_link	cs	Toto není platný odkaz PolyTabletop.
+share_bad_link	el	Αυτός δεν είναι έγκυρος σύνδεσμος PolyTabletop.
+share_bad_link	yi	דאָס איז נישט קיין גילטיקער PolyTabletop־לינק.
+share_bad_link	ru	Это недействительная ссылка PolyTabletop.
+share_bad_link	mk	Ова не е валидна врска на PolyTabletop.
+share_bad_link	pl	To nie jest prawidłowy link PolyTabletop.
+share_bad_link	rmy	Kava na si lačho PolyTabletop linki.
+share_bad_link	sr	Ово није важећа PolyTabletop веза.
+share_bad_link	sk	Toto nie je platný odkaz PolyTabletop.
+share_bad_link	tt	Бу дөрес PolyTabletop сылтамасы түгел.
+share_bad_link	tr	Bu geçerli bir PolyTabletop bağlantısı değil.
+share_bad_link	uk	Це недійсне посилання PolyTabletop.
+share_bad_link	rue	Тото не дійсне посилання PolyTabletop.
+share_bad_link	eo	Tio ne estas valida PolyTabletop-ligilo.
+share_bad_link	la	Hic nexus PolyTabletop validus non est.
+share_blocked	en	Hand the screen to the player to move first: private cards must not be exported.
+share_blocked	ro	Predă mai întâi ecranul jucătorului la mutare: cărțile private nu se exportă.
+share_blocked	fr	Passez d’abord l’écran au joueur qui joue : les cartes privées ne s’exportent pas.
+share_blocked	it	Passa prima lo schermo al giocatore di turno: le carte private non si esportano.
+share_blocked	es	Pasa primero la pantalla al jugador en turno: las cartas privadas no se exportan.
+share_blocked	pt	Passe primeiro o ecrã ao jogador da vez: as cartas privadas não se exportam.
+share_blocked	de	Gib den Bildschirm zuerst an den Spieler am Zug: private Karten werden nicht exportiert.
+share_blocked	hu	Előbb add át a képernyőt a soron lévő játékosnak: a privát lapok nem exportálhatók.
+share_blocked	sq	Jepi së pari ekranin lojtarit në radhë: letrat private nuk eksportohen.
+share_blocked	hy	Սկզբում էկրանը հանձնեք քայլող խաղացողին․ գաղտնի թղթերը չեն արտահանվում։
+share_blocked	bg	Първо предайте екрана на играча на ход: личните карти не се експортират.
+share_blocked	hr	Prvo predajte zaslon igraču na potezu: privatne karte se ne izvoze.
+share_blocked	cs	Nejprve předejte obrazovku hráči na tahu: soukromé karty se neexportují.
+share_blocked	el	Δώστε πρώτα την οθόνη στον παίκτη που παίζει: τα ιδιωτικά φύλλα δεν εξάγονται.
+share_blocked	yi	גיט פֿריִער דעם עקראַן דעם שפּילער אין ציי: פּריוואַטע קאַרטן ווערן נישט עקספּאָרטירט.
+share_blocked	ru	Сначала передайте экран ходящему игроку: скрытые карты не экспортируются.
+share_blocked	mk	Прво предадете го екранот на играчот на потег: приватните карти не се извезуваат.
+share_blocked	pl	Najpierw przekaż ekran graczowi na ruchu: prywatne karty nie są eksportowane.
+share_blocked	rmy	Del o ekrano le khelutne save ljal: e privatna karti na ekportin.
+share_blocked	sr	Прво предајте екран играчу на потезу: приватне карте се не извозе.
+share_blocked	sk	Najprv odovzdajte obrazovku hráčovi na ťahu: súkromné karty sa neexportujú.
+share_blocked	tt	Башта экранны атлаучы уенчыга бирегез: шәхси карталар экспортланмый.
+share_blocked	tr	Önce ekranı sırası gelen oyuncuya verin: özel kartlar dışa aktarılmaz.
+share_blocked	uk	Спершу передайте екран гравцеві, який ходить: приватні карти не експортуються.
+share_blocked	rue	Наперед передайте екран ходячому гравцёви: приватны карты ся не експортуют.
+share_blocked	eo	Unue transdonu la ekranon al la ludanto: privataj kartoj ne eksportiĝas.
+share_blocked	la	Primum tabulam lusori cuius vices sunt trade: chartae privatae non exportantur.
+share_browser	en	Open the game page in the browser
+share_browser	ro	Deschide pagina jocului în browser
+share_browser	fr	Ouvrir la page du jeu dans le navigateur
+share_browser	it	Apri la pagina del gioco nel browser
+share_browser	es	Abrir la página del juego en el navegador
+share_browser	pt	Abrir a página do jogo no navegador
+share_browser	de	Spielseite im Browser öffnen
+share_browser	hu	A játék oldalának megnyitása a böngészőben
+share_browser	sq	Hap faqen e lojës në shfletues
+share_browser	hy	Բացել խաղի էջը դիտարկիչում
+share_browser	bg	Отваряне на страницата на играта в браузъра
+share_browser	hr	Otvori stranicu igre u pregledniku
+share_browser	cs	Otevřít stránku hry v prohlížeči
+share_browser	el	Άνοιγμα της σελίδας του παιχνιδιού στο πρόγραμμα περιήγησης
+share_browser	yi	עפֿענען די שפּיל־זײַט אין בראַוזער
+share_browser	ru	Открыть страницу игры в браузере
+share_browser	mk	Отвори ја страницата на играта во прелистувачот
+share_browser	pl	Otwórz stronę gry w przeglądarce
+share_browser	rmy	Putar e khelimasko lil ando browseri
+share_browser	sr	Отвори страницу игре у прегледачу
+share_browser	sk	Otvoriť stránku hry v prehliadači
+share_browser	tt	Уен битен браузерда ачу
+share_browser	tr	Oyun sayfasını tarayıcıda aç
+share_browser	uk	Відкрити сторінку гри в браузері
+share_browser	rue	Одкрыти сторінку гры в браузері
+share_browser	eo	Malfermi la ludpaĝon en la retumilo
+share_browser	la	Paginam ludi in navigatro aperire
+share_copied	en	Copied: {0}
+share_copied	ro	Copiat: {0}
+share_copied	fr	Copié : {0}
+share_copied	it	Copiato: {0}
+share_copied	es	Copiado: {0}
+share_copied	pt	Copiado: {0}
+share_copied	de	Kopiert: {0}
+share_copied	hu	Másolva: {0}
+share_copied	sq	U kopjua: {0}
+share_copied	hy	Պատճենվեց՝ {0}
+share_copied	bg	Копирано: {0}
+share_copied	hr	Kopirano: {0}
+share_copied	cs	Zkopírováno: {0}
+share_copied	el	Αντιγράφηκε: {0}
+share_copied	yi	קאָפּירט: {0}
+share_copied	ru	Скопировано: {0}
+share_copied	mk	Копирано: {0}
+share_copied	pl	Skopiowano: {0}
+share_copied	rmy	Kopirisardo: {0}
+share_copied	sr	Копирано: {0}
+share_copied	sk	Skopírované: {0}
+share_copied	tt	Күчереп алынды: {0}
+share_copied	tr	Kopyalandı: {0}
+share_copied	uk	Скопійовано: {0}
+share_copied	rue	Скопіровано: {0}
+share_copied	eo	Kopiite: {0}
+share_copied	la	Exscriptum: {0}
+share_copy_game	en	Copy game link
+share_copy_game	ro	Copiază linkul jocului
+share_copy_game	fr	Copier le lien du jeu
+share_copy_game	it	Copia il link del gioco
+share_copy_game	es	Copiar el enlace del juego
+share_copy_game	pt	Copiar a ligação do jogo
+share_copy_game	de	Spiellink kopieren
+share_copy_game	hu	A játék linkjének másolása
+share_copy_game	sq	Kopjo lidhjen e lojës
+share_copy_game	hy	Պատճենել խաղի հղումը
+share_copy_game	bg	Копиране на връзката към играта
+share_copy_game	hr	Kopiraj poveznicu igre
+share_copy_game	cs	Zkopírovat odkaz na hru
+share_copy_game	el	Αντιγραφή συνδέσμου παιχνιδιού
+share_copy_game	yi	קאָפּירן דעם שפּיל־לינק
+share_copy_game	ru	Скопировать ссылку на игру
+share_copy_game	mk	Копирај ја врската до играта
+share_copy_game	pl	Skopiuj link do gry
+share_copy_game	rmy	Kopiris o linki e khelimasko
+share_copy_game	sr	Копирај везу до игре
+share_copy_game	sk	Skopírovať odkaz na hru
+share_copy_game	tt	Уен сылтамасын күчерү
+share_copy_game	tr	Oyun bağlantısını kopyala
+share_copy_game	uk	Скопіювати посилання на гру
+share_copy_game	rue	Скопіровати одказ на гру
+share_copy_game	eo	Kopii la ligilon al la ludo
+share_copy_game	la	Nexum ludi exscribere
+share_copy_pos	en	Copy position link
+share_copy_pos	ro	Copiază linkul poziției
+share_copy_pos	fr	Copier le lien de la position
+share_copy_pos	it	Copia il link della posizione
+share_copy_pos	es	Copiar el enlace de la posición
+share_copy_pos	pt	Copiar a ligação da posição
+share_copy_pos	de	Positionslink kopieren
+share_copy_pos	hu	A állás linkjének másolása
+share_copy_pos	sq	Kopjo lidhjen e pozicionit
+share_copy_pos	hy	Պատճենել դիրքի հղումը
+share_copy_pos	bg	Копиране на връзката към позицията
+share_copy_pos	hr	Kopiraj poveznicu položaja
+share_copy_pos	cs	Zkopírovat odkaz na pozici
+share_copy_pos	el	Αντιγραφή συνδέσμου θέσης
+share_copy_pos	yi	קאָפּירן דעם פּאָזיציע־לינק
+share_copy_pos	ru	Скопировать ссылку на позицию
+share_copy_pos	mk	Копирај ја врската до позицијата
+share_copy_pos	pl	Skopiuj link do pozycji
+share_copy_pos	rmy	Kopiris o linki e pozicijako
+share_copy_pos	sr	Копирај везу до позиције
+share_copy_pos	sk	Skopírovať odkaz na pozíciu
+share_copy_pos	tt	Позиция сылтамасын күчерү
+share_copy_pos	tr	Konum bağlantısını kopyala
+share_copy_pos	uk	Скопіювати посилання на позицію
+share_copy_pos	rue	Скопіровати одказ на позіцію
+share_copy_pos	eo	Kopii la ligilon al la pozicio
+share_copy_pos	la	Nexum positionis exscribere
+share_file	en	File name
+share_file	ro	Nume de fișier
+share_file	fr	Nom du fichier
+share_file	it	Nome del file
+share_file	es	Nombre del archivo
+share_file	pt	Nome do ficheiro
+share_file	de	Dateiname
+share_file	hu	Fájlnév
+share_file	sq	Emri i skedarit
+share_file	hy	Ֆայլի անունը
+share_file	bg	Име на файла
+share_file	hr	Naziv datoteke
+share_file	cs	Název souboru
+share_file	el	Όνομα αρχείου
+share_file	yi	טעקע־נאָמען
+share_file	ru	Имя файла
+share_file	mk	Име на датотеката
+share_file	pl	Nazwa pliku
+share_file	rmy	Anav e fajlosko
+share_file	sr	Назив датотеке
+share_file	sk	Názov súboru
+share_file	tt	Файл исеме
+share_file	tr	Dosya adı
+share_file	uk	Назва файлу
+share_file	rue	Назва файлу
+share_file	eo	Dosiernomo
+share_file	la	Nomen fasciculi
+share_loaded	en	Position loaded ({0} moves).
+share_loaded	ro	Poziție încărcată ({0} mutări).
+share_loaded	fr	Position chargée ({0} coups).
+share_loaded	it	Posizione caricata ({0} mosse).
+share_loaded	es	Posición cargada ({0} jugadas).
+share_loaded	pt	Posição carregada ({0} jogadas).
+share_loaded	de	Stellung geladen ({0} Züge).
+share_loaded	hu	Állás betöltve ({0} lépés).
+share_loaded	sq	Pozicioni u ngarkua ({0} lëvizje).
+share_loaded	hy	Դիրքը բեռնվեց ({0} քայլ)։
+share_loaded	bg	Позицията е заредена ({0} хода).
+share_loaded	hr	Položaj učitan ({0} poteza).
+share_loaded	cs	Pozice načtena ({0} tahů).
+share_loaded	el	Η θέση φορτώθηκε ({0} κινήσεις).
+share_loaded	yi	פּאָזיציע געלאָדן ({0} ציגן).
+share_loaded	ru	Позиция загружена ({0} ходов).
+share_loaded	mk	Позицијата е вчитана ({0} потези).
+share_loaded	pl	Wczytano pozycję ({0} ruchów).
+share_loaded	rmy	Pozicija ladini ({0} ljaripena).
+share_loaded	sr	Позиција учитана ({0} потеза).
+share_loaded	sk	Pozícia načítaná ({0} ťahov).
+share_loaded	tt	Позиция йөкләнде ({0} атлау).
+share_loaded	tr	Konum yüklendi ({0} hamle).
+share_loaded	uk	Позицію завантажено ({0} ходів).
+share_loaded	rue	Позіцію заладовано ({0} хідів).
+share_loaded	eo	Pozicio ŝargita ({0} movoj).
+share_loaded	la	Positio onerata ({0} motus).
+share_long	en	Too many moves for one link: the link with the seed only was copied.
+share_long	ro	Prea multe mutări pentru un link: s-a copiat linkul doar cu sămânța.
+share_long	fr	Trop de coups pour un lien : seul le lien avec la graine a été copié.
+share_long	it	Troppe mosse per un link: copiato il link con il solo seme.
+share_long	es	Demasiadas jugadas para un enlace: se copió el enlace solo con la semilla.
+share_long	pt	Demasiadas jogadas para uma ligação: copiou-se só a ligação com a semente.
+share_long	de	Zu viele Züge für einen Link: Es wurde nur der Link mit dem Startwert kopiert.
+share_long	hu	Túl sok lépés egy linkhez: csak a magot tartalmazó link lett másolva.
+share_long	sq	Shumë lëvizje për një lidhje: u kopjua vetëm lidhja me farën.
+share_long	hy	Շատ քայլեր մեկ հղման համար․ պատճենվեց միայն սերմով հղումը։
+share_long	bg	Твърде много ходове за една връзка: копирана е връзката само със семето.
+share_long	hr	Previše poteza za jednu poveznicu: kopirana je poveznica samo sa sjemenom.
+share_long	cs	Příliš mnoho tahů pro jeden odkaz: zkopírován byl jen odkaz se semínkem.
+share_long	el	Πάρα πολλές κινήσεις για έναν σύνδεσμο: αντιγράφηκε μόνο ο σύνδεσμος με τον σπόρο.
+share_long	yi	צו פֿיל ציגן פֿאַר איין לינק: נאָר דער לינק מיטן זאָמען איז קאָפּירט.
+share_long	ru	Слишком много ходов для одной ссылки: скопирована ссылка только с зерном.
+share_long	mk	Премногу потези за една врска: копирана е врската само со семето.
+share_long	pl	Zbyt wiele ruchów na jeden link: skopiowano link tylko z ziarnem.
+share_long	rmy	But ljaripena vaš jekh linki: kopirisardo san o linki numaj le semenosa.
+share_long	sr	Превише потеза за једну везу: копирана је веза само са семеном.
+share_long	sk	Príliš veľa ťahov pre jeden odkaz: skopírovaný bol len odkaz so semienkom.
+share_long	tt	Бер сылтама өчен атлаулар артык күп: орлык кына булган сылтама күчерелде.
+share_long	tr	Tek bağlantı için çok fazla hamle: yalnızca tohumlu bağlantı kopyalandı.
+share_long	uk	Забагато ходів для одного посилання: скопійовано посилання лише із зерном.
+share_long	rue	Забагато хідів про один одказ: скопіровано одказ лем із зерном.
+share_long	eo	Tro multaj movoj por unu ligilo: kopiiĝis nur la ligilo kun la semo.
+share_long	la	Nimis multi motus pro uno nexu: nexus cum semine solo exscriptus est.
+share_mail	en	Send by e-mail
+share_mail	ro	Trimite prin e-mail
+share_mail	fr	Envoyer par e-mail
+share_mail	it	Invia per e-mail
+share_mail	es	Enviar por correo
+share_mail	pt	Enviar por e-mail
+share_mail	de	Per E-Mail senden
+share_mail	hu	Küldés e-mailben
+share_mail	sq	Dërgo me e-mail
+share_mail	hy	Ուղարկել էլ. փոստով
+share_mail	bg	Изпращане по имейл
+share_mail	hr	Pošalji e-poštom
+share_mail	cs	Odeslat e-mailem
+share_mail	el	Αποστολή με email
+share_mail	yi	שיקן דורך אימעיל
+share_mail	ru	Отправить по e-mail
+share_mail	mk	Испрати по е-пошта
+share_mail	pl	Wyślij e-mailem
+share_mail	rmy	Bičhal e-mailosa
+share_mail	sr	Пошаљи е-поштом
+share_mail	sk	Odoslať e-mailom
+share_mail	tt	Электрон почта белән җибәрү
+share_mail	tr	E-postayla gönder
+share_mail	uk	Надіслати електронною поштою
+share_mail	rue	Росслати імейлом
+share_mail	eo	Sendi per retpoŝto
+share_mail	la	Per epistulam electronicam mittere
+share_mismatch	en	The link does not restore the same position.
+share_mismatch	ro	Linkul nu reface aceeași poziție.
+share_mismatch	fr	Le lien ne restitue pas la même position.
+share_mismatch	it	Il link non ripristina la stessa posizione.
+share_mismatch	es	El enlace no restaura la misma posición.
+share_mismatch	pt	A ligação não restaura a mesma posição.
+share_mismatch	de	Der Link stellt nicht dieselbe Stellung wieder her.
+share_mismatch	hu	A link nem ugyanazt az állást állítja helyre.
+share_mismatch	sq	Lidhja nuk rikthen të njëjtin pozicion.
+share_mismatch	hy	Հղումը չի վերականգնում նույն դիրքը։
+share_mismatch	bg	Връзката не възстановява същата позиция.
+share_mismatch	hr	Poveznica ne vraća isti položaj.
+share_mismatch	cs	Odkaz neobnoví stejnou pozici.
+share_mismatch	el	Ο σύνδεσμος δεν επαναφέρει την ίδια θέση.
+share_mismatch	yi	דער לינק שטעלט נישט צוריק די זעלבע פּאָזיציע.
+share_mismatch	ru	Ссылка не восстанавливает ту же позицию.
+share_mismatch	mk	Врската не ја враќа истата позиција.
+share_mismatch	pl	Link nie przywraca tej samej pozycji.
+share_mismatch	rmy	O linki na boldel i pozicija.
+share_mismatch	sr	Веза не враћа исту позицију.
+share_mismatch	sk	Odkaz neobnoví rovnakú pozíciu.
+share_mismatch	tt	Сылтама шул ук позицияне торгызмый.
+share_mismatch	tr	Bağlantı aynı konumu geri getirmiyor.
+share_mismatch	uk	Посилання не відновлює ту саму позицію.
+share_mismatch	rue	Одказ не одновлює тоту саму позіцію.
+share_mismatch	eo	La ligilo ne restarigas la saman pozicion.
+share_mismatch	la	Nexus eandem positionem non restituit.
+share_nonrep	en	This game cannot be restored from a link: the game page link was copied.
+share_nonrep	ro	Jocul nu poate fi refăcut dintr-un link: s-a copiat linkul paginii jocului.
+share_nonrep	fr	Ce jeu ne peut pas être restitué par un lien : le lien de la page du jeu a été copié.
+share_nonrep	it	Questo gioco non si può ripristinare da un link: copiato il link della pagina del gioco.
+share_nonrep	es	Este juego no se puede restaurar desde un enlace: se copió el enlace de la página del juego.
+share_nonrep	pt	Este jogo não pode ser restaurado por uma ligação: copiou-se a ligação da página do jogo.
+share_nonrep	de	Dieses Spiel lässt sich nicht aus einem Link wiederherstellen: Der Link zur Spielseite wurde kopiert.
+share_nonrep	hu	Ez a játék nem állítható vissza linkből: a játék oldalának linkje lett másolva.
+share_nonrep	sq	Kjo lojë nuk rikthehet nga një lidhje: u kopjua lidhja e faqes së lojës.
+share_nonrep	hy	Այս խաղը հնարավոր չէ վերականգնել հղումից․ պատճենվեց խաղի էջի հղումը։
+share_nonrep	bg	Играта не може да се възстанови от връзка: копирана е връзката към страницата ѝ.
+share_nonrep	hr	Ova se igra ne može vratiti iz poveznice: kopirana je poveznica stranice igre.
+share_nonrep	cs	Tuto hru nelze z odkazu obnovit: zkopírován byl odkaz na stránku hry.
+share_nonrep	el	Το παιχνίδι δεν επαναφέρεται από σύνδεσμο: αντιγράφηκε ο σύνδεσμος της σελίδας του.
+share_nonrep	yi	דאָס שפּיל לאָזט זיך נישט צוריקשטעלן פֿון אַ לינק: דער לינק צו דער שפּיל־זײַט איז קאָפּירט.
+share_nonrep	ru	Эту игру нельзя восстановить по ссылке: скопирована ссылка на страницу игры.
+share_nonrep	mk	Играта не може да се врати од врска: копирана е врската до нејзината страница.
+share_nonrep	pl	Tej gry nie można odtworzyć z linku: skopiowano link do strony gry.
+share_nonrep	rmy	Kadi khelimasko ni šaj boldel katar linki: kopirisardo si o linki e khelimaske lilesko.
+share_nonrep	sr	Ова игра се не може вратити из везе: копирана је веза странице игре.
+share_nonrep	sk	Túto hru nemožno z odkazu obnoviť: skopírovaný bol odkaz na stránku hry.
+share_nonrep	tt	Бу уенны сылтамадан торгызып булмый: уен битенең сылтамасы күчерелде.
+share_nonrep	tr	Bu oyun bağlantıdan geri yüklenemez: oyun sayfasının bağlantısı kopyalandı.
+share_nonrep	uk	Цю гру не можна відновити за посиланням: скопійовано посилання на сторінку гри.
+share_nonrep	rue	Тоту гру не мож одновити з одказу: скопіровано одказ на сторінку гры.
+share_nonrep	eo	Ĉi tiu ludo ne restarigeblas el ligilo: la ligilo al la ludpaĝo estas kopiita.
+share_nonrep	la	Hic ludus ex nexu restitui non potest: nexus paginae ludi exscriptus est.
+share_note	en	Nothing is sent anywhere: a link holds the game, the seed and the moves.
+share_note	ro	Nu se trimite nimic nicăieri: linkul conține jocul, sămânța și mutările.
+share_note	fr	Rien n’est envoyé : le lien contient le jeu, la graine et les coups.
+share_note	it	Non viene inviato nulla: il link contiene gioco, seme e mosse.
+share_note	es	No se envía nada: el enlace contiene el juego, la semilla y las jugadas.
+share_note	pt	Nada é enviado: a ligação contém o jogo, a semente e as jogadas.
+share_note	de	Es wird nichts gesendet: Der Link enthält Spiel, Startwert und Züge.
+share_note	hu	Semmi sem kerül elküldésre: a link a játékot, a magot és a lépéseket tartalmazza.
+share_note	sq	Asgjë nuk dërgohet: lidhja ka lojën, farën dhe lëvizjet.
+share_note	hy	Ոչինչ չի ուղարկվում․ հղումը պարունակում է խաղը, սերմը և քայլերը։
+share_note	bg	Нищо не се изпраща: връзката съдържа играта, семето и ходовете.
+share_note	hr	Ništa se ne šalje: poveznica sadrži igru, sjeme i poteze.
+share_note	cs	Nic se neodesílá: odkaz obsahuje hru, semínko a tahy.
+share_note	el	Τίποτα δεν στέλνεται: ο σύνδεσμος περιέχει το παιχνίδι, τον σπόρο και τις κινήσεις.
+share_note	yi	גאָרנישט ווערט נישט געשיקט: דער לינק האַלט דאָס שפּיל, דעם זאָמען און די ציגן.
+share_note	ru	Ничего не отправляется: ссылка содержит игру, зерно и ходы.
+share_note	mk	Ништо не се испраќа: врската ги содржи играта, семето и потезите.
+share_note	pl	Nic nie jest wysyłane: link zawiera grę, ziarno i ruchy.
+share_note	rmy	Khanči na bičhalela: o linki ašti e khelimaski, o semeni thaj e ljaripena.
+share_note	sr	Ништа се не шаље: веза садржи игру, семе и потезе.
+share_note	sk	Nič sa neodosiela: odkaz obsahuje hru, semienko a ťahy.
+share_note	tt	Беркая бернәрсә җибәрелми: сылтамада уен, орлык һәм атлаулар бар.
+share_note	tr	Hiçbir şey gönderilmez: bağlantı oyunu, tohumu ve hamleleri içerir.
+share_note	uk	Нічого не надсилається: посилання містить гру, зерно і ходи.
+share_note	rue	Ніч ся не посилать: одказ містить гру, зерно і хіды.
+share_note	eo	Nenio estas sendata: la ligilo enhavas la ludon, la semon kaj la movojn.
+share_note	la	Nihil mittitur: nexus ludum, semen et motus continet.
+share_open	en	Open a shared link (paste it here)
+share_open	ro	Deschide un link primit (lipește-l aici)
+share_open	fr	Ouvrir un lien reçu (collez-le ici)
+share_open	it	Apri un link ricevuto (incollalo qui)
+share_open	es	Abrir un enlace recibido (pégalo aquí)
+share_open	pt	Abrir uma ligação recebida (cole-a aqui)
+share_open	de	Geteilten Link öffnen (hier einfügen)
+share_open	hu	Kapott link megnyitása (illeszd be ide)
+share_open	sq	Hap një lidhje të marrë (ngjite këtu)
+share_open	hy	Բացել ստացված հղումը (տեղադրեք այստեղ)
+share_open	bg	Отваряне на получена връзка (поставете я тук)
+share_open	hr	Otvori primljenu poveznicu (zalijepite je ovdje)
+share_open	cs	Otevřít přijatý odkaz (vložte jej sem)
+share_open	el	Άνοιγμα συνδέσμου (επικολλήστε τον εδώ)
+share_open	yi	עפֿענען אַ באַקומענעם לינק (קלעפּט אים דאָ)
+share_open	ru	Открыть полученную ссылку (вставьте её сюда)
+share_open	mk	Отвори добиена врска (залепете ја овде)
+share_open	pl	Otwórz otrzymany link (wklej go tutaj)
+share_open	rmy	Putar linki so ankerdan (thov les kathe)
+share_open	sr	Отвори примљену везу (налепите је овде)
+share_open	sk	Otvoriť prijatý odkaz (vložte ho sem)
+share_open	tt	Алынган сылтаманы ачу (монда куегыз)
+share_open	tr	Alınan bağlantıyı aç (buraya yapıştırın)
+share_open	uk	Відкрити отримане посилання (вставте його сюди)
+share_open	rue	Одкрыти дістане посилання (вставте го тут)
+share_open	eo	Malfermi ricevitan ligilon (algluu ĝin ĉi tie)
+share_open	la	Nexum acceptum aperire (hic insere)
+share_open_btn	en	Open link
+share_open_btn	ro	Deschide linkul
+share_open_btn	fr	Ouvrir le lien
+share_open_btn	it	Apri il link
+share_open_btn	es	Abrir el enlace
+share_open_btn	pt	Abrir a ligação
+share_open_btn	de	Link öffnen
+share_open_btn	hu	Link megnyitása
+share_open_btn	sq	Hap lidhjen
+share_open_btn	hy	Բացել հղումը
+share_open_btn	bg	Отваряне на връзката
+share_open_btn	hr	Otvori poveznicu
+share_open_btn	cs	Otevřít odkaz
+share_open_btn	el	Άνοιγμα συνδέσμου
+share_open_btn	yi	עפֿענען דעם לינק
+share_open_btn	ru	Открыть ссылку
+share_open_btn	mk	Отвори ја врската
+share_open_btn	pl	Otwórz link
+share_open_btn	rmy	Putar o linki
+share_open_btn	sr	Отвори везу
+share_open_btn	sk	Otvoriť odkaz
+share_open_btn	tt	Сылтаманы ачу
+share_open_btn	tr	Bağlantıyı aç
+share_open_btn	uk	Відкрити посилання
+share_open_btn	rue	Одкрыти одказ
+share_open_btn	eo	Malfermi la ligilon
+share_open_btn	la	Nexum aperire
+share_png	en	Save the board as PNG
+share_png	ro	Salvează tabla ca PNG
+share_png	fr	Enregistrer le plateau en PNG
+share_png	it	Salva il tavoliere come PNG
+share_png	es	Guardar el tablero como PNG
+share_png	pt	Guardar o tabuleiro como PNG
+share_png	de	Brett als PNG speichern
+share_png	hu	A tábla mentése PNG-ként
+share_png	sq	Ruaj tabelën si PNG
+share_png	hy	Պահել տախտակը որպես PNG
+share_png	bg	Запис на дъската като PNG
+share_png	hr	Spremi ploču kao PNG
+share_png	cs	Uložit desku jako PNG
+share_png	el	Αποθήκευση ταμπλό ως PNG
+share_png	yi	אָפּהיטן דאָס ברעט װי PNG
+share_png	ru	Сохранить поле как PNG
+share_png	mk	Зачувај ја таблата како PNG
+share_png	pl	Zapisz planszę jako PNG
+share_png	rmy	Ušaraj i plansa sar PNG
+share_png	sr	Сачувај таблу као PNG
+share_png	sk	Uložiť dosku ako PNG
+share_png	tt	Тактаны PNG итеп саклау
+share_png	tr	Tahtayı PNG olarak kaydet
+share_png	uk	Зберегти дошку як PNG
+share_png	rue	Заховати дошку як PNG
+share_png	eo	Konservi la tabulon kiel PNG
+share_png	la	Tabulam ut PNG servare
+share_png_fail	en	The picture could not be saved.
+share_png_fail	ro	Imaginea nu a putut fi salvată.
+share_png_fail	fr	L’image n’a pas pu être enregistrée.
+share_png_fail	it	Non è stato possibile salvare l’immagine.
+share_png_fail	es	No se pudo guardar la imagen.
+share_png_fail	pt	Não foi possível guardar a imagem.
+share_png_fail	de	Das Bild konnte nicht gespeichert werden.
+share_png_fail	hu	A képet nem sikerült menteni.
+share_png_fail	sq	Imazhi nuk u ruajt dot.
+share_png_fail	hy	Նկարը չհաջողվեց պահել։
+share_png_fail	bg	Изображението не можа да бъде записано.
+share_png_fail	hr	Slika se nije mogla spremiti.
+share_png_fail	cs	Obrázek se nepodařilo uložit.
+share_png_fail	el	Η εικόνα δεν μπόρεσε να αποθηκευτεί.
+share_png_fail	yi	דאָס בילד האָט זיך נישט געלאָזט אָפּהיטן.
+share_png_fail	ru	Не удалось сохранить изображение.
+share_png_fail	mk	Сликата не можеше да се зачува.
+share_png_fail	pl	Nie udało się zapisać obrazu.
+share_png_fail	rmy	I fotografija na šaj ušardili.
+share_png_fail	sr	Слику није било могуће сачувати.
+share_png_fail	sk	Obrázok sa nepodarilo uložiť.
+share_png_fail	tt	Рәсемне саклап булмады.
+share_png_fail	tr	Resim kaydedilemedi.
+share_png_fail	uk	Не вдалося зберегти зображення.
+share_png_fail	rue	Образ ся не дало заховати.
+share_png_fail	eo	La bildo ne povis esti konservita.
+share_png_fail	la	Imago servari non potuit.
+share_png_wait	en	Saving the picture…
+share_png_wait	ro	Se salvează imaginea…
+share_png_wait	fr	Enregistrement de l’image…
+share_png_wait	it	Salvataggio dell’immagine…
+share_png_wait	es	Guardando la imagen…
+share_png_wait	pt	A guardar a imagem…
+share_png_wait	de	Bild wird gespeichert …
+share_png_wait	hu	Kép mentése…
+share_png_wait	sq	Duke ruajtur imazhin…
+share_png_wait	hy	Նկարը պահվում է…
+share_png_wait	bg	Записване на изображението…
+share_png_wait	hr	Spremanje slike…
+share_png_wait	cs	Ukládání obrázku…
+share_png_wait	el	Αποθήκευση εικόνας…
+share_png_wait	yi	שפּײַכערט דאָס בילד…
+share_png_wait	ru	Сохранение изображения…
+share_png_wait	mk	Се зачувува сликата…
+share_png_wait	pl	Zapisywanie obrazu…
+share_png_wait	rmy	Ušarav i fotografija…
+share_png_wait	sr	Чување слике…
+share_png_wait	sk	Ukladanie obrázka…
+share_png_wait	tt	Рәсем саклана…
+share_png_wait	tr	Resim kaydediliyor…
+share_png_wait	uk	Збереження зображення…
+share_png_wait	rue	Заховуваня образу…
+share_png_wait	eo	Konservado de la bildo…
+share_png_wait	la	Imago servatur…
+share_saved	en	Saved: {0}
+share_saved	ro	Salvat: {0}
+share_saved	fr	Enregistré : {0}
+share_saved	it	Salvato: {0}
+share_saved	es	Guardado: {0}
+share_saved	pt	Guardado: {0}
+share_saved	de	Gespeichert: {0}
+share_saved	hu	Mentve: {0}
+share_saved	sq	U ruajt: {0}
+share_saved	hy	Պահվեց՝ {0}
+share_saved	bg	Записано: {0}
+share_saved	hr	Spremljeno: {0}
+share_saved	cs	Uloženo: {0}
+share_saved	el	Αποθηκεύτηκε: {0}
+share_saved	yi	אָפּגעהיט: {0}
+share_saved	ru	Сохранено: {0}
+share_saved	mk	Зачувано: {0}
+share_saved	pl	Zapisano: {0}
+share_saved	rmy	Ušardo: {0}
+share_saved	sr	Сачувано: {0}
+share_saved	sk	Uložené: {0}
+share_saved	tt	Саклана: {0}
+share_saved	tr	Kaydedildi: {0}
+share_saved	uk	Збережено: {0}
+share_saved	rue	Заховано: {0}
+share_saved	eo	Konservite: {0}
+share_saved	la	Servatum: {0}
+share_txt	en	Export the position as text
+share_txt	ro	Exportă poziția ca text
+share_txt	fr	Exporter la position en texte
+share_txt	it	Esporta la posizione come testo
+share_txt	es	Exportar la posición como texto
+share_txt	pt	Exportar a posição como texto
+share_txt	de	Stellung als Text exportieren
+share_txt	hu	Az állás exportálása szövegként
+share_txt	sq	Eksporto pozicionin si tekst
+share_txt	hy	Արտահանել դիրքը տեքստով
+share_txt	bg	Експорт на позицията като текст
+share_txt	hr	Izvezi položaj kao tekst
+share_txt	cs	Exportovat pozici jako text
+share_txt	el	Εξαγωγή θέσης ως κείμενο
+share_txt	yi	עקספּאָרטירן די פּאָזיציע װי טעקסט
+share_txt	ru	Экспортировать позицию как текст
+share_txt	mk	Извези ја позицијата како текст
+share_txt	pl	Eksportuj pozycję jako tekst
+share_txt	rmy	Eksportisar i pozicija sar lav
+share_txt	sr	Извези позицију као текст
+share_txt	sk	Exportovať pozíciu ako text
+share_txt	tt	Позицияне текст итеп экспортлау
+share_txt	tr	Konumu metin olarak dışa aktar
+share_txt	uk	Експортувати позицію як текст
+share_txt	rue	Експортовати позіцію як текст
+share_txt	eo	Eksporti la pozicion kiel tekston
+share_txt	la	Positionem ut textum exportare
+share_unsafe	en	Refused: this address is not safe to open.
+share_unsafe	ro	Refuzat: adresa nu este sigură de deschis.
+share_unsafe	fr	Refusé : cette adresse n’est pas sûre.
+share_unsafe	it	Rifiutato: l’indirizzo non è sicuro da aprire.
+share_unsafe	es	Rechazado: la dirección no es segura.
+share_unsafe	pt	Recusado: o endereço não é seguro.
+share_unsafe	de	Abgelehnt: Diese Adresse ist nicht sicher.
+share_unsafe	hu	Elutasítva: a cím megnyitása nem biztonságos.
+share_unsafe	sq	Refuzuar: adresa nuk është e sigurt.
+share_unsafe	hy	Մերժվեց․ հասցեն անվտանգ չէ։
+share_unsafe	bg	Отказано: адресът не е безопасен.
+share_unsafe	hr	Odbijeno: adresa nije sigurna.
+share_unsafe	cs	Odmítnuto: adresa není bezpečná.
+share_unsafe	el	Απορρίφθηκε: η διεύθυνση δεν είναι ασφαλής.
+share_unsafe	yi	אָפּגעלייגנט: די אַדרעס איז נישט זיכער.
+share_unsafe	ru	Отклонено: адрес небезопасен.
+share_unsafe	mk	Одбиено: адресата не е безбедна.
+share_unsafe	pl	Odrzucono: adres nie jest bezpieczny.
+share_unsafe	rmy	Odlo: i adresa na si sigurno.
+share_unsafe	sr	Одбијено: адреса није безбедна.
+share_unsafe	sk	Odmietnuté: adresa nie je bezpečná.
+share_unsafe	tt	Кире кагылды: адрес куркынычсыз түгел.
+share_unsafe	tr	Reddedildi: adres güvenli değil.
+share_unsafe	uk	Відхилено: адреса небезпечна.
+share_unsafe	rue	Одмітнуто: адреса небезпечна.
+share_unsafe	eo	Rifuzite: la adreso ne estas sekura.
+share_unsafe	la	Recusatum: inscriptio tuta non est.
+close	en	Close
+close	ro	Închide
+close	fr	Fermer
+close	it	Chiudi
+close	es	Cerrar
+close	pt	Fechar
+close	de	Schließen
+close	hu	Bezárás
+close	sq	Mbyll
+close	hy	Փակել
+close	bg	Затваряне
+close	hr	Zatvori
+close	cs	Zavřít
+close	el	Κλείσιμο
+close	yi	פֿאַרמאַכן
+close	ru	Закрыть
+close	mk	Затвори
+close	pl	Zamknij
+close	rmy	Phandel
+close	sr	Затвори
+close	sk	Zavrieť
+close	tt	Ябу
+close	tr	Kapat
+close	uk	Закрити
+close	rue	Замкнути
+close	eo	Fermi
+close	la	Claudere

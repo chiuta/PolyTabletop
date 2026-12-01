@@ -82,6 +82,120 @@ impl View {
     }
 }
 
+// ───────────────────────── scară (încadrare automată) ─────────────────────────
+
+static SCALE: std::sync::atomic::AtomicU32 = std::sync::atomic::AtomicU32::new(0x3f80_0000); // 1.0
+
+/// Factorul de mărire al cărților / zarurilor (1 = mărimea de bază); îl fixează încadrarea automată.
+pub fn set_scale(s: f32) {
+    let s = if s.is_finite() {
+        s.clamp(0.5, 8.0)
+    } else {
+        1.0
+    };
+    SCALE.store(s.to_bits(), std::sync::atomic::Ordering::Relaxed);
+}
+
+fn scale() -> f32 {
+    f32::from_bits(SCALE.load(std::sync::atomic::Ordering::Relaxed))
+}
+
+/// Lățimea de bază a unei cărți dintr-un rând (înainte de scară).
+fn row_base_w(row: &Row) -> f32 {
+    let domino = row.slots.iter().any(|s| matches!(s, Slot::Domino(..)));
+    match row.role {
+        Role::Hidden => 26.0,
+        Role::Table => {
+            if domino {
+                26.0
+            } else {
+                38.0
+            }
+        }
+        Role::Hand => {
+            if domino {
+                if crate::layout::touch_ui() {
+                    60.0
+                } else {
+                    44.0
+                }
+            } else {
+                hand_width(row.slots.len())
+            }
+        }
+    }
+}
+
+const LABEL_H: f32 = 22.0;
+
+/// Lățimea dosurilor adversarului: scalată, dar cel mult cât încape în `aw` (până la 14 dosuri suprapuse).
+fn hidden_w(n: usize, aw: f32, s: f32) -> f32 {
+    let shown = n.clamp(1, 14) as f32;
+    (26.0 * s).min((aw - 40.0).max(30.0) / (1.0 + 0.35 * (shown - 1.0)))
+}
+
+impl View {
+    /// Înălțimea estimată (puncte) a vederii la scara `s` și lățimea `aw`.
+    pub fn estimate_height(&self, aw: f32, s: f32) -> f32 {
+        let aw = aw.max(100.0);
+        let mut h = 0.0;
+        for row in &self.rows {
+            h += LABEL_H;
+            if row.slots.is_empty() {
+                continue;
+            }
+            let w = row_base_w(row) * s;
+            match row.role {
+                Role::Hidden => {
+                    let w = hidden_w(row.slots.len(), aw, s);
+                    h += w * 1.45 + 6.0
+                }
+                role => {
+                    let sz = slot_size(&row.slots[0], w);
+                    let domino = matches!(row.slots[0], Slot::Domino(..));
+                    let interactive =
+                        role == Role::Hand && self.moves.iter().any(|(_, p)| p.is_some());
+                    let frac = if domino {
+                        1.04
+                    } else if interactive {
+                        0.5
+                    } else {
+                        0.38
+                    };
+                    let g = geo(aw, row.slots.len(), sz.x, frac);
+                    h += g.rows as f32 * (sz.y + 6.0) + 8.0 + 6.0;
+                }
+            }
+        }
+        for d in &self.dice {
+            let size = if d.values.len() > 2 { 44.0 } else { 52.0 } * s;
+            h += LABEL_H + size + 8.0 + 6.0;
+        }
+        // mutările rămase (butoane / chipuri): un rând
+        if self.handles_actions() {
+            h += 60.0;
+        }
+        h
+    }
+
+    /// Cea mai mare scară la care vederea încape în `area` (înălțimea e limita; lățimea se adaptează prin rânduri).
+    pub fn fit_scale(&self, area: Vec2) -> f32 {
+        let mut s = 8.0_f32;
+        while s > 1.0 {
+            if self.estimate_height(area.x, s) <= area.y {
+                return s;
+            }
+            s *= 0.96;
+        }
+        1.0
+    }
+
+    /// Mărimea ocupată (estimată) la scara `s`.
+    pub fn content_size(&self, aw: f32, s: f32) -> Vec2 {
+        Vec2::new(aw, self.estimate_height(aw, s))
+    }
+}
+
 // ───────────────────────── geometrie ─────────────────────────
 
 struct Geo {
@@ -413,7 +527,7 @@ pub fn show(ui: &mut Ui, v: &View, my_turn: bool) -> Option<String> {
                 if n > 0 {
                     ui.horizontal(|ui| {
                         let shown = n.min(14);
-                        let w = 26.0;
+                        let w = hidden_w(n, ui.available_width(), scale());
                         let (area, _) = ui.allocate_exact_size(
                             Vec2::new(w + (shown as f32 - 1.0) * w * 0.35, w * 1.45),
                             Sense::hover(),
@@ -433,22 +547,11 @@ pub fn show(ui: &mut Ui, v: &View, my_turn: bool) -> Option<String> {
                 }
             }
             Role::Table => {
-                let w = if row.slots.iter().any(|s| matches!(s, Slot::Domino(..))) {
-                    26.0
-                } else {
-                    38.0
-                };
+                let w = row_base_w(row) * scale();
                 draw_row(ui, ri, &row.slots, w, None);
             }
             Role::Hand => {
-                let mut w = hand_width(row.slots.len());
-                if row.slots.iter().any(|s| matches!(s, Slot::Domino(..))) {
-                    w = if crate::layout::touch_ui() {
-                        60.0
-                    } else {
-                        44.0
-                    };
-                }
+                let w = row_base_w(row) * scale();
                 let interactive = my_turn && piece_moves;
                 if !interactive {
                     draw_row(ui, ri, &row.slots, w, None);
@@ -584,7 +687,7 @@ pub fn show_dice(ui: &mut Ui, v: &View, my_turn: bool) -> Option<String> {
                 }
             }
         }
-        let size = if d.values.len() > 2 { 44.0 } else { 52.0 };
+        let size = if d.values.len() > 2 { 44.0 } else { 52.0 } * scale();
         ui.horizontal(|ui| {
             let mut changed = false;
             for (i, &val) in d.values.iter().enumerate() {

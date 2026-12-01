@@ -13,12 +13,14 @@
 //! `build(&Input)` transformă textul `render()`, mutările legale și id-ul jocului într-o
 //! [`Scene`]: primitive de desen în coordonate logice + zone clicabile care duc la mutări.
 //! Crate-ul este Rust pur (fără egui / web) și compilează pentru `wasm32`.
+pub mod access;
 pub mod board;
 pub mod cardart;
 pub mod cards;
 pub mod compose;
 pub mod d3;
 pub mod doc;
+pub mod fit;
 pub mod flat;
 pub mod gfx;
 pub mod json;
@@ -66,6 +68,10 @@ pub struct Input<'a> {
     pub dark: bool,
     /// lățimea logică disponibilă (px); 320..=1100
     pub width: f32,
+    /// paletă sigură pentru daltonism
+    pub palette: access::CbPalette,
+    /// contrast înalt
+    pub contrast: bool,
 }
 
 impl<'a> Input<'a> {
@@ -81,6 +87,8 @@ impl<'a> Input<'a> {
             mover_one: true,
             dark: false,
             width: 760.0,
+            palette: access::CbPalette::Default,
+            contrast: false,
         }
     }
 }
@@ -107,7 +115,8 @@ pub fn build(inp: &Input) -> Scene {
         Theme::dark()
     } else {
         Theme::light()
-    };
+    }
+    .accessible(inp.palette, inp.contrast);
     let (fam, skin) = table::lookup(inp.id, inp.category);
     let pal = skin::pal(skin, &th);
     let tk = tk_for(inp.id, inp.render, fam);

@@ -518,6 +518,9 @@ mod tests {
             include_str!("menu.rs"),
             include_str!("scene_fx.rs"),
             include_str!("scene3d_ui.rs"),
+            include_str!("access_ui.rs"),
+            include_str!("share.rs"),
+            include_str!("autofit.rs"),
         ];
         let known = keys();
         let mut used = BTreeSet::new();

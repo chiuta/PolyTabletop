@@ -169,6 +169,12 @@ pub fn layout(b: &Board, area: Rect) -> Layout {
     }
 }
 
+/// Mărimea întregii table desenate (celule + margini), în puncte.
+pub fn extent(b: &Board, l: &Layout) -> Vec2 {
+    let (uw, uh) = units(b, l.mode);
+    Vec2::new(uw * l.cell, uh * l.cell)
+}
+
 impl Layout {
     /// Dreptunghiul indicilor `(col, row)` (la hexagoane: pătratul din jurul centrului).
     pub fn rect_cr(&self, col: usize, row: usize) -> Rect {

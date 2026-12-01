@@ -120,8 +120,13 @@ pub fn apply_style(ctx: &egui::Context, m: &Metrics) {
     let hit = m.min_hit;
     TOUCH_UI.store(m.touch, Ordering::Relaxed);
     let want_x = if m.touch { hit } else { 40.0 };
+    let ls = crate::access::get().line_spacing();
+    let item_y = if m.touch { 8.0 } else { 4.0 } * ls;
+    let pad_y = if m.touch { 8.0 } else { 3.0 } * (1.0 + (ls - 1.0) * 0.5);
     let cur = ctx.global_style();
     if cur.spacing.interact_size == Vec2::new(want_x, hit)
+        && (cur.spacing.item_spacing.y - item_y).abs() < 0.01
+        && (cur.spacing.button_padding.y - pad_y).abs() < 0.01
         && cur.wrap_mode == Some(egui::TextWrapMode::Wrap)
         && (cur.spacing.icon_width - if m.touch { 26.0 } else { 14.0 }).abs() < 0.01
         && cur.interaction.selectable_labels == !m.touch
@@ -134,16 +139,8 @@ pub fn apply_style(ctx: &egui::Context, m: &Metrics) {
         s.spacing.icon_width = if m.touch { 26.0 } else { 14.0 };
         s.spacing.icon_width_inner = if m.touch { 14.0 } else { 8.0 };
         s.spacing.icon_spacing = if m.touch { 10.0 } else { 6.0 };
-        s.spacing.item_spacing = if m.touch {
-            Vec2::new(8.0, 8.0)
-        } else {
-            Vec2::new(8.0, 4.0)
-        };
-        s.spacing.button_padding = if m.touch {
-            Vec2::new(12.0, 8.0)
-        } else {
-            Vec2::new(8.0, 3.0)
-        };
+        s.spacing.item_spacing = Vec2::new(8.0, item_y);
+        s.spacing.button_padding = Vec2::new(if m.touch { 12.0 } else { 8.0 }, pad_y);
         s.spacing.combo_height = 320.0;
         s.spacing.scroll.bar_width = if m.touch { 14.0 } else { 10.0 };
         // texte lungi (germană, finlandeză) se rup pe rânduri în loc să iasă din panou

@@ -53,6 +53,9 @@ const LAST: Color32 = Color32::from_rgb(235, 120, 30);
 
 fn disc(p: &Painter, c: Pos2, r: f32, fill: Color32, edge: Color32) {
     p.circle_filled(c, r, fill);
+    if crate::access::get().patterns {
+        crate::access::draw_pattern(p, c, r * 0.86, fill);
+    }
     p.circle_stroke(c, r, Stroke::new((r * 0.08).max(1.0), edge));
 }
 

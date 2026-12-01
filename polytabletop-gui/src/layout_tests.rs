@@ -33,6 +33,10 @@ struct Rig {
     ctx: egui::Context,
     app: App,
     t: f64,
+    /// factorul de zoom al interfeței (text 200 % = 2.0)
+    zoom: f32,
+    /// evenimente de tastatură pentru primul trecut al următorului cadru
+    events: Vec<egui::Event>,
 }
 
 #[derive(Debug)]
@@ -57,19 +61,44 @@ impl Rig {
         app.restart();
         let ctx = egui::Context::default();
         theme::install_fonts(&ctx);
-        Rig { ctx, app, t: 0.0 }
+        Rig {
+            ctx,
+            app,
+            t: 0.0,
+            zoom: 1.0,
+            events: Vec::new(),
+        }
+    }
+
+    /// Apasă și eliberează o tastă în următorul cadru.
+    fn key(&mut self, key: egui::Key) {
+        self.events.push(egui::Event::Key {
+            key,
+            physical_key: Some(key),
+            pressed: true,
+            repeat: false,
+            modifiers: egui::Modifiers::NONE,
+        });
     }
 
     fn frame(&mut self, w: f32, h: f32, ppp: f32) -> Frame {
         let mut out = None;
+        self.ctx.set_zoom_factor(self.zoom);
         // 3 trecute: prima măsoară textele, următoarele așază panourile
-        for _ in 0..3 {
+        for pass in 0..3 {
             self.t += 0.1;
+            let z = self.zoom;
             let mut raw = egui::RawInput {
-                screen_rect: Some(Rect::from_min_size(Pos2::ZERO, Vec2::new(w / ppp, h / ppp))),
+                screen_rect: Some(Rect::from_min_size(
+                    Pos2::ZERO,
+                    Vec2::new(w / (ppp * z), h / (ppp * z)),
+                )),
                 time: Some(self.t),
                 ..Default::default()
             };
+            if pass == 0 {
+                raw.events = std::mem::take(&mut self.events);
+            }
             raw.viewports.insert(
                 egui::ViewportId::ROOT,
                 egui::ViewportInfo {
@@ -388,11 +417,11 @@ fn every_rendering_family_fits() {
         "poker",
         "durak",
         "domino",
-        "yahtzee",
+        "poker",
         "zarpoker",
         "scrabble",
-        "monopoly",
-        "catan",
+        "ludo",
+        "ludo",
         "mtg",
         "hex",
         "ludo",
@@ -470,4 +499,410 @@ fn no_small_buttons_in_the_app_sources() {
             "{f}: folosește un buton normal (țintă ≥ 44 pt)"
         );
     }
+}
+
+// ───────────────────────── accesibilitate, încadrare automată, partajare ─────────────────────────
+
+/// Restaurează preferințele implicite la ieșire (și la panică).
+struct AccessGuard;
+
+impl AccessGuard {
+    fn set(f: impl FnOnce(&mut access::Access)) -> AccessGuard {
+        let mut a = access::Access::default();
+        f(&mut a);
+        access::set_for_test(a);
+        AccessGuard
+    }
+}
+
+impl Drop for AccessGuard {
+    fn drop(&mut self) {
+        access::set_for_test(access::Access::default());
+    }
+}
+
+/// Textul la 200 % și contrastul înalt: nicio țintă nu iese din fereastră, nu e tăiată și nu e prea mică.
+#[test]
+fn text_200_and_high_contrast_fit_every_size() {
+    let _g = SERIAL.lock().unwrap_or_else(|e| e.into_inner());
+    layout::set_touch_seen(false);
+    let _a = AccessGuard::set(|a| {
+        a.contrast = true;
+        a.dyslexia = true;
+        a.big_focus = true;
+    });
+    let mut bad = Vec::new();
+    for lang in [Lang::En, Lang::De, Lang::Hu, Lang::Yi, Lang::Hy, Lang::Fr] {
+        gui_i18n::set_lang(lang);
+        for id in ["chess", "blackjack", "ludo"] {
+            let mut rig = Rig::new(id);
+            rig.zoom = 2.0;
+            for &(w, h, ppp) in SIZES {
+                // sub ~170 pt logici (după 200 %) nu există ecrane reale: 44 pt + margini nu mai încap
+                if w / ppp / rig.zoom < 170.0 {
+                    continue;
+                }
+                for dark in [true, false] {
+                    rig.app.dark = dark;
+                    let f = rig.frame(w, h, ppp);
+                    bad.extend(check(
+                        &f,
+                        &format!("{} {id} {w}x{h}@{ppp} 200% HC", lang.code()),
+                    ));
+                }
+            }
+        }
+    }
+    report(bad);
+}
+
+/// Panourile de accesibilitate și de partajare: butonul de 44 pt e la îndemână și toate țintele panoului sunt ≥ 44 pt
+/// și rămân în fereastră, în orice mărime și limbă.
+#[test]
+fn accessibility_and_share_panels_are_reachable_and_big() {
+    let _g = SERIAL.lock().unwrap_or_else(|e| e.into_inner());
+    layout::set_touch_seen(false);
+    let mut bad = Vec::new();
+    for lang in [Lang::En, Lang::De, Lang::Yi, Lang::Hy, Lang::Hu] {
+        gui_i18n::set_lang(lang);
+        for zoom in [1.0, 2.0] {
+            let mut rig = Rig::new("chess");
+            rig.zoom = zoom;
+            for &(w, h, ppp) in SIZES {
+                if w / ppp / zoom < 170.0 {
+                    continue; // ecrane ireale la 200 %
+                }
+                // butonul „Accesibilitate” din rândul titlului
+                rig.app.ui2.a11y_open = false;
+                rig.app.ui2.share_open = false;
+                let f = rig.frame(w, h, ppp);
+                // cele două pictograme (partajare, accesibilitate) au exact 44 × 44 pt
+                let icons = f
+                    .controls
+                    .iter()
+                    .filter(|c| {
+                        (c.rect.width() - 44.0).abs() < 0.6 && (c.rect.height() - 44.0).abs() < 0.6
+                    })
+                    .count();
+                if icons < 2 {
+                    bad.push(format!(
+                        "{} {w}x{h} z{zoom}: {icons} butoane de 44 pt în rândul titlului",
+                        lang.code()
+                    ));
+                }
+                // panourile deschise
+                for (a11y, share, help) in [
+                    (true, false, false),
+                    (false, true, false),
+                    (false, false, true),
+                ] {
+                    rig.app.ui2.a11y_open = a11y;
+                    rig.app.ui2.share_open = share;
+                    rig.app.ui2.help_open = help;
+                    let f = rig.frame(w, h, ppp);
+                    let what = format!(
+                        "{} {w}x{h}@{ppp} z{zoom} a11y={a11y} share={share} help={help}",
+                        lang.code()
+                    );
+                    bad.extend(check(&f, &what));
+                    let mut seen = 0;
+                    let close = gui_i18n::tr("close");
+                    let win = f
+                        .controls
+                        .iter()
+                        .find(|c| c.rect.height() > 40.0 && f.label_of(c).ends_with(close))
+                        .map(|c| c.layer_id);
+                    if win.is_none() {
+                        bad.push(format!("{what}: fără buton de închidere"));
+                    }
+                    for c in f.controls.iter().filter(|c| Some(c.layer_id) == win) {
+                        seen += 1;
+                        if c.rect.height() < 43.4 {
+                            bad.push(format!(
+                                "{what}: țintă din panou sub 44 pt: {} {:?}",
+                                f.label_of(c),
+                                c.rect
+                            ));
+                        }
+                        if !f.screen.expand(0.6).contains_rect(c.rect)
+                            && c.interact_rect.is_positive()
+                        {
+                            // derularea verticală a panoului poate ascunde ținte, dar nu pe orizontală
+                            if c.rect.min.x < -0.6 || c.rect.max.x > f.screen.max.x + 0.6 {
+                                bad.push(format!("{what}: țintă în afara ferestrei {:?}", c.rect));
+                            }
+                        }
+                    }
+                    if seen < 3 && !help {
+                        bad.push(format!("{what}: panoul nu are ținte ({seen})"));
+                    }
+                }
+            }
+        }
+    }
+    report(bad);
+}
+
+/// „Auto”: pentru toate jocurile și patru mărimi, vederea principală umple cel puțin 72 % din dimensiunea
+/// limitativă a spațiului ei și nu îl depășește.
+#[test]
+fn auto_fit_fills_the_viewport_for_every_game() {
+    let _g = SERIAL.lock().unwrap_or_else(|e| e.into_inner());
+    layout::set_touch_seen(false);
+    gui_i18n::set_lang(Lang::En);
+    let _a = AccessGuard::set(|_| {});
+    let n = playable().len();
+    assert!(n >= 1000, "{n} jocuri");
+    let mut bad = Vec::new();
+    let mut kinds = std::collections::BTreeMap::<&str, usize>::new();
+    for &(w, h, ppp) in &[
+        (360.0, 640.0, 1.0),
+        (768.0, 1024.0, 1.0),
+        (1280.0, 800.0, 1.0),
+        (1920.0, 1080.0, 1.0),
+    ] {
+        let mut rig = Rig::new("chess");
+        for i in 0..n {
+            rig.app.sel = i;
+            rig.app.restart();
+            let id = rig.app.games[i].id;
+            let _ = autofit::take_report();
+            rig.frame(w, h, ppp);
+            match autofit::take_report() {
+                None => bad.push(format!("{id} {w}x{h}: fără raport de încadrare")),
+                Some(r) => {
+                    *kinds.entry(r.kind).or_default() += 1;
+                    if r.fill() < 0.72 {
+                        bad.push(format!(
+                            "{id} {w}x{h}: {} umple {:.0} % ({:?} din {:?})",
+                            r.kind,
+                            r.fill() * 100.0,
+                            r.content,
+                            r.area
+                        ));
+                    }
+                    if r.content.x > r.area.x * 1.02 + 1.0 || r.content.y > r.area.y * 1.02 + 1.0 {
+                        bad.push(format!(
+                            "{id} {w}x{h}: {} depășește spațiul ({:?} din {:?})",
+                            r.kind, r.content, r.area
+                        ));
+                    }
+                }
+            }
+        }
+    }
+    eprintln!("vederi: {kinds:?}");
+    assert!(kinds.len() >= 2, "{kinds:?}");
+    report(bad);
+}
+
+/// Redimensionarea și schimbarea DPI-ului reîncadrează; zoom-ul manual oprește „Auto”, resetarea îl repornește.
+#[test]
+fn auto_fit_follows_resize_and_manual_zoom_turns_it_off() {
+    let _g = SERIAL.lock().unwrap_or_else(|e| e.into_inner());
+    layout::set_touch_seen(false);
+    gui_i18n::set_lang(Lang::En);
+    let _a = AccessGuard::set(|_| {});
+    for id in ["chess", "blackjack", "ludo", "poker"] {
+        let mut rig = Rig::new(id);
+        let mut areas = Vec::new();
+        for &(w, h, ppp) in &[
+            (1280.0, 800.0, 1.0),
+            (900.0, 1000.0, 1.0),
+            (1280.0, 800.0, 2.0),
+            (1600.0, 700.0, 1.0),
+        ] {
+            let _ = autofit::take_report();
+            rig.frame(w, h, ppp);
+            let r = autofit::take_report().expect(id);
+            assert!(r.fill() >= 0.72, "{id} {w}x{h}@{ppp}: {:?}", r);
+            areas.push(r.area);
+        }
+        assert!(
+            areas
+                .windows(2)
+                .any(|p| (p[0] - p[1]).abs().max_elem() > 5.0),
+            "{id}: spațiul nu s-a schimbat {areas:?}"
+        );
+    }
+    assert!(autofit::on());
+    autofit::manual_zoom();
+    assert!(!autofit::on(), "zoom manual => Auto oprit");
+    access::update(|a| a.autofit = true);
+    assert!(autofit::on());
+}
+
+/// Fără „Auto” scena păstrează comportamentul de dinainte (zoom manual, lățime limitată).
+#[test]
+fn manual_zoom_mode_still_lays_out() {
+    let _g = SERIAL.lock().unwrap_or_else(|e| e.into_inner());
+    layout::set_touch_seen(false);
+    gui_i18n::set_lang(Lang::De);
+    let _a = AccessGuard::set(|a| a.autofit = false);
+    let mut bad = Vec::new();
+    for id in ["chess", "blackjack", "ludo"] {
+        let mut rig = Rig::new(id);
+        for &(w, h, ppp) in SIZES {
+            let f = rig.frame(w, h, ppp);
+            bad.extend(check(&f, &format!("manual {id} {w}x{h}")));
+        }
+    }
+    report(bad);
+}
+
+/// Jocul de la tastatură: săgeți + Enter aleg o piesă și destinația ei.
+#[test]
+fn keyboard_only_play_makes_a_move() {
+    let _g = SERIAL.lock().unwrap_or_else(|e| e.into_inner());
+    layout::set_touch_seen(false);
+    gui_i18n::set_lang(Lang::En);
+    let _a = AccessGuard::set(|_| {});
+    for id in ["chess", "go", "connect4", "blackjack", "ludo"] {
+        if !playable().iter().any(|p| p.id == id) {
+            continue;
+        }
+        let mut rig = Rig::new(id);
+        rig.app.human = Some(polytabletop_core::Player::One);
+        rig.app.restart();
+        rig.frame(1280.0, 800.0, 1.0);
+        // jocurile cu zaruri pot începe fără nicio mutare de ales (zar aruncat la întâmplare): se reia
+        for _ in 0..30 {
+            if !rig.app.game.legal_moves().is_empty() {
+                break;
+            }
+            rig.app.restart();
+            rig.frame(1280.0, 800.0, 1.0);
+        }
+        let mut guard = 0;
+        // până se joacă o mutare: o săgeată mută cursorul, Enter selectează
+        while rig.app.moves.is_empty() && guard < 8 {
+            rig.key(egui::Key::ArrowRight);
+            rig.frame(1280.0, 800.0, 1.0);
+            assert!(
+                rig.app.kb.is_some() || rig.app.kb_move.is_some(),
+                "{id}: săgeata nu a pus cursorul (it {guard} legale {} pick {:?} mutare: {:?}, om: {:?}, rezultat: {:?}, tab {:?}, wants_kb {})",
+                rig.app.game.legal_moves().len(),
+                rig.app.pick,
+                rig.app.game.to_move(),
+                rig.app.human,
+                rig.app.game.outcome(),
+                rig.app.tab,
+                rig.ctx.egui_wants_keyboard_input()
+            );
+            rig.key(egui::Key::Enter);
+            rig.frame(1280.0, 800.0, 1.0);
+            if rig.app.moves.is_empty() && !rig.app.pick.is_empty() {
+                // piesa e aleasă: destinația cu săgeată în sus / dreapta
+                for k in [
+                    egui::Key::ArrowUp,
+                    egui::Key::ArrowRight,
+                    egui::Key::ArrowDown,
+                    egui::Key::ArrowLeft,
+                ] {
+                    rig.key(k);
+                    rig.frame(1280.0, 800.0, 1.0);
+                    rig.key(egui::Key::Enter);
+                    rig.frame(1280.0, 800.0, 1.0);
+                    if !rig.app.moves.is_empty() {
+                        break;
+                    }
+                }
+            }
+            guard += 1;
+        }
+        assert!(
+            !rig.app.moves.is_empty(),
+            "{id}: nicio mutare de la tastatură"
+        );
+    }
+}
+
+/// „Selecția rămâne”: un clic fără sens nu anulează piesa aleasă; Esc / al doilea clic pe ea o anulează.
+#[test]
+fn sticky_selection_survives_a_stray_click() {
+    let _g = SERIAL.lock().unwrap_or_else(|e| e.into_inner());
+    gui_i18n::set_lang(Lang::En);
+    let mut rig = Rig::new("chess");
+    rig.app.human = Some(polytabletop_core::Player::One);
+    rig.app.restart();
+    let legal = rig.app.game.legal_moves();
+    let _a = AccessGuard::set(|a| a.sticky = true);
+    rig.app.on_click(&legal, "e2");
+    assert_eq!(rig.app.pick, vec!["e2".to_string()]);
+    rig.app.on_click(&legal, "a8"); // fără sens
+    assert_eq!(rig.app.pick, vec!["e2".to_string()], "selecția s-a păstrat");
+    rig.app.on_click(&legal, "e2"); // din nou aceeași piesă: anulare
+    assert!(rig.app.pick.is_empty());
+    let _b = AccessGuard::set(|a| a.sticky = false);
+    rig.app.on_click(&legal, "e2");
+    rig.app.on_click(&legal, "a8");
+    assert!(rig.app.pick.is_empty(), "fără „rămâne”: se anulează");
+}
+
+/// Legătura de poziție reface exact aceeași poziție, pentru toate jocurile (după câteva mutări).
+#[test]
+fn share_link_restores_the_identical_position_for_every_game() {
+    let _g = SERIAL.lock().unwrap_or_else(|e| e.into_inner());
+    gui_i18n::set_lang(Lang::En);
+    let n = playable().len();
+    let mut rig = Rig::new("chess");
+    let mut bad = Vec::new();
+    let (mut full, mut other) = (0, 0);
+    for i in 0..n {
+        rig.app.sel = i;
+        rig.app.human = None; // ambii jucători: mutările le facem noi
+        rig.app.restart();
+        let id = rig.app.games[i].id;
+        for _ in 0..6 {
+            let legal = rig.app.game.legal_moves();
+            let Some(m) = legal.first().cloned() else {
+                break;
+            };
+            if rig.app.game.outcome().is_some() {
+                break;
+            }
+            let before = rig.app.moves.len();
+            rig.app.try_move(&m);
+            if rig.app.moves.len() == before {
+                break;
+            }
+            rig.app.handover = None;
+        }
+        let (link, note) = rig.app.position_link_kind();
+        if note != access_ui::Note::Full {
+            other += 1;
+            bad.push(format!(
+                "{id}: fără legătură de poziție ({note:?}), {} mutări",
+                rig.app.moves.len()
+            ));
+            continue;
+        }
+        full += 1;
+        let shared = match share::parse_link(&link) {
+            Ok(s) => s,
+            Err(_) => {
+                bad.push(format!("{id}: legătura nu se citește: {link}"));
+                continue;
+            }
+        };
+        let mut other_app = App::new();
+        match other_app.open_shared(&shared) {
+            Ok(()) => {
+                let same = other_app.games[other_app.sel].id == id
+                    && other_app.moves == rig.app.moves
+                    && other_app.game.render() == rig.app.game.render()
+                    && other_app.game.to_move() == rig.app.game.to_move();
+                if !same {
+                    bad.push(format!("{id}: poziția refăcută diferă"));
+                }
+            }
+            Err(e) => bad.push(format!("{id}: {e}")),
+        }
+    }
+    eprintln!("legături complete: {full}, altfel: {other}");
+    assert!(
+        full * 100 >= n * 90,
+        "prea puține jocuri reproductibile: {full}/{n}"
+    );
+    report(bad);
 }

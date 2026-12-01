@@ -37,11 +37,12 @@ pub fn graphics_on() -> bool {
 }
 /// `PTT_REDUCE_MOTION=1` sau `REDUCE_MOTION=1` (nu există o interogare portabilă a SO în egui).
 pub fn reduced_motion() -> bool {
-    ["PTT_REDUCE_MOTION", "REDUCE_MOTION"].iter().any(|k| {
-        std::env::var(k)
-            .map(|v| v == "1" || v == "true")
-            .unwrap_or(false)
-    })
+    crate::access::get().reduce_motion
+        || ["PTT_REDUCE_MOTION", "REDUCE_MOTION"].iter().any(|k| {
+            std::env::var(k)
+                .map(|v| v == "1" || v == "true")
+                .unwrap_or(false)
+        })
 }
 pub fn set_anim(on: bool) {
     ANIM.store(if on { 1 } else { 2 }, Ordering::Relaxed);
@@ -140,6 +141,8 @@ struct Mem {
     cur: HashMap<String, (f32, f32)>,
     prev_die: HashMap<String, u8>,
     cur_die: HashMap<String, u8>,
+    /// lățimea scenei: dacă se schimbă (redimensionare / încadrare), coordonatele nu mai sunt comparabile
+    w: f32,
     t0: f64,
     has_prev: bool,
 }
@@ -171,7 +174,8 @@ pub fn frame(ctx: &egui::Context, id: egui::Id, s: &Scene) -> Frame {
                 }
             }
         }
-        m.has_prev = m.sig != 0;
+        m.has_prev = m.sig != 0 && (m.w - s.w).abs() < 0.5;
+        m.w = s.w;
         m.prev = std::mem::replace(&mut m.cur, cur);
         m.prev_die = std::mem::replace(&mut m.cur_die, cur_die);
         m.sig = sig;

@@ -11,6 +11,9 @@
 
 #![cfg_attr(all(windows, not(debug_assertions)), windows_subsystem = "windows")]
 
+mod access;
+mod access_ui;
+mod autofit;
 mod board;
 mod capture;
 mod cards;
@@ -20,6 +23,7 @@ mod compose;
 mod draw;
 mod gui_i18n;
 mod journal;
+mod kbd;
 mod layout;
 #[cfg(test)]
 mod layout_tests;
@@ -31,6 +35,7 @@ mod scene_ui;
 mod selftest;
 mod session;
 mod settings;
+mod share;
 mod theme;
 
 use board::{kind_of, last_cells, layout, Board};
@@ -111,12 +116,25 @@ pub(crate) struct App {
     win: WinTrack,
     zoom_saved: f32,
     zoom_reset: bool,
+    /// sămânța partidei curente (pentru legătura de poziție)
+    seed: Option<u64>,
+    /// crește la fiecare partidă nouă / poziție încărcată (declanșează reîncadrarea)
+    epoch: u32,
+    ui2: access_ui::UiState,
+    /// zona principală desenată (tabla / scena), pentru captura PNG
+    main_rect: egui::Rect,
+    fit_sig: u64,
+    /// cursorul de tastatură: indice de celulă / zonă clicabilă
+    kb: Option<usize>,
+    /// cursorul de tastatură pe lista mutărilor legale (cărți, zaruri, text)
+    kb_move: Option<usize>,
 }
 
 impl App {
     fn new() -> Self {
         let games = playable();
-        let game = (games[0].make)();
+        let seed = share::new_seed();
+        let game = share::make_seeded(&games[0], seed);
         let mut a = App {
             games,
             sel: 0,
@@ -146,6 +164,13 @@ impl App {
             win: WinTrack::default(),
             zoom_saved: 1.0,
             zoom_reset: false,
+            seed: Some(seed),
+            epoch: 0,
+            ui2: Default::default(),
+            main_rect: egui::Rect::NOTHING,
+            fit_sig: 0,
+            kb: None,
+            kb_move: None,
         };
         a.apply_viewer();
         a.path = a.default_path();
@@ -180,7 +205,12 @@ impl App {
     fn restart(&mut self) {
         self.board_view = BoardView::default();
         self.zoom_reset = true;
-        self.game = (self.games[self.sel].make)();
+        let seed = share::new_seed();
+        self.seed = Some(seed);
+        self.epoch = self.epoch.wrapping_add(1);
+        self.kb = None;
+        self.kb_move = None;
+        self.game = share::make_seeded(&self.games[self.sel], seed);
         self.apply_viewer();
         self.handover = None;
         self.history.clear();
@@ -226,6 +256,8 @@ impl App {
                 self.log.push(format!("{}: {m}", who(me)));
                 self.moves.push(m);
                 self.input.clear();
+                self.kb = None;
+                self.kb_move = None;
                 self.clear_selection();
                 self.ai_turn();
                 self.maybe_handover();
@@ -268,8 +300,20 @@ impl App {
                 self.pick = sel;
                 self.choices.clear();
             }
-            Click::Reset => self.clear_selection(),
+            Click::Reset => self.reset_or_keep(name),
         }
+    }
+
+    /// Un clic fără sens: anulează selecția, sau o păstrează dacă „selecția rămâne” e pornită
+    /// (apăsarea din nou pe ultima piesă aleasă o anulează oricum).
+    fn reset_or_keep(&mut self, name: &str) {
+        if access::get().sticky
+            && !self.pick.is_empty()
+            && self.pick.last().map(String::as_str) != Some(name)
+        {
+            return;
+        }
+        self.clear_selection();
     }
 
     fn save(&mut self) {
@@ -305,6 +349,8 @@ impl App {
             Ok((j, r)) => {
                 self.sel = r.idx;
                 self.game = r.game;
+                self.seed = Some(share::new_seed());
+                self.epoch = self.epoch.wrapping_add(1);
                 self.human = r.human;
                 self.log = r.log;
                 self.moves = j.moves;
@@ -452,9 +498,25 @@ impl App {
     fn look_settings(&mut self, ui: &mut egui::Ui) {
         ui.horizontal_wrapped(|ui| {
             ui.label(tr("theme"));
-            ui.radio_value(&mut self.dark, false, tr("light"));
-            ui.radio_value(&mut self.dark, true, tr("dark"));
+            let mode = access::get().mode;
+            for (m, t) in [
+                (access::Mode::Auto, tr("a11y_auto_theme")),
+                (access::Mode::Light, tr("light")),
+                (access::Mode::Dark, tr("dark")),
+            ] {
+                if ui.radio(mode == m, t).clicked() {
+                    access::update(|a| a.mode = m);
+                    match m {
+                        access::Mode::Dark => self.dark = true,
+                        access::Mode::Light => self.dark = false,
+                        access::Mode::Auto => {}
+                    }
+                }
+            }
         });
+        if ui.button(tr("a11y")).clicked() {
+            self.ui2.a11y_open = true;
+        }
         scene_fx::toggles(ui);
         ui.horizontal_wrapped(|ui| {
             ui.label(tr("text_size"));
@@ -483,7 +545,7 @@ impl App {
         self.look_settings(ui);
         if m.class == layout::Class::Full {
             ui.separator();
-            ui.small("Ctrl+N · Z · S · O · H · B · J · T · F11");
+            ui.small("Ctrl+N · Z · S · O · H · B · J · T · L · F1 · F11");
         }
     }
 
@@ -571,6 +633,7 @@ impl App {
         if resp.hovered() || resp.dragged() || resp.contains_pointer() {
             let z = ctx.input(|i| i.zoom_delta());
             if z.is_finite() && z > 0.0 && (z - 1.0).abs() > 1e-4 {
+                autofit::manual_zoom();
                 let nz = (v.zoom * z).clamp(layout::MIN_ZOOM, layout::MAX_ZOOM);
                 let f = nz / v.zoom;
                 if let Some(p) = ctx.input(|i| i.pointer.hover_pos()) {
@@ -594,16 +657,113 @@ impl App {
         v
     }
 
+    /// Aplică un clic pe zona `i` a scenei; întoarce mutarea completă, dacă s-a ajuns la una.
+    fn scene_click(&mut self, sc: &polytabletop_scene::Scene, i: usize) -> Option<String> {
+        use polytabletop_scene::compose::Click as SC;
+        match sc.click(&self.pick, i) {
+            SC::Play(m) => Some(m),
+            SC::Choose(c) => {
+                self.pick.push(sc.hits[i].tok.clone());
+                self.choices = c;
+                None
+            }
+            SC::Pending { sel, .. } => {
+                self.pick = sel;
+                self.choices.clear();
+                None
+            }
+            SC::Reset => {
+                let tok = sc.hits[i].tok.clone();
+                self.reset_or_keep(&tok);
+                None
+            }
+        }
+    }
+
+    /// Tastatura peste lista mutărilor legale (când nu există zone de apăsat): întoarce mutarea aleasă cu Enter.
+    fn legal_keys(&mut self, act: Option<kbd::Act>, legal: &[String]) -> Option<String> {
+        match act? {
+            kbd::Act::Dir(dx, dy) => {
+                self.kb_move = kbd::cycle(legal.len(), self.kb_move, dx > 0 || dy > 0)
+            }
+            kbd::Act::Next => self.kb_move = kbd::cycle(legal.len(), self.kb_move, true),
+            kbd::Act::Prev => self.kb_move = kbd::cycle(legal.len(), self.kb_move, false),
+            kbd::Act::Select => return self.kb_move.and_then(|k| legal.get(k)).cloned(),
+        }
+        None
+    }
+
+    /// Cursorul de tastatură peste zonele clicabile ale scenei: întoarce mutarea jucată prin Enter, dacă e cazul.
+    fn scene_keys(
+        &mut self,
+        sc: &polytabletop_scene::Scene,
+        act: Option<kbd::Act>,
+    ) -> Option<String> {
+        use polytabletop_scene::compose::Click as SC;
+        let act = act?;
+        let tix: Vec<usize> = (0..sc.hits.len())
+            .filter(|&i| !matches!(sc.click(&self.pick, i), SC::Reset))
+            .collect();
+        let center = |i: usize| match sc.hits[i].shape {
+            polytabletop_scene::Shape::Rect(x, y, w, h) => egui::pos2(x + w / 2.0, y + h / 2.0),
+            polytabletop_scene::Shape::Circle(x, y, _) => egui::pos2(x, y),
+        };
+        let pts: Vec<egui::Pos2> = tix.iter().map(|&i| center(i)).collect();
+        let from = self.kb.filter(|k| *k < sc.hits.len()).map(center);
+        let curpos = self.kb.and_then(|k| tix.iter().position(|&i| i == k));
+        match act {
+            kbd::Act::Dir(dx, dy) => self.kb = kbd::step(&pts, from, dx, dy).map(|p| tix[p]),
+            kbd::Act::Prev | kbd::Act::Next => {
+                self.kb = kbd::cycle(tix.len(), curpos, act == kbd::Act::Next).map(|p| tix[p])
+            }
+            kbd::Act::Select => {
+                if let Some(k) = self.kb.filter(|k| tix.contains(k)) {
+                    return self.scene_click(sc, k);
+                }
+            }
+        }
+        None
+    }
+
     fn center(&mut self, ui: &mut egui::Ui) {
         self.top_y = ui.cursor().top();
+        let ctx = ui.ctx().clone();
+        let mut refit = autofit::take_refit(&ctx);
         if std::mem::take(&mut self.zoom_reset) {
-            scene_ui::set_zoom(ui.ctx(), 1.0);
+            scene_ui::set_zoom(&ctx, 1.0);
         }
         let (id, title, rules) = {
             let p = &self.games[self.sel];
             (p.id, game_title(p.id, p.title), game_rules(p.id, p.rules))
         };
-        ui.heading(title);
+        // „Auto”: reîncadrare la redimensionare, schimbare de DPI, joc nou și schimbare de aranjament / vedere
+        {
+            let mode = u8::from(scene_fx::graphics_on())
+                | (u8::from(scene3d_ui::view3d_on()) << 1)
+                | (u8::from(self.handover.is_some()) << 2);
+            let class = layout::classify(ctx.content_rect().width(), self.view_h) as u8;
+            let sig = autofit::signature(
+                egui::vec2(ui.available_width(), self.view_h),
+                ctx.pixels_per_point(),
+                self.sel,
+                self.epoch,
+                mode,
+                class,
+            );
+            if sig != self.fit_sig {
+                self.fit_sig = sig;
+                refit |= autofit::on();
+            }
+            if refit {
+                scene_ui::set_zoom(&ctx, 1.0);
+                self.board_view = BoardView::default();
+                scene3d_ui::request_reset(&ctx, id);
+            }
+        }
+        ui.horizontal_wrapped(|ui| {
+            ui.heading(title);
+            self.quick_buttons(ui);
+        });
         ui.label(rules);
         ui.separator();
         if let Some(p) = self.handover {
@@ -623,6 +783,8 @@ impl App {
         let mover = self.game.to_move();
         if scene_fx::graphics_on() {
             scene3d_ui::toolbar(ui, id);
+        } else {
+            ui.horizontal_wrapped(autofit::bar);
         }
         // vederea 3D folosește scena generică pentru toate jocurile
         let want3d = scene_fx::graphics_on() && scene3d_ui::view3d_on();
@@ -633,17 +795,35 @@ impl App {
             .map(|b| b.with_mover(mover == polytabletop_core::Player::One));
         let my_turn = self.my_turn();
         let kind = parsed.as_ref().map(|b| b.kind);
+        let acc = access::get();
+        // tastele de joc (săgeți / , . / Enter); în 3D săgețile rotesc camera
+        let act = if my_turn && over.is_none() {
+            kbd::read(&ctx, !want3d)
+        } else {
+            None
+        };
+        let fit = autofit::on();
 
         let mut chosen: Option<String> = None;
         let mut cards_handle = false;
         let mut scene_handle = false;
         let mut undo = false;
+        let mut kb_status = String::new();
         if let Some(b) = &parsed {
             let th = Theme { dark: self.dark };
-            let class = layout::classify(ui.ctx().content_rect().width(), self.view_h);
+            let class = layout::classify(ctx.content_rect().width(), self.view_h);
             let avail = ui.available_size();
             let rem = (self.view_h - (ui.cursor().top() - self.top_y)).max(0.0);
-            let side = layout::board_side(avail, rem, class);
+            let side = if fit {
+                let m = layout::metrics(ctx.content_rect().size(), layout::touch_seen());
+                autofit::fit_side(
+                    avail.x,
+                    rem,
+                    autofit::board_reserve(m.min_hit, session::footer_for(b.kind, &render).len()),
+                )
+            } else {
+                layout::board_side(avail, rem, class)
+            };
             let bv = self.board_view;
             let sense = if bv.zoom > 1.01 {
                 egui::Sense::click_and_drag()
@@ -651,6 +831,7 @@ impl App {
                 egui::Sense::click()
             };
             let (resp, painter) = ui.allocate_painter(egui::vec2(avail.x, side), sense);
+            self.main_rect = resp.rect;
             let mut bv = Self::board_gestures(ui, &resp, bv);
             let base = resp.rect.shrink(22.0);
             let view = egui::Rect::from_center_size(base.center() + bv.pan, base.size() * bv.zoom);
@@ -666,6 +847,73 @@ impl App {
             } else {
                 Default::default()
             };
+            // cât ocupă tabla desenată (pentru raportul de încadrare)
+            autofit::report("board", board::extent(b, &l), egui::vec2(avail.x, side));
+            // tastatura: cursorul sare între celulele care pot fi apăsate acum
+            let (mut tix, mut pts) = (Vec::new(), Vec::new());
+            for (i, c) in b.cells.iter().enumerate() {
+                if b.clickable(i) && next.contains(&c.name) {
+                    tix.push(i);
+                    pts.push(l.center(c));
+                }
+            }
+            if tix.is_empty() {
+                // nicio celulă de apăsat (ex. „aruncă zarul”, „pas”): se aleg mutările legale din listă
+                if let Some(m) = self.legal_keys(act, &legal) {
+                    chosen = Some(m);
+                }
+                if let Some(m) = self.kb_move.and_then(|k| legal.get(k)) {
+                    kb_status = m.clone();
+                }
+            } else if let Some(a) = act {
+                let from = self
+                    .kb
+                    .filter(|k| *k < b.cells.len())
+                    .map(|k| l.center(&b.cells[k]));
+                let curpos = self.kb.and_then(|k| tix.iter().position(|&i| i == k));
+                match a {
+                    kbd::Act::Dir(dx, dy) => {
+                        self.kb = kbd::step(&pts, from, dx, dy).map(|p| tix[p])
+                    }
+                    kbd::Act::Prev | kbd::Act::Next => {
+                        self.kb = kbd::cycle(tix.len(), curpos, a == kbd::Act::Next).map(|p| tix[p])
+                    }
+                    kbd::Act::Select => {
+                        if let Some(k) = self.kb.filter(|k| tix.contains(k)) {
+                            let name = b.cells[k].name.clone();
+                            self.on_click(&legal, &name);
+                        }
+                    }
+                }
+            }
+            let kb_cell = self.kb.filter(|k| *k < b.cells.len());
+            if let Some(k) = kb_cell {
+                let c = &b.cells[k];
+                let state = if self.pick.contains(&c.name) {
+                    tr("ak_selected")
+                } else if next.contains(&c.name) {
+                    tr("ak_target")
+                } else {
+                    ""
+                };
+                let piece = if c.ch.is_alphanumeric() {
+                    c.ch.to_string()
+                } else {
+                    String::new()
+                };
+                kb_status = [c.name.as_str(), piece.as_str(), state]
+                    .into_iter()
+                    .filter(|t| !t.is_empty())
+                    .collect::<Vec<_>>()
+                    .join(" ");
+            }
+            resp.widget_info(|| {
+                egui::WidgetInfo::labeled(
+                    egui::Role::Button,
+                    true,
+                    format!("{}\n{}", trf("ak_board", &[&kb_status]), render),
+                )
+            });
             // destinațiile piesei de sub mouse (când nu e nimic selectat)
             let mut hover: std::collections::BTreeSet<String> = Default::default();
             if my_turn && self.pick.is_empty() {
@@ -687,10 +935,19 @@ impl App {
                 _ => vec![],
             };
             draw::draw(&painter, b, &l, &th, &self.pick, &next, &hover, &last);
+            if let Some(k) = kb_cell.filter(|_| my_turn) {
+                let col = if self.dark {
+                    egui::Color32::from_rgb(255, 225, 77)
+                } else {
+                    egui::Color32::from_rgb(0, 58, 140)
+                };
+                access::cursor_ring(&painter, board::cell_rect(b, &l, &b.cells[k]), 4.0, col);
+            }
             if resp.clicked() && my_turn {
                 if let Some(p) = resp.interact_pointer_pos() {
                     if let Some(i) = board::hit_near(b, &l, p, slop).filter(|&i| b.clickable(i)) {
                         let name = b.cells[i].name.clone();
+                        self.kb = None;
                         self.on_click(&legal, &name);
                     }
                 }
@@ -714,30 +971,6 @@ impl App {
             };
             let drawn = view.is_some();
             let handles = view.as_ref().is_some_and(|v| v.handles_actions());
-            // scena 2D generică (polytabletop-scene) înlocuiește fallback-ul de text
-            let scene = if drawn || !scene_fx::graphics_on() {
-                None
-            } else {
-                let sel = &self.games[self.sel];
-                let shown: Vec<String> = if my_turn { legal.clone() } else { vec![] };
-                let mut inp = polytabletop_scene::Input::new(id, &render, &shown);
-                inp.category = sel.category;
-                inp.title = game_title(sel.id, sel.title);
-                inp.mover_one = mover == polytabletop_core::Player::One;
-                inp.last_move = self.moves.last().map(|m| m.as_str());
-                inp.pick = &self.pick;
-                inp.dark = self.dark;
-                inp.width = layout::scene_width(ui.available_width(), scene_ui::zoom(ui.ctx()));
-                let mut sc = polytabletop_scene::build(&inp);
-                // 2D = planșa plată de sus (fără umbre / gradiente); 3D randează modelele cu perspectivă
-                if !want3d {
-                    polytabletop_scene::flat::flatten(&mut sc);
-                }
-                Some(sc)
-            };
-            let mut clicked: Option<usize> = None;
-            let compact = layout::classify(ui.ctx().content_rect().width(), self.view_h)
-                == layout::Class::Compact;
             let rem = (self.view_h - (ui.cursor().top() - self.top_y)).max(0.0);
             let reserve = if handles {
                 130.0
@@ -746,15 +979,137 @@ impl App {
             } else {
                 150.0
             };
+            // spațiul vederii: lățimea disponibilă și înălțimea rămasă fără comenzile de dedesubt și fără textul stării
+            let compact_now =
+                layout::classify(ctx.content_rect().width(), self.view_h) == layout::Class::Compact;
+            // textul stării de sub vedere se derulează; nu are voie să mănânce vederea
+            let text_h = (render.lines().count() as f32 * 17.0 + 12.0).min(rem * 0.2);
+            let area_h = if compact_now {
+                // telefon: tot ecranul se derulează, vederea poate lua aproape toată înălțimea
+                (rem * 0.85).max(200.0)
+            } else {
+                (rem - reserve - text_h).max(140.0)
+            };
+            let area = egui::vec2((ui.available_width() - 8.0).max(120.0), area_h);
+            // scena 2D generică (polytabletop-scene) înlocuiește fallback-ul de text
+            let scene = if drawn || !scene_fx::graphics_on() {
+                None
+            } else {
+                let sel = &self.games[self.sel];
+                let shown: Vec<String> = if my_turn { legal.clone() } else { vec![] };
+                let make = |w: f32| -> polytabletop_scene::Scene {
+                    let mut inp = polytabletop_scene::Input::new(id, &render, &shown);
+                    inp.category = sel.category;
+                    inp.title = game_title(sel.id, sel.title);
+                    inp.mover_one = mover == polytabletop_core::Player::One;
+                    inp.last_move = self.moves.last().map(|m| m.as_str());
+                    inp.pick = &self.pick;
+                    inp.dark = self.dark;
+                    inp.palette = acc.palette;
+                    inp.contrast = acc.contrast;
+                    inp.width = w;
+                    let mut sc = polytabletop_scene::build(&inp);
+                    // 2D = planșa plată de sus (fără umbre / gradiente); 3D randează modelele cu perspectivă
+                    if !want3d {
+                        polytabletop_scene::flat::flatten(&mut sc);
+                    }
+                    sc
+                };
+                Some(if fit && !want3d {
+                    polytabletop_scene::fit::fit_scene((area.x, area.y), make)
+                } else {
+                    make(layout::scene_width(
+                        ui.available_width(),
+                        scene_ui::zoom(&ctx),
+                    ))
+                })
+            };
+            if fit {
+                if let Some(v) = &view {
+                    let s = v.fit_scale(area);
+                    cards_ui::set_scale(s);
+                    let c = v.content_size(area.x, s);
+                    // la mărimea de bază țintele pentru degete nu se mai micșorează: se derulează
+                    autofit::report("cards", c, egui::vec2(area.x, area.y.max(c.y)));
+                } else if let Some(sc) = &scene {
+                    let content = if want3d { area } else { egui::vec2(sc.w, sc.h) };
+                    let area = if want3d {
+                        area
+                    } else {
+                        egui::vec2(area.x, area.y.max(content.y))
+                    };
+                    autofit::report(if want3d { "3d" } else { "scene" }, content, area);
+                }
+            } else {
+                cards_ui::set_scale(1.0);
+            }
+            // tastatura: scena (zone clicabile) sau lista mutărilor legale (cărți, zaruri, text)
+            // o scenă fără zone clicabile (ex. „aruncă zarul”) se joacă prin lista mutărilor legale
+            let scene_kb = scene.as_ref().filter(|sc| {
+                (0..sc.hits.len()).any(|i| {
+                    !matches!(
+                        sc.click(&self.pick, i),
+                        polytabletop_scene::compose::Click::Reset
+                    )
+                })
+            });
+            if let Some(sc) = scene_kb {
+                if let Some(m) = self.scene_keys(sc, act) {
+                    chosen = Some(m);
+                }
+                if let Some(h) = self.kb.and_then(|k| sc.hits.get(k)) {
+                    kb_status = if h.label.is_empty() {
+                        h.tok.clone()
+                    } else {
+                        h.label.clone()
+                    };
+                }
+            } else if let Some(m) = self.legal_keys(act, &legal) {
+                chosen = Some(m);
+            }
+            if scene_kb.is_none() {
+                if let Some(m) = self.kb_move.and_then(|k| legal.get(k)) {
+                    kb_status = m.clone();
+                }
+            }
+            let mut clicked: Option<usize> = None;
+            let compact =
+                layout::classify(ctx.content_rect().width(), self.view_h) == layout::Class::Compact;
+            // text de sine stătător (fără scenă / cărți): fontul se potrivește spațiului
+            let text_size = if drawn || scene.is_some() {
+                13.0
+            } else if fit {
+                let w16 = ui
+                    .painter()
+                    .layout_no_wrap(
+                        render.clone(),
+                        egui::FontId::monospace(16.0),
+                        egui::Color32::WHITE,
+                    )
+                    .size()
+                    .x;
+                let a2 = egui::vec2(area.x, (rem - reserve).max(140.0));
+                let f = autofit::fit_font(w16, render.lines().count(), a2);
+                autofit::report(
+                    "text",
+                    egui::vec2(w16 * f / 16.0, render.lines().count() as f32 * f * 1.3),
+                    a2,
+                );
+                f
+            } else {
+                16.0
+            };
+            let kb_cursor = self.kb;
             // telefon: derulează tot ecranul (zona exterioară); desktop: zona scenei are înălțime proprie,
             // iar controalele rămân vizibile dedesubt. Pe orizontală se derulează mereu (zoom).
-            egui::ScrollArea::new([true, !compact])
+            let scroll_h = if compact {
+                f32::INFINITY
+            } else {
+                (rem - reserve).max(120.0)
+            };
+            let out = egui::ScrollArea::new([!fit, !compact])
                 .id_salt("scene-area")
-                .max_height(if compact {
-                    f32::INFINITY
-                } else {
-                    (rem - reserve).max(120.0)
-                })
+                .max_height(scroll_h)
                 .show(ui, |ui| {
                     if let Some(v) = &view {
                         if let Some(m) = cards_ui::show(ui, v, my_turn && over.is_none()) {
@@ -762,42 +1117,35 @@ impl App {
                         }
                     }
                     if let Some(sc) = &scene {
+                        let vp = if fit && want3d { Some(area) } else { None };
                         clicked = if want3d {
-                            scene3d_ui::show(ui, sc, id, dark)
+                            scene3d_ui::show(ui, sc, id, dark, vp, kb_cursor)
                         } else {
-                            scene_ui::show(ui, sc)
+                            scene_ui::show(ui, sc, kb_cursor)
                         };
                     }
-                    ui.label(
-                        egui::RichText::new(&render)
-                            .monospace()
-                            .size(if drawn || scene.is_some() { 13.0 } else { 16.0 }),
-                    );
+                    ui.label(egui::RichText::new(&render).monospace().size(text_size));
                 });
+            self.main_rect = out.inner_rect;
             if let (Some(sc), Some(i)) = (&scene, clicked) {
                 if my_turn {
-                    match sc.click(&self.pick, i) {
-                        polytabletop_scene::compose::Click::Play(m) => chosen = Some(m),
-                        polytabletop_scene::compose::Click::Choose(c) => {
-                            self.pick.push(sc.hits[i].tok.clone());
-                            self.choices = c;
-                        }
-                        polytabletop_scene::compose::Click::Pending { sel, .. } => {
-                            self.pick = sel;
-                            self.choices.clear();
-                        }
-                        polytabletop_scene::compose::Click::Reset => self.clear_selection(),
+                    self.kb = None;
+                    if let Some(m) = self.scene_click(sc, i) {
+                        chosen = Some(m);
                     }
                 }
             }
-            if scene_ui::zoom(ui.ctx()) > 1.01 {
-                let z = scene_ui::zoom(ui.ctx());
+            if scene_ui::zoom(&ctx) > 1.01 {
+                let z = scene_ui::zoom(&ctx);
                 if ui.button(format!("{:.0}% ↺", z * 100.0)).clicked() {
-                    scene_ui::set_zoom(ui.ctx(), 1.0);
+                    scene_ui::set_zoom(&ctx, 1.0);
                 }
             }
             scene_handle = scene.is_some();
             cards_handle = view.is_some_and(|v| v.handles_actions());
+        }
+        if !kb_status.is_empty() {
+            ui.label(egui::RichText::new(trf("kb_cursor", &[&kb_status])).strong());
         }
 
         match over {
@@ -978,6 +1326,12 @@ impl App {
         }
         if k(Key::T) {
             self.dark = !self.dark;
+            let m = if self.dark {
+                access::Mode::Dark
+            } else {
+                access::Mode::Light
+            };
+            access::update(|a| a.mode = m);
         }
         let m = layout::metrics(ctx.content_rect().size(), layout::touch_seen());
         if k(Key::B) {
@@ -987,7 +1341,11 @@ impl App {
             self.show_log = Some(!self.log_shown(&m));
         }
         if ctx.input_mut(|i| i.consume_key(Modifiers::NONE, Key::Escape)) {
-            if self.tab != Tab::Board {
+            if self.ui2.help_open || self.ui2.a11y_open || self.ui2.share_open {
+                self.ui2.help_open = false;
+                self.ui2.a11y_open = false;
+                self.ui2.share_open = false;
+            } else if self.tab != Tab::Board {
                 self.tab = Tab::Board;
             } else {
                 self.clear_selection();
@@ -1007,6 +1365,12 @@ impl App {
             self.title = t;
         }
         layout::note_input(&ctx);
+        // modul „automat”: tema sistemului; modurile explicite le fixează utilizatorul
+        if access::get().mode == access::Mode::Auto {
+            if let Some(t) = ctx.system_theme() {
+                self.dark = t == egui::Theme::Dark;
+            }
+        }
         theme::apply(&ctx, self.dark);
         let m = layout::metrics(ctx.content_rect().size(), layout::touch_seen());
         layout::apply_style(&ctx, &m);
@@ -1019,6 +1383,11 @@ impl App {
         } else {
             self.docked_ui(ui, &m);
         }
+        self.access_shortcuts(&ctx);
+        self.a11y_window(&ctx);
+        self.share_window(&ctx);
+        self.help_window(&ctx);
+        self.png_step(&ctx);
     }
 
     fn central(&mut self, ui: &mut egui::Ui) {
@@ -1186,7 +1555,10 @@ fn main() -> eframe::Result<()> {
         gui_i18n::detect(&argv)
     });
     match session::seed_from_args(&argv) {
-        Ok(Some(n)) => polytabletop_core::rng::Rng::set_global_seed(Some(n)),
+        Ok(Some(n)) => {
+            polytabletop_core::rng::Rng::set_global_seed(Some(n));
+            share::set_cli_seed(Some(n));
+        }
         Ok(None) => {}
         Err(e) => {
             eprintln!("{e}");
@@ -1221,6 +1593,11 @@ fn main() -> eframe::Result<()> {
                 cc.egui_ctx.set_zoom_factor(z);
             }
             let mut app = App::new();
+            match access::get().mode {
+                access::Mode::Dark => app.dark = true,
+                access::Mode::Light => app.dark = false,
+                access::Mode::Auto => {}
+            }
             app.zoom_saved = cc.egui_ctx.zoom_factor();
             Ok(Box::new(app))
         }),

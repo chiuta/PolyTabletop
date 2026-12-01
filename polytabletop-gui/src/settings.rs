@@ -118,6 +118,12 @@ pub fn load_flag(key: &str) -> Option<bool> {
     }
 }
 
+pub fn save_str(key: &str, v: &str) {
+    if let Some(p) = conf_path() {
+        let _ = set_key_in(&p, key, v);
+    }
+}
+
 pub fn save_flag(key: &str, v: bool) {
     if let Some(p) = conf_path() {
         let _ = set_key_in(&p, key, if v { "1" } else { "0" });

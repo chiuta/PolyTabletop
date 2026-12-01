@@ -329,6 +329,8 @@ struct St {
     /// utilizatorul a orbitat / dat zoom / mutat vederea: cât timp e `false`, camera e cea de pornire încadrată
     /// (`d3::home_camera`), recalculată la start de joc și la redimensionare
     user: bool,
+    /// camera a primit o valoare de pornire (altfel se așază pe cea încadrată chiar dacă „Auto” e oprit)
+    init: bool,
     /// cerere din bara de vedere: 1 = resetare, 2 = vedere de sus (aplicată în `show`, unde se cunoaște scena)
     want: u8,
 }
@@ -343,6 +345,7 @@ fn load(ctx: &egui::Context, key: &str) -> St {
             cam: Camera::default(),
             anim: None,
             user: false,
+            init: false,
             want: 0,
         })
 }
@@ -368,7 +371,7 @@ fn go(ctx: &egui::Context, st: &mut St, to: Camera) {
 /// Bara de vedere: comutator 2D/3D și, în 3D, „Resetează vederea” / „Vedere de sus”.
 /// `key` identifică starea camerei (de ex. id-ul jocului).
 pub fn toolbar(ui: &mut egui::Ui, key: &str) {
-    ui.horizontal(|ui| {
+    ui.horizontal_wrapped(|ui| {
         let on = view3d_on();
         if ui.selectable_label(!on, tr("view_2d")).clicked() && on {
             set_view3d(false);
@@ -389,7 +392,15 @@ pub fn toolbar(ui: &mut egui::Ui, key: &str) {
                 store(&ctx, key, st);
             }
         }
+        crate::autofit::bar(ui);
     });
+}
+
+/// Cere resetarea camerei (vedere încadrată) pentru jocul `key`, la cadrul următor.
+pub fn request_reset(ctx: &egui::Context, key: &str) {
+    let mut st = load(ctx, key);
+    st.want = 1;
+    store(ctx, key, st);
 }
 
 /// Conturul zonei clicabile `i`, proiectat pe masă, ca evidențiere la hover.
@@ -412,10 +423,20 @@ fn hover_outline(sc: &Scene, cam: &Camera, vp: (f32, f32), i: usize) -> Option<V
 
 /// Vedere 3D interactivă: alocă spațiul, aplică intrarea, desenează și întoarce indicele zonei
 /// clicabile apăsate (ca `scene_ui::show`). `key` = identitatea stării camerei.
-pub fn show(ui: &mut egui::Ui, scene: &Scene, key: &str, dark: bool) -> Option<usize> {
+pub fn show(
+    ui: &mut egui::Ui,
+    scene: &Scene,
+    key: &str,
+    dark: bool,
+    fit: Option<Vec2>,
+    cursor: Option<usize>,
+) -> Option<usize> {
     let ctx = ui.ctx().clone();
-    let w = scene.w.clamp(200.0, 1600.0);
-    let h = scene.h.clamp(300.0, 760.0);
+    // „Auto”: fereastra de vedere ocupă tot spațiul și camera încadrează masa în ea
+    let (w, h) = match fit {
+        Some(b) => (b.x.max(200.0), b.y.max(160.0)),
+        None => (scene.w.clamp(200.0, 1600.0), scene.h.clamp(300.0, 760.0)),
+    };
     let (resp, painter) = ui.allocate_painter(Vec2::new(w, h), Sense::click_and_drag());
     let vp = (resp.rect.width(), resp.rect.height());
     let mut st = load(&ctx, key);
@@ -450,8 +471,9 @@ pub fn show(ui: &mut egui::Ui, scene: &Scene, key: &str, dark: bool) -> Option<u
     }
 
     // fără intervenția utilizatorului camera rămâne cea încadrată (la redimensionare / joc nou se recalculează)
-    if !st.user && st.anim.is_none() {
+    if st.anim.is_none() && (!st.init || (!st.user && crate::autofit::on())) {
         st.cam = home;
+        st.init = true;
     }
     let hovered = resp.hovered() || resp.dragged();
     let shift = ctx.input(|i| i.modifiers.shift);
@@ -491,6 +513,7 @@ pub fn show(ui: &mut egui::Ui, scene: &Scene, key: &str, dark: bool) -> Option<u
             st.anim = None;
             st.user = true;
             touched = true;
+            crate::autofit::manual_zoom();
             st.cam.zoom((-scroll * 0.0015).exp());
             ctx.input_mut(|i| i.smooth_scroll_delta = Vec2::ZERO);
         }
@@ -498,6 +521,7 @@ pub fn show(ui: &mut egui::Ui, scene: &Scene, key: &str, dark: bool) -> Option<u
             st.anim = None;
             st.user = true;
             touched = true;
+            crate::autofit::manual_zoom();
             st.cam.zoom(1.0 / pinch);
         }
         if !ctx.egui_wants_keyboard_input() {
@@ -528,6 +552,7 @@ pub fn show(ui: &mut egui::Ui, scene: &Scene, key: &str, dark: bool) -> Option<u
                 st.anim = None;
                 st.user = true;
                 touched = true;
+                crate::autofit::manual_zoom();
                 st.cam.zoom(if plus { 0.88 } else { 1.0 / 0.88 });
             }
             if zero {
@@ -593,6 +618,24 @@ pub fn show(ui: &mut egui::Ui, scene: &Scene, key: &str, dark: bool) -> Option<u
         ctx.set_cursor_icon(egui::CursorIcon::Grab);
     }
 
+    if let Some(o) = cursor.and_then(|i| hover_outline(scene, &st.cam, vp, i)) {
+        let v: Vec<Pos2> = o
+            .iter()
+            .map(|q| Pos2::new(resp.rect.min.x + q[0], resp.rect.min.y + q[1]))
+            .collect();
+        let m = c32([scene.marks[2].0, scene.marks[2].1, scene.marks[2].2, 255]);
+        painter.add(Shape::closed_line(
+            v.clone(),
+            Stroke::new(
+                crate::access::ring_width() + 2.5,
+                Color32::from_black_alpha(220),
+            ),
+        ));
+        painter.add(Shape::closed_line(
+            v,
+            Stroke::new(crate::access::ring_width(), m),
+        ));
+    }
     let animating = st.anim.is_some();
     store(&ctx, key, st);
     if animating || touched {
@@ -831,7 +874,7 @@ mod tests {
                     }
                     run(&ctx, raw, |ui| {
                         toolbar(ui, "test");
-                        c = show(ui, &s, "test", dark);
+                        c = show(ui, &s, "test", dark, None, None);
                     });
                 }
                 if let Some(i) = c {
