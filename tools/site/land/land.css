@@ -141,3 +141,5 @@ html[dir=rtl] .lpg{font-family:"Noto Sans Hebrew","Arial Hebrew",David,Arial,sys
 .lpg-more .card{background:var(--lp-glass);border:1px solid var(--lp-line);border-radius:14px;padding:.8rem 1rem}.lpg-more .card b{display:block}
 .lpg-more pre,.lpg-more code{direction:ltr;unicode-bidi:isolate}.lpg-more pre{overflow-x:auto;max-width:100%;background:rgba(0,0,0,.18);padding:.8rem 1rem;border-radius:12px}
 .lpg footer{padding:2.5rem 1rem;max-width:60rem;margin-inline:auto;color:var(--lp-mut)}
+.lp-arch a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding-inline:.4rem}
+.lpg-brand{display:inline-flex;align-items:center;min-height:44px}

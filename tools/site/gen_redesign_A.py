@@ -194,13 +194,14 @@ def update_index(docs):
             meta = ('' if 'name="description"' in t else f'<meta name="description" content="{hd}">') + RM.social(ht, hd, RM.og_for(None))
             t = t.replace('<meta name="robots" content="noindex">', '<meta name="robots" content="noindex">' + meta, 1)
             assert 'og:title' in t
+        t = t.replace('content="width=device-width,initial-scale=1">', 'content="width=device-width,initial-scale=1,viewport-fit=cover">')
         w(p, gen_csp.apply(t, 'redesign/index.html'))
         return
     html = f'''<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>PolyTabletop — site redesign prototypes</title>
 <meta name="description" content="Live prototypes for a redesign of the PolyTabletop site: every game runs inline, in 2D and 3D, in 27 languages.">
 <meta name="robots" content="noindex">

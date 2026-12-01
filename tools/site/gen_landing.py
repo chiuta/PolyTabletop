@@ -53,7 +53,7 @@ def page(l, t, n_games):
 <html lang="{l}" dir="{d}">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{g("title")}</title>
 <meta name="description" content="{g("desc")}">
 <meta name="color-scheme" content="light dark">

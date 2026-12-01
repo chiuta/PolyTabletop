@@ -1,6 +1,6 @@
 // PolyTabletop service worker (generat de tools/site/gen_pages.py; nu editați manual).
-// Cache-ul e versionat după conținut (51695d94e1): la deploy se creează unul nou, cele vechi se șterg la activare.
-const CACHE = "polytabletop-51695d94e1";
+// Cache-ul e versionat după conținut (5c684fb31c): la deploy se creează unul nou, cele vechi se șterg la activare.
+const CACHE = "polytabletop-5c684fb31c";
 const FILES = ["./", "index.html", "jocuri/index.html", "play/", "play/scene.js", "play/scene3d.js", "play/scene_fx.js", "play/pkg/polytabletop_web.js", "jocuri/embed/game.js", "jocuri/embed/player.js", "jocuri/embed/engine.js", "jocuri/embed/dom.js", "jocuri/embed/icons.js", "jocuri/embed/lang.js", "jocuri/embed/player.css", "jocuri/embed/panels.css", "jocuri/embed/i18n/en.json", "manifest.webmanifest", "icon.svg", "icon-192.png", "icon-512.png", "icon-maskable-512.png"];
 const MAX_ENTRIES = 250;   // a visitor browsing 1200 game pages must not fill the quota: oldest non-core entries are evicted (FIFO)
 const CORE = new Set(FILES.map(f => new URL(f, self.registration.scope).pathname));
@@ -11,7 +11,7 @@ async function trim(c) {
 // The engine (play/pkg) is deployed by CI: while it is missing the server answers 404 (never cached: only complete 200 responses are stored) and a host
 // could answer 200 with an HTML page for it; that must never replace a good cached engine, so a pkg/ response that is HTML is not stored either.
 const soft404 = res => /\/play\/pkg\//.test(new URL(res.url).pathname) && /text\/html/i.test(res.headers.get("content-type") || "");
-const OFFLINE = '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PolyTabletop</title><body style="font:16px system-ui;margin:2rem"><h1>PolyTabletop</h1><p>Offline. Reconnect and reload.</p>';
+const OFFLINE = '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>PolyTabletop</title><body style="font:16px system-ui;margin:2rem"><h1>PolyTabletop</h1><p>Offline. Reconnect and reload.</p>';
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => Promise.all(FILES.map(f => c.add(f).catch(() => {})))).then(() => self.skipWaiting()));
 });

@@ -162,7 +162,7 @@ dialog.lb::backdrop{background:#000}
 '''
 LISTCSS = '''\n.lst{list-style:none;margin:0;padding:0;display:grid;gap:.6rem;grid-template-columns:repeat(auto-fill,minmax(16rem,1fr))}
 .lst li{background:var(--surf);border:1px solid var(--line);border-radius:10px;padding:.65rem .8rem;display:flex;flex-direction:column;gap:.15rem}
-.lst .n{font-weight:650}.lst .k{font-size:.82rem;color:var(--mut)}.lst code{font-size:.82rem;word-break:break-all}
+.lst .n{font-weight:650;display:flex;align-items:center;min-height:44px}.lst .k{font-size:.82rem;color:var(--mut)}.lst code{font-size:.82rem;word-break:break-all}
 .chk{display:flex;gap:.5rem;align-items:center;margin:.4rem 0;min-height:44px}.chk input{width:1.2rem;height:1.2rem}
 .cs{padding:1.2rem 0;border-top:1px solid var(--line)}.cs h2{font-size:1.3rem;margin:0 0 .6rem}.cs p{margin:.6rem 0 0}\n'''
 def mini(css):
@@ -394,6 +394,7 @@ html[dir=rtl] .gpn-ar{transform:scaleX(-1)}
 .gjs .gpanel.one>section>h2:first-child{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .gp-host{--gp-h:clamp(300px,calc(100svh - 24rem),720px);position:relative}
 @media(min-width:700px){.gp-host{--gp-h:clamp(340px,calc(100svh - 20rem),760px)}}
+@media(orientation:landscape) and (max-height:520px){.gp-host{--gp-h:clamp(240px,calc(100svh - 5rem),520px)}.bar{padding:.1rem 0}.gpn small{display:none}.gpn{margin:.2rem 0}.gpn a{min-height:44px}.pg-h1{font-size:1.4rem;margin:.1rem 0}}
 @media(max-width:699px){.bar{gap:0 .6rem;padding:.3rem 0}.bar>nav{order:3;width:100%;overflow-x:auto}.bar>nav ul{flex-wrap:nowrap;white-space:nowrap}.brand{order:1}.tools{order:2}}
 .gjs .gp-host[data-state=loading] .gp-skel{display:grid}
 .gp-skel{height:var(--gp-h);border:1px solid var(--line);border-radius:14px;background:var(--surf);place-items:center;align-content:center;gap:.8rem;overflow:hidden;color:var(--mut)}
@@ -642,7 +643,7 @@ async function trim(c) {
 // The engine (play/pkg) is deployed by CI: while it is missing the server answers 404 (never cached: only complete 200 responses are stored) and a host
 // could answer 200 with an HTML page for it; that must never replace a good cached engine, so a pkg/ response that is HTML is not stored either.
 const soft404 = res => /\/play\/pkg\//.test(new URL(res.url).pathname) && /text\/html/i.test(res.headers.get("content-type") || "");
-const OFFLINE = '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PolyTabletop</title><body style="font:16px system-ui;margin:2rem"><h1>PolyTabletop</h1><p>Offline. Reconnect and reload.</p>';
+const OFFLINE = '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>PolyTabletop</title><body style="font:16px system-ui;margin:2rem"><h1>PolyTabletop</h1><p>Offline. Reconnect and reload.</p>';
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => Promise.all(FILES.map(f => c.add(f).catch(() => {})))).then(() => self.skipWaiting()));
 });
