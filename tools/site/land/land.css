@@ -54,7 +54,7 @@ html[data-theme=dark]{--lp-bg:#10151c;--lp-ink:#eef2f8;--lp-mut:#aab6c6;--lp-acc
 .lp-links{display:flex;flex-wrap:wrap;gap:.3rem 1.4rem;list-style:none;margin:1.2rem 0 0;padding:0}
 .lp-links a{display:inline-flex;align-items:center;min-height:44px;color:var(--lp-ink);font-weight:600;text-underline-offset:4px}
 .lp-ribbon{margin-top:1.6rem;position:relative}
-.lp-ribbon ul{display:flex;gap:.5rem;list-style:none;margin:0;padding:.2rem 1rem;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none}
+.lp-ribbon ul{display:flex;gap:.5rem;list-style:none;margin:0;padding:.2rem 1rem;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;touch-action:pan-x pan-y pinch-zoom}
 .lp-ribbon ul::-webkit-scrollbar{display:none}
 .lp-ribbon a,.lp-langs a{display:inline-flex;align-items:center;min-height:44px;padding:0 1rem;border-radius:999px;border:1px solid var(--lp-line);background:var(--lp-glass);color:var(--lp-ink);text-decoration:none;font-weight:600;white-space:nowrap;scroll-snap-align:center;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:background .15s,transform .15s}
 .lp-ribbon a:hover,.lp-langs a:hover{transform:translateY(-2px);border-color:var(--lp-acc)}
@@ -71,8 +71,19 @@ html[data-theme=dark]{--lp-bg:#10151c;--lp-ink:#eef2f8;--lp-mut:#aab6c6;--lp-acc
 .lp-stats li:nth-child(odd) b{color:var(--lp-acc)}
 @media(min-width:760px){.lp-stats ul{grid-template-columns:repeat(4,1fr)}}
 /* ---------- categories carousel */
-.lp-track{display:flex;gap:1rem;list-style:none;margin:0;padding:.6rem max(1rem,calc((100% - 1180px)/2)) 1.6rem;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-inline:max(1rem,calc((100% - 1180px)/2));scrollbar-width:thin}
+.lp-track{display:flex;gap:1rem;list-style:none;margin:0;padding:.6rem max(1rem,calc((100% - 1180px)/2)) 1.6rem;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-inline:max(1rem,calc((100% - 1180px)/2));scrollbar-width:thin;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;touch-action:pan-x pan-y pinch-zoom}
 .lp-track>li{flex:0 0 min(15rem,72vw);scroll-snap-align:start}
+/* with JS the strips scroll freely (a snap point would pull every auto-scroll step back) and loop seamlessly over cloned items; without JS they keep proximity snapping */
+.lp-js .lp-track,.lp-js .lp-ribbon ul{scroll-snap-type:none}
+.lp-js .lp-track{cursor:grab}.lp-track.lp-drag,.lp-ribbon ul.lp-drag{cursor:grabbing;-webkit-user-select:none;user-select:none}.lp-drag a{pointer-events:none}
+.lp-track a,.lp-ribbon a{-webkit-user-drag:none}
+.lp-carctl{display:flex;justify-content:flex-end;gap:.5rem;min-height:48px;align-items:center;margin-block-start:-.7rem}
+.lp-carctl button{visibility:hidden;display:grid;place-items:center;width:48px;height:48px;padding:0;border-radius:50%;border:1px solid var(--lp-line);background:var(--lp-glass);color:var(--lp-ink);cursor:pointer;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:border-color .15s,transform .15s}
+.lp-js .lp-carctl button{visibility:visible}
+.lp-carctl button:hover{border-color:var(--lp-acc);transform:translateY(-2px)}.lp-carctl button:active{transform:none}
+.lp-carctl [data-car=next] svg{transform:scaleX(-1)}
+html[dir=rtl] .lp-carctl [data-car=prev] svg{transform:scaleX(-1)}html[dir=rtl] .lp-carctl [data-car=next] svg{transform:none}
+.lp-carctl .i-play,.lp-carctl .is-paused .i-pause{display:none}.lp-carctl .is-paused .i-play{display:block}
 .lp-cat{display:flex;flex-direction:column;justify-content:flex-end;gap:.2rem;min-height:12.5rem;height:100%;padding:1.1rem;border-radius:22px;color:#fff;text-decoration:none;position:relative;overflow:hidden;background:linear-gradient(150deg,hsl(var(--h) 62% 36%),hsl(calc(var(--h) + 44) 66% 18%));box-shadow:var(--lp-shadow);transition:transform .25s ease}
 .lp-cat::before{content:"";position:absolute;inset:-30% -30% auto auto;width:70%;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,hsl(var(--h) 90% 70% /.55),transparent);}
 .lp-cat svg{position:absolute;inset-block-start:1rem;inset-inline-start:1rem;width:44px;height:44px;color:#fff;opacity:.92;transition:transform .35s ease}

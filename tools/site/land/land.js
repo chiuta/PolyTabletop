@@ -49,28 +49,98 @@ function count(ul) {
     (function step(now) { var k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3); b.textContent = Math.round(to * e); if (k < 1) requestAnimationFrame(step); })(t0);
   });
 }
-// ---- category carousel: slow auto-scroll; pauses on hover / focus / touch / calm mode
-(function () {
-  var tr = $('#lp-track'); if (!tr) return;
-  var hold = false, run = false, dir = getComputedStyle(tr).direction === 'rtl' ? -1 : 1, wait = 0, acc = 0, prev = 0, vis = false;
-  ['pointerenter', 'focusin', 'touchstart', 'pointerdown'].forEach(function (n) { tr.addEventListener(n, function () { hold = true; }, { passive: true }); });
-  ['pointerleave', 'focusout'].forEach(function (n) { tr.addEventListener(n, function () { hold = false; }); });
-  tr.addEventListener('touchend', function () { setTimeout(function () { hold = false; }, 2500); });
-  function kick() { if (!run) { run = true; requestAnimationFrame(tick); } }
-  if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { vis = es[0].isIntersecting; if (vis) kick(); }).observe(tr);
-  function tick(now) {
-    run = false; if (!vis || document.hidden || calm) { prev = 0; return; }
-    var max = tr.scrollWidth - tr.clientWidth, pos = Math.abs(tr.scrollLeft), dt = Math.min(50, now - (prev || now)); prev = now;
-    if (!hold && max > 4) {
-      if (wait > 0) { wait -= dt; if (wait <= 0) { tr.scrollTo({ left: 0, behavior: 'smooth' }); wait = -1; } }
-      else if (wait === -1) { if (pos < 4) wait = 0; }
-      else if (pos >= max - 2) { wait = 1400; }
-      else { acc += dt * 0.035; if (acc >= 1) { var s = Math.floor(acc); acc -= s; tr.scrollLeft += dir * s; } }
-    }
-    run = true; requestAnimationFrame(tick);
+// ---- horizontal strips (categories carousel + language ribbon): native touch / trackpad scrolling is never intercepted (touch-action pan-x pan-y in CSS, no touch handlers),
+// plus mouse drag, arrow keys, prev / next buttons and a gentle seamless auto-scroll over cloned items (3 identical sets: the position is kept inside the middle one).
+// Auto-scroll runs only while: motion is on, the strip is on screen, the tab is visible, no pointer is down or hovering, no keyboard focus is inside and ~4 s passed since the last interaction.
+var strips = [], carBtn = $('.lp-carctl [data-car=play]'), carOn = !calm, IDLE = 4000;
+function carLabel() {
+  if (!carBtn) return;
+  var l = carOn ? T('lp_pause', carBtn.dataset.off) : T('lp_resume', carBtn.dataset.on);
+  carBtn.setAttribute('aria-label', l); carBtn.title = l; carBtn.classList.toggle('is-paused', !carOn);
+}
+function makeStrip(ul, speed) {
+  var kids = Array.prototype.slice.call(ul.children), n = kids.length; if (n < 2) return null;
+  var S = { ul: ul }, D = 1, P = 0, ok = false, down = false, hover = false, focus = false, vis = false, idleAt = 0, pos = 0, synced = false, ours = null, raf = 0, prevT = 0, kT = 0, wT = 0, drag = null, hushClick = false;
+  function clone(li) {
+    var c = li.cloneNode(true); c.setAttribute('data-clone', ''); c.setAttribute('aria-hidden', 'true'); c.removeAttribute('id');
+    $$('a,button,[tabindex]', c).forEach(function (a) { a.tabIndex = -1; a.removeAttribute('aria-current'); if (a.dataset.lpLang) { a.dataset.cloneLang = a.dataset.lpLang; a.removeAttribute('data-lp-lang'); } });
+    return c;
   }
-  window.addEventListener('ptcalm', kick);
-})();
+  kids.forEach(function (li) { ul.insertBefore(clone(li), kids[0]); }); kids.forEach(function (li) { ul.appendChild(clone(li)); });
+  function dirOf() { return getComputedStyle(ul).direction === 'rtl' ? -1 : 1; }
+  function measure() {
+    D = dirOf(); var a = kids[0].getBoundingClientRect().left, b = ul.children[2 * n].getBoundingClientRect().left;
+    P = Math.abs(b - a); ok = P >= ul.clientWidth + 8;
+    // keep the visual position when the geometry changes: land in the middle set
+    var p = D * ul.scrollLeft; if (ok && (p < P || p >= 2 * P)) { var q = ((p % P) + P) % P; write(P + q); }
+  }
+  function write(p) { synced = false; ul.scrollLeft = D * p; ours = ul.scrollLeft; }
+  function wrap() { if (!ok) return; var p = D * ul.scrollLeft; if (p >= 2 * P) write(p - P); else if (p < P) write(p + P); }
+  function touchIdle(ms) { idleAt = performance.now() + (ms || IDLE); clearTimeout(kT); kT = setTimeout(kick, (ms || IDLE) + 60); }
+  function can() { return carOn && ok && vis && !d.hidden && !down && !hover && !focus && performance.now() >= idleAt; }
+  function kick() { if (!raf && can()) { prevT = 0; raf = requestAnimationFrame(tick); } }
+  function tick(t) {
+    raf = 0; if (!can()) { synced = false; return; }
+    var dt = Math.min(64, t - (prevT || t)); prevT = t;
+    if (!synced) { pos = D * ul.scrollLeft; synced = true; }
+    pos += speed * dt / 1000; if (pos >= 2 * P) pos -= P;
+    ul.scrollLeft = D * pos; ours = ul.scrollLeft;
+    raf = requestAnimationFrame(tick);
+  }
+  S.kick = kick;
+  S.step = function () { var a = ul.children[n].getBoundingClientRect(), b = ul.children[n + 1].getBoundingClientRect(); return Math.abs(b.left - a.left) || 200; };
+  S.by = function (k, page) { // k: +1 = visually right, -1 = visually left
+    var st = S.step(), amt = page ? Math.max(st, Math.round(ul.clientWidth * 0.8 / st) * st) : st;
+    touchIdle(); ul.scrollBy({ left: k * amt, behavior: calm ? 'auto' : 'smooth' });
+  };
+  S.prev = function () { S.by(-D, true); }; S.next = function () { S.by(D, true); };
+  // user activity (touch fling, wheel, scrollbar, keyboard, buttons) = any scroll we did not write ourselves
+  ul.addEventListener('scroll', function () {
+    if (ours === null || Math.abs(ul.scrollLeft - ours) > 1.5) { ours = null; synced = false; touchIdle(); clearTimeout(wT); wT = setTimeout(function () { if (!down) wrap(); }, 160); }
+  }, { passive: true });
+  ul.addEventListener('wheel', function () { touchIdle(); }, { passive: true });
+  ul.addEventListener('pointerdown', function (e) {
+    down = true; touchIdle();
+    if (e.pointerType === 'mouse' && e.button === 0) drag = { x: e.clientX, s: ul.scrollLeft, id: e.pointerId, moved: false };
+  });
+  ul.addEventListener('pointermove', function (e) {
+    if (!drag || e.pointerId !== drag.id) return; var dx = e.clientX - drag.x;
+    if (!drag.moved && Math.abs(dx) > 5) { drag.moved = true; ul.classList.add('lp-drag'); try { ul.setPointerCapture(e.pointerId); } catch (x) {} }
+    if (drag.moved) { ul.scrollLeft = drag.s - dx; e.preventDefault(); }
+  });
+  function up() { down = false; if (drag && drag.moved) { hushClick = true; setTimeout(function () { hushClick = false; }, 80); } drag = null; ul.classList.remove('lp-drag'); touchIdle(); }
+  ul.addEventListener('pointerup', up); ul.addEventListener('pointercancel', up); ul.addEventListener('lostpointercapture', function () { if (drag) up(); });
+  ul.addEventListener('click', function (e) { if (hushClick) { e.preventDefault(); e.stopPropagation(); } }, true);
+  ul.addEventListener('dragstart', function (e) { e.preventDefault(); });
+  ul.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') hover = true; });
+  ul.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') { hover = false; touchIdle(1000); } });
+  ul.addEventListener('focusin', function (e) { try { if (e.target.matches(':focus-visible')) focus = true; } catch (x) { focus = true; } });
+  ul.addEventListener('focusout', function () { focus = false; touchIdle(1000); });
+  ul.addEventListener('keydown', function (e) {
+    if (ul.contains(d.activeElement)) focus = true;   // a key press inside the strip = keyboard user: keep the motion still
+    if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return; var k = e.key, h = true;
+    if (k === 'ArrowRight') S.by(1); else if (k === 'ArrowLeft') S.by(-1);
+    else if (k === 'Home' && e.target === ul) { touchIdle(); ul.scrollTo({ left: D * P, behavior: 'auto' }); }
+    else if (k === 'End' && e.target === ul) { touchIdle(); ul.scrollTo({ left: D * (P + (n - 1) * S.step() - ul.clientWidth + S.step()), behavior: 'auto' }); }
+    else h = false;
+    if (h) e.preventDefault();
+  });
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { vis = es[es.length - 1].isIntersecting; if (vis) kick(); }).observe(ul); else vis = true;
+  if ('ResizeObserver' in window) new ResizeObserver(function () { measure(); kick(); }).observe(ul);
+  d.addEventListener('visibilitychange', function () { if (!d.hidden) { touchIdle(1000); } });
+  d.addEventListener('ptlang', function () { setTimeout(function () { measure(); kick(); }, 60); });
+  measure(); if (ok) write(P);
+  strips.push(S); return S;
+}
+var carTrack = $('#lp-track'), carS = carTrack && makeStrip(carTrack, 36), ribS = null;
+(function () { var u = $('.lp-ribbon ul'); if (u) ribS = makeStrip(u, 26); })();
+if (carBtn) {
+  carLabel(); carBtn.addEventListener('click', function () { carOn = !carOn; carLabel(); strips.forEach(function (s) { s.kick(); }); });
+  var pb = $('.lp-carctl [data-car=prev]'), nb = $('.lp-carctl [data-car=next]');
+  if (pb && carS) pb.addEventListener('click', carS.prev); if (nb && carS) nb.addEventListener('click', carS.next);
+}
+window.addEventListener('ptcalm', function () { carOn = !calm; carLabel(); strips.forEach(function (s) { s.kick(); }); });
+d.addEventListener('ptlang', carLabel);
 // ---- 3D stage (lazy)
 var stage1, stage2, motBtn = $('#lp-mot');
 function loadStage(cb) {
@@ -111,12 +181,16 @@ $$('.lp-stage').forEach(function (s) {
   });
 });
 // ---- language links: on the app page they switch in place (the select drives the app); on static landings they are plain links
-function centre() { var cur = $('.lp-ribbon a[aria-current]'); if (cur) { var ul = cur.parentNode.parentNode; ul.scrollLeft = (cur.offsetLeft - ul.offsetLeft) * (getComputedStyle(ul).direction === 'rtl' ? -1 : 1) - ul.clientWidth / 2 + cur.clientWidth / 2; } }
+function centre() {
+  var cur = $('.lp-ribbon li:not([data-clone]) a[aria-current]'); if (!cur) return;
+  var ul = cur.parentNode.parentNode, a = cur.getBoundingClientRect(), b = ul.getBoundingClientRect();
+  ul.scrollLeft += (a.left + a.width / 2) - (b.left + b.width / 2);
+}
 var sel = $('#lang');
 if (sel) {
-  $$('[data-lp-lang]').forEach(function (a) { a.addEventListener('click', function (e) { if (e.ctrlKey || e.metaKey || e.shiftKey || e.button) return; e.preventDefault(); sel.value = a.dataset.lpLang; sel.dispatchEvent(new Event('change')); }); });
+  d.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('[data-lp-lang],[data-clone-lang]'); if (!a || e.ctrlKey || e.metaKey || e.shiftKey || e.button || e.defaultPrevented) return; e.preventDefault(); sel.value = a.dataset.lpLang || a.dataset.cloneLang; sel.dispatchEvent(new Event('change')); });
   d.addEventListener('ptlang', function (e) {
-    var l = e.detail; $$('[data-lp-lang]').forEach(function (a) { if (a.dataset.lpLang === l) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+    var l = e.detail; $$('[data-lp-lang],[data-clone-lang]').forEach(function (a) { if ((a.dataset.lpLang || a.dataset.cloneLang) === l) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
     wirePlay(); motLabel(); centre();
   });
 }

@@ -385,7 +385,7 @@ html[dir=rtl] .gpn-ar{transform:scaleX(-1)}
 .ghead{display:flex;flex-wrap:wrap;align-items:baseline;gap:.1rem .8rem;margin:.2rem 0 .3rem}
 .g-h1{font-size:clamp(1.35rem,5vw,2rem);margin:0}
 .gcat{font-size:.88rem}
-.gtabs{gap:.2rem;overflow-x:auto;scrollbar-width:none;margin:.2rem 0 .6rem;border-bottom:1px solid var(--line)}
+.gtabs{gap:.2rem;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;margin:.2rem 0 .6rem;border-bottom:1px solid var(--line)}
 .gtabs::-webkit-scrollbar{display:none}
 .gtabs [role=tab]{flex:1 1 auto;min-height:48px;padding:.3rem .8rem;background:none;border:0;border-bottom:3px solid transparent;color:var(--mut);font:inherit;font-weight:600;cursor:pointer;white-space:nowrap}
 .gtabs [role=tab]:hover{color:var(--tx)}
@@ -395,7 +395,7 @@ html[dir=rtl] .gpn-ar{transform:scaleX(-1)}
 .gp-host{--gp-h:clamp(300px,calc(100svh - 24rem),720px);position:relative}
 @media(min-width:700px){.gp-host{--gp-h:clamp(340px,calc(100svh - 20rem),760px)}}
 @media(orientation:landscape) and (max-height:520px){.gp-host{--gp-h:clamp(240px,calc(100svh - 5rem),520px)}.bar{padding:.1rem 0}.gpn small{display:none}.gpn{margin:.2rem 0}.gpn a{min-height:44px}.pg-h1{font-size:1.4rem;margin:.1rem 0}}
-@media(max-width:699px){.bar{gap:0 .6rem;padding:.3rem 0}.bar>nav{order:3;width:100%;overflow-x:auto}.bar>nav ul{flex-wrap:nowrap;white-space:nowrap}.brand{order:1}.tools{order:2}}
+@media(max-width:699px){.bar{gap:0 .6rem;padding:.3rem 0}.bar>nav{order:3;width:100%;overflow-x:auto;overscroll-behavior-x:contain}.bar>nav ul{flex-wrap:nowrap;white-space:nowrap}.brand{order:1}.tools{order:2}}
 .gjs .gp-host[data-state=loading] .gp-skel{display:grid}
 .gp-skel{height:var(--gp-h);border:1px solid var(--line);border-radius:14px;background:var(--surf);place-items:center;align-content:center;gap:.8rem;overflow:hidden;color:var(--mut)}
 .gp-skel i{display:block;width:min(72%,calc(var(--gp-h) - 80px));aspect-ratio:1;border-radius:10px;background:repeating-conic-gradient(var(--surf2) 0 25%,var(--line) 0 50%) 0 0/25% 25%;animation:gpp 1.2s ease-in-out infinite alternate}

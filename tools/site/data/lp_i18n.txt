@@ -1,4 +1,4 @@
-# Landing-page ("first page") strings, 27 languages. One section per language: "## <code>" then exactly 48 lines, in the order of KEYS in tools/site/lp_i18n.py.
+# Landing-page ("first page") strings, 27 languages. One section per language: "## <code>" then exactly 50 lines, in the order of KEYS in tools/site/lp_i18n.py.
 ## en
 Free · Offline · Trade-free
 Every table game in the world, on one table.
@@ -48,6 +48,8 @@ Windows, macOS and Linux, plus any modern browser on a phone, tablet or computer
 Are these copies of commercial games?
 No. Everything is written from scratch, clean-room, from public rules: no code, art or trademarks are copied.
 Choose your language
+Previous
+Next
 ## ro
 Gratuit · Offline · Trade-free
 Toate jocurile de masă ale lumii, pe o singură masă.
@@ -97,6 +99,8 @@ Windows, macOS și Linux, plus orice browser modern pe telefon, tabletă sau cal
 Sunt copii ale unor jocuri comerciale?
 Nu. Totul este scris de la zero, clean-room, după reguli publice: nu se copiază cod, grafică sau mărci.
 Alege limba
+Anterior
+Următorul
 ## fr
 Gratuit · Hors ligne · Trade-free
 Tous les jeux de société du monde, sur une seule table.
@@ -146,6 +150,8 @@ Windows, macOS et Linux, ainsi que tout navigateur récent sur téléphone, tabl
 Ce sont des copies de jeux commerciaux ?
 Non. Tout est écrit de zéro, en clean-room, d'après des règles publiques : ni code, ni illustrations, ni marques copiés.
 Choisissez votre langue
+Précédent
+Suivant
 ## it
 Gratis · Offline · Trade-free
 Tutti i giochi da tavolo del mondo, su un solo tavolo.
@@ -195,6 +201,8 @@ Windows, macOS e Linux, più qualsiasi browser moderno su telefono, tablet o com
 Sono copie di giochi commerciali?
 No. Tutto è scritto da zero, clean-room, da regole pubbliche: nessun codice, grafica o marchio copiato.
 Scegli la tua lingua
+Precedente
+Successivo
 ## es
 Gratis · Sin conexión · Trade-free
 Todos los juegos de mesa del mundo, en una sola mesa.
@@ -244,6 +252,8 @@ Windows, macOS y Linux, además de cualquier navegador moderno en móvil, tablet
 ¿Son copias de juegos comerciales?
 No. Todo está escrito desde cero, clean-room, a partir de reglas públicas: no se copia código, arte ni marcas.
 Elige tu idioma
+Anterior
+Siguiente
 ## pt
 Grátis · Offline · Trade-free
 Todos os jogos de tabuleiro do mundo, numa só mesa.
@@ -293,6 +303,8 @@ Windows, macOS e Linux, e qualquer navegador moderno em telemóvel, tablet ou co
 São cópias de jogos comerciais?
 Não. Tudo é escrito de raiz, clean-room, a partir de regras públicas: não se copia código, arte nem marcas.
 Escolha o idioma
+Anterior
+Seguinte
 ## de
 Kostenlos · Offline · Trade-free
 Alle Brettspiele der Welt an einem Tisch.
@@ -342,6 +354,8 @@ Windows, macOS und Linux sowie jeder moderne Browser auf Smartphone, Tablet oder
 Sind das Kopien kommerzieller Spiele?
 Nein. Alles ist von Grund auf neu geschrieben, Clean-Room, nach öffentlichen Regeln: Weder Code noch Grafik oder Marken werden kopiert.
 Sprache wählen
+Zurück
+Weiter
 ## hu
 Ingyenes · Offline · Trade-free
 A világ összes asztali játéka egyetlen asztalon.
@@ -391,6 +405,8 @@ Windows, macOS és Linux, valamint bármely modern böngésző telefonon, tábla
 Kereskedelmi játékok másolatai?
 Nem. Minden a nulláról íródott, clean-room módszerrel, nyilvános szabályokból: kódot, grafikát vagy védjegyet nem másolunk.
 Válaszd ki a nyelvet
+Előző
+Következő
 ## sq
 Falas · Pa internet · Trade-free
 Të gjitha lojërat e tavolinës së botës, në një tavolinë të vetme.
@@ -440,6 +456,8 @@ Windows, macOS dhe Linux, si dhe çdo shfletues modern në telefon, tablet ose k
 A janë kopje të lojërave komerciale?
 Jo. Gjithçka është shkruar nga e para, clean-room, nga rregulla publike: nuk kopjohet kod, grafikë apo marka.
 Zgjidh gjuhën
+E mëparshmja
+Tjetra
 ## hy
 Անվճար · Առանց ինտերնետի · Trade-free
 Աշխարհի բոլոր սեղանի խաղերը՝ մեկ սեղանի վրա։
@@ -489,6 +507,8 @@ Windows, macOS և Linux, ինչպես նաև ցանկացած ժամանակակ
 Առևտրային խաղերի պատճե՞նն են։
 Ոչ։ Ամեն ինչ գրված է զրոյից, clean-room եղանակով, հանրային կանոններից. կոդ, գրաֆիկա կամ ապրանքանիշեր չեն պատճենվում։
 Ընտրեք լեզուն
+Նախորդ
+Հաջորդ
 ## bg
 Безплатно · Офлайн · Trade-free
 Всички настолни игри на света на една маса.
@@ -538,6 +558,8 @@ Windows, macOS и Linux, както и всеки съвременен брау�
 Копия ли са на търговски игри?
 Не. Всичко е написано от нулата, clean-room, по публични правила: не се копират код, графики или марки.
 Изберете език
+Предишен
+Следващ
 ## hr
 Besplatno · Izvan mreže · Trade-free
 Sve društvene igre svijeta, na jednom stolu.
@@ -587,6 +609,8 @@ Windows, macOS i Linux te svaki moderni preglednik na mobitelu, tabletu ili rač
 Jesu li to kopije komercijalnih igara?
 Ne. Sve je napisano od nule, clean-room, prema javnim pravilima: ne kopira se kôd, grafika ni zaštitni znakovi.
 Odaberite jezik
+Prethodno
+Sljedeće
 ## cs
 Zdarma · Offline · Trade-free
 Všechny stolní hry světa na jednom stole.
@@ -636,6 +660,8 @@ Windows, macOS a Linux a také každý moderní prohlížeč v telefonu, tabletu
 Jsou to kopie komerčních her?
 Ne. Vše je napsáno od nuly, clean-room, podle veřejných pravidel: nekopíruje se kód, grafika ani ochranné známky.
 Vyberte jazyk
+Předchozí
+Další
 ## el
 Δωρεάν · Χωρίς σύνδεση · Trade-free
 Όλα τα επιτραπέζια παιχνίδια του κόσμου, σε ένα τραπέζι.
@@ -685,6 +711,8 @@ Windows, macOS και Linux, καθώς και κάθε σύγχρονος πε�
 Είναι αντίγραφα εμπορικών παιχνιδιών;
 Όχι. Όλα γράφτηκαν από το μηδέν, clean-room, από δημόσιους κανόνες: δεν αντιγράφεται κώδικας, γραφικά ή εμπορικά σήματα.
 Επιλέξτε γλώσσα
+Προηγούμενο
+Επόμενο
 ## yi
 פֿרײַ · אָפֿליין · Trade-free
 אַלע טיש־שפּילן פֿון דער וועלט, אויף איין טיש.
@@ -734,6 +762,8 @@ Windows, macOS און Linux, און יעדער מאָדערנער בלעטערע
 זענען עס קאָפּיעס פֿון האַנדלס־שפּילן?
 ניין. אַלץ איז געשריבן פֿון גאָרנישט, clean-room, לויט עפֿנטלעכע כּללים: קײן קאָד, גראַפֿיק אָדער האַנדל־צײכנס ווערן נישט קאָפּירט.
 קלײַבט אויס אַ שפּראַך
+פֿריערדיקער
+קומענדיקער
 ## ru
 Бесплатно · Офлайн · Trade-free
 Все настольные игры мира — за одним столом.
@@ -783,6 +813,8 @@ Windows, macOS и Linux, а также любой современный бра�
 Это копии коммерческих игр?
 Нет. Всё написано с нуля, clean-room, по публичным правилам: код, графика и товарные знаки не копируются.
 Выберите язык
+Назад
+Далее
 ## mk
 Бесплатно · Офлајн · Trade-free
 Сите друштвени игри на светот, на една маса.
@@ -832,6 +864,8 @@ Windows, macOS и Linux, како и секој современ прелист�
 Дали се копии на комерцијални игри?
 Не. Сѐ е напишано од нула, clean-room, според јавни правила: не се копираат код, графика или трговски марки.
 Изберете јазик
+Претходно
+Следно
 ## pl
 Za darmo · Offline · Trade-free
 Wszystkie gry planszowe świata, przy jednym stole.
@@ -881,6 +915,8 @@ Windows, macOS i Linux oraz każda nowoczesna przeglądarka na telefonie, tablec
 Czy to kopie gier komercyjnych?
 Nie. Wszystko napisano od zera, metodą clean-room, na podstawie publicznych zasad: nie kopiujemy kodu, grafik ani znaków towarowych.
 Wybierz język
+Poprzedni
+Następny
 ## rmy
 Bi love · Bi internetosko · Trade-free
 Sa le khelimata pe skamind e lumjako, pe jek skamind.
@@ -930,6 +966,8 @@ Windows, macOS thaj Linux, thaj sa o neve browseri pe telefoni, tableta ja kompj
 Si kopiji le komercijalne khelimatengiri?
 Na. Sa si ćhindo katar o zero, clean-room, katar e puter reguli: na kopirinas kodo, grafika ja markakere.
 Cin ćhib
+Palpalo
+Avutno
 ## sr
 Бесплатно · Офлајн · Trade-free
 Све друштвене игре света, за једним столом.
@@ -979,6 +1017,8 @@ Windows, macOS и Linux, као и сваки савремени преглед�
 Да ли су то копије комерцијалних игара?
 Не. Све је написано од нуле, clean-room, према јавним правилима: не копира се код, графика ни жигови.
 Изаберите језик
+Prethodno
+Sledeće
 ## sk
 Zadarmo · Offline · Trade-free
 Všetky stolové hry sveta pri jednom stole.
@@ -1028,6 +1068,8 @@ Windows, macOS a Linux a tiež každý moderný prehliadač v telefóne, tablete
 Sú to kópie komerčných hier?
 Nie. Všetko je napísané od nuly, clean-room, podľa verejných pravidiel: nekopíruje sa kód, grafika ani ochranné známky.
 Vyberte jazyk
+Predchádzajúce
+Ďalšie
 ## tt
 Бушлай · Оффлайн · Trade-free
 Дөньядагы бөтен өстәл уеннары — бер өстәлдә.
@@ -1077,6 +1119,8 @@ Windows, macOS һәм Linux, шулай ук телефонда, планшет�
 Коммерция уеннарының күчермәләрме?
 Юк. Барысы да нульдән, clean-room ысулы белән, ачык кагыйдәләрдән язылган: код, график яки сәүдә билгеләре күчерелми.
 Телне сайлагыз
+Алдагы
+Киләсе
 ## tr
 Ücretsiz · Çevrimdışı · Trade-free
 Dünyanın tüm masa oyunları, tek bir masada.
@@ -1126,6 +1170,8 @@ Windows, macOS ve Linux; ayrıca telefon, tablet veya bilgisayardaki her modern 
 Ticari oyunların kopyası mı?
 Hayır. Her şey sıfırdan, clean-room yöntemiyle, herkese açık kurallardan yazıldı: kod, grafik veya marka kopyalanmaz.
 Dilinizi seçin
+Önceki
+Sonraki
 ## uk
 Безкоштовно · Офлайн · Trade-free
 Усі настільні ігри світу — за одним столом.
@@ -1175,6 +1221,8 @@ Windows, macOS і Linux, а також будь-який сучасний бра
 Це копії комерційних ігор?
 Ні. Усе написано з нуля, clean-room, за публічними правилами: код, графіка й торгові марки не копіюються.
 Оберіть мову
+Назад
+Далі
 ## rue
 Задарьмо · Офлайн · Trade-free
 Усі столовы гры світа — коло одного стола.
@@ -1224,6 +1272,8 @@ Windows, macOS і Linux, а ай кажде новочасне браузер н
 Суть то копії комерчных гор?
 Нї. Вшытко є написане од нуля, clean-room, подля явных правил: шыфра, ґрафіка ці торговы назвы ся не копіюють.
 Выберьте язык
+Назад
+Дале
 ## eo
 Senpaga · Eksterrete · Trade-free
 Ĉiuj tablludoj de la mondo, ĉe unu tablo.
@@ -1273,6 +1323,8 @@ Windows, macOS kaj Linux, kaj ĉiu moderna retumilo en telefono, tabulkomputilo 
 Ĉu tiuj estas kopioj de komercaj ludoj?
 Ne. Ĉio estas verkita de nulo, clean-room, laŭ publikaj reguloj: neniu kodo, grafiko aŭ varmarko estas kopiita.
 Elektu vian lingvon
+Antaŭa
+Sekva
 ## la
 Gratis · Sine rete · Trade-free
 Omnes ludi tabulares mundi, in una mensa.
@@ -1322,3 +1374,5 @@ Windows, macOS et Linux, atque omnis navigator recens in telephono, tabula aut c
 Suntne exemplaria ludorum mercatoriorum?
 Minime. Omnia ab initio scripta sunt, clean-room, ex regulis publicis: nullus codex, nulla pictura, nulla nota mercatoria exscribitur.
 Linguam elige
+Prior
+Proximus

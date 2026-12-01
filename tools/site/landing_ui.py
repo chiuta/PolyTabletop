@@ -40,6 +40,11 @@ def _t(i18n, key, text, tag='span', cls='', extra=''):
     return f'<{tag}{c}{a}{extra}>{esc(text)}</{tag}>'
 
 
+ICO_CHEV = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg>'
+ICO_PAUSE = '<svg class="i-pause" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg>'
+ICO_PLAYI = '<svg class="i-play" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" fill="currentColor"><path d="M8 5.2v13.6a1 1 0 0 0 1.5.9l11-6.8a1 1 0 0 0 0-1.8l-11-6.8A1 1 0 0 0 8 5.2z"/></svg>'
+
+
 def top(t, lang, base, i18n=False):
     """Hero + counters + categories + screenshots + rankings teaser + 3D how-it-works + download. `base`: '' (docs/) or '../' (docs/<lang>/)."""
     g = lambda k: t[k]
@@ -86,7 +91,11 @@ def top(t, lang, base, i18n=False):
 <section class="lp lp-stats" aria-label="PolyTabletop"><ul class="lp-wrap">
 <li><b data-n="1200">1200</b>{_t(i18n, "lp_c_games", g("lp_c_games"))}</li><li><b data-n="12">12</b>{_t(i18n, "lp_c_cats", g("lp_c_cats"))}</li><li><b data-n="27">27</b>{_t(i18n, "lp_c_langs", g("lp_c_langs"))}</li><li><b data-n="0">0</b>{_t(i18n, "lp_c_zero", g("lp_c_zero"))}</li></ul></section>
 <section class="lp lp-sec" id="lp-cats" aria-labelledby="lp-cats-h"><div class="lp-wrap"><h2 id="lp-cats-h"{a18("lp_cat_h")}>{esc(g("lp_cat_h"))}</h2><p class="lp-lead"{a18("lp_cat_p")}>{esc(g("lp_cat_p"))}</p></div>
-<ul class="lp-track" id="lp-track" tabindex="0" role="list" aria-label="{esc(g("lp_cat_h"))}"{a18("lp_cat_h", "data-i18n-aria")}>{cats}</ul></section>
+<div class="lp-car"><ul class="lp-track" id="lp-track" tabindex="0" role="list" aria-label="{esc(g("lp_cat_h"))}"{a18("lp_cat_h", "data-i18n-aria")}>{cats}</ul>
+<div class="lp-wrap lp-carctl" role="group" aria-label="{esc(g("lp_cat_h"))}"{a18("lp_cat_h", "data-i18n-aria")}>
+<button type="button" data-car="prev" aria-label="{esc(g("lp_prev"))}"{a18("lp_prev", "data-i18n-aria")}>{ICO_CHEV}</button>
+<button type="button" data-car="play" aria-label="{esc(g("lp_pause"))}" data-off="{esc(g("lp_pause"))}" data-on="{esc(g("lp_resume"))}">{ICO_PAUSE}{ICO_PLAYI}</button>
+<button type="button" data-car="next" aria-label="{esc(g("lp_next"))}"{a18("lp_next", "data-i18n-aria")}>{ICO_CHEV}</button></div></div></section>
 <section class="lp lp-sec" id="lp-show" aria-labelledby="lp-show-h"><div class="lp-wrap"><h2 id="lp-show-h"{a18("lp_show_h")}>{esc(g("lp_show_h"))}</h2><p class="lp-lead"{a18("lp_show_p")}>{esc(g("lp_show_p"))}</p>
 <ul class="lp-shots">{shots}</ul></div></section>
 <section class="lp lp-sec lp-how" id="lp-how" aria-labelledby="lp-how-h"><div class="lp-wrap lp-how-grid"><div><h2 id="lp-how-h"{a18("lp_how_h")}>{esc(g("lp_how_h"))}</h2><ol class="lp-steps">{steps}</ol></div>

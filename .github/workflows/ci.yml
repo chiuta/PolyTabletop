@@ -75,6 +75,7 @@ jobs:
           npm install --no-save --prefix /tmp/pp puppeteer-core
           node tools/site/test_browser.mjs
           node tools/site/test_landing.mjs
+          node tools/site/test_landing_strips.mjs   # carousel + ribbon: touch swipe, mouse drag, keys, buttons, loop, auto-scroll (pause on touch/hover/focus/off-screen, reduced motion), RTL
           python3 -I tools/site/test_perf_hints.py
           node tools/site/test_game_page.mjs
           node tools/site/test_responsive.mjs   # 8 viewports x sample pages: overflow, 44 px targets, safe-area, RTL

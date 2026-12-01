@@ -841,7 +841,7 @@ footer .row{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;justify-content:space-b
 @media(forced-colors:active){.chip[aria-pressed=true]{outline:2px solid Highlight}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 
-@media(max-width:699px){.bar{gap:0 .6rem;padding:.3rem 0}.bar>nav{order:3;width:100%;overflow-x:auto;scrollbar-width:thin}.bar>nav ul{flex-wrap:nowrap;white-space:nowrap}.brand{order:1}.tools{order:2}}
+@media(max-width:699px){.bar{gap:0 .6rem;padding:.3rem 0}.bar>nav{order:3;width:100%;overflow-x:auto;scrollbar-width:thin;overscroll-behavior-x:contain}.bar>nav ul{flex-wrap:nowrap;white-space:nowrap}.brand{order:1}.tools{order:2}}
 #glist .n,.lst .n{display:flex;align-items:center;min-height:44px}
 .pn a{min-height:44px}
 .skip{min-height:0}
@@ -858,7 +858,7 @@ footer .row{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;justify-content:space-b
 .rk-filters div{display:flex;flex-direction:column;gap:.2rem}
 .rk-filters label{font-weight:600}
 .rk-sum{font-weight:600;margin:.3rem 0}
-.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surf);max-width:100%}
+.tbl-wrap{overflow-x:auto;overscroll-behavior-x:contain;border:1px solid var(--line);border-radius:10px;background:var(--surf);max-width:100%}
 .tbl-wrap table{border-collapse:collapse;width:100%;min-width:42rem}
 .tbl-wrap caption{text-align:start;padding:.6rem .8rem;font-weight:700;color:var(--mut)}
 .tbl-wrap th,.tbl-wrap td{padding:.5rem .7rem;text-align:start;vertical-align:top;border-top:1px solid var(--line)}

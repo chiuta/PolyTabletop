@@ -26,7 +26,7 @@ async function open(url, w, h, opt = {}) {
 }
 const metrics = (pg) => pg.evaluate(() => {
   const small = [...document.querySelectorAll('.lp-hero a, .lp-hero button, .lp-os a.lp-btn, .lp-langs a, .lp-ribbon a, .lp-q summary')].filter((e) => { const r = e.getBoundingClientRect(); return r.width && r.height && (r.height < 43.5 || r.width < 43.5) && getComputedStyle(e).display !== 'inline'; }).map((e) => e.textContent.trim().slice(0, 20) + ':' + Math.round(e.getBoundingClientRect().width) + 'x' + Math.round(e.getBoundingClientRect().height));
-  return { over: document.documentElement.scrollWidth - innerWidth, small, h1: document.querySelectorAll('h1').length, rib: document.querySelectorAll('.lp-ribbon li').length, dir: document.documentElement.dir, sub: document.querySelector('.lp-sub')?.textContent, h1t: document.querySelector('.lp-h1t')?.textContent, q: document.querySelector('.lp-q summary')?.textContent };
+  return { over: document.documentElement.scrollWidth - innerWidth, small, h1: document.querySelectorAll('h1').length, rib: document.querySelectorAll('.lp-ribbon li:not([data-clone])').length, dir: document.documentElement.dir, sub: document.querySelector('.lp-sub')?.textContent, h1t: document.querySelector('.lp-h1t')?.textContent, q: document.querySelector('.lp-q summary')?.textContent };
 });
 const en = {};
 for (const [w, h] of [[390, 844], [820, 1180], [1440, 900]]) {
