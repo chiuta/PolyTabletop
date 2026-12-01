@@ -119,3 +119,4 @@ body.is3d .stage{inset-inline:0}
 body.hc{--glass:#000;--gb:#fff;--dim:#eee;--bg:#000;--fg:#fff}body.hc #cv,body.hc #cv3{outline:2px solid #fff}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 @media print{.bar,.dock,.bar2{display:none}}
+@media(hover:hover) and (pointer:fine){.hint{display:none}}  /* the swipe / hold hint is for touch screens */

@@ -392,6 +392,8 @@ html[dir=rtl] .gpn-ar{transform:scaleX(-1)}
 .gtabs [role=tab][aria-selected=true]{color:var(--tx);border-bottom-color:var(--acc)}
 .gjs .gpanel section{padding:.6rem 0;border-top:0}
 .gjs .gpanel.one>section>h2:first-child{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* mouse + wide window: a compact page head (previous / next in one line, 40 px tabs) so the board gets the screen */
+@media(pointer:fine) and (hover:hover) and (min-width:900px){.gpn{margin:.35rem 0}.gpn a{min-height:36px;padding:.15rem .6rem}.gpn-t{display:flex;align-items:baseline;gap:.5rem}.gpn small{flex:none}.gpn a+a .gpn-t{justify-content:flex-end}.gpn-ar{font-size:1.25rem}.gtabs{margin:.1rem 0 .5rem}.gtabs [role=tab]{min-height:40px}}
 .gp-host{--gp-h:clamp(300px,calc(100svh - 24rem),720px);position:relative}
 @media(min-width:700px){.gp-host{--gp-h:clamp(340px,calc(100svh - 20rem),760px)}}
 @media(orientation:landscape) and (max-height:520px){.gp-host{--gp-h:clamp(240px,calc(100svh - 5rem),520px)}.bar{padding:.1rem 0}.gpn small{display:none}.gpn{margin:.2rem 0}.gpn a{min-height:44px}.pg-h1{font-size:1.4rem;margin:.1rem 0}}

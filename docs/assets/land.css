@@ -155,3 +155,8 @@ html[dir=rtl] .lpg{font-family:"Noto Sans Hebrew","Arial Hebrew",David,Arial,sys
 .lpg footer{padding:2.5rem 1rem;max-width:60rem;margin-inline:auto;color:var(--lp-mut)}
 .lp-arch a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding-inline:.4rem}
 .lpg-brand{display:inline-flex;align-items:center;min-height:44px}
+.lpg-nav{display:none;gap:.4rem}
+.lpg-nav a{color:var(--lp-ink);text-decoration:none;padding:.4rem .8rem;border-radius:999px;font-weight:600;font-size:.95rem}.lpg-nav a:hover{background:var(--lp-glass);color:var(--lp-acc)}
+/* desktop: the language landing gets the same short nav as the first page; a calmer hero headline so the language ribbon is on the first screen */
+@media(min-width:900px){.lpg-nav{display:flex}.lpg-top{padding-block:.35rem}.lpg-brand{min-height:40px}.lp-copy h1{font-size:clamp(2.6rem,4.6vw,3.8rem)}}
+@media(pointer:fine) and (hover:hover) and (min-width:900px){.lp-mot,.lp-arch a{min-height:36px}.lp-cat,.lp-lang a{min-height:38px}}

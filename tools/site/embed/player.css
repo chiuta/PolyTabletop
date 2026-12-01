@@ -72,7 +72,18 @@ html[data-theme=dark] .gp-status.bad{color:#ff9d8f}
 .gp.fs{background:var(--bg);padding:8px;overflow:auto;box-sizing:border-box;width:100%;height:100%}
 .gp.fs.side>.gp-board{border-radius:10px}
 /* very wide screens: the Play tab may use more than the text column */
-@media(min-width:1500px){.gp-host:has(.gp.side){width:min(96vw,1900px);margin-inline:calc(50% - min(96vw,1900px)/2)}}
+@media(min-width:1500px){.gp-host:has(.gp.side){--gw:min(96vw,1900px,max(100%,calc((100svh - 12rem)*1.45 + 24rem)));width:var(--gw);margin-inline:calc(50% - var(--gw)/2)}}
+/* side layout: the camera buttons sit in their own strip, never over the scene */
+.gp.side .gp-c2{padding-inline-end:56px}
+/* mouse + wide window: normal desktop-size controls (touch / small windows keep the 44-48 px targets above) */
+@media(pointer:fine) and (hover:hover) and (min-width:900px){
+  .gp-fb{width:40px;height:40px}.gp .ic{width:20px;height:20px}
+  .gp-cb{width:36px;height:36px}.gp-cam{gap:4px}
+  .gp-status{min-height:40px}
+  .gp-pill{min-height:36px}.gp-set label{min-height:36px}.gp-set select{min-height:34px}
+  .gp-mv summary{min-height:36px}.gp-mb{min-height:36px;min-width:36px}.gp-mvin input{min-height:36px}
+  .gp.side .gp-bar{justify-content:flex-start}
+}
 @media(max-height:520px) and (orientation:landscape){.gp-status{min-height:40px}}
 .gp-board:focus-within{outline:0}
 /* pseudo fullscreen (no Fullscreen API, e.g. iPhone Safari): the player root is a fixed overlay; sheets / toasts are its children so they stay on top of it */

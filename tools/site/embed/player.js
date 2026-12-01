@@ -151,7 +151,9 @@ export class Player {
     if (document.activeElement && /^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement.tagName) && this.baseH) return;   // on-screen keyboard: keep the board size
     const fs = this.isFs(), land = vw > vh;
     const side = fs ? land && vw >= 560 : vw >= 1000 || (land && vh <= 520 && vw >= 600);
-    const H = fs ? (side ? vh - 16 : vh - 190) : side ? (vh <= 520 ? vh - 16 : clamp(vh - 130, 420, 1000)) : clamp(vh - 190, 300, 1000);
+    // side layout in the page: the board starts below the page header / tabs, so it gets what is left of the window (it fits without scrolling)
+    const top = !fs && side && this.root.offsetParent ? this.root.getBoundingClientRect().top + (window.scrollY || 0) : 130;
+    const H = fs ? (side ? vh - 16 : vh - 190) : side ? (vh <= 520 ? vh - 16 : clamp(vh - top - 12, 420, 1100)) : clamp(vh - 190, 300, 1000);
     this.side = side; this.baseH = Math.max(220, Math.round(H));
     this.root.classList.toggle('side', side); this.root.classList.toggle('fs', fs);
     this.root.classList.toggle('grabbed', this.grab || side);
@@ -276,7 +278,7 @@ export class Player {
     this.c2.hidden = false; this.c3.hidden = true; this.stage3.stop();
     const cv = this.cv, G = this.G, title = '', z = this.z;   // the page already shows the game title
     const baseH = this.baseH || this.board.clientHeight || 420, bw = this.c2.clientWidth || this.board.clientWidth || 360;
-    const availW = Math.max(240, bw - 8), availH = Math.max(200, baseH - 8);
+    const availW = Math.max(240, bw - 8 - (this.side ? 52 : 0)), availH = Math.max(200, baseH - 8);
     const dark = this.env.dark();
     let w = clamp(Math.floor(availW * z), 240, 2600), S, grow = 0;
     try {
