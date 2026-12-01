@@ -64,6 +64,8 @@ jobs:
           node --check tools/site/smoke_live.mjs   # the post-deploy smoke test of the live site (pages.yml, pages-watchdog.yml)
           node tools/site/test_scene3d.mjs
           node tools/site/test_scene_flat.mjs   # 2D = flat board (no shadows / gradients), 3D camera auto-fit on start / resize / reset
+          node --check docs/ptx/ptx.js && node --check docs/ptx/ptx-ui.js && node --check docs/ptx/qr.js   # shared share / accessibility / auto-zoom widgets
+          python3 -I tools/site/test_ptx_qr.py   # the local QR encoder: structure + decoding when OpenCV is present
           node tools/site/test_glyphs.js
       - name: "Site (docs/): verificari statice, crawl de linkuri, CSP, XSS, service worker"
         run: |
@@ -82,6 +84,7 @@ jobs:
           node tools/site/test_responsive.mjs   # 8 viewports x sample pages: overflow, 44 px targets, safe-area, RTL
           node tools/site/test_player_responsive.mjs   # in-game layout: 8 viewports x 2D/3D, touch, zoom, bottom sheets
           node tools/site/test_desktop.mjs   # mouse windows 1280x720 .. 2560x1440: board >= 55 % of the height and above the fold, compact chrome, capped + centred content
+          node tools/site/test_ptx.mjs   # Auto zoom (8 viewports), Share (navigator.share, copy, QR, deep link), Accessibility panel (focus trap, contrast, modes), axe-like checks, 7 languages incl. yi
           python3 -I tools/site/gen_redesign_A.py && git diff --exit-code -- docs/redesign/A docs/redesign/index.html
           node tools/site/test_redesign_A.mjs
           python3 -I tools/site/gen_redesign_C.py && git diff --exit-code -- docs/redesign/C docs/redesign/index.html

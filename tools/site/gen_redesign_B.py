@@ -128,7 +128,7 @@ def catalogue():
 PAGE = ('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">'
         '<title>{title}</title><meta name="description" content="{desc}"><meta name="robots" content="noindex,follow"><meta name="theme-color" content="#0d0e1b">'
         '<link rel="manifest" href="{root}manifest.webmanifest"><link rel="icon" href="{root}icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="{root}icon-192.png">'
-        '<link rel="stylesheet" href="{rel}b.css"><link rel="canonical" href="{canon}">{social}'
+        '<link rel="stylesheet" href="{rel}b.css"><script src="{root}ptx/ptx.js"></script><link rel="canonical" href="{canon}">{social}'
         '</head><body data-page="{page}"{g}{cat}><noscript><p style="padding:1rem;color:#fff;font:16px system-ui">PolyTabletop needs JavaScript and WebAssembly. <a href="{static}" style="color:#ffd166">{label}</a></p></noscript>'
         '<script type="module" src="{rel}js/app.js"></script></body></html>\n')
 

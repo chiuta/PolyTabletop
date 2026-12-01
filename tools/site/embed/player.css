@@ -91,3 +91,6 @@ html[data-theme=dark] .gp-status.bad{color:#ff9d8f}
 html.gp-nosc,html.gp-nosc body{overflow:hidden}
 .gp.fs .gp-cam{inset-block-start:max(8px,env(safe-area-inset-top));inset-inline-end:max(8px,env(safe-area-inset-right))}
 .gp.fs{padding:max(8px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))}
+/* shared widgets (docs/ptx): end-of-game share row, Auto zoom button */
+.gp-end{display:flex;justify-content:center;margin:.2rem 0}.gp-end[hidden]{display:none}.gp-end .gp-pill{display:inline-flex;align-items:center;gap:.2rem;font-weight:700}.gp.side>.gp-end{grid-area:c;justify-content:flex-start}
+.gp-cam .gp-fb[data-ptx-auto]{width:44px;height:44px}

@@ -740,6 +740,7 @@
 <!--OGMETA-->
 <!--LDJSON-->
 <link rel="stylesheet" href="assets/land.css">
+<script src="ptx/ptx.js"></script>
 <style>
 :root{--bg:#f5f3ee;--surf:#fff;--surf2:#ebe8e0;--tx:#1b2230;--mut:#4a5565;--acc:#0a6a57;--onacc:#fff;--line:#d6d2c8;--code:#eef0f2;--focus:#0b57d0;
 --sq1:#e9dfc8;--sq2:#8aa38f;--frame:#1b2230;--pcl:#fbf8f0;--pcd:#1f2a38;--pcs:#1f2a38;--go:#e0b968;--goline:#6b4f1d;--stb:#151a22;--stw:#fbfaf6;--hx1:#0a6a57;--hx2:#c7892b;--hx3:#3b5b8c;--wood:#9a6b3a;--pit:#6b4623;--s0:#f2e7c9;--s1:#d9503f;--s2:#3b8fb5;--die:#fbf8f0;--pip:#1b2230;--card:#fbf8f0;--ink:#b3342a;--ink2:#1b2230;--bd1b:#dff3ea;--bd1t:#0b4d3c;--bd2b:#e3ecfa;--bd2t:#17407a;--bd3b:#fbeccc;--bd3t:#6a4300;--bd4b:#eceae4;--bd4t:#3f444d;--bd5b:#efe3f5;--bd5t:#54296b}
@@ -764,10 +765,10 @@ header.top{position:static;top:0;z-index:10;background:var(--bg);border-bottom:1
 .bar{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .9rem;padding:.55rem 0}
 .brand{display:inline-flex;align-items:center;min-height:44px;font-weight:800;font-size:1.15rem;color:var(--tx);text-decoration:none;letter-spacing:.2px;margin-right:auto}
 .brand span{color:var(--acc)}
-nav ul{display:flex;flex-wrap:wrap;gap:.1rem .2rem;list-style:none;margin:0;padding:0}
-nav a{display:inline-block;padding:.45rem .6rem;color:var(--tx);text-decoration:none;border-radius:8px;min-height:44px;line-height:1.7}
+nav ul{display:flex;flex-wrap:wrap;gap:.1rem .1rem;list-style:none;margin:0;padding:0}
+nav a{display:inline-block;padding:.45rem .5rem;color:var(--tx);text-decoration:none;border-radius:8px;min-height:44px;line-height:1.7}
 nav a:hover{background:var(--surf2)}
-.tools{display:flex;gap:.5rem;align-items:center}
+.tools{display:flex;gap:.4rem;align-items:center}
 select,input[type=search],button{font:inherit;color:var(--tx)}
 select,.btn-icon{min-height:44px;background:var(--surf);border:1px solid var(--line);border-radius:8px;padding:.3rem .6rem}
 .btn-icon{cursor:pointer;min-width:44px;font-size:1.1rem;line-height:1}
@@ -894,6 +895,7 @@ select option{color:#1b2230;background:#fff}
 <option value="en">English</option><option value="ro">Română</option><option value="fr">Français</option><option value="it">Italiano</option><option value="es">Español</option><option value="pt">Português</option><option value="de">Deutsch</option><option value="hu">Magyar</option><option value="sq">Shqip</option><option value="hy">Հայերեն</option><option value="bg">Български</option><option value="hr">Hrvatski</option><option value="cs">Čeština</option><option value="el">Ελληνικά</option><option value="yi">ייִדיש</option><option value="ru">Русский</option><option value="mk">Македонски</option><option value="pl">Polski</option><option value="rmy">Romani čhib</option><option value="sr">Српски</option><option value="sk">Slovenčina</option><option value="tt">Татарча</option><option value="tr">Türkçe</option><option value="uk">Українська</option><option value="rue">Русиньскый</option><option value="eo">Esperanto</option><option value="la">Latina</option>
 </select>
 <button type="button" id="theme" class="btn-icon" aria-label="Toggle light/dark theme" data-i18n-aria="theme" title="Light / dark"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+<span class="ptx-slot" data-ptx-slot></span>
 </div>
 </div>
 </header>

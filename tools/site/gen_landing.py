@@ -65,11 +65,12 @@ def page(l, t, n_games):
 {og}
 {ld}
 {asset_head("../")}
+<script src="../ptx/ptx.js"></script>
 </head>
 <body class="lpg">
 <a class="skip" href="#main">{g("skip")}</a>
 <header class="lp-wrap lpg-top"><a class="lpg-brand" href="../{l}/" aria-label="PolyTabletop">Poly<span>Tabletop</span></a>
-<nav class="lpg-nav" aria-label="{g("nav_aria")}"><a href="../jocuri/?lang={l}">{g("nav_games")}</a><a href="../play/?lang={l}">{g("nav_modes")}</a><a href="#lp-download">{g("nav_install")}</a></nav></header>
+<nav class="lpg-nav" aria-label="{g("nav_aria")}"><a href="../jocuri/?lang={l}">{g("nav_games")}</a><a href="../play/?lang={l}">{g("nav_modes")}</a><a href="#lp-download">{g("nav_install")}</a></nav><span class="ptx-slot" data-ptx-slot></span></header>
 <main id="main">
 {top}
 <div class="lpg-more">

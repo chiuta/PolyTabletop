@@ -102,6 +102,7 @@ def page(title, desc, cat, depth, extra_body='', game=None):
 <meta name="theme-color" content="#1a110a">{RM.social(title, desc, img)}
 <link rel="manifest" href="{root_up}manifest.webmanifest"><link rel="icon" href="{root_up}icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="{up}style.css">
+<script src="{root_up}ptx/ptx.js"></script>
 </head>
 <body{body_attr}>
 {extra_body}<script type="module" src="{up}app.js"></script>

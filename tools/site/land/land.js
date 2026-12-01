@@ -7,7 +7,7 @@ var mq = matchMedia('(prefers-reduced-motion: reduce)'), hero = $('#top.lp-hero'
 var me = d.currentScript && d.currentScript.src, base = me ? me.replace(/land\.js(\?.*)?$/, '') : '/assets/';
 var lang = function () { return root.lang || hero.dataset.lang || 'en'; };
 root.classList.add('lp-js');
-var userMotion = LS.get('ptt_motion'), calm = userMotion === 'off' || (userMotion === null && mq.matches);
+var userMotion = LS.get('ptt_motion'), calm = userMotion === 'off' || (userMotion === null && (window.PTX && window.PTX.get ? !!window.PTX.get('rm') : mq.matches));
 if (calm) root.classList.add('lp-nomo');
 function T(k, fb) { return (window.PT_L && window.PT_L[k]) || fb; }
 // ---- play links
@@ -176,6 +176,7 @@ function setCalm(v, persist) {
   [stage1, stage2].forEach(function (s) { if (s) s.setReduced(calm); }); motLabel(); window.dispatchEvent(new Event('ptcalm'));
 }
 if (motBtn) { motBtn.hidden = false; motLabel(); motBtn.addEventListener('click', function () { setCalm(!calm, true); }); }
+window.addEventListener('ptx', function (e) { var d = e.detail || {}; if ((d.k === 'rm' || d.k === '*') && window.PTX) setCalm(!!window.PTX.get('rm'), d.k === 'rm'); });   // accessibility panel: Reduce motion (also stops the auto-scrolling carousels and the 3D idle spin)
 if (mq.addEventListener) mq.addEventListener('change', function () { if (LS.get('ptt_motion') === null) setCalm(mq.matches, false); });
 function start1() { var c = $('#lp-canvas'); if (c && !stage1) loadStage(function () { stage1 = PTStage.create(c, { kind: 'hero', reduced: calm }); }); }
 if ('requestIdleCallback' in window) requestIdleCallback(start1, { timeout: 1200 }); else setTimeout(start1, 300);

@@ -1,0 +1,52 @@
+/* Shared widgets: dialogs (accessibility, share, shortcuts) and the page-wide accessibility modes. Loaded only when a mode is on or a dialog opens. */
+.ptx-dlg-host{position:fixed;inset:0;z-index:2000;display:flex;align-items:center;justify-content:center;padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
+.ptx-bd{position:absolute;inset:0;background:rgba(0,0,0,.6)}
+.ptx-dlg{position:relative;box-sizing:border-box;width:100%;max-width:36rem;max-height:100%;overflow:auto;overscroll-behavior:contain;background:#fff;color:#14181f;border:1px solid #8a94a3;border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.45);font:1rem/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:start}
+html[data-ptx-dark="1"] .ptx-dlg{background:#18202b;color:#eef2f7;border-color:#5b6778}
+.ptx-dh{display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding:.6rem .6rem .2rem 1rem;position:sticky;inset-block-start:0;background:inherit;z-index:1}
+.ptx-dh h2{margin:0;font-size:1.2rem;line-height:1.3}
+.ptx-dh h2:focus{outline:none}
+.ptx-x{flex:none;width:44px;height:44px;border:1px solid currentColor;border-radius:12px;background:transparent;color:inherit;font:inherit;font-size:1.6rem;line-height:1;cursor:pointer}
+.ptx-db{padding:.4rem 1rem 1rem}
+.ptx-row{display:flex;align-items:center;justify-content:space-between;gap:.75rem;min-height:44px;margin:.35rem 0;flex-wrap:wrap}
+.ptx-row>label,.ptx-l{flex:1 1 9rem;font-weight:600}
+.ptx-row select{flex:1 1 9rem;min-height:44px;font:inherit;padding:.3rem .5rem;border:1px solid currentColor;border-radius:10px;background:inherit;color:inherit}
+.ptx-sz{display:inline-flex;align-items:center;gap:.4rem}
+.ptx-sb,.ptx-bt{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:.45rem .9rem;border:1px solid currentColor;border-radius:12px;background:transparent;color:inherit;font:inherit;font-weight:600;text-decoration:none;cursor:pointer}
+.ptx-sb:disabled{opacity:.45;cursor:default}
+.ptx-v{min-width:3.6rem;text-align:center;font-variant-numeric:tabular-nums;font-weight:700}
+.ptx-sws{display:grid;gap:.1rem;margin:.5rem 0}
+.ptx-sw{display:flex;align-items:center;gap:.7rem;min-height:44px;cursor:pointer}
+.ptx-sw input{width:1.4rem;height:1.4rem;flex:none;accent-color:#0a6a57}
+.ptx-acts,.ptx-nets{display:flex;flex-wrap:wrap;gap:.5rem;margin:.7rem 0}
+.ptx-bt:focus-visible,.ptx-sb:focus-visible,.ptx-x:focus-visible,.ptx-dlg select:focus-visible,.ptx-dlg input:focus-visible{outline:3px solid #1b6fe0;outline-offset:2px}
+html[data-ptx-dark="1"] .ptx-bt:focus-visible,html[data-ptx-dark="1"] .ptx-sb:focus-visible,html[data-ptx-dark="1"] .ptx-x:focus-visible{outline-color:#8ab4f8}
+.ptx-gt{margin:.2rem 0 .6rem;font-weight:700}
+.ptx-lbl{display:block;font-weight:600;margin:.2rem 0}
+.ptx-url{box-sizing:border-box;width:100%;min-height:44px;padding:.4rem .6rem;border:1px solid currentColor;border-radius:10px;background:inherit;color:inherit;font:inherit;font-size:.9rem}
+.ptx-st{min-height:1.5rem;margin:.2rem 0;font-weight:600}
+.ptx-h3{font-size:1rem;margin:.8rem 0 .3rem}
+.ptx-qr svg{display:block;width:min(60vw,14rem);height:auto;margin:.3rem auto;border:1px solid #8a94a3;border-radius:6px}
+.ptx-qh{margin:.2rem 0;text-align:center;font-size:.9rem}
+.ptx-keys{margin:.3rem 0;padding-inline-start:1.2rem}.ptx-keys li{margin:.35rem 0}
+.ptx-toast{position:fixed;inset-inline:12px;bottom:calc(76px + env(safe-area-inset-bottom));margin:0 auto;max-width:26rem;z-index:2100;padding:.7rem 1rem;border-radius:12px;background:#14181f;color:#fff;border:1px solid #fff;text-align:center;font:600 1rem system-ui,sans-serif}
+.ptx-toast[hidden]{display:none}
+/* ---- modes ---- */
+html.ptx-ul a{text-decoration:underline!important;text-underline-offset:.16em}
+html.ptx-fo :focus-visible{outline:4px solid #ffbf00!important;outline-offset:3px!important;box-shadow:0 0 0 7px #000!important}
+html.ptx-dys body,html.ptx-dys button,html.ptx-dys input,html.ptx-dys select,html.ptx-dys textarea{font-family:"OpenDyslexic","Atkinson Hyperlegible","Lexend","Verdana","Trebuchet MS","Comic Sans MS",sans-serif!important;letter-spacing:.035em;word-spacing:.1em}
+html[data-ptx-ls="1"] body :is(p,li,dd,dt,td,th,figcaption,label,summary,pre,h1,h2,h3,h4){line-height:1.7!important}
+html[data-ptx-ls="2"] body :is(p,li,dd,dt,td,th,figcaption,label,summary,pre,h1,h2,h3,h4){line-height:2.1!important}
+html.ptx-rm *,html.ptx-rm *::before,html.ptx-rm *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;animation-delay:0s!important;transition-duration:.01ms!important;transition-delay:0s!important;scroll-behavior:auto!important}
+html.ptx-ptr,html.ptx-ptr *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cpath d='M5 3v29l8-7 6 13 6-3-6-13h11z' fill='%23000' stroke='%23fff' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E") 5 3,auto!important}
+/* high contrast: black on white (light) or white on black (dark), links underlined, every control outlined; canvases and images are left alone (the board gets its own high-contrast drawing) */
+html.ptx-hc{--ptx-bg:#fff;--ptx-fg:#000;--ptx-ln:#0000b3;--ptx-ok:#005a00}
+html.ptx-hc[data-ptx-dark="1"]{--ptx-bg:#000;--ptx-fg:#fff;--ptx-ln:#9ec1ff;--ptx-ok:#7dff7d;color-scheme:dark}
+html.ptx-hc,html.ptx-hc body{background:var(--ptx-bg)!important;color:var(--ptx-fg)!important}
+html.ptx-hc body *:not(canvas):not(img):not(video):not(svg):not(svg *):not(.ptx-bd):not(.ptx-qr){background-color:var(--ptx-bg)!important;background-image:none!important;color:var(--ptx-fg)!important;border-color:var(--ptx-fg)!important;box-shadow:none!important;text-shadow:none!important;opacity:1!important;filter:none!important;transition:none!important;animation:none!important;-webkit-text-fill-color:currentColor!important}
+html.ptx-hc body a:not(.ptx-bt):not(.ptx-btn):not(.ptx-skip){color:var(--ptx-ln)!important;text-decoration:underline!important}
+html.ptx-hc body :is(button,input,select,textarea,summary,.ptx-btn,.ptx-bt,.ptx-sb,.ptx-x,[role=button],[role=tab]){border:2px solid var(--ptx-fg)!important}
+html.ptx-hc body :is([aria-pressed=true],[aria-selected=true],[aria-current],[aria-expanded=true],.on,.sel){outline:3px solid var(--ptx-fg)!important;outline-offset:-5px;font-weight:700}
+html.ptx-hc body ::placeholder{color:var(--ptx-fg)!important;opacity:1!important}
+html.ptx-hc body :focus-visible{outline:4px solid var(--ptx-ln)!important;outline-offset:3px!important}
+html.ptx-hc .ptx-skip{background:#fff!important;color:#000!important}

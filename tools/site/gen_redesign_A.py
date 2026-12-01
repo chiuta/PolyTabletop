@@ -159,7 +159,7 @@ def page(rel, title, desc, gid, cat, noscript):
 <link rel="manifest" href="{'../' * (rel.count('/') + 2)}manifest.webmanifest">
 <link rel="icon" href="{'../' * (rel.count('/') + 2)}icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="{'../' * rel.count('/')}a.css">
-{preloads(rel)}</head>
+{preloads(rel)}<script src="{'../' * (rel.count('/') + 2)}ptx/ptx.js"></script></head>
 <body class="a" data-g="{gid}" data-c="{cat}">
 <div id="app"></div>
 <noscript>{noscript}</noscript>
