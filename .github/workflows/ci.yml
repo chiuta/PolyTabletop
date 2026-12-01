@@ -76,6 +76,7 @@ jobs:
           node tools/site/test_browser.mjs
           node tools/site/test_landing.mjs
           node tools/site/test_landing_strips.mjs   # carousel + ribbon: touch swipe, mouse drag, keys, buttons, loop, auto-scroll (pause on touch/hover/focus/off-screen, reduced motion), RTL
+          node tools/site/test_no_dupes.mjs   # nothing repeats: language ribbon / carousel once per item at 5 widths, no duplicate ids / hreflang / sitemap urls / repeated list items
           python3 -I tools/site/test_perf_hints.py
           node tools/site/test_game_page.mjs
           node tools/site/test_responsive.mjs   # 8 viewports x sample pages: overflow, 44 px targets, safe-area, RTL

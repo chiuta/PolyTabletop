@@ -58,19 +58,35 @@ function carLabel() {
   var l = carOn ? T('lp_pause', carBtn.dataset.off) : T('lp_resume', carBtn.dataset.on);
   carBtn.setAttribute('aria-label', l); carBtn.title = l; carBtn.classList.toggle('is-paused', !carOn);
 }
-function makeStrip(ul, speed) {
+function makeStrip(ul, speed, rowsMin) {
   var kids = Array.prototype.slice.call(ul.children), n = kids.length; if (n < 2) return null;
   var S = { ul: ul }, D = 1, P = 0, ok = false, down = false, hover = false, focus = false, vis = false, idleAt = 0, pos = 0, synced = false, ours = null, raf = 0, prevT = 0, kT = 0, wT = 0, drag = null, hushClick = false;
   function clone(li) {
     var c = li.cloneNode(true); c.setAttribute('data-clone', ''); c.setAttribute('aria-hidden', 'true'); c.removeAttribute('id');
-    $$('a,button,[tabindex]', c).forEach(function (a) { a.tabIndex = -1; a.removeAttribute('aria-current'); if (a.dataset.lpLang) { a.dataset.cloneLang = a.dataset.lpLang; a.removeAttribute('data-lp-lang'); } });
+    $$('a,button,[tabindex]', c).forEach(function (a) { a.tabIndex = -1; if (a.dataset.lpLang) { a.dataset.cloneLang = a.dataset.lpLang; a.removeAttribute('data-lp-lang'); } });
     return c;
   }
-  kids.forEach(function (li) { ul.insertBefore(clone(li), kids[0]); }); kids.forEach(function (li) { ul.appendChild(clone(li)); });
+  // clones exist ONLY while the real items need more than one row of width (single-row horizontal scroller that loops); when everything fits (wide screens) there are no clones, no auto-scroll, each item shows once
+  var cloned = false, copies = [];
+  function setClones(on) {
+    if (on === cloned) return; cloned = on;
+    if (on) { kids.forEach(function (li) { var c = clone(li); copies.push(c); ul.insertBefore(c, kids[0]); }); kids.forEach(function (li) { var c = clone(li); copies.push(c); ul.appendChild(c); }); }
+    else { copies.forEach(function (c) { if (c.parentNode) c.parentNode.removeChild(c); }); copies = []; }
+  }
   function dirOf() { return getComputedStyle(ul).direction === 'rtl' ? -1 : 1; }
   function measure() {
-    D = dirOf(); var a = kids[0].getBoundingClientRect().left, b = ul.children[2 * n].getBoundingClientRect().left;
-    P = Math.abs(b - a); ok = P >= ul.clientWidth + 8;
+    D = dirOf();
+    if (rowsMin && window.matchMedia('(min-width:' + rowsMin + 'px)').matches) {   // wide screen: plain wrapped rows, every item exactly once (no clones, no scroller)
+      setClones(false); ok = false; ul.classList.add('lp-rows'); ul.classList.remove('lp-loop', 'lp-fit'); ul.scrollLeft = 0; return;
+    }
+    ul.classList.remove('lp-rows');
+    var cs = getComputedStyle(ul), gap = parseFloat(cs.columnGap) || 0, r0 = kids[0].getBoundingClientRect(), r1 = kids[n - 1].getBoundingClientRect();
+    if (!r0.width) return;   // hidden / not laid out
+    P = Math.max(r0.right, r1.right) - Math.min(r0.left, r1.left) + gap;
+    var want = P >= ul.clientWidth + 8; ok = want;
+    if (want !== cloned) { var vp = D * ul.scrollLeft; setClones(want); if (want) write(P + (vp > 0 ? vp % P : 0)); else write(0); }
+    ul.classList.toggle('lp-loop', cloned); ul.classList.toggle('lp-fit', !cloned && ul.scrollWidth <= ul.clientWidth + 1);
+    if (S.onmeasure) S.onmeasure(cloned);
     // keep the visual position when the geometry changes: land in the middle set
     var p = D * ul.scrollLeft; if (ok && (p < P || p >= 2 * P)) { var q = ((p % P) + P) % P; write(P + q); }
   }
@@ -88,7 +104,7 @@ function makeStrip(ul, speed) {
     raf = requestAnimationFrame(tick);
   }
   S.kick = kick;
-  S.step = function () { var a = ul.children[n].getBoundingClientRect(), b = ul.children[n + 1].getBoundingClientRect(); return Math.abs(b.left - a.left) || 200; };
+  S.step = function () { var a = kids[0].getBoundingClientRect(), b = kids[1].getBoundingClientRect(); return Math.abs(b.left - a.left) || 200; };
   S.by = function (k, page) { // k: +1 = visually right, -1 = visually left
     var st = S.step(), amt = page ? Math.max(st, Math.round(ul.clientWidth * 0.8 / st) * st) : st;
     touchIdle(); ul.scrollBy({ left: k * amt, behavior: calm ? 'auto' : 'smooth' });
@@ -129,11 +145,14 @@ function makeStrip(ul, speed) {
   if ('ResizeObserver' in window) new ResizeObserver(function () { measure(); kick(); }).observe(ul);
   d.addEventListener('visibilitychange', function () { if (!d.hidden) { touchIdle(1000); } });
   d.addEventListener('ptlang', function () { setTimeout(function () { measure(); kick(); }, 60); });
-  measure(); if (ok) write(P);
+  measure();
+  if (d.fonts && d.fonts.ready) d.fonts.ready.then(function () { measure(); kick(); });
+  window.addEventListener('load', function () { measure(); kick(); }); window.addEventListener('orientationchange', function () { setTimeout(function () { measure(); kick(); }, 120); }); window.addEventListener('resize', function () { measure(); kick(); });
   strips.push(S); return S;
 }
 var carTrack = $('#lp-track'), carS = carTrack && makeStrip(carTrack, 36), ribS = null;
-(function () { var u = $('.lp-ribbon ul'); if (u) ribS = makeStrip(u, 26); })();
+if (carS) { var cc = $('.lp-carctl'); carS.onmeasure = function (loop) { if (cc) cc.hidden = !loop; }; carS.onmeasure(carS.ul.classList.contains('lp-loop')); }
+(function () { var u = $('.lp-ribbon ul'); if (u) ribS = makeStrip(u, 26, 900); })();
 if (carBtn) {
   carLabel(); carBtn.addEventListener('click', function () { carOn = !carOn; carLabel(); strips.forEach(function (s) { s.kick(); }); });
   var pb = $('.lp-carctl [data-car=prev]'), nb = $('.lp-carctl [data-car=next]');
