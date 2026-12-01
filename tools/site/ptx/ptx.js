@@ -23,6 +23,8 @@
   P.reduced = function () { return P.get('rm'); };
   P.isDark = function () { var t = R.getAttribute('data-theme'); return t ? t === 'dark' : mq('(prefers-color-scheme: dark)'); };
   P.buzz = function (ms) { try { if (P.get('hap') && navigator.vibrate) navigator.vibrate(ms || 12); } catch (e) { /* unsupported */ } };
+  // the header slot of the buttons keeps its size from the first paint (no layout shift when the buttons appear)
+  try { var s0 = D.createElement('style'); s0.setAttribute('data-ptx', ''); s0.textContent = '[data-ptx-slot]{display:inline-block;min-width:92px;min-height:44px}'; (D.head || R).appendChild(s0); } catch (e) { /* no head yet */ }
   var cssLoaded = false;
   function css() { if (cssLoaded) return; cssLoaded = true; var l = D.createElement('link'); l.rel = 'stylesheet'; l.href = BASE + 'ptx.css'; l.setAttribute('data-ptx', ''); D.head.appendChild(l); }
   P.css = css;
@@ -109,7 +111,7 @@
   var dock = null, bShare = null, bA11y = null, bAuto = null, styled = false;
   function style() {
     if (styled) return; styled = true; var s = D.createElement('style'); s.setAttribute('data-ptx', '');
-    s.textContent = '.ptx-dock{display:inline-flex;gap:4px;align-items:center;vertical-align:middle}.ptx-btn{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:44px;height:44px;min-width:44px;padding:0;margin:0;border:1px solid var(--line,var(--lp-line,var(--bd,rgba(128,128,128,.45))));border-radius:12px;background:var(--surf,var(--pn,var(--panel,var(--lp-glass,#fff))));color:var(--tx,var(--fg,var(--ink,var(--lp-ink,#111))));cursor:pointer;font:inherit;line-height:1}.ptx-btn:focus-visible{outline:3px solid var(--focus,var(--lp-focus,#1b6fe0));outline-offset:2px}.ptx-btn[aria-pressed=true]{box-shadow:inset 0 0 0 2px currentColor}.ptx-float{position:fixed;z-index:60;flex-direction:column;inset-block-end:calc(max(8px,env(safe-area-inset-bottom)) + var(--ptx-lift,0px));inset-inline-start:max(6px,env(safe-area-inset-left));background:color-mix(in srgb,var(--surf,var(--bg,#fff)) 88%,transparent);padding:4px;border-radius:16px;box-shadow:0 2px 10px rgba(0,0,0,.25)}body.a .ptx-float{--ptx-lift:84px}body[data-page] .ptx-float{--ptx-lift:64px}.ptx-slot{display:inline-block;min-width:92px;min-height:44px}.ptx-skip{position:absolute;inset-inline-start:8px;inset-block-start:-100px;z-index:100;padding:.7rem 1rem;background:#fff;color:#000;border:2px solid #000;border-radius:8px;text-decoration:none;font:600 1rem system-ui,sans-serif}.ptx-skip:focus{inset-block-start:8px}';
+    s.textContent = '.ptx-dock{display:inline-flex;gap:4px;align-items:center;vertical-align:middle}.ptx-btn{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:44px;height:44px;min-width:44px;padding:0;margin:0;border:1px solid var(--line,var(--lp-line,var(--bd,rgba(128,128,128,.45))));border-radius:12px;background:var(--surf,var(--pn,var(--panel,var(--lp-glass,#fff))));color:var(--tx,var(--fg,var(--ink,var(--lp-ink,#111))));cursor:pointer;font:inherit;line-height:1}.ptx-btn:focus-visible{outline:3px solid var(--focus,var(--lp-focus,#1b6fe0));outline-offset:2px}.ptx-btn[aria-pressed=true]{box-shadow:inset 0 0 0 2px currentColor}.ptx-float{position:fixed;z-index:60;flex-direction:column;inset-block-end:calc(max(8px,env(safe-area-inset-bottom)) + var(--ptx-lift,0px));inset-inline-start:max(6px,env(safe-area-inset-left));background:color-mix(in srgb,var(--surf,var(--bg,#fff)) 88%,transparent);padding:4px;border-radius:16px;box-shadow:0 2px 10px rgba(0,0,0,.25)}body.a .ptx-float{--ptx-lift:84px}body[data-page] .ptx-float{--ptx-lift:64px}.ptx-skip{position:absolute;inset-inline-start:8px;inset-block-start:-100px;z-index:100;padding:.7rem 1rem;background:#fff;color:#000;border:2px solid #000;border-radius:8px;text-decoration:none;font:600 1rem system-ui,sans-serif}.ptx-skip:focus{inset-block-start:8px}';
     D.head.appendChild(s);
   }
   function mk(name, fn) { var b = D.createElement('button'); b.type = 'button'; b.className = 'ptx-btn'; b.id = 'ptx-' + name; b.innerHTML = ICON[name]; b.addEventListener('click', fn); return b; }
@@ -129,7 +131,8 @@
     else if (!dock.parentNode) { dock.classList.add('ptx-float'); D.body.appendChild(dock); }
     // pages without a board of their own toolbar: the Auto button joins the dock (a board registered itself and no inline Auto button exists)
     var inline = D.querySelector('.gp-cam [data-ptx-auto]');
-    if (P.stages && !inline && !bAuto) { bAuto = P.autoButton('ptx-btn'); bAuto.id = 'ptx-auto'; dock.insertBefore(bAuto, dock.firstChild); relabel(); }
+    if (P.stages && !inline && !bAuto && (!slot || slot.style.minWidth)) {   // (a header slot keeps its width: the button joins it only where the page reserved room for three)
+      bAuto = P.autoButton('ptx-btn'); bAuto.id = 'ptx-auto'; dock.insertBefore(bAuto, dock.firstChild); relabel(); }
     if (inline && bAuto) { bAuto.remove(); autoBtns = autoBtns.filter(function (b) { return b !== bAuto; }); bAuto = null; }
   }
   function relabel() {

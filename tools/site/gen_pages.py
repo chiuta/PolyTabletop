@@ -199,7 +199,13 @@ def render(main, page_js, title, desc, path, d, extra_keys=(), ld='', og_image='
         out = out.replace(k, v)
     # comprimare: fără linii noi între etichete în afara <script>/<style>/<pre>
     parts = re.split(r'(<script.*?</script>|<style.*?</style>|<pre.*?</pre>)', out, flags=re.S)
-    out = ''.join(x if x.startswith(('<script', '<style', '<pre')) else re.sub(r'>\n+<', '><', x) for x in parts)
+    # end tags that HTML lets us omit (a following <option> / <li> / <p> / <td> / <tr> or the end of the parent closes the element): 27 language <option>s, every <li>, <p>, table cells, ~0.7 KB per page (page-size budget in check_site.py)
+    OMIT = [r'</(option|li)>(?=<(?:option|li|/select|/ul|/ol|/nav)\b)', r'</p>(?=<(?:p|ul|ol|div|h[1-6]|section|table|figure|nav|footer|dl|blockquote)\b|</(?:div|section|li|td|th|main|figure|details|article)>)', r'</(td|th)>(?=<t[dh]\b|</tr>)', r'</tr>(?=<tr\b|</t(?:body|head|able)>)']
+    def shrink(x):
+        x = re.sub(r'>\n+<', '><', x)
+        for pat in OMIT: x = re.sub(pat, '', x)
+        return x
+    out = ''.join(x if x.startswith(('<script', '<style', '<pre')) else shrink(x) for x in parts)
     return out
 
 LB_JS = open(f'{root}/tools/site/lightbox.js', encoding='utf8').read().replace('/*TEST_HOOK*/', os.environ.get('PT_LB_TEST', ''))
