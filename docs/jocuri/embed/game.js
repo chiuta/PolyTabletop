@@ -33,7 +33,7 @@ tabs.forEach((b, i) => {
   });
 });
 function fromHash() {
-  let h = ''; try { h = decodeURIComponent(location.hash.slice(1)).toLowerCase(); } catch (e) { /* malformed escape */ }
+  let h = ''; try { h = decodeURIComponent(location.hash.slice(1).split('&')[0]).toLowerCase(); } catch (e) { /* malformed escape */ }   // #play&s=..&mv=..: the part after & is a shared position (window.PTX.readPos)
   const i = KEY.indexOf(ALIAS[h] || h);
   return i < 0 ? 0 : i;
 }
@@ -84,7 +84,7 @@ function start() {
     p.relabel();
     host.append(p.root);
     host.dataset.state = 'ready';
-    if (!(await p.open(id))) { p.destroy(); p.root.remove(); fail(); return; }
+    if (!(await p.open(id, window.PTX && window.PTX.readPos ? window.PTX.readPos() : null))) { p.destroy(); p.root.remove(); fail(); return; }
     player = p;
     keepOffline();
     new MutationObserver(() => p.repaint()).observe(root, { attributes: true, attributeFilter: ['data-theme'] });

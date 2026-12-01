@@ -107,6 +107,8 @@ export function createStage3(cv, o) {
   const raf = o.raf || ((f) => win.requestAnimationFrame(f));
   const caf = o.caf || ((i) => win.cancelAnimationFrame(i));
   const now = o.now || (() => (typeof performance !== 'undefined' ? performance.now() : Date.now()));
+  // animation: the page's own switch AND not 'reduce motion' (system setting or the accessibility panel)
+  const animOn = () => (o.getAnim ? !!o.getAnim() : false) && !(win.PTX && win.PTX.get && win.PTX.get('rm'));
   const ptrs = new Map();
   let g2 = null, g2used = false;
   const st = {
@@ -130,9 +132,13 @@ export function createStage3(cv, o) {
     return [w, h];
   };
 
+  // Auto zoom (docs/ptx): on by default; turns off once the user zooms / pans by hand (the shared button turns it back on and refits)
+  const autoOn = () => (o.autoOn ? o.autoOn() : !win.PTX || !win.PTX.get || !!win.PTX.get('auto'));
+  const userMoved = () => { if (o.onUser) o.onUser(); else if (win.PTX && win.PTX.set) win.PTX.set('auto', false); };
   function autoFit(m, w, h) {
-    if (m !== st.match) { st.match = m; st.user = false; st.vel = [0, 0]; }
-    if (st.user || st.drag || st.ease || typeof m.cam3_home !== 'function' || typeof m.cam3_fit !== 'function') return;
+    const fresh = m !== st.match;
+    if (fresh) { st.match = m; st.user = false; st.vel = [0, 0]; }
+    if ((!fresh && !autoOn()) || st.user || st.drag || st.ease || typeof m.cam3_home !== 'function' || typeof m.cam3_fit !== 'function') return;
     let hm = null;
     try { hm = JSON.parse(m.cam3_home(w, h)); } catch (e) { return; }
     const c = st.cam, near = (a, b) => Math.abs((a || 0) - (b || 0)) < 0.004;
@@ -153,7 +159,7 @@ export function createStage3(cv, o) {
     }
     autoFit(m, w, h);
     const v = cur();
-    const t = o.getAnim && o.getAnim() ? (now() - st.t0) / 1000 : 0;
+    const t = animOn() ? (now() - st.t0) / 1000 : 0;
     let f;
     try { f = JSON.parse(m.scene3d_json(w, h, v.yaw, v.pitch, v.dist, t, !!o.getDark())); } catch (e) { console.error(e); return; }
     st.frame = f;
@@ -168,7 +174,7 @@ export function createStage3(cv, o) {
 
   function wantLoop() {
     return st.drag || st.ease || Math.abs(st.vel[0]) + Math.abs(st.vel[1]) > 0.02 ||
-      (o.getAnim && o.getAnim() && (st.hover || st.focus));
+      (animOn() && (st.hover || st.focus));
   }
   let last = now();
   function tick() {
@@ -211,14 +217,14 @@ export function createStage3(cv, o) {
     setCam(fn(m));
     const b = { ...st.cam };
     const still = Math.abs(a.yaw - b.yaw) + Math.abs(a.pitch - b.pitch) + Math.abs(a.dist - b.dist) < 1e-4;
-    if (still || (o.getAnim && !o.getAnim())) { st.view = null; st.ease = null; } else { st.view = a; st.ease = { a, b, t0: now(), ms: 450 }; }
+    if (still || !animOn()) { st.view = null; st.ease = null; } else { st.view = a; st.ease = { a, b, t0: now(), ms: 450 }; }
     render();
   }
   const reset = () => { st.user = false; glide((m) => m.cam3_reset()); };
-  const preset = (top) => { st.user = true; glide((m) => m.cam3_preset(top)); };
+  const preset = (top) => { st.user = true; userMoved(); glide((m) => m.cam3_preset(top)); };
   const orbit = (dx, dy) => { st.user = true; dx = clamp(dx, -MAX_ORBIT_STEP, MAX_ORBIT_STEP); dy = clamp(dy, -MAX_ORBIT_STEP, MAX_ORBIT_STEP); const m = M(); if (m) { st.view = null; st.ease = null; setCam(m.cam3_orbit(dx, dy)); render(); } };
-  const zoom = (f) => { if (!(Number.isFinite(f) && f > 0)) return; st.user = true; f = clamp(f, 0.01, 100); const m = M(); if (m) { st.view = null; st.ease = null; setCam(m.cam3_zoom(f)); render(); } };
-  const pan = (dx, dy) => { st.user = true; dx = clamp(dx, -1e4, 1e4); dy = clamp(dy, -1e4, 1e4); const m = M(); if (m) { st.view = null; st.ease = null; setCam(m.cam3_pan(dx, dy, st.w, st.h)); render(); } };
+  const zoom = (f) => { if (!(Number.isFinite(f) && f > 0)) return; st.user = true; userMoved(); f = clamp(f, 0.01, 100); const m = M(); if (m) { st.view = null; st.ease = null; setCam(m.cam3_zoom(f)); render(); } };
+  const pan = (dx, dy) => { st.user = true; userMoved(); dx = clamp(dx, -1e4, 1e4); dy = clamp(dy, -1e4, 1e4); const m = M(); if (m) { st.view = null; st.ease = null; setCam(m.cam3_pan(dx, dy, st.w, st.h)); render(); } };
 
   function fire(x, y) {
     const m = M();
@@ -286,7 +292,7 @@ export function createStage3(cv, o) {
       st.drag = false;
       const orbiting = p.moved && p.btn === 0 && !p.shift && !g2used;
       if (e.type === 'pointerup' && !p.moved && p.btn === 0 && !p.shift) { st.vel = [0, 0]; click(...local(e), e); }
-      else if (!orbiting || e.type === 'pointercancel' || now() - (p.lm || 0) > 80 || (o.getAnim && !o.getAnim())) st.vel = [0, 0];
+      else if (!orbiting || e.type === 'pointercancel' || now() - (p.lm || 0) > 80 || !animOn()) st.vel = [0, 0];
       g2used = false;
     } else st.vel = [0, 0];
     render();
@@ -327,8 +333,12 @@ export function createStage3(cv, o) {
     if (h) e.preventDefault();
   });
 
+  /** Back to the automatic fit (the shared Auto button): the whole table fits the box again. */
+  const refit = () => { st.user = false; st.ease = null; st.view = null; st.vel = [0, 0]; const m = M(); if (m) { const [w, h] = size(); autoFit(m, w, h); render(); } };
+  if (win.PTX && win.PTX.stage) win.PTX.stage();
+  if (win.addEventListener) win.addEventListener('ptx', (e) => { const d = e.detail || {}; if ((d.k === 'auto' && d.v) || d.k === '*') refit(); else if (st.match) render(); });
   return {
-    st, render, stop, reset, preset, orbit, zoom, pan, draw,
+    st, render, stop, reset, preset, orbit, zoom, pan, draw, refit,
     top: () => preset(true), bottom: () => preset(false),
     sync() { const m = M(); if (m) setCam(m.cam3_json()); },
   };

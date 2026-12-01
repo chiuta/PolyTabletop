@@ -247,9 +247,11 @@ function create(canvas, opt) {
   canvas.addEventListener('keydown', function (e) {
     var k = e.key, h = true;
     if (k === 'ArrowLeft') yaw -= 0.15; else if (k === 'ArrowRight') yaw += 0.15; else if (k === 'ArrowUp') pitch = Math.min(1.5, pitch + 0.08); else if (k === 'ArrowDown') pitch = Math.max(0.28, pitch - 0.08);
-    else if (k === '+' || k === '=') zoom = Math.min(1.8, zoom * 1.1); else if (k === '-') zoom = Math.max(0.7, zoom / 1.1); else if (k === 'Home' || k === '0') { goalPitch = 0.9; goalYaw = Math.round(yaw / TAU) * TAU - 0.35; zoom = 1; } else h = false;
+    else if (k === '+' || k === '=') { zoom = Math.min(1.8, zoom * 1.1); if (window.PTX) window.PTX.set('auto', false); } else if (k === '-') { zoom = Math.max(0.7, zoom / 1.1); if (window.PTX) window.PTX.set('auto', false); } else if (k === 'Home' || k === '0') { goalPitch = 0.9; goalYaw = Math.round(yaw / TAU) * TAU - 0.35; zoom = 1; if (window.PTX) window.PTX.set('auto', true); } else h = false;
     if (h) { e.preventDefault(); idle = -1.5; wake(); }
   });
+  if (window.PTX && window.PTX.stage) window.PTX.stage();
+  addEventListener('ptx', function (e) { var d = e.detail || {}; if ((d.k === 'auto' && d.v) || d.k === '*') { zoom = 1; needs = true; wake(); } });   // the shared Auto button: back to the fitted view
   var ro = typeof ResizeObserver === 'function' ? new ResizeObserver(function () { size(); wake(); }) : null; if (ro) ro.observe(canvas); else addEventListener('resize', function () { size(); wake(); });
   var io = typeof IntersectionObserver === 'function' ? new IntersectionObserver(function (es) { visible = es[0].isIntersecting; if (visible) wake(); }) : null; if (io) io.observe(canvas);
   document.addEventListener('visibilitychange', function () { if (!document.hidden) wake(); });

@@ -23,7 +23,8 @@ export function keys(s) {
 }
 
 const ease = (t) => 1 - Math.pow(1 - Math.min(1, Math.max(0, t)), 3);
-export const prefersReducedMotion = () => !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+// the accessibility panel (docs/ptx) decides when it is loaded (its default is the system setting); otherwise the system setting
+export const prefersReducedMotion = () => (window.PTX && window.PTX.get ? !!window.PTX.get('rm') : !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches));
 
 /** Toleranță tactilă în unități logice: `cssPx` pixeli CSS (≈ jumătate dintr-o țintă de 44 px) convertiți prin scara canvasului. */
 export const touchTol = (S, cssWidth, cssPx = 22) => (cssWidth > 0 ? cssPx * (S.w / cssWidth) : cssPx);
@@ -74,6 +75,7 @@ export function neighbor(s, from, dx, dy) {
 export function createStage(cv, opts = {}) {
   const st = { S: null, hover: -1, pressed: -1, focus: -1, prevPos: new Map(), prevDie: new Map(), prevBacks: [], t0: 0, raf: 0, anim: false };
   const on = () => (opts.getAnim ? opts.getAnim() : true) && !prefersReducedMotion();
+  if (window.PTX && window.PTX.stage) { window.PTX.stage(); window.addEventListener('ptx', () => st.render()); }   // colour-blind patterns / high contrast / reduced motion change: repaint
 
   st.setScene = (S, o = {}) => {
     const old = st.S;
@@ -156,7 +158,7 @@ export function createStage(cv, opts = {}) {
     }
     if (st.pressed >= 0 && S.hits[st.pressed]) shapePath(ctx, S.hits[st.pressed].s, 'rgba(0,0,0,.18)');
     if (st.focus >= 0 && S.hits[st.focus] && document.activeElement === cv) {
-      const hc = opts.getHc && opts.getHc();
+      const hc = (opts.getHc && opts.getHc()) || document.documentElement.classList.contains('ptx-hc');
       ctx.lineWidth = hc ? 5 : 3.5; ctx.setLineDash([]);
       shapePath(ctx, S.hits[st.focus].s, null, '#ffffff', ctx.lineWidth + 3);
       shapePath(ctx, S.hits[st.focus].s, null, hc ? '#000000' : '#1b6fe0', ctx.lineWidth);

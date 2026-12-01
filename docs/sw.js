@@ -1,7 +1,7 @@
 // PolyTabletop service worker (generat de tools/site/gen_pages.py; nu editați manual).
-// Cache-ul e versionat după conținut (f9c20cded4): la deploy se creează unul nou, cele vechi se șterg la activare.
-const CACHE = "polytabletop-f9c20cded4";
-const FILES = ["./", "index.html", "jocuri/index.html", "play/", "play/scene.js", "play/scene3d.js", "play/scene_fx.js", "play/pkg/polytabletop_web.js", "jocuri/embed/game.js", "jocuri/embed/player.js", "jocuri/embed/engine.js", "jocuri/embed/dom.js", "jocuri/embed/icons.js", "jocuri/embed/lang.js", "jocuri/embed/player.css", "jocuri/embed/panels.css", "jocuri/embed/i18n/en.json", "manifest.webmanifest", "icon.svg", "icon-192.png", "icon-512.png", "icon-maskable-512.png"];
+// Cache-ul e versionat după conținut (f53902e302): la deploy se creează unul nou, cele vechi se șterg la activare.
+const CACHE = "polytabletop-f53902e302";
+const FILES = ["./", "index.html", "jocuri/index.html", "ptx/ptx.js", "ptx/ptx-ui.js", "ptx/ptx.css", "ptx/qr.js", "play/", "play/scene.js", "play/scene3d.js", "play/scene_fx.js", "play/pkg/polytabletop_web.js", "jocuri/embed/game.js", "jocuri/embed/player.js", "jocuri/embed/engine.js", "jocuri/embed/dom.js", "jocuri/embed/icons.js", "jocuri/embed/lang.js", "jocuri/embed/player.css", "jocuri/embed/panels.css", "jocuri/embed/i18n/en.json", "manifest.webmanifest", "icon.svg", "icon-192.png", "icon-512.png", "icon-maskable-512.png"];
 const MAX_ENTRIES = 250;   // a visitor browsing 1200 game pages must not fill the quota: oldest non-core entries are evicted (FIFO)
 const CORE = new Set(FILES.map(f => new URL(f, self.registration.scope).pathname));
 async function trim(c) {

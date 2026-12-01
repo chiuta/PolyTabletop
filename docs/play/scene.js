@@ -421,6 +421,48 @@ function drawGauge(c, it, mk) {
   if (label) { c.fillStyle = mk[3]; c.font = `600 ${Math.max(9, h * 0.9)}px system-ui`; c.textAlign = 'left'; c.textBaseline = 'middle'; c.fillText(label, x + 4, y + h / 2); }
 }
 
+
+// ───────────────────────── modele pentru daltonism (setarea de accesibilitate „Colour-blind patterns”) ─────────────────────────
+// Jetoanele colorate primesc, peste culoare, un model (hașuri / puncte / linii) ales după nuanță, ca să se deosebească fără culoare.
+// Moduri: 1 = deuteranopie, 2 = protanopie (roșu / verde / portocaliu / violet), 3 = tritanopie (albastru / verde / galben).
+let CB = 0;
+export const CB_PATTERN = { 1: { red: '/', green: '.', yellow: '-', purple: '\\' }, 2: { red: '/', green: '.', yellow: '-', purple: '\\' }, 3: { blue: '|', green: '.', yellow: '+', purple: '\\' } };
+export function hueClass(color) {
+  const q = String(color || ''), x = /^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})/i.exec(q), y = /^rgba?\(\s*([\d.]+)[ ,]+([\d.]+)[ ,]+([\d.]+)/i.exec(q);
+  if (!x && !y) return null;
+  const r = (x ? parseInt(x[1], 16) : +y[1]) / 255, g = (x ? parseInt(x[2], 16) : +y[2]) / 255, b = (x ? parseInt(x[3], 16) : +y[3]) / 255;
+  const mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn, l = (mx + mn) / 2;
+  if (d < 0.14 || l > 0.93 || l < 0.08) return null;   // gri / alb / negru: se deosebesc prin luminozitate
+  let h = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4;
+  h = (h * 60 + 360) % 360;
+  return h < 18 || h >= 335 ? 'red' : h < 75 ? 'yellow' : h < 170 ? 'green' : h < 265 ? 'blue' : 'purple';
+}
+/** Pattern over a coloured shape: `color` decides the pattern, (cx, cy) is the centre, `e` the half size, `clip()` builds the shape's path. */
+function cbPaint(c, color, cx, cy, e, clip) {
+  const pat = (CB_PATTERN[CB] || {})[hueClass(color)];
+  if (!pat || !(e > 1)) return;
+  const light = lumOf(color) > 150, k = Math.max(2, e * 0.2);
+  c.save();
+  clip(); c.clip();
+  c.strokeStyle = c.fillStyle = light ? 'rgba(20,20,20,.62)' : 'rgba(255,255,255,.7)'; c.lineWidth = Math.max(1.3, e * 0.12); c.lineCap = 'butt';
+  const a = e * 1.05;
+  if (pat === '.') { for (let i = -3; i <= 3; i++) for (let j = -3; j <= 3; j++) { if ((i + j) % 2) continue; c.beginPath(); c.arc(cx + i * k * 1.5, cy + j * k * 1.5, k * 0.45, 0, TAU); c.fill(); } }
+  else {
+    c.beginPath();
+    for (let i = -5; i <= 5; i++) {
+      const o = i * k * 1.35;
+      if (pat === '/' || pat === '+') { c.moveTo(cx + o - a, cy + a); c.lineTo(cx + o + a, cy - a); }
+      if (pat === '\\' || pat === '+') { c.moveTo(cx + o - a, cy - a); c.lineTo(cx + o + a, cy + a); }
+      if (pat === '-') { c.moveTo(cx - a, cy + o); c.lineTo(cx + a, cy + o); }
+      if (pat === '|') { c.moveTo(cx + o, cy - a); c.lineTo(cx + o, cy + a); }
+    }
+    c.stroke();
+  }
+  c.restore();
+}
+let SW = 0;   // scene width (logical): pieces are small next to it, board areas are not
+const cbColor = (f) => (typeof f === 'string' ? f : Array.isArray(f) ? f[2] : null);   // gradient [kind, from, to]: the base colour is the last stop
+function cbMark(c, it) { cbPaint(c, it[5], it[1], it[2], it[3] * 0.8, () => { c.beginPath(); c.arc(it[1], it[2], it[3] * 0.8, 0, TAU); }); }
 function drawItem(c, it, mk) {
   switch (it[0]) {
     case 'rect': {
@@ -428,7 +470,8 @@ function drawItem(c, it, mk) {
       rr(c, x, y, w, h, r); fillStroke(c, fill, stroke, [x, y, w, h], sh); break; }
     case 'circ': {
       const [, x, y, r, fill, stroke, sh] = it;
-      c.beginPath(); c.arc(x, y, r, 0, TAU); fillStroke(c, fill, stroke, [x - r, y - r, 2 * r, 2 * r], sh); break; }
+      c.beginPath(); c.arc(x, y, r, 0, TAU); fillStroke(c, fill, stroke, [x - r, y - r, 2 * r, 2 * r], sh);
+      if (CB && r <= SW * 0.06) cbPaint(c, cbColor(fill), x, y, r * 0.85, () => { c.beginPath(); c.arc(x, y, r * 0.85, 0, TAU); }); break; }
     case 'line': {
       const [, x1, y1, x2, y2, w, col, dash] = it;
       c.strokeStyle = col; c.lineWidth = w; c.lineCap = 'round'; c.setLineDash(dash ? [w * 2, w * 2] : []);
@@ -438,7 +481,8 @@ function drawItem(c, it, mk) {
       c.beginPath(); for (let i = 0; i < pts.length; i += 2) i ? c.lineTo(pts[i], pts[i + 1]) : c.moveTo(pts[i], pts[i + 1]); c.closePath();
       let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
       for (let i = 0; i < pts.length; i += 2) { x0 = Math.min(x0, pts[i]); x1 = Math.max(x1, pts[i]); y0 = Math.min(y0, pts[i + 1]); y1 = Math.max(y1, pts[i + 1]); }
-      fillStroke(c, fill, stroke, [x0, y0, x1 - x0, y1 - y0], sh); break; }
+      fillStroke(c, fill, stroke, [x0, y0, x1 - x0, y1 - y0], sh);
+      if (CB && x1 - x0 <= SW * 0.1 && y1 - y0 <= SW * 0.1 && x1 - x0 > 4) cbPaint(c, cbColor(fill), (x0 + x1) / 2, (y0 + y1) / 2, Math.max(x1 - x0, y1 - y0) / 2, () => { c.beginPath(); for (let i = 0; i < pts.length; i += 2) i ? c.lineTo(pts[i], pts[i + 1]) : c.moveTo(pts[i], pts[i + 1]); c.closePath(); }); break; }
     case 'text': {
       const [, x, y, s, size, col, al, bold, mono] = it;
       c.fillStyle = col; c.textAlign = al === 'l' ? 'left' : al === 'r' ? 'right' : 'center'; c.textBaseline = 'middle';
@@ -447,7 +491,7 @@ function drawItem(c, it, mk) {
     case 'card': drawCard(c, it, mk); break;
     case 'die': drawDie(c, it, mk); break;
     case 'domino': drawDomino(c, it, mk); break;
-    case 'token': drawToken(c, it, mk); break;
+    case 'token': drawToken(c, it, mk); if (CB) cbMark(c, it); break;
     case 'gauge': drawGauge(c, it, mk); break;
     case 'panel': {
       const [, x, y, w, h, title, fill] = it;
@@ -499,14 +543,17 @@ export function pixelRatio(w, h, o = {}) {
 /** Desenează scena; `scale` = pixeli canvas per unitate logică (includ DPR). */
 export function drawScene(c, s, opts = {}) {
   const k = opts.scale || 1;
-  FLAT = !!s.flat;
+  FLAT = !!s.flat; SW = s.w || 0;
+  const dom = typeof document !== 'undefined' && document.documentElement;
+  CB = opts.cb != null ? opts.cb | 0 : dom ? +dom.getAttribute('data-ptx-cb') || 0 : 0;
+  const hcOn = !!opts.hc || !!(dom && dom.classList && dom.classList.contains('ptx-hc'));
   c.save();
   c.setTransform(k, 0, 0, k, 0, 0);
   const bg = paint(c, s.bg, 0, 0, s.w, s.h);
   c.fillStyle = bg || '#f3ecde'; c.fillRect(0, 0, s.w, s.h);
-  if (opts.hc) c.filter = 'contrast(1.3) saturate(1.15)';
+  if (hcOn) c.filter = 'contrast(1.3) saturate(1.15)';
   for (let i = 0; i < s.items.length; i++) drawItemFx(c, s.items[i], s.mk, opts.fx && opts.fx[i]);
-  if (opts.hc) c.filter = 'none';
+  if (hcOn) c.filter = 'none';
   if (opts.hover != null && s.hits[opts.hover]) {
     const sh = s.hits[opts.hover].s;
     c.fillStyle = 'rgba(255,255,255,.16)'; c.strokeStyle = s.mk[0]; c.lineWidth = 2;
