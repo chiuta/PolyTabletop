@@ -91,7 +91,8 @@ sizes = [os.path.getsize(f) for f in glob.glob(f'{docs}/jocuri/*.html') if not f
 print('dimensiune index', os.path.getsize(f'{docs}/index.html'), 'pagini max', max(sizes))
 # limita a fost 64000, apoi 80000 pentru secțiunea „Explained simply” (pași + <img> per pas), apoi 84000 pentru textele alt statice (titlul jocului în fiecare <img>)
 # apoi 86000 pentru pagina cu jocul sus (taburi, butoane precedent/următor sus + jos, schelet, 11 șiruri noi în 8 limbi inline); CSS-ul lightbox/tutorial și tot codul playerului sunt în fișiere comune (jocuri/embed/)
-if max(sizes) > 86000: err.append('pagină > 86 KB')
+# apoi 87000: capul compact pentru desktop (mouse + fereastră lată) al paginii de joc
+if max(sizes) > 87000: err.append('pagină > 87 KB')
 import gzip
 _gz = [len(gzip.compress(open(f, 'rb').read(), 6)) for f in glob.glob(f'{docs}/jocuri/*.html') if not f.endswith('index.html')]
 print('pagini de joc gzip: medie', sum(_gz) // len(_gz), 'max', max(_gz))
