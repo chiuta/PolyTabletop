@@ -120,10 +120,16 @@ fn geo(aw: f32, n: usize, w: f32, min_frac: f32) -> Geo {
 }
 
 fn hand_width(n: usize) -> f32 {
-    match n {
+    let w: f32 = match n {
         0..=10 => 58.0,
         11..=20 => 50.0,
         _ => 44.0,
+    };
+    // cu degetul: piesa de domino (jumătate din lățime ca înălțime) trebuie să rămână ≥ 44 pt
+    if crate::layout::touch_ui() {
+        w.max(60.0)
+    } else {
+        w
     }
 }
 
@@ -274,7 +280,10 @@ fn move_chip(ui: &mut Ui, parts: &[Part], w: f32) -> bool {
         };
     }
     width += pad;
-    let (rect, resp) = ui.allocate_exact_size(Vec2::new(width, h + 2.0 * pad), Sense::click());
+    let (rect, resp) = ui.allocate_exact_size(
+        Vec2::new(width, (h + 2.0 * pad).max(ui.spacing().interact_size.y)),
+        Sense::click(),
+    );
     let p = ui.painter();
     let hov = resp.hovered();
     let bg = if hov {
@@ -356,8 +365,8 @@ fn move_chip(ui: &mut Ui, parts: &[Part], w: f32) -> bool {
 }
 
 fn text_button(ui: &mut Ui, text: &str) -> bool {
-    let b =
-        egui::Button::new(RichText::new(text).size(17.0).strong()).min_size(Vec2::new(90.0, 40.0));
+    let b = egui::Button::new(RichText::new(text).size(17.0).strong())
+        .min_size(Vec2::new(90.0, ui.spacing().interact_size.y.max(40.0)));
     ui.add(b).clicked()
 }
 
@@ -434,7 +443,11 @@ pub fn show(ui: &mut Ui, v: &View, my_turn: bool) -> Option<String> {
             Role::Hand => {
                 let mut w = hand_width(row.slots.len());
                 if row.slots.iter().any(|s| matches!(s, Slot::Domino(..))) {
-                    w = 44.0;
+                    w = if crate::layout::touch_ui() {
+                        60.0
+                    } else {
+                        44.0
+                    };
                 }
                 let interactive = my_turn && piece_moves;
                 if !interactive {

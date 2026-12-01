@@ -169,11 +169,24 @@ impl Lang {
 
 static CUR: AtomicU8 = AtomicU8::new(1); // ro
 
+// În teste limba e per fir: testele rulează în paralel și nu trebuie să-și schimbe limba între ele.
+#[cfg(test)]
+thread_local! {
+    static TEST_LANG: std::cell::Cell<Option<u8>> = const { std::cell::Cell::new(None) };
+}
+
 pub fn set_lang(l: Lang) {
+    #[cfg(test)]
+    TEST_LANG.with(|c| c.set(Some(l.idx())));
+    #[cfg(not(test))]
     CUR.store(l.idx(), Ordering::Relaxed);
 }
 
 pub fn lang() -> Lang {
+    #[cfg(test)]
+    if let Some(i) = TEST_LANG.with(|c| c.get()) {
+        return Lang::ALL[(i as usize).min(Lang::ALL.len() - 1)];
+    }
     Lang::ALL[(CUR.load(Ordering::Relaxed) as usize).min(Lang::ALL.len() - 1)]
 }
 
@@ -642,7 +655,7 @@ mod tests {
                 };
                 let t = lookup(k, l).unwrap();
                 let mut word = String::new();
-                let mut check = |w: &mut String| {
+                let check = |w: &mut String| {
                     let s: BTreeSet<u8> = w
                         .chars()
                         .filter(|c| c.is_alphabetic())

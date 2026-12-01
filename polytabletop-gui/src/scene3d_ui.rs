@@ -455,7 +455,20 @@ pub fn show(ui: &mut egui::Ui, scene: &Scene, key: &str, dark: bool) -> Option<u
     }
     let hovered = resp.hovered() || resp.dragged();
     let shift = ctx.input(|i| i.modifiers.shift);
-    if resp.dragged() {
+    // două degete: deplasare (ciupirea = zoom, vezi mai jos); un deget: orbită
+    let multi = ctx.input(|i| i.multi_touch());
+    if let Some(mt) = multi {
+        if resp.rect.contains(mt.start_pos) || resp.dragged() || resp.hovered() {
+            let d = mt.translation_delta;
+            if d != Vec2::ZERO {
+                st.anim = None;
+                st.user = true;
+                touched = true;
+                st.cam.pan_px(d.x, d.y, table, vp);
+            }
+        }
+    }
+    if resp.dragged() && multi.is_none() {
         let d = resp.drag_delta();
         if d != Vec2::ZERO {
             st.anim = None;

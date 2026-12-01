@@ -261,6 +261,26 @@ pub fn hit(b: &Board, l: &Layout, p: Pos2) -> Option<usize> {
         .next()
 }
 
+/// Ca [`hit`], dar cu toleranță pentru degete: dacă nu e nimic exact sub `p`, cea mai apropiată celulă
+/// apăsabilă la cel mult `slop` puncte de marginea ei (tabla rămâne la fel de precisă cu mouse-ul: `slop = 0`).
+pub fn hit_near(b: &Board, l: &Layout, p: Pos2, slop: f32) -> Option<usize> {
+    if let Some(i) = hit(b, l, p) {
+        return Some(i);
+    }
+    if slop <= 0.0 || b.kind == Kind::Backgammon {
+        return None;
+    }
+    let reach = l.cell * 0.5 + slop;
+    b.cells
+        .iter()
+        .enumerate()
+        .filter(|(i, _)| b.clickable(*i))
+        .map(|(i, c)| (i, (l.center(c) - p).length()))
+        .filter(|(_, d)| *d <= reach)
+        .min_by(|a, b| a.1.total_cmp(&b.1))
+        .map(|(i, _)| i)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -270,6 +290,32 @@ mod tests {
         let p = playable().into_iter().find(|p| p.id == id).unwrap();
         let g = (p.make)();
         parse(kind_of(id).unwrap(), &g.render()).unwrap_or_else(|| panic!("parse {id}"))
+    }
+
+    #[test]
+    fn finger_slop_reaches_just_outside_a_cell() {
+        let b = board_of("go");
+        let l = layout(
+            &b,
+            Rect::from_min_size(Pos2::new(0.0, 0.0), Vec2::splat(300.0)),
+        );
+        let i = (0..b.cells.len())
+            .filter(|&i| b.clickable(i))
+            .min_by(|&x, &y| {
+                let (p, q) = (l.center(&b.cells[x]), l.center(&b.cells[y]));
+                (p.x + p.y).total_cmp(&(q.x + q.y))
+            })
+            .unwrap();
+        let c = l.center(&b.cells[i]);
+        let off = c - Vec2::new(l.cell * 0.5 + 6.0, 0.0);
+        let exact = hit(&b, &l, off);
+        let near = hit_near(&b, &l, off, 14.0);
+        assert!(near.is_some());
+        assert_eq!(hit_near(&b, &l, c, 0.0), hit(&b, &l, c));
+        assert!(exact.is_none(), "{exact:?}");
+        assert_eq!(near, Some(i));
+        // departe de orice celulă: nimic
+        assert_eq!(hit_near(&b, &l, Pos2::new(-500.0, -500.0), 14.0), None);
     }
 
     #[test]

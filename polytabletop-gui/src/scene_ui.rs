@@ -2,6 +2,7 @@
 //! și întoarce zona clicabilă apăsată. Aceleași primitive ca în canvas-ul din browser.
 
 use crate::cards::{self, CardState};
+use crate::cards_flat::{self, Ring};
 use eframe::egui::{
     self, epaint::Vertex, Align2, Color32, FontId, Mesh, Painter, Pos2, Rect, Shape, Stroke,
     StrokeKind, Vec2,
@@ -23,6 +24,15 @@ fn state_of(s: State) -> CardState {
         State::Hint | State::Last => CardState::Hover,
         State::Selected => CardState::Selected,
         State::Dim => CardState::Disabled,
+    }
+}
+
+/// Starea cărții plate: doar „estompat” schimbă corpul; inelul vine separat din `Ring`.
+fn flat_cs(s: State) -> CardState {
+    if s == State::Dim {
+        CardState::Disabled
+    } else {
+        CardState::Normal
     }
 }
 
@@ -484,6 +494,18 @@ pub fn draw_scene_ex(
                 state,
             } => {
                 let rc = Rect::from_min_size(at(*x, *y), Vec2::new(*w, *h));
+                if s.flat {
+                    let cs = flat_cs(*state);
+                    let rg = Ring::scene(*state, &s.marks);
+                    match face {
+                        CardFace::Std(card) => cards_flat::card(p, rc, card, cs, rg),
+                        CardFace::Back => cards_flat::back(p, rc, cs, rg),
+                        CardFace::Generic { text, tint } => {
+                            cards_flat::generic(p, rc, text, *tint, cs, rg)
+                        }
+                    }
+                    continue;
+                }
                 match face {
                     CardFace::Std(card) => cards::draw_card(p, rc, card, state_of(*state)),
                     CardFace::Back => cards::draw_back(p, rc, state_of(*state)),
@@ -525,7 +547,17 @@ pub fn draw_scene_ex(
                 ..
             } => {
                 let rc = Rect::from_min_size(at(*x, *y), Vec2::splat(*size));
-                cards::draw_die(p, rc, *value, state_of(*state));
+                if s.flat {
+                    cards_flat::die(
+                        p,
+                        rc,
+                        *value,
+                        flat_cs(*state),
+                        Ring::scene(*state, &s.marks),
+                    );
+                } else {
+                    cards::draw_die(p, rc, *value, state_of(*state));
+                }
             }
             Prim::Domino {
                 x,
@@ -537,7 +569,18 @@ pub fn draw_scene_ex(
                 state,
             } => {
                 let rc = Rect::from_min_size(at(*x, *y), Vec2::new(*w, *h));
-                cards::draw_domino(p, rc, *a, *b, state_of(*state));
+                if s.flat {
+                    cards_flat::domino(
+                        p,
+                        rc,
+                        *a,
+                        *b,
+                        flat_cs(*state),
+                        Ring::scene(*state, &s.marks),
+                    );
+                } else {
+                    cards::draw_domino(p, rc, *a, *b, state_of(*state));
+                }
             }
             Prim::Token {
                 x,
@@ -642,12 +685,70 @@ pub fn draw_scene_ex(
     }
 }
 
+fn zoom_id() -> egui::Id {
+    egui::Id::NULL.with("scene2d-zoom")
+}
+
+/// Factorul de mărire al scenei 2D (1 = încadrată în lățime).
+pub fn zoom(ctx: &egui::Context) -> f32 {
+    ctx.data(|d| d.get_temp::<f32>(zoom_id()))
+        .unwrap_or(1.0)
+        .clamp(crate::layout::MIN_ZOOM, crate::layout::MAX_ZOOM)
+}
+
+pub fn set_zoom(ctx: &egui::Context, z: f32) {
+    let z = if z.is_finite() { z } else { 1.0 };
+    ctx.data_mut(|d| {
+        d.insert_temp(
+            zoom_id(),
+            z.clamp(crate::layout::MIN_ZOOM, crate::layout::MAX_ZOOM),
+        )
+    });
+}
+
+/// Zona clicabilă sub `(x, y)` sau, pentru degete, cea mai apropiată la cel mult `slop` puncte.
+pub fn hit_near(s: &Scene, x: f32, y: f32, slop: f32) -> Option<usize> {
+    if let Some(i) = s.hit_at(x, y) {
+        return Some(i);
+    }
+    if slop <= 0.0 {
+        return None;
+    }
+    let dist = |sh: &sc::Shape| -> f32 {
+        match *sh {
+            sc::Shape::Rect(rx, ry, rw, rh) => {
+                let dx = (rx - x).max(0.0).max(x - (rx + rw));
+                let dy = (ry - y).max(0.0).max(y - (ry + rh));
+                dx.hypot(dy)
+            }
+            sc::Shape::Circle(cx, cy, r) => ((cx - x).hypot(cy - y) - r).max(0.0),
+        }
+    };
+    s.hits
+        .iter()
+        .enumerate()
+        .map(|(i, h)| (i, dist(&h.shape)))
+        .filter(|(_, d)| *d <= slop)
+        .min_by(|a, b| a.1.total_cmp(&b.1))
+        .map(|(i, _)| i)
+}
+
 /// Alocă spațiul scenei, o desenează și întoarce indicele zonei apăsate (dacă există).
+/// Ciupirea (sau Ctrl + rotița) schimbă mărirea; defilarea o face zona de derulare din jur.
 pub fn show(ui: &mut egui::Ui, s: &Scene) -> Option<usize> {
     let (resp, painter) = ui.allocate_painter(Vec2::new(s.w, s.h), egui::Sense::click());
-    let hover = resp
-        .hover_pos()
-        .and_then(|q| s.hit_at(q.x - resp.rect.min.x, q.y - resp.rect.min.y));
+    let slop = crate::layout::hit_slop(crate::layout::touch_seen());
+    let local = |q: Pos2| (q.x - resp.rect.min.x, q.y - resp.rect.min.y);
+    let hover = resp.hover_pos().and_then(|q| {
+        let (x, y) = local(q);
+        hit_near(s, x, y, slop)
+    });
+    if resp.hovered() {
+        let dz = ui.ctx().input(|i| i.zoom_delta());
+        if dz.is_finite() && dz > 0.0 && (dz - 1.0).abs() > 1e-4 {
+            set_zoom(ui.ctx(), zoom(ui.ctx()) * dz);
+        }
+    }
     let fr = crate::scene_fx::frame(ui.ctx(), resp.id, s);
     draw_scene_ex(&painter, resp.rect.min, &fr.scene, hover, Some(&fr.alphas));
     let pressed = if resp.is_pointer_button_down_on() {
@@ -661,7 +762,8 @@ pub fn show(ui: &mut egui::Ui, s: &Scene) -> Option<usize> {
     }
     if resp.clicked() {
         if let Some(q) = resp.interact_pointer_pos() {
-            return s.hit_at(q.x - resp.rect.min.x, q.y - resp.rect.min.y);
+            let (x, y) = local(q);
+            return hit_near(s, x, y, slop);
         }
     }
     None

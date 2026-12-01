@@ -124,6 +124,39 @@ pub fn save_flag(key: &str, v: bool) {
     }
 }
 
+/// Mărimea ferestrei (puncte) din `win=WxH`; valorile absurde se resping.
+pub fn parse_win(v: &str) -> Option<(f32, f32)> {
+    let (w, h) = v.trim().split_once('x')?;
+    let (w, h) = (w.trim().parse::<f32>().ok()?, h.trim().parse::<f32>().ok()?);
+    ((320.0..=16384.0).contains(&w) && (320.0..=16384.0).contains(&h)).then_some((w, h))
+}
+
+pub fn load_win() -> Option<(f32, f32)> {
+    parse_win(&get_key_from(&read_capped(&conf_path()?)?, "win")?)
+}
+
+pub fn save_win(w: f32, h: f32) {
+    if let Some(p) = conf_path() {
+        let _ = set_key_in(&p, "win", &format!("{}x{}", w.round(), h.round()));
+    }
+}
+
+/// Factorul de mărire a interfeței (`ui_zoom=1.25`), 0.5..=3.
+pub fn parse_zoom(v: &str) -> Option<f32> {
+    let z = v.trim().parse::<f32>().ok()?;
+    (0.5..=3.0).contains(&z).then_some(z)
+}
+
+pub fn load_zoom() -> Option<f32> {
+    parse_zoom(&get_key_from(&read_capped(&conf_path()?)?, "ui_zoom")?)
+}
+
+pub fn save_zoom(z: f32) {
+    if let Some(p) = conf_path() {
+        let _ = set_key_in(&p, "ui_zoom", &format!("{z:.2}"));
+    }
+}
+
 /// Limba salvată (dacă există și e validă).
 pub fn load_lang() -> Option<Lang> {
     load_lang_from(&conf_path()?)
@@ -218,6 +251,39 @@ mod tests {
         let u = d.join("ștefan_日本語").join("gui.conf");
         save_lang_to(&u, Lang::Ro).unwrap();
         assert_eq!(load_lang_from(&u), Some(Lang::Ro));
+        let _ = std::fs::remove_dir_all(&d);
+    }
+
+    #[test]
+    fn window_and_zoom_values() {
+        assert_eq!(parse_win("1180x760"), Some((1180.0, 760.0)));
+        assert_eq!(parse_win(" 800 x 600 "), Some((800.0, 600.0)));
+        for bad in [
+            "",
+            "x",
+            "10x10",
+            "99999x600",
+            "axb",
+            "800",
+            "-5x600",
+            "NaNx600",
+        ] {
+            assert_eq!(parse_win(bad), None, "{bad}");
+        }
+        assert_eq!(parse_zoom("1.25"), Some(1.25));
+        for bad in ["0", "9", "-1", "nan", "inf", "x"] {
+            assert_eq!(parse_zoom(bad), None, "{bad}");
+        }
+        let d = std::env::temp_dir().join(format!("pt-gui-win-{}", std::process::id()));
+        let p = d.join("gui.conf");
+        set_key_in(&p, "win", "1000x700").unwrap();
+        set_key_in(&p, "ui_zoom", "1.10").unwrap();
+        let t = std::fs::read_to_string(&p).unwrap();
+        assert_eq!(
+            parse_win(&get_key_from(&t, "win").unwrap()),
+            Some((1000.0, 700.0))
+        );
+        assert_eq!(parse_zoom(&get_key_from(&t, "ui_zoom").unwrap()), Some(1.1));
         let _ = std::fs::remove_dir_all(&d);
     }
 

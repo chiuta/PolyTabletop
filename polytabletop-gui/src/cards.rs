@@ -319,6 +319,9 @@ fn finish(p: &Painter, rect: Rect, state: CardState) {
 
 /// Fața unei cărți în `rect` (raport recomandat ≈ 2:3).
 pub fn draw_card(p: &Painter, rect: Rect, card: &Card, state: CardState) {
+    if crate::cards_flat::is_flat() {
+        return crate::cards_flat::card(p, rect, card, state, crate::cards_flat::Ring::of(state));
+    }
     shadow_and_body(p, rect, state);
     let w = rect.width();
     let h = rect.height();
@@ -500,6 +503,9 @@ fn draw_figure(p: &Painter, rect: Rect, card: &Card, suit: Suit, col: Color32) {
 
 /// Dosul unei cărți: fundal brun, chenar auriu, model geometric (romburi).
 pub fn draw_back(p: &Painter, rect: Rect, state: CardState) {
+    if crate::cards_flat::is_flat() {
+        return crate::cards_flat::back(p, rect, state, crate::cards_flat::Ring::of(state));
+    }
     let w = rect.width();
     let rd = (w * 0.09).max(2.0);
     if state != CardState::Disabled {
@@ -593,6 +599,9 @@ fn die_pips(n: u8) -> Vec<(f32, f32)> {
 
 /// Un zar (față 1..=6) în `rect` (pătrat).
 pub fn draw_die(p: &Painter, rect: Rect, value: u8, state: CardState) {
+    if crate::cards_flat::is_flat() {
+        return crate::cards_flat::die(p, rect, value, state, crate::cards_flat::Ring::of(state));
+    }
     let rd = rect.width() * 0.18;
     if state != CardState::Disabled {
         p.rect_filled(
@@ -619,6 +628,9 @@ pub fn draw_die(p: &Painter, rect: Rect, value: u8, state: CardState) {
 
 /// O piesă de domino. Orientare după raportul `rect` (lat = orizontală, înalt = verticală).
 pub fn draw_domino(p: &Painter, rect: Rect, a: u8, b: u8, state: CardState) {
+    if crate::cards_flat::is_flat() {
+        return crate::cards_flat::domino(p, rect, a, b, state, crate::cards_flat::Ring::of(state));
+    }
     let horizontal = rect.width() >= rect.height();
     let short = rect.width().min(rect.height());
     let rd = short * 0.16;

@@ -1519,3 +1519,84 @@ top_view	uk	Вигляд згори
 top_view	rue	Вид зверьху
 top_view	eo	Supra vido
 top_view	la	Aspectus desuper
+settings	en	Settings
+settings	ro	Setări
+settings	fr	Réglages
+settings	it	Impostazioni
+settings	es	Ajustes
+settings	pt	Definições
+settings	de	Einstellungen
+settings	hu	Beállítások
+settings	sq	Cilësimet
+settings	hy	Կարգավորումներ
+settings	bg	Настройки
+settings	hr	Postavke
+settings	cs	Nastavení
+settings	el	Ρυθμίσεις
+settings	yi	אײַנשטעלונגען
+settings	ru	Настройки
+settings	mk	Поставки
+settings	pl	Ustawienia
+settings	rmy	Setingi
+settings	sr	Подешавања
+settings	sk	Nastavenia
+settings	tt	Көйләүләр
+settings	tr	Ayarlar
+settings	uk	Налаштування
+settings	rue	Наставлїня
+settings	eo	Agordoj
+settings	la	Optiones
+board	en	Board
+board	ro	Tabla
+board	fr	Plateau
+board	it	Tavolo
+board	es	Tablero
+board	pt	Tabuleiro
+board	de	Brett
+board	hu	Tábla
+board	sq	Tabela
+board	hy	Տախտակ
+board	bg	Дъска
+board	hr	Ploča
+board	cs	Deska
+board	el	Ταμπλό
+board	yi	ברעט
+board	ru	Доска
+board	mk	Табла
+board	pl	Plansza
+board	rmy	Tabla
+board	sr	Табла
+board	sk	Doska
+board	tt	Такта
+board	tr	Tahta
+board	uk	Дошка
+board	rue	Дошка
+board	eo	Tabulo
+board	la	Tabula
+text_size	en	Text size
+text_size	ro	Mărime text
+text_size	fr	Taille du texte
+text_size	it	Dimensione testo
+text_size	es	Tamaño del texto
+text_size	pt	Tamanho do texto
+text_size	de	Schriftgröße
+text_size	hu	Szövegméret
+text_size	sq	Madhësia e tekstit
+text_size	hy	Տեքստի չափը
+text_size	bg	Размер на текста
+text_size	hr	Veličina teksta
+text_size	cs	Velikost textu
+text_size	el	Μέγεθος κειμένου
+text_size	yi	טעקסט גרייס
+text_size	ru	Размер текста
+text_size	mk	Големина на текстот
+text_size	pl	Rozmiar tekstu
+text_size	rmy	Baro e lafendar
+text_size	sr	Величина текста
+text_size	sk	Veľkosť textu
+text_size	tt	Текст зурлыгы
+text_size	tr	Yazı boyutu
+text_size	uk	Розмір тексту
+text_size	rue	Розмір тексту
+text_size	eo	Grandeco de teksto
+text_size	la	Magnitudo litterarum

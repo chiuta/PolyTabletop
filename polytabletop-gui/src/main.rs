@@ -14,11 +14,15 @@
 mod board;
 mod capture;
 mod cards;
+mod cards_flat;
 mod cards_ui;
 mod compose;
 mod draw;
 mod gui_i18n;
 mod journal;
+mod layout;
+#[cfg(test)]
+mod layout_tests;
 mod markers;
 mod menu;
 mod scene3d_ui;
@@ -29,7 +33,7 @@ mod session;
 mod settings;
 mod theme;
 
-use board::{hit, kind_of, last_cells, layout, Board};
+use board::{kind_of, last_cells, layout, Board};
 use compose::Click;
 use draw::Theme;
 use eframe::egui;
@@ -40,7 +44,40 @@ use polytabletop_core::{rng::Rng, GameObj, Outcome, Player};
 use polytabletop_games::{playable, Playable};
 use session::{who, History};
 
-struct App {
+/// Fila vizibilă pe ecran îngust (telefon): o singură zonă la un moment dat.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+enum Tab {
+    Board,
+    Games,
+    Moves,
+    Settings,
+}
+
+/// Zoom + deplasare a tablei desenate (ciupire / două degete / Ctrl+rotiță).
+#[derive(Clone, Copy, Debug)]
+struct BoardView {
+    zoom: f32,
+    pan: egui::Vec2,
+}
+
+impl Default for BoardView {
+    fn default() -> Self {
+        BoardView {
+            zoom: 1.0,
+            pan: egui::Vec2::ZERO,
+        }
+    }
+}
+
+/// Urmărește mărimea ferestrei ca să o salvăm (după ce s-a oprit din redimensionat).
+#[derive(Default)]
+struct WinTrack {
+    last: Option<(f32, f32)>,
+    since: f64,
+    saved: Option<(f32, f32)>,
+}
+
+pub(crate) struct App {
     games: Vec<Playable>,
     sel: usize,
     game: Box<dyn GameObj>,
@@ -63,6 +100,17 @@ struct App {
     title: String,
     /// nivelul AI (doar în sesiune)
     level: polytabletop_core::ai::Level,
+    tab: Tab,
+    /// `None` = implicit după clasa ferestrei
+    show_games: Option<bool>,
+    show_log: Option<bool>,
+    /// înălțimea zonei centrale vizibile și vârful ei (pentru dimensionarea tablei în zona derulabilă)
+    view_h: f32,
+    top_y: f32,
+    board_view: BoardView,
+    win: WinTrack,
+    zoom_saved: f32,
+    zoom_reset: bool,
 }
 
 impl App {
@@ -89,6 +137,15 @@ impl App {
             history: History::default(),
             title: String::new(),
             level: polytabletop_core::ai::level(),
+            tab: Tab::Board,
+            show_games: None,
+            show_log: None,
+            view_h: 600.0,
+            top_y: 0.0,
+            board_view: BoardView::default(),
+            win: WinTrack::default(),
+            zoom_saved: 1.0,
+            zoom_reset: false,
         };
         a.apply_viewer();
         a.path = a.default_path();
@@ -121,6 +178,8 @@ impl App {
     }
 
     fn restart(&mut self) {
+        self.board_view = BoardView::default();
+        self.zoom_reset = true;
         self.game = (self.games[self.sel].make)();
         self.apply_viewer();
         self.handover = None;
@@ -262,45 +321,74 @@ impl App {
         }
     }
 
-    /// Bara de sus: selectorul de limbă (nume native).
-    fn menu_bar(&mut self, ui: &mut egui::Ui) {
-        ui.horizontal(|ui| {
-            ui.label(tr("language"));
-            let cur = gui_i18n::lang();
-            egui::ComboBox::from_id_salt("lang")
-                .selected_text(cur.native_display())
-                .show_ui(ui, |ui| {
-                    for l in Lang::ALL {
-                        if ui.selectable_label(l == cur, l.native_display()).clicked() {
-                            gui_i18n::set_lang(l);
-                            settings::save_lang(l);
-                        }
+    /// Selectorul de limbă și nivelul AI (nume native); se rup pe rânduri când nu încap.
+    fn lang_level(&mut self, ui: &mut egui::Ui) {
+        let w = (ui.available_width() - 12.0).clamp(90.0, 170.0);
+        ui.label(tr("language"));
+        let cur = gui_i18n::lang();
+        egui::ComboBox::from_id_salt("lang")
+            .width(w)
+            .selected_text(cur.native_display())
+            .show_ui(ui, |ui| {
+                for l in Lang::ALL {
+                    if ui.selectable_label(l == cur, l.native_display()).clicked() {
+                        gui_i18n::set_lang(l);
+                        settings::save_lang(l);
                     }
-                });
+                }
+            });
+        ui.label(tr("ai_level"));
+        let name = |l: Level| match l {
+            Level::Easy => tr("level_easy"),
+            Level::Normal => tr("level_normal"),
+            Level::Hard => tr("level_hard"),
+            Level::Expert => tr("level_expert"),
+        };
+        egui::ComboBox::from_id_salt("level")
+            .width(w)
+            .selected_text(name(self.level))
+            .show_ui(ui, |ui| {
+                for l in [Level::Easy, Level::Normal, Level::Hard, Level::Expert] {
+                    if ui.selectable_label(l == self.level, name(l)).clicked() {
+                        self.level = l;
+                        polytabletop_core::ai::set_level(l);
+                    }
+                }
+            });
+    }
+
+    /// Bara de sus (tabletă / desktop): comutatoare de panouri + limbă + nivel.
+    fn menu_bar(&mut self, ui: &mut egui::Ui, m: &layout::Metrics) {
+        ui.horizontal_wrapped(|ui| {
+            let g = self.games_shown(m);
+            if ui.selectable_label(g, tr("games")).clicked() {
+                self.show_games = Some(!g);
+            }
+            let l = self.log_shown(m);
+            if ui.selectable_label(l, tr("moves")).clicked() {
+                self.show_log = Some(!l);
+            }
             ui.separator();
-            ui.label(tr("ai_level"));
-            let name = |l: Level| match l {
-                Level::Easy => tr("level_easy"),
-                Level::Normal => tr("level_normal"),
-                Level::Hard => tr("level_hard"),
-                Level::Expert => tr("level_expert"),
-            };
-            egui::ComboBox::from_id_salt("level")
-                .selected_text(name(self.level))
-                .show_ui(ui, |ui| {
-                    for l in [Level::Easy, Level::Normal, Level::Hard, Level::Expert] {
-                        if ui.selectable_label(l == self.level, name(l)).clicked() {
-                            self.level = l;
-                            polytabletop_core::ai::set_level(l);
-                        }
-                    }
-                });
+            self.lang_level(ui);
         });
     }
 
-    fn left_panel(&mut self, ui: &mut egui::Ui) {
+    fn games_shown(&self, _m: &layout::Metrics) -> bool {
+        self.show_games.unwrap_or(true)
+    }
+
+    fn log_shown(&self, m: &layout::Metrics) -> bool {
+        self.show_log.unwrap_or(m.class == layout::Class::Full)
+    }
+
+    /// Lista de jocuri pe categorii, cu căutare. Întoarce jocul ales.
+    fn games_list(&mut self, ui: &mut egui::Ui, max_h: f32) -> Option<usize> {
         ui.heading(tr("games"));
-        ui.add(egui::TextEdit::singleline(&mut self.query).hint_text(tr("search_hint")));
+        ui.add(
+            egui::TextEdit::singleline(&mut self.query)
+                .hint_text(tr("search_hint"))
+                .desired_width(f32::INFINITY),
+        );
         let items: Vec<(&str, &str, &str)> = self
             .games
             .iter()
@@ -309,12 +397,15 @@ impl App {
         let groups = menu::groups(&items, &self.query);
         let searching = !self.query.trim().is_empty();
         let mut pick = None;
+        if groups.is_empty() {
+            ui.label(tr("no_games"));
+        }
+        // lista are înălțime proprie: comenzile de dedesubt rămân la îndemână
         egui::ScrollArea::vertical()
-            .max_height((ui.available_height() - 190.0).max(120.0))
+            .id_salt("games-list")
+            .max_height(max_h.max(160.0))
+            .auto_shrink([false, true])
             .show(ui, |ui| {
-                if groups.is_empty() {
-                    ui.label(tr("no_games"));
-                }
                 for (cat, idx) in &groups {
                     let has_sel = idx.contains(&self.sel);
                     egui::CollapsingHeader::new(format!("{} ({})", category_title(cat), idx.len()))
@@ -336,11 +427,11 @@ impl App {
                         });
                 }
             });
-        if let Some(i) = pick {
-            self.sel = i;
-            self.restart();
-        }
-        ui.separator();
+        pick
+    }
+
+    /// „Joacă ca” + joc nou.
+    fn play_as(&mut self, ui: &mut egui::Ui) {
         ui.label(tr("play_as"));
         let mut changed = false;
         changed |= ui
@@ -355,29 +446,69 @@ impl App {
         if changed || ui.button(tr("new_game")).clicked() {
             self.restart();
         }
-        ui.separator();
-        ui.horizontal(|ui| {
+    }
+
+    /// Temă, animații, grafic, mărimea textului.
+    fn look_settings(&mut self, ui: &mut egui::Ui) {
+        ui.horizontal_wrapped(|ui| {
             ui.label(tr("theme"));
             ui.radio_value(&mut self.dark, false, tr("light"));
             ui.radio_value(&mut self.dark, true, tr("dark"));
         });
         scene_fx::toggles(ui);
+        ui.horizontal_wrapped(|ui| {
+            ui.label(tr("text_size"));
+            let z = ui.ctx().zoom_factor();
+            let big = egui::vec2(ui.spacing().interact_size.y, ui.spacing().interact_size.y);
+            if ui.add(egui::Button::new("A−").min_size(big)).clicked() {
+                ui.ctx().set_zoom_factor(layout::next_ui_zoom(z, false));
+            }
+            ui.label(format!("{:.0}%", z * 100.0));
+            if ui.add(egui::Button::new("A+").min_size(big)).clicked() {
+                ui.ctx().set_zoom_factor(layout::next_ui_zoom(z, true));
+            }
+        });
     }
 
+    /// Panoul din stânga (tabletă / desktop).
+    fn left_panel(&mut self, ui: &mut egui::Ui, m: &layout::Metrics, panel_h: f32) {
+        let pick = self.games_list(ui, (panel_h * 0.5).clamp(160.0, 560.0));
+        if let Some(i) = pick {
+            self.sel = i;
+            self.restart();
+        }
+        ui.separator();
+        self.play_as(ui);
+        ui.separator();
+        self.look_settings(ui);
+        if m.class == layout::Class::Full {
+            ui.separator();
+            ui.small("Ctrl+N · Z · S · O · H · B · J · T · F11");
+        }
+    }
+
+    /// Mutările și jurnalul (panou drept / jos / fila „Mutări”).
     fn right_panel(&mut self, ui: &mut egui::Ui) {
         ui.heading(tr("moves"));
+        let h = (ui.available_height() - 130.0).max(80.0);
         egui::ScrollArea::vertical()
+            .id_salt("movelog")
             .stick_to_bottom(true)
-            .max_height((ui.available_height() - 130.0).max(80.0))
+            .max_height(h)
+            .auto_shrink([false, true])
             .show(ui, |ui| {
                 for l in &self.log {
                     ui.label(l);
                 }
             });
         ui.separator();
+        self.journal_controls(ui);
+    }
+
+    fn journal_controls(&mut self, ui: &mut egui::Ui) {
         ui.label(tr("journal"));
-        ui.text_edit_singleline(&mut self.path);
-        ui.horizontal(|ui| {
+        ui.add(egui::TextEdit::singleline(&mut self.path).desired_width(f32::INFINITY));
+        ui.horizontal_wrapped(|ui| {
             if ui.button(tr("save")).clicked() {
                 self.save();
             }
@@ -398,8 +529,9 @@ impl App {
         }
         ui.horizontal_wrapped(|ui| {
             for m in moves {
-                let b = egui::Button::new(egui::RichText::new(m).size(20.0).strong());
-                if ui.add_sized([120.0, 46.0], b).clicked() {
+                let b = egui::Button::new(egui::RichText::new(m).size(20.0).strong())
+                    .min_size(egui::vec2(120.0_f32.min(ui.available_width()), 46.0));
+                if ui.add(b).clicked() {
                     chosen = Some(m.clone());
                 }
             }
@@ -426,13 +558,47 @@ impl App {
         ui.heading(trf("handover_title", &[who(p)]));
         ui.label(tr("handover_body"));
         ui.add_space(20.0);
-        let b = egui::Button::new(egui::RichText::new(trf("handover_btn", &[who(p)])).size(22.0));
-        if ui.add_sized([320.0, 60.0], b).clicked() {
+        let b = egui::Button::new(egui::RichText::new(trf("handover_btn", &[who(p)])).size(22.0))
+            .min_size(egui::vec2(ui.available_width().min(320.0), 60.0));
+        if ui.add(b).clicked() {
             self.handover = None;
         }
     }
 
+    /// Ciupire (zoom) + două degete (deplasare) + tragere când e mărită, pentru tabla desenată.
+    fn board_gestures(ui: &egui::Ui, resp: &egui::Response, mut v: BoardView) -> BoardView {
+        let ctx = ui.ctx();
+        if resp.hovered() || resp.dragged() || resp.contains_pointer() {
+            let z = ctx.input(|i| i.zoom_delta());
+            if z.is_finite() && z > 0.0 && (z - 1.0).abs() > 1e-4 {
+                let nz = (v.zoom * z).clamp(layout::MIN_ZOOM, layout::MAX_ZOOM);
+                let f = nz / v.zoom;
+                if let Some(p) = ctx.input(|i| i.pointer.hover_pos()) {
+                    let base = resp.rect.center();
+                    v.pan += (p - (base + v.pan)) * (1.0 - f);
+                }
+                v.zoom = nz;
+            }
+            if let Some(mt) = ctx.input(|i| i.multi_touch()) {
+                if v.zoom > 1.0 {
+                    v.pan += mt.translation_delta;
+                }
+            }
+        }
+        if resp.dragged() && v.zoom > 1.01 && ctx.input(|i| i.multi_touch()).is_none() {
+            v.pan += resp.drag_delta();
+        }
+        if v.zoom <= 1.0 + 1e-3 {
+            v = BoardView::default();
+        }
+        v
+    }
+
     fn center(&mut self, ui: &mut egui::Ui) {
+        self.top_y = ui.cursor().top();
+        if std::mem::take(&mut self.zoom_reset) {
+            scene_ui::set_zoom(ui.ctx(), 1.0);
+        }
         let (id, title, rules) = {
             let p = &self.games[self.sel];
             (p.id, game_title(p.id, p.title), game_rules(p.id, p.rules))
@@ -474,11 +640,27 @@ impl App {
         let mut undo = false;
         if let Some(b) = &parsed {
             let th = Theme { dark: self.dark };
+            let class = layout::classify(ui.ctx().content_rect().width(), self.view_h);
             let avail = ui.available_size();
-            let side = (avail.y - 210.0).clamp(240.0, avail.x.max(240.0));
-            let (resp, painter) =
-                ui.allocate_painter(egui::vec2(avail.x, side), egui::Sense::click());
-            let l = layout(b, resp.rect.shrink(22.0));
+            let rem = (self.view_h - (ui.cursor().top() - self.top_y)).max(0.0);
+            let side = layout::board_side(avail, rem, class);
+            let bv = self.board_view;
+            let sense = if bv.zoom > 1.01 {
+                egui::Sense::click_and_drag()
+            } else {
+                egui::Sense::click()
+            };
+            let (resp, painter) = ui.allocate_painter(egui::vec2(avail.x, side), sense);
+            let mut bv = Self::board_gestures(ui, &resp, bv);
+            let base = resp.rect.shrink(22.0);
+            let view = egui::Rect::from_center_size(base.center() + bv.pan, base.size() * bv.zoom);
+            bv.pan = bv.pan.clamp(
+                -(base.size() * (bv.zoom - 1.0) * 0.5 + egui::Vec2::splat(20.0)),
+                base.size() * (bv.zoom - 1.0) * 0.5 + egui::Vec2::splat(20.0),
+            );
+            self.board_view = bv;
+            let l = layout(b, view);
+            let slop = layout::hit_slop(layout::touch_seen());
             let next = if my_turn {
                 compose::next_squares_k(Some(b.kind), &legal, &self.pick)
             } else {
@@ -489,7 +671,7 @@ impl App {
             if my_turn && self.pick.is_empty() {
                 if let Some(i) = resp
                     .hover_pos()
-                    .and_then(|p| hit(b, &l, p))
+                    .and_then(|p| board::hit_near(b, &l, p, slop))
                     .filter(|&i| b.clickable(i))
                 {
                     hover = compose::next_squares_k(
@@ -507,11 +689,18 @@ impl App {
             draw::draw(&painter, b, &l, &th, &self.pick, &next, &hover, &last);
             if resp.clicked() && my_turn {
                 if let Some(p) = resp.interact_pointer_pos() {
-                    if let Some(i) = hit(b, &l, p).filter(|&i| b.clickable(i)) {
+                    if let Some(i) = board::hit_near(b, &l, p, slop).filter(|&i| b.clickable(i)) {
                         let name = b.cells[i].name.clone();
                         self.on_click(&legal, &name);
                     }
                 }
+            }
+            if self.board_view.zoom > 1.01
+                && ui
+                    .button(format!("{:.0}% ↺", self.board_view.zoom * 100.0))
+                    .clicked()
+            {
+                self.board_view = BoardView::default();
             }
             for line in session::footer_for(b.kind, &render) {
                 ui.label(egui::RichText::new(line).monospace());
@@ -538,7 +727,7 @@ impl App {
                 inp.last_move = self.moves.last().map(|m| m.as_str());
                 inp.pick = &self.pick;
                 inp.dark = self.dark;
-                inp.width = (ui.available_width() - 24.0).clamp(300.0, 1100.0);
+                inp.width = layout::scene_width(ui.available_width(), scene_ui::zoom(ui.ctx()));
                 let mut sc = polytabletop_scene::build(&inp);
                 // 2D = planșa plată de sus (fără umbre / gradiente); 3D randează modelele cu perspectivă
                 if !want3d {
@@ -547,18 +736,25 @@ impl App {
                 Some(sc)
             };
             let mut clicked: Option<usize> = None;
-            egui::ScrollArea::vertical()
-                .max_height(
-                    (ui.available_height()
-                        - if handles {
-                            130.0
-                        } else if drawn {
-                            200.0
-                        } else {
-                            150.0
-                        })
-                    .max(120.0),
-                )
+            let compact = layout::classify(ui.ctx().content_rect().width(), self.view_h)
+                == layout::Class::Compact;
+            let rem = (self.view_h - (ui.cursor().top() - self.top_y)).max(0.0);
+            let reserve = if handles {
+                130.0
+            } else if drawn {
+                200.0
+            } else {
+                150.0
+            };
+            // telefon: derulează tot ecranul (zona exterioară); desktop: zona scenei are înălțime proprie,
+            // iar controalele rămân vizibile dedesubt. Pe orizontală se derulează mereu (zoom).
+            egui::ScrollArea::new([true, !compact])
+                .id_salt("scene-area")
+                .max_height(if compact {
+                    f32::INFINITY
+                } else {
+                    (rem - reserve).max(120.0)
+                })
                 .show(ui, |ui| {
                     if let Some(v) = &view {
                         if let Some(m) = cards_ui::show(ui, v, my_turn && over.is_none()) {
@@ -594,6 +790,12 @@ impl App {
                     }
                 }
             }
+            if scene_ui::zoom(ui.ctx()) > 1.01 {
+                let z = scene_ui::zoom(ui.ctx());
+                if ui.button(format!("{:.0}% ↺", z * 100.0)).clicked() {
+                    scene_ui::set_zoom(ui.ctx(), 1.0);
+                }
+            }
             scene_handle = scene.is_some();
             cards_handle = view.is_some_and(|v| v.handles_actions());
         }
@@ -622,7 +824,7 @@ impl App {
                             }
                         }
                         if !self.pick.is_empty() {
-                            ui.horizontal(|ui| {
+                            ui.horizontal_wrapped(|ui| {
                                 ui.label(trf("selection", &[&self.pick.join(" → ")]));
                                 // mutări care se pot încheia aici (salt simplu înaintea unui salt
                                 // multiplu, lanț de capturi); mai multe dacă diferă doar sufixul
@@ -648,8 +850,11 @@ impl App {
                         }
                     }
                 }
-                ui.horizontal(|ui| {
-                    let r = ui.text_edit_singleline(&mut self.input);
+                ui.horizontal_wrapped(|ui| {
+                    let r = ui.add(
+                        egui::TextEdit::singleline(&mut self.input)
+                            .desired_width((ui.available_width() * 0.6).clamp(110.0, 360.0)),
+                    );
                     let go = ui.button(tr("play")).clicked()
                         || (r.lost_focus() && ui.input(|i| i.key_pressed(egui::Key::Enter)));
                     if go {
@@ -670,7 +875,13 @@ impl App {
                     ui.label(tr("legal_moves"));
                     ui.horizontal_wrapped(|ui| {
                         for m in &legal {
-                            if ui.small_button(m).clicked() {
+                            if ui
+                                .add(
+                                    egui::Button::new(m)
+                                        .min_size(egui::vec2(0.0, ui.spacing().interact_size.y)),
+                                )
+                                .clicked()
+                            {
                                 chosen = Some(m.clone());
                             }
                         }
@@ -701,25 +912,264 @@ impl App {
     }
 }
 
-impl eframe::App for App {
-    fn ui(&mut self, ui: &mut egui::Ui, _frame: &mut eframe::Frame) {
+impl App {
+    /// Salvează mărimea ferestrei (după ce s-a oprit din redimensionat) și factorul de zoom al interfeței.
+    fn track_window(&mut self, ctx: &egui::Context) {
+        let z = ctx.zoom_factor();
+        if (z - self.zoom_saved).abs() > 1e-3 {
+            self.zoom_saved = z;
+            settings::save_zoom(z);
+        }
+        let (rect, max, full) = ctx.input(|i| {
+            let v = i.viewport();
+            (
+                v.inner_rect,
+                v.maximized.unwrap_or(false),
+                v.fullscreen.unwrap_or(false),
+            )
+        });
+        let Some(r) = rect else { return };
+        if max || full {
+            return;
+        }
+        let size = (r.width().round(), r.height().round());
+        let now = ctx.input(|i| i.time);
+        if self.win.last != Some(size) {
+            self.win.last = Some(size);
+            self.win.since = now;
+        }
+        if self.win.saved != Some(size) {
+            if now - self.win.since > 0.8 {
+                if settings::parse_win(&format!("{}x{}", size.0, size.1)).is_some() {
+                    settings::save_win(size.0, size.1);
+                }
+                self.win.saved = Some(size);
+            } else {
+                ctx.request_repaint_after(std::time::Duration::from_millis(900));
+            }
+        }
+    }
+
+    /// Scurtături de tastatură (desktop). Nu se aplică cât se scrie într-un câmp de text.
+    fn shortcuts(&mut self, ctx: &egui::Context) {
+        use egui::{Key, Modifiers};
+        if ctx.input_mut(|i| i.consume_key(Modifiers::NONE, Key::F11)) {
+            let on = ctx.input(|i| i.viewport().fullscreen.unwrap_or(false));
+            ctx.send_viewport_cmd(egui::ViewportCommand::Fullscreen(!on));
+        }
+        if ctx.egui_wants_keyboard_input() {
+            return;
+        }
+        let k = |key: Key| ctx.input_mut(|i| i.consume_key(Modifiers::COMMAND, key));
+        if k(Key::N) {
+            self.restart();
+        }
+        if k(Key::Z) {
+            self.undo();
+        }
+        if k(Key::S) {
+            self.save();
+        }
+        if k(Key::O) {
+            self.load();
+        }
+        if k(Key::H) && self.my_turn() && self.handover.is_none() {
+            self.hint();
+        }
+        if k(Key::T) {
+            self.dark = !self.dark;
+        }
+        let m = layout::metrics(ctx.content_rect().size(), layout::touch_seen());
+        if k(Key::B) {
+            self.show_games = Some(!self.games_shown(&m));
+        }
+        if k(Key::J) {
+            self.show_log = Some(!self.log_shown(&m));
+        }
+        if ctx.input_mut(|i| i.consume_key(Modifiers::NONE, Key::Escape)) {
+            if self.tab != Tab::Board {
+                self.tab = Tab::Board;
+            } else {
+                self.clear_selection();
+            }
+        }
+    }
+
+    /// Tot ecranul, adaptat mărimii ferestrei (folosit de `eframe::App::ui` și de testele de aranjament).
+    fn ui_impl(&mut self, ui: &mut egui::Ui) {
+        let ctx = ui.ctx().clone();
         let t = session::window_title(game_title(
             self.games[self.sel].id,
             self.games[self.sel].title,
         ));
         if t != self.title {
-            ui.ctx()
-                .send_viewport_cmd(egui::ViewportCommand::Title(t.clone()));
+            ctx.send_viewport_cmd(egui::ViewportCommand::Title(t.clone()));
             self.title = t;
         }
-        theme::apply(ui.ctx(), self.dark);
-        egui::Panel::top("menubar").show(ui, |ui| self.menu_bar(ui));
-        egui::Panel::left("games").show(ui, |ui| self.left_panel(ui));
-        egui::Panel::right("log").show(ui, |ui| self.right_panel(ui));
+        layout::note_input(&ctx);
+        theme::apply(&ctx, self.dark);
+        let m = layout::metrics(ctx.content_rect().size(), layout::touch_seen());
+        layout::apply_style(&ctx, &m);
+        self.track_window(&ctx);
+        self.shortcuts(&ctx);
+        // 2D = planșă plată (și pentru cărți / zaruri / domino); 3D = randarea bogată
+        cards_flat::set_flat(!(scene_fx::graphics_on() && scene3d_ui::view3d_on()));
+        if m.class == layout::Class::Compact {
+            self.compact_ui(ui, &m);
+        } else {
+            self.docked_ui(ui, &m);
+        }
+    }
+
+    fn central(&mut self, ui: &mut egui::Ui) {
         let center = egui::Frame::central_panel(ui.style()).fill(theme::palette(self.dark).bg);
-        egui::CentralPanel::default()
-            .frame(center)
-            .show(ui, |ui| self.center(ui));
+        egui::CentralPanel::default().frame(center).show(ui, |ui| {
+            self.view_h = ui.available_height();
+            egui::ScrollArea::vertical()
+                .id_salt("center")
+                .auto_shrink([false, false])
+                .show(ui, |ui| self.center(ui));
+        });
+    }
+
+    /// Tabletă / desktop: panouri ancorate (stânga: jocuri, dreapta sau jos: mutări).
+    fn docked_ui(&mut self, ui: &mut egui::Ui, m: &layout::Metrics) {
+        let rtl = gui_i18n::lang().is_rtl();
+        let h = ui.ctx().content_rect().height();
+        egui::Panel::top("menubar").show(ui, |ui| self.menu_bar(ui, m));
+        let log = self.log_shown(m);
+        if log && m.class != layout::Class::Full {
+            egui::Panel::bottom("log-bottom")
+                .resizable(true)
+                .default_size(150.0)
+                .size_range(96.0..=(h * 0.4).max(96.0))
+                .show(ui, |ui| {
+                    egui::ScrollArea::vertical()
+                        .id_salt("log-bottom-scroll")
+                        .auto_shrink([false, false])
+                        .show(ui, |ui| self.log_flow(ui));
+                });
+        }
+        if self.games_shown(m) {
+            let p = if rtl {
+                egui::Panel::right("games")
+            } else {
+                egui::Panel::left("games")
+            };
+            p.resizable(true)
+                .default_size(m.side_default)
+                .size_range(m.side_min..=m.side_max)
+                .show(ui, |ui| {
+                    egui::ScrollArea::vertical()
+                        .id_salt("games-scroll")
+                        .auto_shrink([false, false])
+                        .show(ui, |ui| self.left_panel(ui, m, h));
+                });
+        }
+        if log && m.class == layout::Class::Full {
+            let p = if rtl {
+                egui::Panel::left("log")
+            } else {
+                egui::Panel::right("log")
+            };
+            p.resizable(true)
+                .default_size(m.side_default)
+                .size_range(m.side_min..=m.side_max)
+                .show(ui, |ui| self.right_panel(ui));
+        }
+        self.central(ui);
+    }
+
+    /// Mutările + jurnalul într-un singur flux derulabil (panou jos / fila „Mutări”).
+    fn log_flow(&mut self, ui: &mut egui::Ui) {
+        ui.heading(tr("moves"));
+        for l in &self.log {
+            ui.label(l);
+        }
+        ui.separator();
+        self.journal_controls(ui);
+    }
+
+    /// Telefon: o singură zonă pe ecran, selectată din bara de file de jos.
+    fn compact_ui(&mut self, ui: &mut egui::Ui, m: &layout::Metrics) {
+        egui::Panel::bottom("tabs").show(ui, |ui| {
+            let tabs = [
+                (Tab::Board, tr("board")),
+                (Tab::Games, tr("games")),
+                (Tab::Moves, tr("moves")),
+                (Tab::Settings, tr("settings")),
+            ];
+            // 4 file pe un rând dacă încap toate etichetele, altfel 2×2 (germană, armeană…)
+            let pad = 2.0 * ui.spacing().button_padding.x + 6.0;
+            let widest = tabs
+                .iter()
+                .map(|(_, t)| {
+                    ui.painter()
+                        .layout_no_wrap(
+                            (*t).to_string(),
+                            egui::TextStyle::Button.resolve(ui.style()),
+                            egui::Color32::WHITE,
+                        )
+                        .size()
+                        .x
+                })
+                .fold(0.0, f32::max);
+            let per_row = if (ui.available_width() - 3.0 * ui.spacing().item_spacing.x) / 4.0
+                >= widest + pad
+            {
+                4
+            } else {
+                2
+            };
+            for chunk in tabs.chunks(per_row) {
+                ui.columns(per_row, |cols| {
+                    for (col, (t, label)) in cols.iter_mut().zip(chunk) {
+                        let b = egui::Button::new(*label).selected(self.tab == *t);
+                        let w = col.available_width();
+                        if col.add_sized([w, m.min_hit], b).clicked() {
+                            self.tab = *t;
+                        }
+                    }
+                });
+            }
+        });
+        match self.tab {
+            Tab::Board => self.central(ui),
+            tab => {
+                let frame = egui::Frame::central_panel(ui.style());
+                egui::CentralPanel::default().frame(frame).show(ui, |ui| {
+                    self.view_h = ui.available_height();
+                    egui::ScrollArea::vertical()
+                        .id_salt(("tab", tab as u8))
+                        .auto_shrink([false, false])
+                        .show(ui, |ui| match tab {
+                            Tab::Games => {
+                                let max_h = (self.view_h * 0.6).max(200.0);
+                                if let Some(i) = self.games_list(ui, max_h) {
+                                    self.sel = i;
+                                    self.restart();
+                                    self.tab = Tab::Board;
+                                }
+                                ui.separator();
+                                self.play_as(ui);
+                            }
+                            Tab::Moves => self.log_flow(ui),
+                            _ => {
+                                ui.heading(tr("settings"));
+                                ui.horizontal_wrapped(|ui| self.lang_level(ui));
+                                ui.separator();
+                                self.look_settings(ui);
+                            }
+                        });
+                });
+            }
+        }
+    }
+}
+
+impl eframe::App for App {
+    fn ui(&mut self, ui: &mut egui::Ui, _frame: &mut eframe::Frame) {
+        self.ui_impl(ui);
     }
 }
 
@@ -755,12 +1205,24 @@ fn main() -> eframe::Result<()> {
     if let Some(r) = capture::maybe_run(&argv) {
         return r;
     }
+    let (w, h) = settings::load_win().unwrap_or((1180.0, 760.0));
+    let options = eframe::NativeOptions {
+        viewport: egui::ViewportBuilder::default()
+            .with_inner_size([w, h])
+            .with_min_inner_size([320.0, 360.0]),
+        ..Default::default()
+    };
     eframe::run_native(
         APP_NAME,
-        eframe::NativeOptions::default(),
+        options,
         Box::new(|cc| {
             theme::install_fonts(&cc.egui_ctx);
-            Ok(Box::new(App::new()))
+            if let Some(z) = settings::load_zoom() {
+                cc.egui_ctx.set_zoom_factor(z);
+            }
+            let mut app = App::new();
+            app.zoom_saved = cc.egui_ctx.zoom_factor();
+            Ok(Box::new(app))
         }),
     )
 }
