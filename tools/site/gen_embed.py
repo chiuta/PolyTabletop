@@ -17,7 +17,7 @@ SRC = os.path.join(HERE, 'embed')
 PLAY = os.path.join(HERE, 'play')
 KEYS = ['mode', 'm0', 'm1', 'm2', 'level', 'lv0', 'lv1', 'lv2', 'lv3', 'restart', 'go', 'rules', 'your', 'ai', 'p', 'win', 'lose', 'wp', 'draw', 'load', 'err',
         'show', 'anim', 'hc', 'kbd', 'last', 'sel', 'sc', 'd3', 'd2', 'r3', 't3', 'k3', 'c3', 'cvl', 'hint', 'undo', 'nohint', 'noundo', 'pass', 'moves',
-        'settings', 'ph', 'close']
+        'settings', 'ph', 'close', 'fs', 'zin', 'zout', 'grab3']
 
 
 def main(docs):

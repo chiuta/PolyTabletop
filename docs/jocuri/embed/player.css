@@ -1,11 +1,18 @@
 /* Inline player of the game pages (loaded by game.js when the Play tab is first shown). Uses the page's colour variables. */
-.gp{position:relative;display:flex;flex-direction:column;gap:.5rem}
+.gp{position:relative;display:flex;flex-direction:column;gap:.5rem;min-width:0}
 .gp-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-.gp-board{position:relative;height:var(--gp-h);overflow:hidden;border:1px solid var(--line);border-radius:14px;background:radial-gradient(110% 85% at 50% 38%,var(--surf2),var(--surf))}
+.gp-board{position:relative;height:var(--gp-h);overflow:hidden;contain:layout paint;border:1px solid var(--line);border-radius:14px;background:radial-gradient(110% 85% at 50% 38%,var(--surf2),var(--surf))}
 .gp-c2,.gp-c3{position:absolute;inset:0}
-.gp-c2{display:flex;align-items:center;justify-content:center;padding:4px}
-#gp-cv{display:block;border-radius:10px;touch-action:none;-webkit-tap-highlight-color:transparent;max-width:100%;max-height:100%}
+.gp-c2{display:flex;padding:4px;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+#gp-cv{display:block;flex:none;margin:auto;border-radius:10px;touch-action:pan-x pan-y;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;max-width:none}
+.gp.zoomed #gp-cv{touch-action:none}
 #gp-cv3{display:block;touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+/* 3D on a touch screen: one finger scrolls the page vertically (orbit = horizontal drag) until the hand button (or a landscape / fullscreen layout, where the page cannot scroll over the board) grabs the board */
+@media(pointer:coarse){.gp:not(.grabbed) #gp-cv3{touch-action:pan-y}}
+.gp-cam{position:absolute;inset-block-start:8px;inset-inline-end:8px;z-index:4;display:flex;flex-direction:column;gap:6px}
+.gp-cb{width:44px;height:44px;background:color-mix(in srgb,var(--surf) 90%,transparent);box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.gp-cb[hidden]{display:none}
+.gp-sclose{display:none}
 #gp-cv3:active{cursor:grabbing}
 .gp.loading .gp-board{opacity:.4}
 .gp.covered .gp-c2,.gp.covered .gp-c3{visibility:hidden}
@@ -16,7 +23,7 @@
 .gp-status.ok{color:var(--acc)}.gp-status.bad{color:#c0392b}
 html[data-theme=dark] .gp-status.bad{color:#ff9d8f}
 .gp-bar{display:flex;flex-wrap:wrap;justify-content:center;gap:.2rem}
-.gp-fb{width:48px;height:48px;flex:none;display:inline-grid;place-items:center;border-radius:50%;background:var(--surf);border:1px solid var(--line);color:var(--tx);cursor:pointer}
+.gp-fb{width:48px;height:48px;touch-action:manipulation;flex:none;display:inline-grid;place-items:center;border-radius:50%;background:var(--surf);border:1px solid var(--line);color:var(--tx);cursor:pointer}
 .gp-fb:hover:not(:disabled){border-color:var(--acc);color:var(--acc)}
 .gp-fb:disabled{opacity:.35;cursor:default}
 .gp-fb[aria-pressed=true],.gp-fb[aria-expanded=true]{background:var(--acc);color:var(--onacc);border-color:var(--acc)}
@@ -32,7 +39,7 @@ html[data-theme=dark] .gp-status.bad{color:#ff9d8f}
 .gp-mv summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:650}
 .gp-mv.off .gp-mvl,.gp-mv.off .gp-mvin{opacity:.45;pointer-events:none}
 .gp-mvl{display:flex;flex-wrap:wrap;gap:.35rem;padding-bottom:.5rem;max-height:11rem;overflow:auto}
-.gp-mb{min-height:44px;padding:.2rem .8rem;border-radius:10px;border:1px solid var(--line);background:var(--surf2);color:var(--tx);font:inherit;cursor:pointer}
+.gp-mb{min-height:44px;min-width:44px;padding:.2rem .8rem;border-radius:10px;border:1px solid var(--line);background:var(--surf2);color:var(--tx);font:inherit;cursor:pointer}
 .gp-mb:hover{border-color:var(--acc)}
 .gp-mvin{display:flex;gap:.5rem;padding-bottom:.6rem}
 .gp-mvin input{flex:1;min-width:0;min-height:44px;padding:0 .7rem;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--tx)}
@@ -43,3 +50,28 @@ html[data-theme=dark] .gp-status.bad{color:#ff9d8f}
 .toast-box .tbtn{min-height:44px;min-width:44px;border:0;border-radius:8px;background:var(--acc);color:var(--onacc);padding:0 .8rem;font:inherit;font-weight:700;cursor:pointer}
 .gp.hc{--line:currentColor}
 @media(prefers-reduced-motion:reduce){.gp *{transition:none!important;animation:none!important}}
+
+/* ---- stacked layout (phones, portrait tablets): the toolbar sticks to the bottom edge, panels open as bottom sheets */
+@media(max-width:899px){
+  .gp:not(.side) .gp-bar{position:sticky;bottom:0;z-index:5;padding:.35rem 0 calc(.35rem + env(safe-area-inset-bottom,0px));background:linear-gradient(to bottom,transparent,var(--bg) 35%)}
+}
+@media(max-width:699px){
+  .gp:not(.side) .gp-set:not([hidden]),.gp:not(.side) .gp-mv[open]{position:fixed;inset-inline:0;bottom:0;z-index:30;max-height:min(70dvh,30rem);overflow:auto;overscroll-behavior:contain;margin:0;border-radius:18px 18px 0 0;border-width:1px 0 0;padding-bottom:calc(.7rem + env(safe-area-inset-bottom,0px));box-shadow:0 -8px 28px rgba(0,0,0,.35)}
+  .gp:not(.side) .gp-mv[open]{padding-inline:.9rem;background:var(--surf)}
+  .gp:not(.side) .gp-mv[open] summary{position:sticky;top:0;background:var(--surf);z-index:1}
+  .gp:not(.side) .gp-mv[open] .gp-mvl{max-height:none}
+  .gp:not(.side) .gp-set:not([hidden]) .gp-sclose{display:inline-flex;align-items:center;justify-content:center}
+  .gp-fb{width:46px;height:46px}
+}
+/* ---- side layout (wide windows, landscape phones, fullscreen): tall board on the left, controls in a column on the right */
+.gp.side{display:grid;grid-template-columns:minmax(0,1fr) clamp(15rem,27vw,22rem);grid-template-areas:"b s" "b c" "b t" "b e" "b m" "b .";grid-template-rows:repeat(5,auto) 1fr;align-items:start;gap:.5rem .8rem}
+.gp.side>.gp-board{grid-area:b}
+.gp.side>.gp-status{grid-area:s}.gp.side>.gp-choose{grid-area:c;justify-content:flex-start}.gp.side>.gp-bar{grid-area:t}.gp.side>.gp-set{grid-area:e}.gp.side>.gp-mv{grid-area:m}
+.gp.side .gp-mvl{max-height:min(40dvh,18rem)}
+.gp.side>.gp-toast{grid-area:b;position:absolute;inset-inline:0;bottom:.5rem}
+.gp.fs{background:var(--bg);padding:8px;overflow:auto;box-sizing:border-box;width:100%;height:100%}
+.gp.fs.side>.gp-board{border-radius:10px}
+/* very wide screens: the Play tab may use more than the text column */
+@media(min-width:1500px){.gp-host:has(.gp.side){width:min(96vw,1900px);margin-inline:calc(50% - min(96vw,1900px)/2)}}
+@media(max-height:520px) and (orientation:landscape){.gp-status{min-height:40px}}
+.gp-board:focus-within{outline:0}

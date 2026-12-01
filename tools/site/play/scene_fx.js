@@ -24,6 +24,9 @@ export function keys(s) {
 const ease = (t) => 1 - Math.pow(1 - Math.min(1, Math.max(0, t)), 3);
 export const prefersReducedMotion = () => !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
 
+/** Toleranță tactilă în unități logice: `cssPx` pixeli CSS (≈ jumătate dintr-o țintă de 44 px) convertiți prin scara canvasului. */
+export const touchTol = (S, cssWidth, cssPx = 22) => (cssWidth > 0 ? cssPx * (S.w / cssWidth) : cssPx);
+
 /** Cea mai apropiată zonă clicabilă în raza `tol` (țintă tactilă generoasă), altfel -1. */
 export function hitNear(s, x, y, tol) {
   const d = hitAt(s, x, y);
@@ -131,7 +134,7 @@ export function createStage(cv, opts = {}) {
   st.render = () => {
     const S = st.S; if (!S) return;
     cancelAnimationFrame(st.raf);
-    const ctx = cv.getContext('2d'), k = window.devicePixelRatio || 1;
+    const ctx = cv.getContext('2d'), k = (S.w > 0 && cv.width > 0) ? cv.width / S.w : (window.devicePixelRatio || 1);   // scara = pixelii canvasului alocați de apelant / unități logice
     const now = performance.now();
     const f = frame(now);
     const scene = f.items === S.items ? S : Object.assign({}, S, { items: f.items });

@@ -486,6 +486,16 @@ function drawItemFx(c, it, mk, fx) {
 
 export function sceneSize(s) { return [s.w, s.h]; }
 
+/** Pixeli de canvas per pixel CSS: devicePixelRatio plafonat (max `cap`, implicit 2.5) și limitat de un buget de pixeli (implicit 3,2 Mpx; telefoanele
+ *  slabe nu desenează 12 Mpx la 60 fps), minim 1. `q` (0..1) = factor de calitate adaptiv al randorului 3D. */
+export function pixelRatio(w, h, o = {}) {
+  const dpr = (typeof window !== 'undefined' && window.devicePixelRatio) || 1;
+  const cap = o.cap || 2.5, budget = o.budget || 3.2e6, q = o.q == null ? 1 : o.q;
+  const area = Math.max(1, w * h);
+  const r = Math.min(dpr, cap, Math.sqrt(budget / area)) * q;
+  return Math.max(1, Math.round(r * 100) / 100);
+}
+
 /** Desenează scena; `scale` = pixeli canvas per unitate logică (includ DPR). */
 export function drawScene(c, s, opts = {}) {
   const k = opts.scale || 1;

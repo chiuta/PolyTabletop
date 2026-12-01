@@ -6,8 +6,8 @@ import { el, LS, toast, announce } from './dom.js';
 import { icon } from './icons.js';
 import * as E from './engine.js';
 import { t, applyI18n } from './lang.js';
-import { hitAt } from '../../play/scene.js';
-import { createStage, hitNear, prefersReducedMotion } from '../../play/scene_fx.js';
+import { hitAt, pixelRatio } from '../../play/scene.js';
+import { createStage, hitNear, touchTol, prefersReducedMotion } from '../../play/scene_fx.js';
 import { createStage3 } from '../../play/scene3d.js';
 
 const pref = (k, d) => { const v = LS.get(k); return v === '1' ? true : v === '0' ? false : d; };
@@ -17,12 +17,13 @@ export class Player {
   /** env: { dark(): boolean, onRules(): void } */
   constructor(env) {
     this.env = env; this.G = null; this.id = null; this.S = null; this.hov = -1; this.busy = false; this.token = 0; this.aiTimer = 0;
+    this.z = 1; this.side = false; this.baseH = 0; this.grab = LS.get('ptt_grab') === '1'; this.ptr = new Map();
     this.mode = +(LS.get('ptt_a_mode') || 0); this.level = +(LS.get('ptt_a_lvl') || 1);
     this.anim = pref('ptt_anim', !prefersReducedMotion()); this.hc = pref('ptt_hc', matchMedia('(prefers-contrast: more)').matches);
     this.v3 = LS.get('ptt_3d') === '1'; this.revealed = true; this.hidden = new Map(); this.hist = [];
     this.build();
   }
-  fb(name, key, fn, id) { return el('button', { type: 'button', class: 'gp-fb', id, 'data-ia': key, onclick: fn }, icon(name)); }
+  fb(name, key, fn, id, cls = '') { return el('button', { type: 'button', class: 'gp-fb' + (cls ? ' ' + cls : ''), id, 'data-ia': key, onclick: fn }, icon(name)); }
   build() {
     this.cv = el('canvas', { id: 'gp-cv', role: 'application', tabindex: '0', 'aria-describedby': 'gp-kh' });
     this.cv3 = el('canvas', { id: 'gp-cv3', role: 'application', tabindex: '0', 'aria-describedby': 'gp-kh3' });
@@ -30,16 +31,21 @@ export class Player {
     this.c3 = el('div', { class: 'gp-c3', hidden: true }, this.cv3);
     this.kh = el('p', { id: 'gp-kh', class: 'gp-sr' }); this.kh3 = el('p', { id: 'gp-kh3', class: 'gp-sr' });
     this.cover = el('div', { class: 'gp-cover', hidden: true }, el('p', { class: 'gp-cp' }), el('button', { type: 'button', class: 'gp-pill pri', 'data-i': 'show', onclick: () => this.reveal() }));
-    this.board = el('div', { class: 'gp-board' }, this.c2, this.c3, this.cover, this.kh, this.kh3);
+    this.bzin = this.fb('plus', 'zin', () => this.zoomBy(1.25), 'gp-bzin', 'gp-cb'); this.bzout = this.fb('minus', 'zout', () => this.zoomBy(0.8), 'gp-bzout', 'gp-cb');
+    this.brst = this.fb('reset', 'r3', () => (this.v3 ? this.stage3.reset() : this.zoomReset()), 'gp-brst', 'gp-cb');
+    this.btop = this.fb('top', 't3', () => this.stage3.top(), 'gp-btop', 'gp-cb');
+    this.bgrab = this.fb('hand', 'grab3', () => this.setGrab(!this.grab), 'gp-bgrab', 'gp-cb'); this.bgrab.setAttribute('aria-pressed', String(this.grab));
+    this.bfs = this.fb('fs', 'fs', () => this.toggleFs(), 'gp-bfs', 'gp-cb'); this.bfs.hidden = !(document.fullscreenEnabled || document.webkitFullscreenEnabled);
+    this.btop.hidden = this.bgrab.hidden = true;
+    this.cam = el('div', { class: 'gp-cam', role: 'toolbar' }, this.bzin, this.bzout, this.brst, this.btop, this.bgrab, this.bfs);
+    this.board = el('div', { class: 'gp-board' }, this.c2, this.c3, this.cover, this.cam, this.kh, this.kh3);
     this.status = el('div', { id: 'gp-status', class: 'gp-status', role: 'status' });
     this.choose = el('div', { class: 'gp-choose', hidden: true });
     this.b3 = this.fb('square', 'd3', () => this.setView(!this.v3), 'gp-b3');
-    this.btop = this.fb('top', 't3', () => this.stage3.top(), 'gp-btop'); this.brst = this.fb('reset', 'r3', () => this.stage3.reset(), 'gp-brst');
-    this.btop.hidden = this.brst.hidden = true;
     this.bundo = this.fb('undo', 'undo', () => this.undo(), 'gp-bundo'); this.bhint = this.fb('hint', 'hint', () => this.hint(), 'gp-bhint');
     this.bnew = this.fb('reset', 'restart', () => this.restart(), 'gp-bnew');
     this.brules = this.fb('rules', 'rules', () => this.env.onRules(), 'gp-brules'); this.bset = this.fb('gear', 'settings', () => this.toggleSettings(), 'gp-bset');
-    this.bar = el('div', { class: 'gp-bar', role: 'toolbar' }, this.b3, this.btop, this.brst, this.bundo, this.bhint, this.bnew, this.brules, this.bset);
+    this.bar = el('div', { class: 'gp-bar', role: 'toolbar' }, this.b3, this.bundo, this.bhint, this.bnew, this.brules, this.bset);
     const sel = (id, n, f) => el('select', { id, autocomplete: 'off', onchange: f }, ...Array.from({ length: n }, (_, i) => el('option', { value: String(i) })));
     this.selMode = sel('gp-mode', 3, () => { this.mode = +this.selMode.value; LS.set('ptt_a_mode', this.mode); this.restart(); });
     this.selLevel = sel('gp-level', 4, () => { this.level = +this.selLevel.value; LS.set('ptt_a_lvl', this.level); this.restart(); });
@@ -48,6 +54,7 @@ export class Player {
       el('label', null, el('span', { 'data-i': 'mode' }), this.selMode), el('label', null, el('span', { 'data-i': 'level' }), this.selLevel),
       chk('gp-anim', 'anim', this.anim, (e) => { this.anim = e.target.checked; LS.set('ptt_anim', this.anim ? '1' : '0'); }),
       chk('gp-hc', 'hc', this.hc, (e) => { this.hc = e.target.checked; LS.set('ptt_hc', this.hc ? '1' : '0'); this.root.classList.toggle('hc', this.hc); this.repaint(); }));
+    this.settings.append(el('button', { type: 'button', class: 'gp-pill gp-sclose', 'data-i': 'close', onclick: () => { this.toggleSettings(false); this.bset.focus(); } }));
     this.selMode.value = String(this.mode); this.selLevel.value = String(this.level);
     // legal moves as buttons + a text field (the way to play text-only games and to play without a pointer)
     this.movesBox = el('div', { class: 'gp-mvl' });
@@ -64,19 +71,111 @@ export class Player {
     this.stage3 = createStage3(this.cv3, { getMatch: () => this.G, getDark: () => this.env.dark(), getAnim: () => this.anim, canClick: () => !!this.G && !this.busy && this.revealed,
       onResult: (r) => this.result(r, -1), getHeight: () => Math.max(260, this.board.clientHeight) });
     const lpos = (e) => { const r = this.cv.getBoundingClientRect(); return [(e.clientX - r.left) * (this.S.w / r.width), (e.clientY - r.top) * (this.S.h / r.height)]; };
-    this.cv.addEventListener('pointermove', (e) => { if (!this.S) return; const h = hitAt(this.S, ...lpos(e)); if (h !== this.hov) { this.hov = h; this.cv.style.cursor = h >= 0 ? 'pointer' : 'default'; this.redraw(); } });
+    this.cv.addEventListener('pointermove', (e) => { if (!this.S || e.pointerType !== 'mouse') return; const h = hitAt(this.S, ...lpos(e)); if (h !== this.hov) { this.hov = h; this.cv.style.cursor = h >= 0 ? 'pointer' : 'default'; this.redraw(); } });
     this.cv.addEventListener('pointerleave', () => { this.hov = -1; this.redraw(); });
+    // Mouse: the press plays (as before). Touch / pen: the LIFT plays, and only if the finger did not move (a drag scrolls the page / pans the zoomed
+    // board, two fingers pinch-zoom), so the page can be scrolled with a finger resting on the board. Fingers get a generous snapping radius.
+    const slop = 10;
+    const hitFor = (e) => { const r = this.cv.getBoundingClientRect(); return hitNear(this.S, ...lpos(e), e.pointerType === 'mouse' ? 0 : touchTol(this.S, r.width, 24)); };
     this.cv.addEventListener('pointerdown', (e) => {
-      if (!this.S || !this.G || this.busy || !this.revealed) return;
-      const h = hitNear(this.S, ...lpos(e), e.pointerType === 'touch' ? 18 : 0);
-      this.stage2.pressed = h; this.stage2.render();
-      this.activate(h);
+      if (!this.S || !this.G) return;
+      this.ptr.set(e.pointerId, { x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY, btn: e.button, t: performance.now(), moved: false, type: e.pointerType });
+      if (this.ptr.size === 2) { const [a, b] = [...this.ptr.values()]; this.pinch = { d: Math.hypot(a.x - b.x, a.y - b.y) || 1, z: this.z }; for (const q of this.ptr.values()) q.moved = true; this.unpress(); return; }
+      if (e.pointerType === 'mouse') {
+        if (e.button === 1 || e.button === 2) { e.preventDefault(); return; }   // pan with the middle / right button
+        if (this.busy || !this.revealed) return;
+        const h = hitFor(e); this.stage2.pressed = h; this.stage2.render(); this.activate(h);
+      } else if (!this.busy && this.revealed) { const h = hitFor(e); this.stage2.pressed = h; this.stage2.render(); }
     });
-    const unpress = () => { if (this.stage2.pressed >= 0) { this.stage2.pressed = -1; this.stage2.render(); } };
-    this.cv.addEventListener('pointerup', unpress); this.cv.addEventListener('pointercancel', unpress);
-    let rz = 0, lw = 0;
-    new ResizeObserver(() => { clearTimeout(rz); rz = setTimeout(() => { const w = this.board.clientWidth; if (this.G && w && w !== lw) { lw = w; this.paint(); } }, 120); }).observe(this.board);
+    this.cv.addEventListener('pointermove', (e) => {
+      const p = this.ptr.get(e.pointerId); if (!p) return;
+      const dx = e.clientX - p.x, dy = e.clientY - p.y; p.x = e.clientX; p.y = e.clientY;
+      if (this.pinch && this.ptr.size >= 2) {
+        const [a, b] = [...this.ptr.values()], d = Math.hypot(a.x - b.x, a.y - b.y) || 1;
+        this.pinchTo(this.pinch.z * d / this.pinch.d, (a.x + b.x) / 2, (a.y + b.y) / 2); e.preventDefault(); return;
+      }
+      if (!p.moved && Math.hypot(e.clientX - p.sx, e.clientY - p.sy) > slop) { p.moved = true; this.unpress(); }
+      if (p.moved && this.z > 1 && (p.type !== 'mouse' || p.btn === 1 || p.btn === 2)) { this.c2.scrollLeft -= dx; this.c2.scrollTop -= dy; e.preventDefault(); }
+    });
+    const lift = (e) => {
+      const p = this.ptr.get(e.pointerId); if (!p) return;
+      this.ptr.delete(e.pointerId); if (this.ptr.size < 2) this.pinch = null;
+      this.unpress();
+      if (e.type !== 'pointerup' || p.type === 'mouse' || p.moved || p.btn !== 0 || performance.now() - p.t > 800 || !this.S || !this.G || this.busy || !this.revealed) return;
+      this.activate(hitFor(e));
+    };
+    this.cv.addEventListener('pointerup', lift); this.cv.addEventListener('pointercancel', lift);
+    this.cv.addEventListener('contextmenu', (e) => { if (this.z > 1) e.preventDefault(); });
+    // desktop: Ctrl/Cmd + wheel (and a trackpad pinch) zoom the board; a plain wheel zooms too once the board is zoomed in (otherwise it scrolls the page)
+    this.cv.addEventListener('wheel', (e) => {
+      if (!(e.ctrlKey || e.metaKey || this.z > 1)) return;
+      e.preventDefault(); const k = e.deltaMode === 1 ? 16 : 1, dy = clamp((e.deltaY || 0) * k, -300, 300);
+      this.pinchTo(this.z * Math.exp(-dy * (e.ctrlKey ? 0.01 : 0.002)), e.clientX, e.clientY);
+    }, { passive: false });
+    this.root.addEventListener('keydown', (e) => this.keys(e));
+    this.root.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !this.settings.hidden && getComputedStyle(this.settings).position === 'fixed') { this.toggleSettings(false); this.bset.focus(); } });
+    // size: window resize / rotation / mobile browser bars (visualViewport) / board box; coalesced into one repaint per frame-ish
+    let rz = 0, lw = 0, lh = 0;
+    const relayout = (o = {}) => { clearTimeout(rz); rz = setTimeout(() => { this.layout(o); const w = this.board.clientWidth, h = this.board.clientHeight; if (this.G && w && (w !== lw || h !== lh)) { lw = w; lh = h; this.paint(); } }, o.now ? 0 : 90); };
+    new ResizeObserver(() => relayout()).observe(this.board);
+    addEventListener('resize', () => relayout());
+    addEventListener('orientationchange', () => relayout({ rotated: true }));
+    if (window.visualViewport) window.visualViewport.addEventListener('resize', () => relayout());
+    document.addEventListener('fullscreenchange', () => { this.root.classList.toggle('fs', this.isFs()); relayout({ now: true }); });
+    document.addEventListener('webkitfullscreenchange', () => { this.root.classList.toggle('fs', this.isFs()); relayout({ now: true }); });
+    this.layout();
     if (LS.get('ptt_debug') === '1') window.__PTA = { scene: () => this.S, game: () => this.G, stage3: () => this.stage3, hist: () => this.hist, player: this };
+  }
+  isFs() { return (document.fullscreenElement || document.webkitFullscreenElement) === this.root; }
+  toggleFs() {
+    if (this.isFs()) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+    else { const f = this.root.requestFullscreen || this.root.webkitRequestFullscreen; if (f) { const r = f.call(this.root); if (r && r.catch) r.catch(() => {}); } }
+  }
+  /** Adaptive layout: phones / portrait tablets stack (board, status, sticky toolbar, panels as bottom sheets); wide windows and landscape phones put the
+   *  controls in a side column next to a tall board. `--gp-h` = height of the board (visual viewport: follows the mobile URL bar). */
+  layout(o = {}) {
+    const vv = window.visualViewport, vw = Math.round((vv && vv.width) || innerWidth), vh = Math.round((vv && vv.height) || innerHeight);
+    if (document.activeElement && /^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement.tagName) && this.baseH) return;   // on-screen keyboard: keep the board size
+    const fs = this.isFs(), land = vw > vh;
+    const side = fs ? land && vw >= 560 : vw >= 1000 || (land && vh <= 520 && vw >= 600);
+    const H = fs ? (side ? vh - 16 : vh - 190) : side ? (vh <= 520 ? vh - 16 : clamp(vh - 130, 420, 1000)) : clamp(vh - 190, 300, 1000);
+    this.side = side; this.baseH = Math.max(220, Math.round(H));
+    this.root.classList.toggle('side', side); this.root.classList.toggle('fs', fs);
+    this.root.classList.toggle('grabbed', this.grab || side);
+    this.root.style.setProperty('--gp-h', this.baseH + 'px');
+    if (o.rotated && side && vh <= 520) setTimeout(() => this.board.scrollIntoView({ block: 'start' }), 250);
+  }
+  unpress() { if (this.stage2.pressed >= 0) { this.stage2.pressed = -1; this.stage2.render(); } }
+  setGrab(on) { this.grab = on; LS.set('ptt_grab', on ? '1' : '0'); this.bgrab.setAttribute('aria-pressed', String(on)); this.layout(); }
+  /** 2D zoom: the scene is regenerated at a larger width (crisp), the board scrolls. (cx, cy) = the client point that stays under the fingers. */
+  pinchTo(z, cx, cy) {
+    z = clamp(Math.round(z * 100) / 100, 1, 4); if (z === this.z || !this.G || this.v3) return;
+    cancelAnimationFrame(this.zraf);
+    const r = this.cv.getBoundingClientRect(), fx = (cx - r.left) / (r.width || 1), fy = (cy - r.top) / (r.height || 1);
+    this.z = z; this.root.classList.toggle('zoomed', z > 1); this.paint();
+    const r2 = this.cv.getBoundingClientRect();
+    this.c2.scrollLeft += fx * r2.width + r2.left - cx; this.c2.scrollTop += fy * r2.height + r2.top - cy;
+    if (z === 1) { this.c2.scrollLeft = 0; this.c2.scrollTop = 0; }
+  }
+  zoomBy(f) {
+    if (this.v3) return this.stage3.zoom(1 / f);
+    const r = this.c2.getBoundingClientRect(); this.pinchTo(this.z * f, r.left + r.width / 2, r.top + r.height / 2);
+  }
+  zoomReset() { this.pinchTo(1, 0, 0); }
+  keys(e) {
+    if (e.altKey || /^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName)) return;
+    const k = e.key; let h = true;
+    if ((e.ctrlKey || e.metaKey) && k.toLowerCase() === 'z') this.undo();
+    else if (e.ctrlKey || e.metaKey) return;
+    else if (k === 'u') this.undo();
+    else if (k === 'h' || k === '?') this.hint();
+    else if (k === 'f') this.toggleFs();
+    else if (k === '3' || k === 'v') this.setView(!this.v3);
+    else if (!this.v3 && (k === '+' || k === '=')) this.zoomBy(1.25);
+    else if (!this.v3 && (k === '-' || k === '_')) this.zoomBy(0.8);
+    else if (!this.v3 && k === '0') this.zoomReset();
+    else h = false;
+    if (h) e.preventDefault();
   }
   hotseatHidden() { return this.mode === 2 && !!this.hidden.get(this.id); }
   /** Loads the engine (once) and starts game `id`; resolves true, or false when the engine is unavailable. */
@@ -99,7 +198,7 @@ export class Player {
     E.setAi(this.level, 400);
     this.seed = Math.floor(Math.random() * 9007199254740991);
     try { this.G = E.newGame(this.id, this.mode, this.seed); } catch (e) { console.error(e); this.setStatus(t('err'), 'bad'); return false; }
-    this.hist = [{ r: this.G.render() }]; this.lastEl.textContent = ''; this.revealed = !this.hotseatHidden();
+    this.z = 1; this.root.classList.remove('zoomed'); this.hist = [{ r: this.G.render() }]; this.lastEl.textContent = ''; this.revealed = !this.hotseatHidden();
     this.replay = this.probeReplayable();
     this.setView(this.v3, true); this.refresh();
     return true;
@@ -162,17 +261,26 @@ export class Player {
   redraw() { if (!this.S) return; this.stage2.hover = this.hov; this.stage2.render(); }
   paint2() {
     this.c2.hidden = false; this.c3.hidden = true; this.stage3.stop();
-    const cv = this.cv, G = this.G, title = '';   // the page already shows the game title
-    const bw = this.board.clientWidth || 360, bh = this.board.clientHeight || 420;
-    const availW = Math.max(240, bw - 8), availH = Math.max(200, bh - 8);
-    let w = clamp(Math.floor(availW), 240, 1100), S;
+    const cv = this.cv, G = this.G, title = '', z = this.z;   // the page already shows the game title
+    const baseH = this.baseH || this.board.clientHeight || 420, bw = this.c2.clientWidth || this.board.clientWidth || 360;
+    const availW = Math.max(240, bw - 8), availH = Math.max(200, baseH - 8);
+    const dark = this.env.dark();
+    let w = clamp(Math.floor(availW * z), 240, 2600), S, grow = 0;
     try {
-      S = G.scene(w, this.env.dark(), title);
-      if (S.h > availH) { const w2 = clamp(Math.floor((w * availH) / S.h), 240, w); if (w2 < w) S = G.scene(w2, this.env.dark(), title); }
+      S = G.scene(w, dark, title);
+      if (z === 1 && S.h > availH) {
+        // fit the height by shrinking, but never below 72% of the width (cards / pieces stay legible): taller scenes (big hands) grow the board instead
+        const w2 = clamp(Math.floor((w * availH) / S.h), this.side ? 240 : Math.max(240, Math.floor(w * 0.72)), w);
+        if (w2 < w) S = G.scene(w2, dark, title);
+        if (S.h > availH && !this.side) grow = Math.min(3200, S.h + 8);
+      }
     } catch (e) { console.error(e); return; }
+    this.board.style.height = grow ? grow + 'px' : '';
     this.S = S;
-    const dpr = window.devicePixelRatio || 1;
-    cv.width = Math.round(S.w * dpr); cv.height = Math.round(S.h * dpr); cv.style.width = S.w + 'px'; cv.style.height = S.h + 'px';
+    // the scene is vector: when the engine's scene is narrower than the board (it caps its own width) the canvas is drawn larger, not left small
+    const f = grow ? 1 : clamp(z === 1 ? Math.min(availW / S.w, availH / S.h) : (availW * z) / S.w, z === 1 && this.side ? 0.75 : 1, 2.5);
+    const cw = Math.round(S.w * f), ch = Math.round(S.h * f), dpr = pixelRatio(cw, ch);
+    cv.width = Math.round(cw * dpr); cv.height = Math.round(ch * dpr); cv.style.width = cw + 'px'; cv.style.height = ch + 'px';
     cv.setAttribute('aria-label', t('cvl') + ': ' + G.render().split('\n')[0]);
     this.kh.textContent = t('kbd');
     this.stage2.setScene(S);
@@ -184,8 +292,9 @@ export class Player {
   }
   setView(on, silent) {
     if (on && !E.has3d()) on = false;
+    if (on) this.board.style.height = '';
     this.v3 = on; if (!silent) LS.set('ptt_3d', on ? '1' : '0');
-    this.root.dataset.view = on ? '3d' : '2d'; this.btop.hidden = this.brst.hidden = !on;
+    this.root.dataset.view = on ? '3d' : '2d'; this.btop.hidden = !on; this.bgrab.hidden = !on || !matchMedia('(pointer:coarse)').matches;
     this.labelView();
     if (this.G && !silent) this.paint();
     if (!on) this.stage3.stop();
@@ -214,6 +323,7 @@ export class Player {
     if (!r.ok) { this.setStatus(r.err, 'bad'); return; }
     this.hist.push({ m: r.text, by: 'me', r: this.G.render() }); this.log('› ' + r.text);
     this.mvInput.value = '';
+    if (this.mv.open && matchMedia('(max-width:699px)').matches) this.mv.open = false;   // bottom sheet on phones: back to the board after a move
     if (this.hotseatHidden()) this.revealed = false;
     this.refresh();
   }

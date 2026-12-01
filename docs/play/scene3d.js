@@ -3,6 +3,7 @@
 // Operații (vezi polytabletop-scene/README.md): ["p",pts,fill,stroke] ["e",cx,cy,rx,ry,rot,fill,stroke]
 // ["t",x,y,text,size,color,bold,align,rot,skx,sx] ["s",pts,alpha,blur]; culori [r,g,b,a(0..255)].
 const rgba = (c) => `rgba(${c[0]},${c[1]},${c[2]},${(c[3] / 255).toFixed(3)})`;
+import { pixelRatio } from './scene.js';
 const FONT = 'system-ui,-apple-system,"Segoe UI",Roboto,sans-serif';
 
 function path(c, p) {
@@ -112,6 +113,8 @@ export function createStage3(cv, o) {
     cam: { yaw: 0, pitch: 0.95, dist: 1, px: 0, py: 0 }, view: null, frame: null,
     w: 0, h: 0, dpr: 1, loop: 0, hover: false, drag: false, vel: [0, 0], ease: null, t0: now(), pending: null,
     lastClick: null, draws: 0,
+    // calitate adaptivă: media duratei unui desen; peste prag, rezoluția scade în trepte (telefoane slabe), niciodată sub 1 px/px
+    q: 1, ms: 0, slow: 0,
     // încadrare automată: cât timp utilizatorul nu a orbitat / dat zoom / mutat vederea, camera de pornire se recalculează
     // la start de joc și la redimensionare (Match::cam3_home_pitch / cam3_fit: toată masa încape, înclinare după aspect)
     user: false, match: null, fits: 0,
@@ -142,7 +145,7 @@ export function createStage3(cv, o) {
     const m = M();
     if (!m) return;
     const [w, h] = size();
-    const dpr = Math.max(1, Math.min(3, win.devicePixelRatio || 1));
+    const dpr = Math.max(1, Math.min(3, pixelRatio(w, h, { q: st.q })));
     if (w !== st.w || h !== st.h || dpr !== st.dpr) {
       st.w = w; st.h = h; st.dpr = dpr;
       cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
@@ -154,8 +157,13 @@ export function createStage3(cv, o) {
     let f;
     try { f = JSON.parse(m.scene3d_json(w, h, v.yaw, v.pitch, v.dist, t, !!o.getDark())); } catch (e) { console.error(e); return; }
     st.frame = f;
+    const t0 = now();
     drawFrame(cv.getContext('2d'), f, dpr);
     st.draws++;
+    // durata desenului (fără parsarea JSON): EMA; 12 desene lente la rând (> 20 ms) => rezoluția × 0.75 (minim 0.5 din cea nativă)
+    const dt = now() - t0;
+    st.ms = st.ms ? st.ms * 0.8 + dt * 0.2 : dt;
+    if (st.ms > 20 && (st.drag || st.ease)) { if (++st.slow >= 12 && st.q > 0.5) { st.q = Math.max(0.5, st.q * 0.75); st.slow = 0; st.ms = 0; } } else st.slow = 0;
   }
 
   function wantLoop() {
@@ -278,7 +286,7 @@ export function createStage3(cv, o) {
       st.drag = false;
       const orbiting = p.moved && p.btn === 0 && !p.shift && !g2used;
       if (e.type === 'pointerup' && !p.moved && p.btn === 0 && !p.shift) { st.vel = [0, 0]; click(...local(e), e); }
-      else if (!orbiting || e.type === 'pointercancel' || now() - (p.lm || 0) > 80) st.vel = [0, 0];
+      else if (!orbiting || e.type === 'pointercancel' || now() - (p.lm || 0) > 80 || (o.getAnim && !o.getAnim())) st.vel = [0, 0];
       g2used = false;
     } else st.vel = [0, 0];
     render();
@@ -296,7 +304,7 @@ export function createStage3(cv, o) {
     e.preventDefault();
     const k = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? 400 : 1;
     const dy = clamp(fin(e.deltaY) * k, -300, 300);
-    if (dy) zoom(Math.exp(dy * 0.0015));
+    if (dy) zoom(Math.exp(dy * (e.ctrlKey ? 0.01 : 0.0015)));   // ciupirea pe trackpad vine ca roată + ctrlKey, cu deplasări mici
   }, { passive: false });
   cv.addEventListener('dblclick', (e) => { e.preventDefault(); clearTimeout(st.pending); st.pending = null; st.lastClick = null; reset(); });
   cv.addEventListener('keydown', (e) => {
@@ -310,7 +318,9 @@ export function createStage3(cv, o) {
     else if (k === 'ArrowDown') orbit(0, step);
     else if (k === '+' || k === '=') zoom(0.85);
     else if (k === '-' || k === '_') zoom(1 / 0.85);
-    else if (k === '0') reset();
+    else if (k === '0' || k === 'Home') reset();
+    else if (k === 'PageUp') zoom(0.85);
+    else if (k === 'PageDown') zoom(1 / 0.85);
     else if (k === 't' || k === 'T') preset(true);
     else if (k === 'b' || k === 'B') preset(false);
     else h = false;
