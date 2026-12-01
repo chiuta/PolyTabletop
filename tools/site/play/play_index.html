@@ -343,7 +343,7 @@ try{W=await import('./pkg/polytabletop_web.js');await W.default()}catch(e){W=awa
 await dataFor(lang,'t');if(v3&&!can3())setV3(false);ready=true;loadList();$('welcome').textContent=tr().pick+' ('+games.length+' '+tr().cnt+')';
 try{RES=window.PTX&&PTX.readPos?await PTX.readPos():null}catch(e){RES={error:'bad'}}
 if(RES&&!RES.error&&RES.g){if(!games.some(x=>x.id===RES.g))RES={error:'bad'}}
-const g=pending||(RES&&!RES.error&&RES.g)||qs.get('g');if(g)select(g);else if(RES&&RES.error&&PTX.load)PTX.load().then(()=>PTX.ui()).then(m=>m.toast(PTX.t(RES.error==='tamper'?'n_tamper':'n_bad'))).catch(()=>{});return true}catch(e){console.error(e);games=[];renderList();$('welcome').textContent=tr().err;engineDown();return false}}
+const g=pending||qs.get('g')||(RES&&!RES.error&&RES.g);if(g)select(g);else if(RES&&RES.error&&PTX.load)PTX.load().then(()=>PTX.ui()).then(m=>m.toast(PTX.t(RES.error==='tamper'?'n_tamper':'n_bad'))).catch(()=>{});return true}catch(e){console.error(e);games=[];renderList();$('welcome').textContent=tr().err;engineDown();return false}}
 async function engineDown(){try{const R=await import('./engine_retry.js');if(!down)down=R.notice($('welcome').parentNode,boot,lang);if(!watch){watch=true;R.onRecover(async()=>{if(ready)return true;return await boot()})}}catch(e){}}
 await boot()
 </script>
