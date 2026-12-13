@@ -106,7 +106,7 @@ Repository: {REPO}
 Preferred languages: en, ro, fr (the site itself is available in {len(LANGS)} languages)
 Last update: {LASTMOD}
 Standards: HTML5, CSS3, vanilla JavaScript, WebAssembly (Rust), no trackers, no ads, trade-free
-Licence: MIT OR Apache-2.0
+Licence: Apache-2.0
 '''
 
 def manifest():

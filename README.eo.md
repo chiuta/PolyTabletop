@@ -51,7 +51,7 @@ La reguloj venas nur el publikaj priskriboj de ludoj; neniu kodo, teksto, grafik
 
 ## Permesilo
 
-`MIT OR Apache-2.0`; plenaj tekstoj en [LICENSE-MIT](LICENSE-MIT) kaj [LICENSE-APACHE](LICENSE-APACHE). Copyright (c) 2026 Alexandru-Ionuț Chiuță (Alexio).
+`Apache-2.0`; plenaj tekstoj en [LICENSE](LICENSE). Copyright (c) 2026 Alexandru-Ionuț Chiuță (Alexio).
 
 ## Dankoj
 

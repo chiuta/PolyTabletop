@@ -51,7 +51,7 @@ Kurallar yalnızca oyunların kamuya açık tanımlarından gelir; ticari ürün
 
 ## Lisans
 
-`MIT OR Apache-2.0`; tam metinler [LICENSE-MIT](LICENSE-MIT) ve [LICENSE-APACHE](LICENSE-APACHE) dosyalarında. Copyright (c) 2026 Alexandru-Ionuț Chiuță (Alexio).
+`Apache-2.0`; tam metinler [LICENSE](LICENSE) dosyalarında. Copyright (c) 2026 Alexandru-Ionuț Chiuță (Alexio).
 
 ## Katkıda bulunanlar
 

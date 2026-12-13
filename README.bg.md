@@ -51,7 +51,7 @@ PolyTabletop говори 27 езика (English, Română, Français, Italiano,
 
 ## Лиценз
 
-`MIT OR Apache-2.0`; пълните текстове са в [LICENSE-MIT](LICENSE-MIT) и [LICENSE-APACHE](LICENSE-APACHE). Copyright (c) 2026 Alexandru-Ionuț Chiuță (Alexio).
+`Apache-2.0`; пълните текстове са в [LICENSE](LICENSE). Copyright (c) 2026 Alexandru-Ionuț Chiuță (Alexio).
 
 ## Автор
 

@@ -113,7 +113,7 @@ As contribuições são bem-vindas dentro das regras clean-room: ver [CONTRIBUTI
 
 ## Licença
 
-Declarada em `Cargo.toml` como `MIT OR Apache-2.0`; textos completos em [LICENSE-MIT](LICENSE-MIT) e [LICENSE-APACHE](LICENSE-APACHE). Copyright (c) 2026 Alexandru-Ionuț Chiuță (Alexio).
+Declarada em `Cargo.toml` como `Apache-2.0`; texto completo em [LICENSE](LICENSE). Copyright (c) 2026 Alexandru-Ionuț Chiuță (Alexio).
 
 ## Créditos
 

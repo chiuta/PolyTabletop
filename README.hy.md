@@ -51,7 +51,7 @@ PolyTabletop-ը խոսում է 27 լեզվով (English, Română, Français, I
 
 ## Լիցենզիա
 
-`MIT OR Apache-2.0`; ամբողջական տեքստերը՝ [LICENSE-MIT](LICENSE-MIT) և [LICENSE-APACHE](LICENSE-APACHE)։ Copyright (c) 2026 Alexandru-Ionuț Chiuță (Alexio)։
+`Apache-2.0`; ամբողջական տեքստերը՝ [LICENSE](LICENSE)։ Copyright (c) 2026 Alexandru-Ionuț Chiuță (Alexio)։
 
 ## Հեղինակներ
 

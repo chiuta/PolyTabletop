@@ -51,7 +51,7 @@ Regulae ex publicis tantum ludorum descriptionibus veniunt; nullus codex, textus
 
 ## Licentia
 
-`MIT OR Apache-2.0`; textus pleni in [LICENSE-MIT](LICENSE-MIT) et [LICENSE-APACHE](LICENSE-APACHE). Copyright (c) 2026 Alexandru-Ionuț Chiuță (Alexio).
+`Apache-2.0`; textus pleni in [LICENSE](LICENSE). Copyright (c) 2026 Alexandru-Ionuț Chiuță (Alexio).
 
 ## Auctores
 

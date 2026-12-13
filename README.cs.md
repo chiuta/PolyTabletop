@@ -51,7 +51,7 @@ Pravidla pocházejí jen z veřejných popisů her; nepoužívá se kód, text, 
 
 ## Licence
 
-`MIT OR Apache-2.0`; plná znění v [LICENSE-MIT](LICENSE-MIT) a [LICENSE-APACHE](LICENSE-APACHE). Copyright (c) 2026 Alexandru-Ionuț Chiuță (Alexio).
+`Apache-2.0`; plná znění v [LICENSE](LICENSE). Copyright (c) 2026 Alexandru-Ionuț Chiuță (Alexio).
 
 ## Autoři
 

@@ -51,7 +51,7 @@ cargo build --release
 
 ## Άδεια
 
-`MIT OR Apache-2.0`· τα πλήρη κείμενα στα [LICENSE-MIT](LICENSE-MIT) και [LICENSE-APACHE](LICENSE-APACHE). Copyright (c) 2026 Alexandru-Ionuț Chiuță (Alexio).
+`Apache-2.0`· τα πλήρη κείμενα στα [LICENSE](LICENSE). Copyright (c) 2026 Alexandru-Ionuț Chiuță (Alexio).
 
 ## Συντελεστές
 

@@ -113,7 +113,7 @@ Beiträge sind willkommen im Rahmen der Clean-Room-Regeln: siehe [CONTRIBUTING.m
 
 ## Lizenz
 
-In `Cargo.toml` als `MIT OR Apache-2.0` angegeben; Volltexte in [LICENSE-MIT](LICENSE-MIT) und [LICENSE-APACHE](LICENSE-APACHE). Copyright (c) 2026 Alexandru-Ionuț Chiuță (Alexio).
+In `Cargo.toml` als `Apache-2.0` angegeben; Volltext in [LICENSE](LICENSE). Copyright (c) 2026 Alexandru-Ionuț Chiuță (Alexio).
 
 ## Danksagung und Autor
 

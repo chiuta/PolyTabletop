@@ -272,7 +272,7 @@ pub fn emit_for_cargo(bin_name: &str, description: &str) {
         description,
         version: &version,
         company: "PolyTabletop contributors",
-        copyright: "MIT OR Apache-2.0",
+        copyright: "Apache-2.0",
         original_filename: &format!("{bin_name}.exe"),
         icon: icon.as_deref(),
     })

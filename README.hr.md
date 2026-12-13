@@ -51,7 +51,7 @@ Pravila potječu samo iz javnih opisa igara; ne koristi se kod, tekst, grafika n
 
 ## Licencija
 
-`MIT OR Apache-2.0`; potpuni tekstovi u [LICENSE-MIT](LICENSE-MIT) i [LICENSE-APACHE](LICENSE-APACHE). Copyright (c) 2026 Alexandru-Ionuț Chiuță (Alexio).
+`Apache-2.0`; potpuni tekstovi u [LICENSE](LICENSE). Copyright (c) 2026 Alexandru-Ionuț Chiuță (Alexio).
 
 ## Zasluge
 

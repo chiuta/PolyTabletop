@@ -25,7 +25,7 @@ cat > "$app/Contents/Info.plist" <<PLIST
   <key>LSMinimumSystemVersion</key><string>11.0</string>
   <key>LSApplicationCategoryType</key><string>public.app-category.board-games</string>
   <key>NSHighResolutionCapable</key><true/>
-  <key>NSHumanReadableCopyright</key><string>MIT OR Apache-2.0</string>
+  <key>NSHumanReadableCopyright</key><string>Apache-2.0</string>
 </dict></plist>
 PLIST
 # ad-hoc signature: required for arm64 binaries to launch once the bundle carries the quarantine flag (no paid

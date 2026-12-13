@@ -51,7 +51,7 @@ E pravila aven numaj katar e javna objasnisaripena e khelibnengere; na xasnarel 
 
 ## Licenca
 
-`MIT OR Apache-2.0`; sa e teksturi si ando [LICENSE-MIT](LICENSE-MIT) thaj [LICENSE-APACHE](LICENSE-APACHE). Copyright (c) 2026 Alexandru-Ionuț Chiuță (Alexio).
+`Apache-2.0`; sa e teksturi si ando [LICENSE](LICENSE). Copyright (c) 2026 Alexandru-Ionuț Chiuță (Alexio).
 
 ## Autori
 

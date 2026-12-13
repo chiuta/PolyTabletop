@@ -53,7 +53,7 @@ PolyTabletop רעדט 27 שפּראַכן (English, Română, Français, Italian
 
 ## דערלויבעניש
 
-`MIT OR Apache-2.0`; פֿולע טעקסטן אין [LICENSE-MIT](LICENSE-MIT) און [LICENSE-APACHE](LICENSE-APACHE). Copyright (c) 2026 Alexandru-Ionuț Chiuță (Alexio).
+`Apache-2.0`; פֿולע טעקסטן אין [LICENSE](LICENSE). Copyright (c) 2026 Alexandru-Ionuț Chiuță (Alexio).
 
 ## קרעדיטן
 

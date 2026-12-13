@@ -51,7 +51,7 @@ Rregullat vijnë vetëm nga përshkrime publike të lojërave; nuk përdoret kod
 
 ## Licenca
 
-`MIT OR Apache-2.0`; tekstet e plota te [LICENSE-MIT](LICENSE-MIT) dhe [LICENSE-APACHE](LICENSE-APACHE). Copyright (c) 2026 Alexandru-Ionuț Chiuță (Alexio).
+`Apache-2.0`; tekstet e plota te [LICENSE](LICENSE). Copyright (c) 2026 Alexandru-Ionuț Chiuță (Alexio).
 
 ## Kreditet
 

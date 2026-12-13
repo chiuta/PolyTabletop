@@ -51,7 +51,7 @@ Zasady pochodzą wyłącznie z publicznych opisów gier; nie używa się kodu, t
 
 ## Licencja
 
-`MIT OR Apache-2.0`; pełne teksty w [LICENSE-MIT](LICENSE-MIT) i [LICENSE-APACHE](LICENSE-APACHE). Copyright (c) 2026 Alexandru-Ionuț Chiuță (Alexio).
+`Apache-2.0`; pełne teksty w [LICENSE](LICENSE). Copyright (c) 2026 Alexandru-Ionuț Chiuță (Alexio).
 
 ## Autorzy
 

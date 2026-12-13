@@ -51,7 +51,7 @@ PolyTabletop 27 телдә сөйләшә (English, Română, Français, Italian
 
 ## Лицензия
 
-`MIT OR Apache-2.0`; тулы текстлар [LICENSE-MIT](LICENSE-MIT) һәм [LICENSE-APACHE](LICENSE-APACHE) файлларында. Copyright (c) 2026 Alexandru-Ionuț Chiuță (Alexio).
+`Apache-2.0`; тулы текстлар [LICENSE](LICENSE) файлларында. Copyright (c) 2026 Alexandru-Ionuț Chiuță (Alexio).
 
 ## Авторлар
 

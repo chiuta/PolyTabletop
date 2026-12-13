@@ -15,7 +15,7 @@ sq	lang_p	PolyTabletop flet 27 gjuhë ({names}). Komandat, ndërfaqja grafike dh
 sq	clean_h	Clean-room dhe shenjat tregtare
 sq	clean_p	Rregullat vijnë vetëm nga përshkrime publike të lojërave; nuk përdoret kod, tekst, grafikë apo të dhëna të produkteve tregtare. Emrat e markave nuk përdoren kurrë për identifikues, tituj apo përmbajtje.
 sq	lic_h	Licenca
-sq	lic_p	`MIT OR Apache-2.0`; tekstet e plota te [LICENSE-MIT](LICENSE-MIT) dhe [LICENSE-APACHE](LICENSE-APACHE). Copyright (c) 2026 Alexandru-Ionuț Chiuță (Alexio).
+sq	lic_p	`Apache-2.0`; tekstet e plota te [LICENSE](LICENSE). Copyright (c) 2026 Alexandru-Ionuț Chiuță (Alexio).
 sq	cred_h	Kreditet
 sq	cred_p	Autori: Alexio (Alexandru-Ionuț Chiuță), pjesë e serisë «Fără Frontiere» (pa kufij) të aplikacioneve trade-free. Kontakt: alexio@trom.tf. Faqja e prezantimit: <https://polytabletop.chiuta.ro>.
 sq	ver	Versioni
@@ -37,7 +37,7 @@ hy	lang_p	PolyTabletop-ը խոսում է 27 լեզվով ({names})։ Հրամա
 hy	clean_h	Clean-room և ապրանքանիշեր
 hy	clean_p	Կանոնները վերցված են միայն խաղերի հանրային նկարագրություններից. առևտրային արտադրանքի ոչ մի կոդ, տեքստ, գրաֆիկա կամ տվյալ չի օգտագործվում։ Ապրանքանիշերի անունները երբեք չեն օգտագործվում նույնացուցիչների, վերնագրերի կամ բովանդակության մեջ։
 hy	lic_h	Լիցենզիա
-hy	lic_p	`MIT OR Apache-2.0`; ամբողջական տեքստերը՝ [LICENSE-MIT](LICENSE-MIT) և [LICENSE-APACHE](LICENSE-APACHE)։ Copyright (c) 2026 Alexandru-Ionuț Chiuță (Alexio)։
+hy	lic_p	`Apache-2.0`; ամբողջական տեքստերը՝ [LICENSE](LICENSE)։ Copyright (c) 2026 Alexandru-Ionuț Chiuță (Alexio)։
 hy	cred_h	Հեղինակներ
 hy	cred_p	Հեղինակ՝ Alexio (Alexandru-Ionuț Chiuță), trade-free հավելվածների «Fără Frontiere» («առանց սահմանների») շարքի մաս։ Կապ՝ alexio@trom.tf։ Ներկայացման էջ՝ <https://polytabletop.chiuta.ro>։
 hy	ver	Տարբերակ
@@ -59,7 +59,7 @@ bg	lang_p	PolyTabletop говори 27 езика ({names}). Командния�
 bg	clean_h	Clean-room и търговски марки
 bg	clean_p	Правилата идват само от публични описания на игрите; не се използват код, текст, графики или данни от търговски продукти. Имена на марки никога не се използват в идентификатори, заглавия или съдържание.
 bg	lic_h	Лиценз
-bg	lic_p	`MIT OR Apache-2.0`; пълните текстове са в [LICENSE-MIT](LICENSE-MIT) и [LICENSE-APACHE](LICENSE-APACHE). Copyright (c) 2026 Alexandru-Ionuț Chiuță (Alexio).
+bg	lic_p	`Apache-2.0`; пълните текстове са в [LICENSE](LICENSE). Copyright (c) 2026 Alexandru-Ionuț Chiuță (Alexio).
 bg	cred_h	Автор
 bg	cred_p	Автор: Alexio (Alexandru-Ionuț Chiuță), част от серията trade-free приложения «Fără Frontiere» («без граници»). Контакт: alexio@trom.tf. Страница за представяне: <https://polytabletop.chiuta.ro>.
 bg	ver	Версия
@@ -81,7 +81,7 @@ hr	lang_p	PolyTabletop govori 27 jezika ({names}). Naredbeni redak, grafičko su
 hr	clean_h	Clean-room i zaštitni znakovi
 hr	clean_p	Pravila potječu samo iz javnih opisa igara; ne koristi se kod, tekst, grafika ni podaci komercijalnih proizvoda. Nazivi robnih marki nikad se ne koriste u identifikatorima, naslovima ni sadržaju.
 hr	lic_h	Licencija
-hr	lic_p	`MIT OR Apache-2.0`; potpuni tekstovi u [LICENSE-MIT](LICENSE-MIT) i [LICENSE-APACHE](LICENSE-APACHE). Copyright (c) 2026 Alexandru-Ionuț Chiuță (Alexio).
+hr	lic_p	`Apache-2.0`; potpuni tekstovi u [LICENSE](LICENSE). Copyright (c) 2026 Alexandru-Ionuț Chiuță (Alexio).
 hr	cred_h	Zasluge
 hr	cred_p	Autor: Alexio (Alexandru-Ionuț Chiuță), dio serije trade-free aplikacija «Fără Frontiere» («bez granica»). Kontakt: alexio@trom.tf. Prezentacijska stranica: <https://polytabletop.chiuta.ro>.
 hr	ver	Verzija
@@ -103,7 +103,7 @@ cs	lang_p	PolyTabletop mluví 27 jazyky ({names}). Příkazový řádek, grafick
 cs	clean_h	Clean-room a ochranné známky
 cs	clean_p	Pravidla pocházejí jen z veřejných popisů her; nepoužívá se kód, text, grafika ani data komerčních produktů. Názvy značek se nikdy nepoužívají v identifikátorech, názvech ani obsahu.
 cs	lic_h	Licence
-cs	lic_p	`MIT OR Apache-2.0`; plná znění v [LICENSE-MIT](LICENSE-MIT) a [LICENSE-APACHE](LICENSE-APACHE). Copyright (c) 2026 Alexandru-Ionuț Chiuță (Alexio).
+cs	lic_p	`Apache-2.0`; plná znění v [LICENSE](LICENSE). Copyright (c) 2026 Alexandru-Ionuț Chiuță (Alexio).
 cs	cred_h	Autoři
 cs	cred_p	Autor: Alexio (Alexandru-Ionuț Chiuță), součást série trade-free aplikací «Fără Frontiere» («bez hranic»). Kontakt: alexio@trom.tf. Prezentační stránka: <https://polytabletop.chiuta.ro>.
 cs	ver	Verze
@@ -125,7 +125,7 @@ el	lang_p	Το PolyTabletop μιλά 27 γλώσσες ({names}). Η γραμμ�
 el	clean_h	Clean-room και εμπορικά σήματα
 el	clean_p	Οι κανόνες προέρχονται μόνο από δημόσιες περιγραφές των παιχνιδιών· δεν χρησιμοποιείται κώδικας, κείμενο, γραφικά ή δεδομένα εμπορικών προϊόντων. Ονόματα μαρκών δεν χρησιμοποιούνται ποτέ σε αναγνωριστικά, τίτλους ή περιεχόμενο.
 el	lic_h	Άδεια
-el	lic_p	`MIT OR Apache-2.0`· τα πλήρη κείμενα στα [LICENSE-MIT](LICENSE-MIT) και [LICENSE-APACHE](LICENSE-APACHE). Copyright (c) 2026 Alexandru-Ionuț Chiuță (Alexio).
+el	lic_p	`Apache-2.0`· τα πλήρη κείμενα στα [LICENSE](LICENSE). Copyright (c) 2026 Alexandru-Ionuț Chiuță (Alexio).
 el	cred_h	Συντελεστές
 el	cred_p	Δημιουργός: Alexio (Alexandru-Ionuț Chiuță), μέρος της σειράς trade-free εφαρμογών «Fără Frontiere» («χωρίς σύνορα»). Επικοινωνία: alexio@trom.tf. Σελίδα παρουσίασης: <https://polytabletop.chiuta.ro>.
 el	ver	Έκδοση
@@ -147,7 +147,7 @@ yi	lang_p	PolyTabletop רעדט 27 שפּראַכן ({names}). די קאָמאַ
 yi	clean_h	Clean-room און האַנדל־צייכנס
 yi	clean_p	די כּללים קומען נאָר פֿון עפֿנטלעכע באַשרײַבונגען פֿון די שפּילן; עס װערט נישט גענוצט קיין קאָד, טעקסט, גראַפֿיק אָדער דאַטן פֿון האַנדל־פּראָדוקטן. מאַרקע־נעמען װערן קיינמאָל נישט גענוצט אין אידענטיפֿיצירערס, טיטלען אָדער אינהאַלט.
 yi	lic_h	דערלויבעניש
-yi	lic_p	`MIT OR Apache-2.0`; פֿולע טעקסטן אין [LICENSE-MIT](LICENSE-MIT) און [LICENSE-APACHE](LICENSE-APACHE). Copyright (c) 2026 Alexandru-Ionuț Chiuță (Alexio).
+yi	lic_p	`Apache-2.0`; פֿולע טעקסטן אין [LICENSE](LICENSE). Copyright (c) 2026 Alexandru-Ionuț Chiuță (Alexio).
 yi	cred_h	קרעדיטן
 yi	cred_p	מחבר: Alexio (Alexandru-Ionuț Chiuță), טייל פֿון דער סעריע trade-free אַפּליקאַציעס «Fără Frontiere» («אָן גרענעצן»). קאָנטאַקט: alexio@trom.tf. פּרעזענטאַציע־בלאַט: <https://polytabletop.chiuta.ro>.
 yi	ver	ווערסיע
@@ -169,7 +169,7 @@ ru	lang_p	PolyTabletop говорит на 27 языках ({names}). Коман
 ru	clean_h	Clean-room и товарные знаки
 ru	clean_p	Правила берутся только из публичных описаний игр; код, текст, графика и данные коммерческих продуктов не используются. Названия торговых марок никогда не используются в идентификаторах, названиях и содержимом.
 ru	lic_h	Лицензия
-ru	lic_p	`MIT OR Apache-2.0`; полные тексты в [LICENSE-MIT](LICENSE-MIT) и [LICENSE-APACHE](LICENSE-APACHE). Copyright (c) 2026 Alexandru-Ionuț Chiuță (Alexio).
+ru	lic_p	`Apache-2.0`; полные тексты в [LICENSE](LICENSE). Copyright (c) 2026 Alexandru-Ionuț Chiuță (Alexio).
 ru	cred_h	Авторы
 ru	cred_p	Автор: Alexio (Alexandru-Ionuț Chiuță), часть серии trade-free приложений «Fără Frontiere» («без границ»). Контакт: alexio@trom.tf. Страница проекта: <https://polytabletop.chiuta.ro>.
 ru	ver	Версия
@@ -191,7 +191,7 @@ mk	lang_p	PolyTabletop зборува 27 јазици ({names}). Командн�
 mk	clean_h	Clean-room и трговски марки
 mk	clean_p	Правилата доаѓаат само од јавни описи на игрите; не се користат код, текст, графика или податоци од комерцијални производи. Имињата на марки никогаш не се користат во идентификатори, наслови или содржина.
 mk	lic_h	Лиценца
-mk	lic_p	`MIT OR Apache-2.0`; целосните текстови се во [LICENSE-MIT](LICENSE-MIT) и [LICENSE-APACHE](LICENSE-APACHE). Copyright (c) 2026 Alexandru-Ionuț Chiuță (Alexio).
+mk	lic_p	`Apache-2.0`; целосните текстови се во [LICENSE](LICENSE). Copyright (c) 2026 Alexandru-Ionuț Chiuță (Alexio).
 mk	cred_h	Автор
 mk	cred_p	Автор: Alexio (Alexandru-Ionuț Chiuță), дел од серијата trade-free апликации «Fără Frontiere» («без граници»). Контакт: alexio@trom.tf. Презентациска страница: <https://polytabletop.chiuta.ro>.
 mk	ver	Верзија
@@ -213,7 +213,7 @@ pl	lang_p	PolyTabletop mówi w 27 językach ({names}). Wiersz poleceń, interfej
 pl	clean_h	Clean-room i znaki towarowe
 pl	clean_p	Zasady pochodzą wyłącznie z publicznych opisów gier; nie używa się kodu, tekstu, grafiki ani danych produktów komercyjnych. Nazwy marek nigdy nie są używane w identyfikatorach, tytułach ani treści.
 pl	lic_h	Licencja
-pl	lic_p	`MIT OR Apache-2.0`; pełne teksty w [LICENSE-MIT](LICENSE-MIT) i [LICENSE-APACHE](LICENSE-APACHE). Copyright (c) 2026 Alexandru-Ionuț Chiuță (Alexio).
+pl	lic_p	`Apache-2.0`; pełne teksty w [LICENSE](LICENSE). Copyright (c) 2026 Alexandru-Ionuț Chiuță (Alexio).
 pl	cred_h	Autorzy
 pl	cred_p	Autor: Alexio (Alexandru-Ionuț Chiuță), część serii aplikacji trade-free «Fără Frontiere» («bez granic»). Kontakt: alexio@trom.tf. Strona prezentacyjna: <https://polytabletop.chiuta.ro>.
 pl	ver	Wersja
@@ -235,7 +235,7 @@ rmy	lang_p	PolyTabletop vakjarel 27 čhibenca ({names}). E komandno rig, o grafi
 rmy	clean_h	Clean-room thaj markonipena
 rmy	clean_p	E pravila aven numaj katar e javna objasnisaripena e khelibnengere; na xasnarel kod, tekst, grafika vaj podatki katar komercijalno butja. E anava e markengere ni jekhvar na xasnaren ando identifikatora, anava vaj sadržaj.
 rmy	lic_h	Licenca
-rmy	lic_p	`MIT OR Apache-2.0`; sa e teksturi si ando [LICENSE-MIT](LICENSE-MIT) thaj [LICENSE-APACHE](LICENSE-APACHE). Copyright (c) 2026 Alexandru-Ionuț Chiuță (Alexio).
+rmy	lic_p	`Apache-2.0`; sa e teksturi si ando [LICENSE](LICENSE). Copyright (c) 2026 Alexandru-Ionuț Chiuță (Alexio).
 rmy	cred_h	Autori
 rmy	cred_p	Autori: Alexio (Alexandru-Ionuț Chiuță), kotor katar e serija trade-free aplikacije «Fără Frontiere» («bi granice»). Kontakto: alexio@trom.tf. Sajto vaš o sikavipen: <https://polytabletop.chiuta.ro>.
 rmy	ver	Verzija
@@ -257,7 +257,7 @@ sr	lang_p	PolyTabletop говори 27 језика ({names}). Командна 
 sr	clean_h	Clean-room и жигови
 sr	clean_p	Правила потичу само из јавних описа игара; не користе се ко̂д, текст, графика ни подаци комерцијалних производа. Називи робних марки никада се не користе у идентификаторима, насловима ни садржају.
 sr	lic_h	Лиценца
-sr	lic_p	`MIT OR Apache-2.0`; пуни текстови у [LICENSE-MIT](LICENSE-MIT) и [LICENSE-APACHE](LICENSE-APACHE). Copyright (c) 2026 Alexandru-Ionuț Chiuță (Alexio).
+sr	lic_p	`Apache-2.0`; пуни текстови у [LICENSE](LICENSE). Copyright (c) 2026 Alexandru-Ionuț Chiuță (Alexio).
 sr	cred_h	Заслуге
 sr	cred_p	Аутор: Alexio (Alexandru-Ionuț Chiuță), део серије trade-free апликација «Fără Frontiere» («без граница»). Контакт: alexio@trom.tf. Презентациона страница: <https://polytabletop.chiuta.ro>.
 sr	ver	Верзија
@@ -279,7 +279,7 @@ sk	lang_p	PolyTabletop hovorí 27 jazykmi ({names}). Príkazový riadok, grafick
 sk	clean_h	Clean-room a ochranné známky
 sk	clean_p	Pravidlá pochádzajú len z verejných opisov hier; nepoužíva sa kód, text, grafika ani údaje komerčných produktov. Názvy značiek sa nikdy nepoužívajú v identifikátoroch, názvoch ani obsahu.
 sk	lic_h	Licencia
-sk	lic_p	`MIT OR Apache-2.0`; úplné znenia v [LICENSE-MIT](LICENSE-MIT) a [LICENSE-APACHE](LICENSE-APACHE). Copyright (c) 2026 Alexandru-Ionuț Chiuță (Alexio).
+sk	lic_p	`Apache-2.0`; úplné znenia v [LICENSE](LICENSE). Copyright (c) 2026 Alexandru-Ionuț Chiuță (Alexio).
 sk	cred_h	Autori
 sk	cred_p	Autor: Alexio (Alexandru-Ionuț Chiuță), súčasť série trade-free aplikácií «Fără Frontiere» («bez hraníc»). Kontakt: alexio@trom.tf. Prezentačná stránka: <https://polytabletop.chiuta.ro>.
 sk	ver	Verzia
@@ -301,7 +301,7 @@ tt	lang_p	PolyTabletop 27 телдә сөйләшә ({names}). Команда ю
 tt	clean_h	Clean-room һәм сәүдә билгеләре
 tt	clean_p	Кагыйдәләр уеннарның ачык тасвирламаларыннан гына алына; коммерция продуктларының коды, тексты, графикасы яки мәгълүматы кулланылмый. Бренд исемнәре беркайчан да идентификаторларда, исемнәрдә яки эчтәлектә кулланылмый.
 tt	lic_h	Лицензия
-tt	lic_p	`MIT OR Apache-2.0`; тулы текстлар [LICENSE-MIT](LICENSE-MIT) һәм [LICENSE-APACHE](LICENSE-APACHE) файлларында. Copyright (c) 2026 Alexandru-Ionuț Chiuță (Alexio).
+tt	lic_p	`Apache-2.0`; тулы текстлар [LICENSE](LICENSE) файлларында. Copyright (c) 2026 Alexandru-Ionuț Chiuță (Alexio).
 tt	cred_h	Авторлар
 tt	cred_p	Автор: Alexio (Alexandru-Ionuț Chiuță), trade-free кушымталарның «Fără Frontiere» («чикләрсез») сериясе өлеше. Элемтә: alexio@trom.tf. Тәкъдим итү бите: <https://polytabletop.chiuta.ro>.
 tt	ver	Версия
@@ -323,7 +323,7 @@ tr	lang_p	PolyTabletop 27 dil konuşur ({names}). Komut satırı, grafik arayüz
 tr	clean_h	Clean-room ve ticari markalar
 tr	clean_p	Kurallar yalnızca oyunların kamuya açık tanımlarından gelir; ticari ürünlere ait kod, metin, grafik veya veri kullanılmaz. Marka adları kimliklerde, başlıklarda veya içerikte asla kullanılmaz.
 tr	lic_h	Lisans
-tr	lic_p	`MIT OR Apache-2.0`; tam metinler [LICENSE-MIT](LICENSE-MIT) ve [LICENSE-APACHE](LICENSE-APACHE) dosyalarında. Copyright (c) 2026 Alexandru-Ionuț Chiuță (Alexio).
+tr	lic_p	`Apache-2.0`; tam metinler [LICENSE](LICENSE) dosyalarında. Copyright (c) 2026 Alexandru-Ionuț Chiuță (Alexio).
 tr	cred_h	Katkıda bulunanlar
 tr	cred_p	Yazar: Alexio (Alexandru-Ionuț Chiuță), trade-free uygulamalar serisi «Fără Frontiere» («sınırsız») içindedir. İletişim: alexio@trom.tf. Tanıtım sayfası: <https://polytabletop.chiuta.ro>.
 tr	ver	Sürüm
@@ -345,7 +345,7 @@ uk	lang_p	PolyTabletop говорить 27 мовами ({names}). Команд�
 uk	clean_h	Clean-room і торговельні марки
 uk	clean_p	Правила беруться лише з публічних описів ігор; код, текст, графіка й дані комерційних продуктів не використовуються. Назви торговельних марок ніколи не використовуються в ідентифікаторах, назвах чи вмісті.
 uk	lic_h	Ліцензія
-uk	lic_p	`MIT OR Apache-2.0`; повні тексти в [LICENSE-MIT](LICENSE-MIT) і [LICENSE-APACHE](LICENSE-APACHE). Copyright (c) 2026 Alexandru-Ionuț Chiuță (Alexio).
+uk	lic_p	`Apache-2.0`; повні тексти в [LICENSE](LICENSE). Copyright (c) 2026 Alexandru-Ionuț Chiuță (Alexio).
 uk	cred_h	Автори
 uk	cred_p	Автор: Alexio (Alexandru-Ionuț Chiuță), частина серії trade-free застосунків «Fără Frontiere» («без кордонів»). Контакт: alexio@trom.tf. Сторінка проєкту: <https://polytabletop.chiuta.ro>.
 uk	ver	Версія
@@ -367,7 +367,7 @@ rue	lang_p	PolyTabletop говорить 27 языками ({names}). Коман
 rue	clean_h	Clean-room і торґовы значкы
 rue	clean_p	Правила беруть ся лем з публічных описів гур; не хоснує ся код, текст, графіка ани дакы дані комерційных продуктів. Назвы торґовых значок ніґда не хоснують ся в ідентіфікаторах, назвах ани в обсягу.
 rue	lic_h	Ліцензія
-rue	lic_p	`MIT OR Apache-2.0`; повны тексты в [LICENSE-MIT](LICENSE-MIT) і [LICENSE-APACHE](LICENSE-APACHE). Copyright (c) 2026 Alexandru-Ionuț Chiuță (Alexio).
+rue	lic_p	`Apache-2.0`; повны тексты в [LICENSE](LICENSE). Copyright (c) 2026 Alexandru-Ionuț Chiuță (Alexio).
 rue	cred_h	Автор
 rue	cred_p	Автор: Alexio (Alexandru-Ionuț Chiuță), часть серії trade-free проґрам «Fără Frontiere» («без граніць»). Контакт: alexio@trom.tf. Сторінка проєкту: <https://polytabletop.chiuta.ro>.
 rue	ver	Верзія
@@ -389,7 +389,7 @@ eo	lang_p	PolyTabletop parolas 27 lingvojn ({names}). La komandlinio, la grafika
 eo	clean_h	Clean-room kaj varmarkoj
 eo	clean_p	La reguloj venas nur el publikaj priskriboj de ludoj; neniu kodo, teksto, grafikaĵo aŭ datumo de komercaj produktoj estas uzata. Markonomoj neniam estas uzataj en identigiloj, titoloj aŭ enhavo.
 eo	lic_h	Permesilo
-eo	lic_p	`MIT OR Apache-2.0`; plenaj tekstoj en [LICENSE-MIT](LICENSE-MIT) kaj [LICENSE-APACHE](LICENSE-APACHE). Copyright (c) 2026 Alexandru-Ionuț Chiuță (Alexio).
+eo	lic_p	`Apache-2.0`; plenaj tekstoj en [LICENSE](LICENSE). Copyright (c) 2026 Alexandru-Ionuț Chiuță (Alexio).
 eo	cred_h	Dankoj
 eo	cred_p	Aŭtoro: Alexio (Alexandru-Ionuț Chiuță), parto de la serio de trade-free aplikaĵoj «Fără Frontiere» («sen limoj»). Kontakto: alexio@trom.tf. Prezenta paĝo: <https://polytabletop.chiuta.ro>.
 eo	ver	Versio
@@ -411,7 +411,7 @@ la	lang_p	PolyTabletop XXVII linguis loquitur ({names}). Linea mandatorum, inter
 la	clean_h	Clean-room et notae mercatoriae
 la	clean_p	Regulae ex publicis tantum ludorum descriptionibus veniunt; nullus codex, textus, imago vel datum productorum mercatoriorum adhibetur. Nomina notarum mercatoriarum numquam in identificatoribus, titulis vel contentis adhibentur.
 la	lic_h	Licentia
-la	lic_p	`MIT OR Apache-2.0`; textus pleni in [LICENSE-MIT](LICENSE-MIT) et [LICENSE-APACHE](LICENSE-APACHE). Copyright (c) 2026 Alexandru-Ionuț Chiuță (Alexio).
+la	lic_p	`Apache-2.0`; textus pleni in [LICENSE](LICENSE). Copyright (c) 2026 Alexandru-Ionuț Chiuță (Alexio).
 la	cred_h	Auctores
 la	cred_p	Auctor: Alexio (Alexandru-Ionuț Chiuță), pars seriei applicationum trade-free «Fără Frontiere» («sine finibus»). Contactus: alexio@trom.tf. Pagina praesentationis: <https://polytabletop.chiuta.ro>.
 la	ver	Versio
