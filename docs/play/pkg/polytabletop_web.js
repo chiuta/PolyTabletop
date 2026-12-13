@@ -41,6 +41,52 @@ export class Match {
         return ret !== 0;
     }
     /**
+     * Re-încadrare (start de joc, redimensionare): camera de pornire pentru `w × h`; întoarce starea camerei.
+     * @param {number} w
+     * @param {number} h
+     * @returns {string}
+     */
+    cam3_fit(w, h) {
+        let deferred1_0;
+        let deferred1_1;
+        try {
+            const retptr = wasm.__wbindgen_add_to_stack_pointer(-16) >>> 0;
+            wasm.match_cam3_fit(retptr, this.__wbg_ptr, w, h);
+            var r0 = getDataViewMemory0().getInt32(retptr + 4 * 0, true);
+            var r1 = getDataViewMemory0().getInt32(retptr + 4 * 1, true);
+            deferred1_0 = r0;
+            deferred1_1 = r1;
+            return getStringFromWasm0(r0, r1);
+        } finally {
+            wasm.__wbindgen_add_to_stack_pointer(16);
+            wasm.__wbindgen_export4(deferred1_0, deferred1_1, 1);
+        }
+    }
+    /**
+     * Camera de pornire încadrată pentru viewportul `w × h` și scena curentă (nu schimbă starea): JSON ca la `cam3_json`.
+     * Toată masa încape cu margine (`dist = 1`), înclinarea alege după aspect (portret → mai de sus); JS o compară cu
+     * camera curentă și, dacă utilizatorul n-a umblat la vedere, o aplică prin `cam3_fit` (start de joc, redimensionare).
+     * @param {number} w
+     * @param {number} h
+     * @returns {string}
+     */
+    cam3_home(w, h) {
+        let deferred1_0;
+        let deferred1_1;
+        try {
+            const retptr = wasm.__wbindgen_add_to_stack_pointer(-16) >>> 0;
+            wasm.match_cam3_home(retptr, this.__wbg_ptr, w, h);
+            var r0 = getDataViewMemory0().getInt32(retptr + 4 * 0, true);
+            var r1 = getDataViewMemory0().getInt32(retptr + 4 * 1, true);
+            deferred1_0 = r0;
+            deferred1_1 = r1;
+            return getStringFromWasm0(r0, r1);
+        } finally {
+            wasm.__wbindgen_add_to_stack_pointer(16);
+            wasm.__wbindgen_export4(deferred1_0, deferred1_1, 1);
+        }
+    }
+    /**
      * Starea camerei: `{"yaw","pitch","dist","px","py"}` (de dat înapoi lui `scene3d_json`).
      * @returns {string}
      */
@@ -741,7 +787,7 @@ async function __wbg_init_once(module_or_path) {
     }
 
     if (module_or_path === undefined) {
-        module_or_path = new URL('polytabletop_web_bg.a56fedf707.wasm', import.meta.url);
+        module_or_path = new URL('polytabletop_web_bg.b7614d7e97.wasm', import.meta.url);
     }
     const imports = __wbg_get_imports();
 
