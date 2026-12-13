@@ -1,4 +1,4 @@
-//! Boggle (SUA), 2 jucători, adaptare pe ture cu dicționarul românesc mic al jocului „Litere”.
+//! Vânătoare de cuvinte în grilă 4×4, 2 jucători, adaptare pe ture cu dicționarul românesc mic al jocului „Litere”.
 //!
 //! * Grilă 4×4 de litere (generată din seed, cu cel puțin 20 de cuvinte valide). Un cuvânt se formează din
 //!   litere vecine (inclusiv pe diagonală), fără a refolosi aceeași căsuță în același cuvânt, de cel puțin
@@ -220,7 +220,7 @@ impl Game for Boggle {
 
     fn render(&self) -> String {
         let mut s = format!(
-            "Boggle — scor J1 {} – J2 {}; cuvinte rămase de găsit: {}\n",
+            "Vânătoare de cuvinte — scor J1 {} – J2 {}; cuvinte rămase de găsit: {}\n",
             self.score[0],
             self.score[1],
             self.words_left()

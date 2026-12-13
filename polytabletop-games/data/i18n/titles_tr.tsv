@@ -908,7 +908,7 @@ patolli	tr	Patolli	Patolli (rekonstrüksiyon): 52 karelik haç biçimli parkur, 
 duodecim_scripta	tr	Duodecim scripta	Duodecim scripta (modern rekonstrüksiyon): tek parkurda 36 nokta, herkese 15 pul, ayrı adımlı 3 zar; iki pullu bir nokta kapalıdır; vurulan yalnız bir pul bar'a döner. Hamleler: bar/3, 13/17, 36/off.
 jigsaw	tr	Yapboz	4x4 yapboz yarışı: sırayla komşularına uyan bir parça yerleştir (çerçevede düz kenarlar); puan = 1 + birleşen komşular, son parça +3. Hamleler: p7r2c3.
 guobiao	tr	Çin Resmî Mahjong (Guobiao)	2 oyunculu Guobiao Mahjong: çiçekli 144 taş; kazanan bir el en az 8 puan (resmi desenlerin belgelenmiş bir alt kümesi) artı çiçekler gerektirir. Hamleler: trage, d5m, pung, kong, chi2m3m, mahjong, pas.
-boggle	tr	Boggle	Boggle: 4x4 harf ızgarası; sırayla bitişik zarlardan oluşan, geçerli ve henüz bulunmamış en az 3 harfli bir kelime yaz; puanlar uzunlukla artar. Hamleler: casa, pas.
+boggle	tr	Letter-grid word hunt	Letter-grid word hunt: 4x4 harf ızgarası; sırayla bitişik zarlardan oluşan, geçerli ve henüz bulunmamış en az 3 harfli bir kelime yaz; puanlar uzunlukla artar. Hamleler: casa, pas.
 kings	tr	Krallar (Ring of Fire)	Alkolsüz Kings: sırayla kart çek, her rütbenin bir kuralı var; yudumlar ceza jetonlarıdır; dördüncü papaz tüm kupayı almanı sağlar. Hamleler: trag, scut, atac.
 celebrity	tr	Ünlü (Fishbowl)	Celebrity: 12 isimlik bir kase, üç tur (anlat, canlandır, tek kelime); simüle edilmiş bir takım arkadaşı tahmin eder; en çok tahmin kazanır. Üstteki isim yalnızca verene gösterilir. Hamleler: dau, sar, ghicesc.
 pin_the_tail	tr	Eşeğe Kuyruk Takma	7x5 sahada bir hedef seç, döndürül (rastgele hata) ve kuyruğu iğnele: tam isabet 5 puan, uzaklığa göre 3, 2, 1; 5 tur. Hamleler: c3, then invart.

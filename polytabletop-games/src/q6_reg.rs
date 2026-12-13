@@ -121,9 +121,9 @@ pub fn list() -> Vec<Playable> {
         },
         Playable {
             id: "boggle",
-            title: "Boggle",
+            title: "Vânătoare de cuvinte în grilă 4×4",
             category: "Party",
-            rules: "Boggle: tablă 4×4 de litere; pe rând scrii câte un cuvânt de cel puțin 3 litere format din cuburi vecine, valid în dicționar și încă negăsit; punctele cresc cu lungimea. Mutări: casa, pas.",
+            rules: "Vânătoare de cuvinte în grilă 4×4: tablă 4×4 de litere; pe rând scrii câte un cuvânt de cel puțin 3 litere format din cuburi vecine, valid în dicționar și încă negăsit; punctele cresc cu lungimea. Mutări: casa, pas.",
             make: || Box::new(boggle::Boggle::new()),
         },
         Playable {

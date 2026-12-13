@@ -908,7 +908,7 @@ patolli	sk	Patolli	Patolli (rekonštrukcia): dráha v tvare kríža s 52 poľami
 duodecim_scripta	sk	Duodecim scripta	Duodecim scripta (moderná rekonštrukcia): 36 bodov na jednej dráhe, po 15 kameňov, 3 kocky s oddelenými krokmi; bod s dvoma kameňmi je zablokovaný; osamelý zasiahnutý kameň sa vráti na bar. Ťahy: bar/3, 13/17, 36/off.
 jigsaw	sk	Puzzle	Preteky v skladačke 4x4: striedavo polož jeden diel, ktorý pasuje k susedom (rovné okraje na rám); body = 1 + spojení susedia, posledný diel +3. Ťahy: p7r2c3.
 guobiao	sk	Čínsky oficiálny mahjong (Guobiao)	Guobiao mahjong pre 2 hráčov: 144 kameňov s kvetmi; víťazná ruka potrebuje aspoň 8 bodov (zdokumentovaná podmnožina oficiálnych vzorov) plus kvety. Ťahy: trage, d5m, pung, kong, chi2m3m, mahjong, pas.
-boggle	sk	Boggle	Boggle: písmenová mriežka 4x4; striedavo napíš jedno slovo aspoň z 3 písmen vytvorené zo susedných kociek, platné a ešte nenájdené; body rastú s dĺžkou. Ťahy: casa, pas.
+boggle	sk	Letter-grid word hunt	Letter-grid word hunt: písmenová mriežka 4x4; striedavo napíš jedno slovo aspoň z 3 písmen vytvorené zo susedných kociek, platné a ešte nenájdené; body rastú s dĺžkou. Ťahy: casa, pas.
 kings	sk	Králi (Ring of Fire)	Kings bez alkoholu: striedavo ťahajte karty, každá hodnosť má pravidlo; dúšky sú trestné žetóny; štvrtý kráľ ťa núti vziať celý pohár. Ťahy: trag, scut, atac.
 celebrity	sk	Celebrity (Fishbowl)	Celebrity: miska s 12 menami, tri kolá (opíš, zahraj, jedno slovo); simulovaný spoluhráč háda; vyhráva najviac uhádnutých. Vrchné meno vidí iba dávajúci. Ťahy: dau, sar, ghicesc.
 pin_the_tail	sk	Pripni oslovi chvost	Na ihrisku 7x5 vyber cieľ, nechaj sa zatočiť (náhodná chyba) a pripni chvost: 5 bodov presne, 3, 2, 1 podľa vzdialenosti; 5 kôl. Ťahy: c3, then invart.
