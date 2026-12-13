@@ -33,7 +33,7 @@ cargo build --release
 
 ## Spiele
 
-1200 Spiele sind jetzt spielbar, im Terminal und in der grafischen Oberfläche; der Katalog hat 1200 Einträge (`polytabletop catalog` endet mit: implementiert 239, traditionelle Spiele geplant 214, eigene Varianten geplant 475, generisches Toolkit 272). Die 272 Toolkit-Einträge sind die 84 Rollenspielsysteme (die übrigen 16 sind spielbare Abenteuer), bedient vom generischen Crate `polytabletop-rpg` (Würfel, Charakterbögen, Fertigkeitsproben, Dungeon-Generator, Schlachtsimulator, Journal), dazu die 93 Miniaturen- und 95 Sammelkartentitel, die noch nicht im Programm sind, alle ohne die Regeln irgendeines Verlags. Jede der zwölf Katalogkategorien hat genau 100 verschiedene Einträge. Kategorien und Anzahl der Spiele, aus `polytabletop-games/src/lib.rs`:
+1200 Spiele sind jetzt spielbar, im Terminal und in der grafischen Oberfläche; der Katalog hat 1200 Einträge (`polytabletop catalog` endet mit: implementiert 1200, alle anderen Arten 0; die Aufteilung 239 / 214 / 475 / 272 früherer Versionen war veraltet). Der Katalog markiert alle Einträge als implementiert, die Tiefe ist aber unterschiedlich: ein Teil (Rollenspielsysteme, Miniaturen- und Sammelkarten-Engines mit eigenen Karten) läuft auf generischen Engines wie dem Crate `polytabletop-rpg`, ohne die Regeln irgendeines Verlags, und die Regelrichtigkeit der einzelnen Spiele wurde nicht unabhängig geprüft. Jede der zwölf Katalogkategorien hat genau 100 verschiedene Einträge. Kategorien und Anzahl der Spiele, aus `polytabletop-games/src/lib.rs`:
 
 | Kategorie | Spiele | Beispiele (IDs) |
 |---|---|---|

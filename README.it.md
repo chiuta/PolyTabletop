@@ -33,7 +33,7 @@ cargo build --release
 
 ## Giochi
 
-Si possono giocare subito 1200 giochi, nel terminale e nell'interfaccia grafica; il catalogo ha 1200 voci (`polytabletop catalog` termina con: implementate 239, giochi tradizionali previsti 214, varianti proprie previste 475, toolkit generico 272). Le 272 voci toolkit sono i 84 sistemi di gioco di ruolo (gli altri 16 sono avventure giocabili), serviti dal crate generico `polytabletop-rpg` (dadi, schede, prove di abilità, generatore di dungeon, simulatore di battaglie, diario), più i 93 titoli di miniature e i 95 di carte collezionabili non ancora nel programma, tutti senza le regole di alcun editore. Ognuna delle dodici categorie del catalogo ha esattamente 100 voci distinte. Categorie e numero di giochi, da `polytabletop-games/src/lib.rs`:
+Si possono giocare subito 1200 giochi, nel terminale e nell'interfaccia grafica; il catalogo ha 1200 voci (`polytabletop catalog` termina con: implementate 1200, gli altri tipi 0; la ripartizione 239 / 214 / 475 / 272 delle versioni precedenti era superata). Il catalogo segna tutte le voci come implementate, ma la profondità varia: una parte (sistemi di gioco di ruolo, motori di miniature e di carte collezionabili con carte originali) gira su motori generici come il crate `polytabletop-rpg`, senza le regole di alcun editore, e la correttezza delle regole di ogni gioco non è stata verificata in modo indipendente. Ognuna delle dodici categorie del catalogo ha esattamente 100 voci distinte. Categorie e numero di giochi, da `polytabletop-games/src/lib.rs`:
 
 | Categoria | Giochi | Esempi (id) |
 |---|---|---|

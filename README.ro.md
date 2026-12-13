@@ -33,7 +33,7 @@ cargo build --release
 
 ## Jocuri
 
-Se pot juca acum 1200 de jocuri, în terminal și în interfața grafică; catalogul are 1200 de intrări (`polytabletop catalog` se încheie cu: implementate 239, jocuri tradiționale planificate 214, variante proprii planificate 475, toolkit generic 272). Cele 272 de intrări toolkit sunt cele 84 de sisteme de jocuri de rol (celelalte 16 sunt aventuri jucabile), deservite de crate-ul generic `polytabletop-rpg` (zaruri, fișe, teste de abilitate, generator de dungeon, simulator de bătălii, jurnal), plus cele 93 de titluri de miniaturi și 95 de cărți colecționabile care nu sunt încă în program, toate fără regulile vreunui editor. Fiecare dintre cele douăsprezece categorii din catalog are exact 100 de intrări distincte. Categoriile și numărul de jocuri, din `polytabletop-games/src/lib.rs`:
+Se pot juca acum 1200 de jocuri, în terminal și în interfața grafică; catalogul are 1200 de intrări (`polytabletop catalog` se încheie cu: implementate 1200, celelalte tipuri 0; împărțirea 239 / 214 / 475 / 272 din versiunile anterioare era depășită). Catalogul marchează toate intrările ca implementate, dar profunzimea diferă: o parte dintre ele (sisteme de jocuri de rol, motoare de miniaturi și de cărți colecționabile cu cărți originale) rulează pe motoare generice, precum crate-ul `polytabletop-rpg`, fără regulile vreunui editor, iar corectitudinea regulilor fiecărui joc nu a fost verificată independent. Fiecare dintre cele douăsprezece categorii din catalog are exact 100 de intrări distincte. Categoriile și numărul de jocuri, din `polytabletop-games/src/lib.rs`:
 
 | Categorie | Jocuri | Exemple (id-uri) |
 |---|---|---|

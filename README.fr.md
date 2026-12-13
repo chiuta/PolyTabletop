@@ -33,7 +33,7 @@ cargo build --release
 
 ## Jeux
 
-1200 jeux sont jouables dès maintenant, dans le terminal et dans l'interface graphique ; le catalogue compte 1200 entrées (`polytabletop catalog` se termine par : implémentées 239, jeux traditionnels prévus 214, variantes propres prévues 475, boîte à outils générique 272). Les 272 entrées « boîte à outils » sont les 84 systèmes de jeu de rôle (les 16 autres sont des aventures jouables), servis par le crate générique `polytabletop-rpg` (dés, fiches, tests de compétence, générateur de donjon, simulateur de batailles, journal), plus les 93 titres de figurines et 95 de cartes à collectionner pas encore dans le programme, tous sans les règles d'aucun éditeur. Chacune des douze catégories du catalogue compte exactement 100 entrées distinctes. Catégories et nombre de jeux, d'après `polytabletop-games/src/lib.rs` :
+1200 jeux sont jouables dès maintenant, dans le terminal et dans l'interface graphique ; le catalogue compte 1200 entrées (`polytabletop catalog` se termine par : implémentées 1200, les autres types 0 ; la répartition 239 / 214 / 475 / 272 des versions précédentes était périmée). Le catalogue marque toutes les entrées comme implémentées, mais la profondeur varie : une partie d'entre elles (systèmes de jeu de rôle, moteurs de figurines et de cartes à collectionner avec cartes originales) tourne sur des moteurs génériques comme le crate `polytabletop-rpg`, sans les règles d'aucun éditeur, et l'exactitude des règles de chaque jeu n'a pas été vérifiée de façon indépendante. Chacune des douze catégories du catalogue compte exactement 100 entrées distinctes. Catégories et nombre de jeux, d'après `polytabletop-games/src/lib.rs` :
 
 | Catégorie | Jeux | Exemples (identifiants) |
 |---|---|---|

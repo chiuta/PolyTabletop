@@ -33,7 +33,7 @@ cargo build --release
 
 ## Játékok
 
-Jelenleg 1200 játék játszható, terminálban és a grafikus felületen is; a katalógusnak 1200 bejegyzése van (a `polytabletop catalog` kimenete így zárul: megvalósítva 239, tervezett hagyományos játék 214, tervezett saját változat 475, általános eszköztár 272). A 272 eszköztár-bejegyzés a 84 szerepjátékrendszer (a másik 16 játszható kaland), amelyeket az általános `polytabletop-rpg` crate szolgál ki (kockák, karakterlapok, képességpróbák, kazamata-generátor, csataszimulátor, napló), valamint a programban még nem szereplő 93 miniatűr- és 95 gyűjthetőkártya-cím, mind bármely kiadó szabályai nélkül. A katalógus tizenkét kategóriájának mindegyike pontosan 100 különböző bejegyzést tartalmaz. A kategóriák és a játékok száma a `polytabletop-games/src/lib.rs` alapján:
+Jelenleg 1200 játék játszható, terminálban és a grafikus felületen is; a katalógusnak 1200 bejegyzése van (a `polytabletop catalog` kimenete így zárul: megvalósítva 1200, a többi típus 0; a korábbi verziókban idézett 239 / 214 / 475 / 272 megoszlás elavult volt). A katalógus minden bejegyzést megvalósítottnak jelöl, de a mélység eltérő: egy részük (szerepjátékrendszerek, miniatűr- és gyűjthetőkártya-motorok eredeti kártyákkal) általános motorokon, például a `polytabletop-rpg` crate-en fut, bármely kiadó szabályai nélkül, és az egyes játékok szabályainak helyességét nem ellenőriztük függetlenül. A katalógus tizenkét kategóriájának mindegyike pontosan 100 különböző bejegyzést tartalmaz. A kategóriák és a játékok száma a `polytabletop-games/src/lib.rs` alapján:
 
 | Kategória | Játékok | Példák (azonosítók) |
 |---|---|---|
