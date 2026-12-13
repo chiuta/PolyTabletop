@@ -128,6 +128,11 @@ video{width:100%;max-width:960px;height:auto;display:block;border-radius:10px;ba
 .pn a{display:inline-flex;flex-direction:column;min-height:44px;padding:.5rem .9rem;border:1px solid var(--line);background:var(--surf);border-radius:10px;text-decoration:none}
 .pn a:hover{border-color:var(--acc)}.pn small{color:var(--mut)}
 .pg-tbl table{min-width:24rem}
+a,button,select,summary,[role=tab]{touch-action:manipulation}
+article h2,article section[id]{scroll-margin-top:4.5rem}
+article section:not(:first-of-type){content-visibility:auto;contain-intrinsic-size:auto 40rem}
+@media(prefers-contrast:more){:root{--line:currentColor}a{text-decoration:underline}.pn a,.tu-tabs button{border-width:2px}}
+@media print{.top,footer,.skip,.pn,.gpn,.tu-tabs,video,#theme,#lang{display:none!important}body{background:#fff;color:#000}article section{content-visibility:visible}a[href^="http"]::after{content:" (" attr(href) ")";font-size:.8em}}
 """
 LAZY = ''
 LAZY += '''

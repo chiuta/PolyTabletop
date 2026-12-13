@@ -26,7 +26,8 @@ use std::io::{self, Write};
 fn usage() {
     println!(
         "{}\n  \
-         polytabletop list\n  \
+         polytabletop list [WORD...]      (only games whose id, title or category contains every WORD)\n  \
+         polytabletop random [WORD...]    (prints the id of a random game, e.g. polytabletop play $(polytabletop random))\n  \
          polytabletop catalog [--kind implemented|traditional|branded|toolkit]\n  \
          polytabletop play ID [--you one|two|both|none] [--seed N] [--level easy|normal|hard|expert]\n  \
          polytabletop arena ID [--games N] [--ms A:B[:C]] [--level easy:hard] [--threads T]\n  \
@@ -100,7 +101,8 @@ fn main() {
     match args.first().map(String::as_str) {
         // version of the release (the VERSION file, see build.rs); also what the release smoke test checks
         Some("--version" | "-V" | "version") => println!("polytabletop {}", env!("PT_VERSION")),
-        Some("list") => cmd_list(),
+        Some("list") => std::process::exit(cmd_list(&args[1..])),
+        Some("random") => std::process::exit(cmd_random(&args[1..])),
         Some("catalog") => cmd_catalog(&args[1..]),
         Some("play") => cmd_play(&args[1..]),
         Some("replay") => replay::cmd_replay(&args[1..]),
@@ -133,13 +135,63 @@ fn kind_label(k: Kind) -> &'static str {
     })
 }
 
-fn cmd_list() {
+/// Lower-cases and strips common Latin diacritics so `rominia`/`Română` style queries match.
+fn fold(s: &str) -> String {
+    s.chars()
+        .map(|c| match c {
+            'ă' | 'â' | 'á' | 'à' | 'ä' | 'Ă' | 'Â' | 'Á' | 'À' | 'Ä' => 'a',
+            'î' | 'í' | 'ì' | 'ï' | 'Î' | 'Í' | 'Ì' | 'Ï' => 'i',
+            'ș' | 'ş' | 'š' | 'ś' | 'Ș' | 'Ş' | 'Š' | 'Ś' => 's',
+            'ț' | 'ţ' | 'Ț' | 'Ţ' => 't',
+            'é' | 'è' | 'ê' | 'ë' | 'É' | 'È' | 'Ê' | 'Ë' => 'e',
+            'ó' | 'ò' | 'ô' | 'ö' | 'õ' | 'Ó' | 'Ò' | 'Ô' | 'Ö' | 'Õ' => 'o',
+            'ú' | 'ù' | 'û' | 'ü' | 'Ú' | 'Ù' | 'Û' | 'Ü' => 'u',
+            'ç' | 'Ç' => 'c',
+            'ñ' | 'Ñ' => 'n',
+            c => c.to_lowercase().next().unwrap_or(c),
+        })
+        .collect()
+}
+
+/// Playable games matching every word (case- and diacritic-insensitive) in id, localised title or category.
+fn matching_games(words: &[String]) -> Vec<polytabletop_games::Playable> {
     let l = i18n::lang();
-    for p in playable() {
+    let words: Vec<String> = words.iter().map(|w| fold(w)).collect();
+    playable()
+        .into_iter()
+        .filter(|p| {
+            let title = polytabletop_games::i18n::title(p.id, l).unwrap_or(p.title);
+            let hay = fold(&format!("{} {} {} {}", p.id, title, p.title, p.category));
+            words.iter().all(|w| hay.contains(w.as_str()))
+        })
+        .collect()
+}
+
+/// `list [WORD...]`: prints the games; exit status 1 (nothing printed) when a filter matches nothing.
+fn cmd_list(args: &[String]) -> i32 {
+    let l = i18n::lang();
+    let found = matching_games(args);
+    for p in &found {
         let title = polytabletop_games::i18n::title(p.id, l).unwrap_or(p.title);
         let rules = polytabletop_games::i18n::rules(p.id, l).unwrap_or(p.rules);
         println!("{:<9} {title}\n          {rules}\n", p.id);
     }
+    if found.is_empty() && !args.is_empty() {
+        1
+    } else {
+        0
+    }
+}
+
+/// `random [WORD...]`: prints only the id of one matching game (clock-seeded); exit 1 when none matches.
+fn cmd_random(args: &[String]) -> i32 {
+    let found = matching_games(args);
+    if found.is_empty() {
+        return 1;
+    }
+    let i = (Rng::from_clock().next_u64() % found.len() as u64) as usize;
+    println!("{}", found[i].id);
+    0
 }
 
 fn cmd_catalog(args: &[String]) {
