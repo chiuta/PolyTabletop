@@ -91,7 +91,7 @@ jobs:
             sleep 15
           done
       - id: deployment
-        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4.0.5
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
       # Layer 1 (see the top): keep a committed copy of the engine, so that the implicit branch deploy of any push serves an engine too.
       # Runs after the deploy and never fails the run (continue-on-error): the site is already published.
       - name: Snapshot the engine into docs/play/pkg on main (at most every SNAPSHOT_DAYS days)
