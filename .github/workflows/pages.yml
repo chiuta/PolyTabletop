@@ -59,7 +59,7 @@ jobs:
       page_url: ${{ steps.deployment.outputs.page_url }}
       wasm: ${{ steps.wasm.outcome }}
     steps:
-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - uses: dtolnay/rust-toolchain@fa51344246423bb1896f389ae2a83b9784ddb363 # 1.97.0
@@ -133,7 +133,7 @@ jobs:
       contents: read
       actions: write     # re-dispatch this workflow
     steps:
-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
           filter: tree:0              # no file contents: the smoke test only needs the list of files (git ls-tree) and its own script
