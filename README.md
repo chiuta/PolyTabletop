@@ -112,6 +112,17 @@ A new game is a struct that implements `Game` (legal moves, apply, outcome, eval
 
 Contributions are welcome under the clean-room rules: see [CONTRIBUTING.md](CONTRIBUTING.md) (how to add a game, tests, pull-request checklist). Version history: [CHANGELOG.md](CHANGELOG.md).
 
+## Calitate și securitate / Quality and security
+
+Checked locally on 2026-12-18 with Rust 1.97.0 (stable):
+
+- `cargo fmt --all --check` — passes
+- `cargo clippy --workspace --all-targets -- -D warnings` — not completed in the time-limited run
+- `cargo test --workspace` — not completed in the time-limited run (build environment overloaded); run it locally before release.
+- `cargo audit` — not run (tool not installed in the build environment); Dependabot watches Cargo and GitHub Actions dependencies weekly.
+
+Report vulnerabilities privately, see [SECURITY.md](SECURITY.md).
+
 ## License
 
 Declared in `Cargo.toml` as `Apache-2.0`; full text in [LICENSE](LICENSE). Copyright (c) 2026 Alexandru-Ionuț Chiuță (Alexio).
