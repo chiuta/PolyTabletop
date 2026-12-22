@@ -1082,7 +1082,7 @@ select option{color:#1b2230;background:#fff}
 <div class="demo" style="margin-top:2rem">
 <h3 data-i18n="demo_h">A real session</h3>
 <p data-i18n="demo_p"></p>
-<pre aria-label="Four-in-a-row board" data-i18n-aria="demo_aria"><code>$ polytabletop play connect4 --you both --seed 1
+<pre tabindex="0" aria-label="Four-in-a-row board" data-i18n-aria="demo_aria"><code>$ polytabletop play connect4 --you both --seed 1
 &gt; 4 3 4 3 4 3 4
 
   | . . . . . . . |
@@ -1104,10 +1104,10 @@ select option{color:#1b2230;background:#fff}
 <div class="two">
 <div>
 <h3 data-i18n="inst_a">Prebuilt release</h3>
-<div class="codebox"><pre><code>curl -fsSL https://raw.githubusercontent.com/chiuta/PolyTabletop/main/install.sh | bash</code></pre><button type="button" class="cp" data-i18n="copy">Copy</button></div>
+<div class="codebox"><pre tabindex="0"><code>curl -fsSL https://raw.githubusercontent.com/chiuta/PolyTabletop/main/install.sh | bash</code></pre><button type="button" class="cp" data-i18n="copy">Copy</button></div>
 <p class="mut" data-i18n="inst_a_d"></p>
 <h3 data-i18n="inst_b">From source</h3>
-<div class="codebox"><pre><code>git clone https://github.com/chiuta/PolyTabletop
+<div class="codebox"><pre tabindex="0"><code>git clone https://github.com/chiuta/PolyTabletop
 cd PolyTabletop
 cargo build --release
 ./target/release/polytabletop list</code></pre><button type="button" class="cp" data-i18n="copy">Copy</button></div>
@@ -1115,11 +1115,11 @@ cargo build --release
 </div>
 <div>
 <h3>Docker</h3>
-<div class="codebox"><pre><code>docker build -t polytabletop .
+<div class="codebox"><pre tabindex="0"><code>docker build -t polytabletop .
 docker run --rm -it polytabletop play chess</code></pre><button type="button" class="cp" data-i18n="copy">Copy</button></div>
 <p class="mut" data-i18n="inst_c_d"></p>
 <h3 data-i18n="inst_first">First game</h3>
-<div class="codebox"><pre><code>polytabletop list
+<div class="codebox"><pre tabindex="0"><code>polytabletop list
 polytabletop play chess
 polytabletop --lang fr play go --level hard
 polytabletop host chess        # polytabletop join 192.168.1.20:7878</code></pre><button type="button" class="cp" data-i18n="copy">Copy</button></div>
