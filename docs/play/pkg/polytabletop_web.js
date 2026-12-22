@@ -787,7 +787,7 @@ async function __wbg_init_once(module_or_path) {
     }
 
     if (module_or_path === undefined) {
-        module_or_path = new URL('polytabletop_web_bg.b7614d7e97.wasm', import.meta.url);
+        module_or_path = new URL('polytabletop_web_bg.80861b67e6.wasm', import.meta.url);
     }
     const imports = __wbg_get_imports();
 
