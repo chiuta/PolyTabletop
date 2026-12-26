@@ -659,7 +659,10 @@ const soft404 = res => /\/play\/pkg\//.test(new URL(res.url).pathname) && /text\
 const OFFLINE = '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>PolyTabletop</title><body style="font:16px system-ui;margin:2rem"><h1>PolyTabletop</h1><p>Offline. Reconnect and reload.</p>';
 self.addEventListener("install", e => {
   // cache: "reload" = direct de pe server, nu din cache-ul HTTP al browserului (altfel worker-ul nou ar putea reține fișierele vechi)
-  e.waitUntil(caches.open(CACHE).then(c => Promise.all(FILES.map(f => c.add(new Request(f, { cache: "reload" })).catch(() => {})))));
+  // Paginile, scripturile și stilurile sunt esențiale: dacă una nu se descarcă, instalarea eșuează și rămân worker-ul și cache-ul vechi.
+  // Opționale: motorul (play/pkg îl publică CI și poate lipsi o vreme), manifestul și iconițele.
+  const req = f => new Request(f, { cache: "reload" }), optional = f => /^(play\/pkg\/|manifest|icon)/.test(f);
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.filter(f => !optional(f)).map(req)).then(() => Promise.all(FILES.filter(optional).map(f => c.add(req(f)).catch(() => {}))))));
 });
 self.addEventListener("activate", e => {
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE && !k.startsWith("polytabletop-wasm")).map(k => caches.delete(k)))).then(() => self.clients.claim()));
