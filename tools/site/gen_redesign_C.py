@@ -9,7 +9,7 @@ import html as H, json, os, re, sys
 here = os.path.dirname(os.path.abspath(__file__))
 root = os.path.abspath(os.path.join(here, '..', '..'))
 sys.path.insert(0, here)
-import ui_i18n, gen_landing, gen_csp
+import ui_i18n, gen_landing, gen_csp, gen_upd
 import redesign_meta as RM
 from site_common import SITE
 
@@ -137,6 +137,7 @@ def main():
         nos = f'<noscript><p style="padding:1rem">{esc(title)}: JavaScript and WebAssembly are needed to play. <a href="../../../jocuri/{esc(gid)}.html">Rules and info</a> · <a href="../">PolyTabletop Table</a></p></noscript>\n'
         wr(os.path.join(OUT, 'g', gid + '.html'), gen_csp.apply(page(f'{title} — PolyTabletop Table', desc, cat, 1, nos, gid), f'redesign/C/g/{gid}.html'))
     hub()
+    gen_upd.stamp(os.path.join(root, 'docs'))
     print(f'redesign C: {len(games)} game pages, {len(ui_i18n.LANGS)} languages')
 
 HUB_ROW = '<li><a href="C/"><b>C · Table</b></a> — a lamp-lit 3D game room: fly into a stack, open a box, play in 2D or 3D on the same table (flat accessible list always available).</li>'

@@ -8,7 +8,7 @@ Rulare din rădăcina depozitului: python3 -I tools/site/gen_tutorial_json.py"""
 import os, sys, json
 root = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 sys.path.insert(0, f'{root}/tools/site')
-import ui_i18n, tutorial_data
+import ui_i18n, tutorial_data, gen_upd
 LANGS = ui_i18n.LANGS
 out = f'{root}/docs/play'
 steps, tr = tutorial_data.load(root)
@@ -39,3 +39,4 @@ for lg in LANGS:
     tot += len(s.encode('utf8'))
     print(lg, len(d), 'jocuri', len(s.encode('utf8')), 'B')
 print('total tut_*.json', tot, 'B; tutorials.json', os.path.getsize(f'{out}/tutorials.json'), 'B')
+gen_upd.stamp(f'{root}/docs')

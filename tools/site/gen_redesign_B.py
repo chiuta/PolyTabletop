@@ -11,7 +11,7 @@ import html as H, json, os, re, shutil, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 sys.path.insert(0, HERE)
-import ui_i18n, gen_landing, gen_csp
+import ui_i18n, gen_landing, gen_csp, gen_upd
 import redesign_meta as RM
 DOCS = os.path.join(ROOT, 'docs')
 OUT = os.path.join(DOCS, 'redesign', 'B')
@@ -168,6 +168,7 @@ def main():
     for gid, c, en in order:
         write(f'{OUT}/g/{gid}.html', page('../', '../../../', f'{en} · PolyTabletop', f'{SITE}/jocuri/{gid}.html', f'{SITE}/og/{c}.png', 'game', gid, c, f'../../../jocuri/{gid}.html', en,
                                    desc=f'Play {en} in your browser: 2D and 3D, against the AI or a friend, 27 languages. Redesign prototype, variant B.'))
+    gen_upd.stamp(DOCS)
     print('redesign B: %d pages, %d languages' % (len(order) + 1, len(LANGS)))
 
 if __name__ == '__main__':

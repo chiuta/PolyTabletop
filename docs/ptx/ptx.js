@@ -59,7 +59,7 @@
     mo.observe(D.body, { childList: true, characterData: true, subtree: true });
   }
   // ---- strings: English built in for the three dock buttons, everything else from ptx/i18n/<lang>.json
-  var EN = { a11y: 'Accessibility', share: 'Share', auto: 'Auto zoom', auto_h: 'Fits the board to the screen automatically (turns off when you zoom by hand)' };
+  var EN = { a11y: 'Accessibility', share: 'Share', auto: 'Auto zoom', auto_h: 'Fits the board to the screen automatically (turns off when you zoom by hand)', upd_t: 'Update', upd_msg: 'A new version is available.', upd_btn: 'Update', upd_later: 'Later' };
   P.t = function (k, o) { var s = P.str[k] != null ? P.str[k] : EN[k] != null ? EN[k] : k; if (o) for (var n in o) s = s.split('{' + n + '}').join(o[n]); return s; };
   var loading = {};
   P.load = function (lang) {
@@ -156,6 +156,62 @@
     if (e.key === '?') { e.preventDefault(); P.open('keys', D.activeElement); }
     else if ((e.key === 'r' || e.key === 'R') && !(e.target && e.target.closest && e.target.closest('.ptx-dlg'))) { var s = P.status(); if (s) { e.preventDefault(); P.say(s); } }
   });
+  // ---- new version of the site: the worker of a new deploy waits (sw.js has no skipWaiting); this bar offers "Update" and the page reloads
+  // only after that click. Checked when the page opens and when the tab returns. "Later" hides it in this tab until a still newer version.
+  (function () {
+    var s = navigator.serviceWorker;
+    if (!s || !/^https?:$/.test(location.protocol)) return;
+    var had = !!s.controller, asked = false, done = false, busy = false, bar = null, reg = null, KEY_LATER = 'pt-upd-later';
+    function snoozed(v) { try { if (v === undefined) return !!sessionStorage.getItem(KEY_LATER); if (v) sessionStorage.setItem(KEY_LATER, '1'); else sessionStorage.removeItem(KEY_LATER); } catch (e) { /* private mode */ } return false; }
+    function go() { if (!done) { done = true; location.reload(); } }
+    function later() { snoozed(true); if (bar) { bar.remove(); bar = null; } }
+    function update() {
+      var w = reg && reg.waiting; asked = true;
+      if (!w) { go(); return; }
+      w.addEventListener('statechange', function () { if (w.state === 'activated') go(); });
+      w.postMessage({ type: 'SKIP_WAITING' });
+    }
+    function words() {
+      if (!bar) return;
+      bar.lang = P.str.upd_msg ? P.lang : 'en'; bar.setAttribute('aria-label', P.t('upd_t'));
+      bar.children[1].textContent = P.t('upd_btn'); bar.children[2].textContent = P.t('upd_later');
+      if (bar.firstChild.textContent) bar.firstChild.textContent = P.t('upd_msg');
+    }
+    function make() {
+      busy = false;
+      if (bar || done) return;
+      bar = D.createElement('div'); bar.id = 'fff-upd-bar'; bar.setAttribute('role', 'region');
+      bar.style.cssText = 'position:fixed;left:8px;right:8px;bottom:8px;margin:0 auto;max-width:28em;z-index:2147483647;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;padding:10px 12px;background:#111;color:#fff;border:2px solid #fff;border-radius:8px;font:16px/1.4 system-ui,sans-serif;text-align:start';
+      var msg = D.createElement('span'); msg.setAttribute('role', 'status'); bar.appendChild(msg);
+      [update, later].forEach(function (fn) {
+        var b = D.createElement('button'); b.type = 'button'; b.addEventListener('click', fn); bar.appendChild(b);
+        b.style.cssText = 'font:inherit;min-height:44px;min-width:44px;margin:0;padding:6px 14px;background:#fff;color:#000;border:2px solid #fff;border-radius:6px;cursor:pointer';
+      });
+      bar.addEventListener('keydown', function (e) { e.stopPropagation(); if (e.key === 'Escape') later(); });   // board shortcuts must not take Enter / Space
+      D.body.appendChild(bar); words();
+      setTimeout(function () { msg.textContent = P.t('upd_msg'); }, 50);   // filled after insertion, so screen readers announce it
+    }
+    function show() {
+      if (bar || done || busy) return;
+      if (!D.body) { D.addEventListener('DOMContentLoaded', show, { once: true }); return; }
+      var m = null; try { m = D.querySelector('dialog:modal'); } catch (e) { /* old browser */ }
+      if (m) { m.addEventListener('close', function () { setTimeout(show, 0); }, { once: true }); return; }
+      busy = true; P.load().then(make, make);
+    }
+    function watch(w) {
+      if (!w || !reg.active) return;
+      function c() { if (w.state === 'installed') { snoozed(false); show(); } }
+      w.addEventListener('statechange', c); c();
+    }
+    W.addEventListener('ptxlang', words);
+    s.addEventListener('controllerchange', function () { if (asked) go(); else if (had) show(); had = true; });
+    D.addEventListener('visibilitychange', function () { if (!D.hidden && reg) reg.update().catch(function () { /* offline */ }); });
+    s.ready.then(function (r) {
+      reg = r;
+      r.addEventListener('updatefound', function () { watch(r.installing); });
+      if (r.waiting && r.active) { if (!snoozed()) show(); } else watch(r.installing);
+    }).catch(function () { /* no worker */ });
+  })();
   // ---- start
   function sysChange() { R.setAttribute('data-ptx-dark', P.isDark() ? '1' : '0'); if (!Object.prototype.hasOwnProperty.call(saved, 'rm') || !Object.prototype.hasOwnProperty.call(saved, 'hc')) apply(); }
   try { ['(prefers-color-scheme: dark)', '(prefers-reduced-motion: reduce)', '(prefers-contrast: more)'].forEach(function (q) { var m = W.matchMedia(q); (m.addEventListener ? m.addEventListener('change', sysChange) : m.addListener && m.addListener(sysChange)); }); } catch (e) { /* old browser */ }

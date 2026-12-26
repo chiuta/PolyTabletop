@@ -17,6 +17,7 @@ ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 sys.path.insert(0, HERE)
 import ui_i18n as U   # noqa: E402
 import gen_csp        # noqa: E402
+import gen_upd        # noqa: E402
 import redesign_meta as RM  # noqa: E402
 
 SRC = os.path.join(HERE, 'redesign_A')
@@ -249,6 +250,7 @@ def main(docs):
             f'Play {t} in your browser: 2D and 3D, against the AI or a friend, offline, 27 languages.', gid, cat,
             f'This game needs JavaScript and WebAssembly. <a href="../../../jocuri/{gid}.html">{t}</a>'))
     update_index(docs)
+    gen_upd.stamp(docs)
     print('redesign A: %d game pages, 27 languages' % len(games))
 
 

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3 -I
 """Pune în fiecare docs/**/*.html un <meta http-equiv="Content-Security-Policy"> cu hash-urile (sha256) scripturilor inline.
-Idempotent: înlocuiește meta-ul existent. Se rulează ULTIMUL (gen_site.py o face): orice modificare a unui script inline schimbă hash-ul.
+Idempotent: înlocuiește meta-ul existent. Se rulează după toate generatoarele de pagini (gen_site.py o face, urmat doar de gen_upd.py): orice modificare a unui script inline schimbă hash-ul.
 Politica: doar resurse de pe același origin, fără eval, fără handlere inline, fără obiecte/iframe-uri; `wasm-unsafe-eval` doar pentru /play/, /redesign/ și paginile de joc /jocuri/<id>.html (pornesc motorul wasm).
 (frame-ancestors / X-Frame-Options nu merg prin <meta>; GitHub Pages nu permite anteturi proprii.)
 Rulare: python3 -I tools/site/gen_csp.py [DOCS_DIR]"""

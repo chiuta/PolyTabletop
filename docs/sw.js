@@ -1,6 +1,8 @@
 // PolyTabletop service worker (generat de tools/site/gen_pages.py; nu editați manual).
-// Cache-ul e versionat după conținut (5cd884c57a): la deploy se creează unul nou, cele vechi se șterg la activare.
-const CACHE = "polytabletop-5cd884c57a";
+// Cache-ul e versionat după conținut (5cd884c57a + sufixul .u… pus de gen_upd.py): la deploy se creează unul nou, cele vechi se șterg la activare.
+// Worker-ul nou NU se activează singur: așteaptă „Update” din bara paginii (ptx/ptx.js) sau închiderea tuturor filelor.
+const CACHE = "polytabletop-5cd884c57a.ufd702b05";
+/*fff-upd*/self.addEventListener("message", e => { if (e.data && (e.data === "SKIP_WAITING" || e.data.type === "SKIP_WAITING")) self.skipWaiting(); });
 const FILES = ["./", "index.html", "jocuri/index.html", "ptx/ptx.js", "ptx/ptx-ui.js", "ptx/ptl.js", "ptx/ptx.css", "ptx/qr.js", "play/", "play/scene.js", "play/scene3d.js", "play/scene_fx.js", "play/pkg/polytabletop_web.js", "jocuri/embed/game.js", "jocuri/embed/player.js", "jocuri/embed/engine.js", "jocuri/embed/dom.js", "jocuri/embed/icons.js", "jocuri/embed/lang.js", "jocuri/embed/player.css", "jocuri/embed/panels.css", "jocuri/embed/i18n/en.json", "manifest.webmanifest", "icon.svg", "icon-192.png", "icon-512.png", "icon-maskable-512.png"];
 const MAX_ENTRIES = 250;   // a visitor browsing 1200 game pages must not fill the quota: oldest non-core entries are evicted (FIFO)
 const CORE = new Set(FILES.map(f => new URL(f, self.registration.scope).pathname));
@@ -13,7 +15,8 @@ async function trim(c) {
 const soft404 = res => /\/play\/pkg\//.test(new URL(res.url).pathname) && /text\/html/i.test(res.headers.get("content-type") || "");
 const OFFLINE = '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>PolyTabletop</title><body style="font:16px system-ui;margin:2rem"><h1>PolyTabletop</h1><p>Offline. Reconnect and reload.</p>';
 self.addEventListener("install", e => {
-  e.waitUntil(caches.open(CACHE).then(c => Promise.all(FILES.map(f => c.add(f).catch(() => {})))).then(() => self.skipWaiting()));
+  // cache: "reload" = direct de pe server, nu din cache-ul HTTP al browserului (altfel worker-ul nou ar putea reține fișierele vechi)
+  e.waitUntil(caches.open(CACHE).then(c => Promise.all(FILES.map(f => c.add(new Request(f, { cache: "reload" })).catch(() => {})))));
 });
 self.addEventListener("activate", e => {
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE && !k.startsWith("polytabletop-wasm")).map(k => caches.delete(k)))).then(() => self.clients.claim()));

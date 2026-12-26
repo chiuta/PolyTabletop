@@ -9,8 +9,10 @@ for (const m of ['puppeteer-core', 'puppeteer', '/tmp/pp/node_modules/puppeteer-
 const chrome = process.env.CHROME || ['/usr/bin/google-chrome', '/usr/bin/chromium', '/usr/bin/chromium-browser'].find(p => fs.existsSync(p));
 if (!puppeteer || !chrome) { console.log('SKIP: fără puppeteer/Chrome'); process.exit(0); }
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.mp4': 'video/mp4', '.webmanifest': 'application/manifest+json', '.xml': 'application/xml' };
+let deploy = 0;   // > 0: sw.js as a later deploy would publish it (other bytes)
 const srv = http.createServer((q, r) => {
   let p = decodeURIComponent(q.url.split('?')[0]); if (p.endsWith('/')) p += 'index.html';
+  if (p === '/sw.js' && deploy) { r.writeHead(200, { 'Content-Type': MIME['.js'] }); r.end(fs.readFileSync(path.join(DOCS, 'sw.js'), 'utf8') + `// deploy ${deploy}\n`); return; }
   const f = path.join(DOCS, p);
   // this test drives the engine through fakes: the committed snapshot of the real engine (docs/play/pkg) is not served
   if (p.startsWith('/play/pkg/')) { r.writeHead(404); r.end('nf'); return; }
@@ -152,12 +154,32 @@ for (const f of ['index.html', 'jocuri/index.html']) if (fs.statSync(path.join(D
   const u = await pg.evaluate(() => [location.pathname + location.search, document.querySelectorAll('#glist li').length]);
   if (u[0] !== '/jocuri/?lang=fr&q=chess' || u[1] < 1) fail('404: căutarea ' + u);
   await pg.close(); }
+// 3c. new deploy: the worker waits, the bar offers "Update", nothing reloads before the click; "Later" lasts until a newer version
+{ const ctx = await (browser.createBrowserContext || browser.createIncognitoBrowserContext).call(browser), pg = await ctx.newPage();
+  const bar = () => pg.evaluate(() => { const b = document.querySelector('#fff-upd-bar'); return b && [b.lang, ...[...b.querySelectorAll('button')].map(x => x.textContent)].join('|'); });
+  const newDeploy = async () => { deploy++; await pg.evaluate(async () => { await (await navigator.serviceWorker.ready).update(); }); };
+  await pg.goto(base + '/?lang=ro', { waitUntil: 'networkidle0' }); await pg.evaluate(() => navigator.serviceWorker.ready);
+  await pg.reload({ waitUntil: 'networkidle0' });
+  if (await bar()) fail('update: bara apare fără versiune nouă');
+  await newDeploy(); await pg.waitForSelector('#fff-upd-bar', { timeout: 10000 }).catch(() => {});
+  if (await bar() !== 'ro|Actualizează|Mai târziu') fail('update: bara: ' + await bar());
+  await pg.click('#fff-upd-bar button:nth-of-type(2)');
+  await pg.goto(base + '/jocuri/chess.html?lang=yi', { waitUntil: 'networkidle0' }); await sleep(500);
+  if (await bar()) fail('update: „Later” nu ține la pagina următoare');
+  await newDeploy(); await pg.waitForSelector('#fff-upd-bar', { timeout: 10000 }).catch(() => {});
+  if (!/^yi\|/.test(await bar() || '')) fail('update: bara în yi: ' + await bar());
+  await pg.evaluate(() => { window.__old = 1; }); await sleep(500);
+  if (!await pg.evaluate(() => window.__old === 1)) fail('update: pagina s-a reîncărcat fără clic');
+  await Promise.all([pg.waitForNavigation({ timeout: 10000 }).catch(() => null), pg.click('#fff-upd-bar button')]); await sleep(700);
+  const st = await pg.evaluate(async () => { const r = await navigator.serviceWorker.ready; return [window.__old === 1, !!r.waiting, !!document.querySelector('#fff-upd-bar')]; });
+  if (st.join() !== 'false,false,false') fail('update: după clic [pagina veche, worker în așteptare, bară] = ' + st);
+  deploy = 0; await ctx.close(); }
 // 4. service worker: cache versionat, offline = pagina din cache / fallback, fără HTML în loc de JSON
 { const pg = await page(); await pg.goto(base + '/', { waitUntil: 'networkidle0' });
   await pg.evaluate(() => navigator.serviceWorker.ready); await pg.goto(base + '/jocuri/chess.html', { waitUntil: 'networkidle0' });
   await new Promise(r => setTimeout(r, 500));
   const keys = await pg.evaluate(() => caches.keys());
-  if (keys.length !== 1 || !/^polytabletop-[0-9a-f]{10}$/.test(keys[0])) fail('nume cache: ' + keys);
+  if (keys.length !== 1 || !/^polytabletop-[0-9a-f]{10}\.u[0-9a-f]{8}$/.test(keys[0])) fail('nume cache: ' + keys);
   srv.closeAllConnections(); await new Promise(r => srv.close(r));   // serverul dispare: SW-ul trebuie să răspundă din cache (setOfflineMode nu afectează fetch-urile SW)
   const r1 = await pg.goto(base + '/jocuri/chess.html', { waitUntil: 'domcontentloaded' });
   if (!r1 || r1.status() !== 200 || !/chess|Chess|Șah/i.test(await pg.title())) fail('offline: pagina vizitată nu vine din cache');
