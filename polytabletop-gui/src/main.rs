@@ -37,6 +37,7 @@ mod session;
 mod settings;
 mod share;
 mod theme;
+mod update_ui;
 
 use board::{kind_of, last_cells, layout, Board};
 use compose::Click;
@@ -128,6 +129,8 @@ pub(crate) struct App {
     kb: Option<usize>,
     /// cursorul de tastatură pe lista mutărilor legale (cărți, zaruri, text)
     kb_move: Option<usize>,
+    /// butonul „Caută versiune nouă” și răspunsul lui
+    update_check: update_ui::UpdateCheck,
 }
 
 impl App {
@@ -171,6 +174,7 @@ impl App {
             fit_sig: 0,
             kb: None,
             kb_move: None,
+            update_check: Default::default(),
         };
         a.apply_viewer();
         a.path = a.default_path();
@@ -530,6 +534,7 @@ impl App {
                 ui.ctx().set_zoom_factor(layout::next_ui_zoom(z, true));
             }
         });
+        self.update_check.ui(ui);
     }
 
     /// Panoul din stânga (tabletă / desktop).

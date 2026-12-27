@@ -13,6 +13,7 @@ PolyTabletop estas clean-room kolekto de tabulludoj verkita en Rust: 1200 ludebl
 - Konstruo: `cargo build --release`. Listo de ludoj: `polytabletop list`. Ludi: `polytabletop play chess`.
 - Lingvo: `--lang xx` aŭ la variablo `POLYTABLETOP_LANG` (kodoj: en, ro, fr, it, es, pt, de, hu, sq, hy, bg, hr, cs, el, yi, ru, mk, pl, rmy, sr, sk, tt, tr, uk, rue, eo, la); `polytabletop langs` listigas ilin.
 - Grafika interfaco: `cargo run --release -p polytabletop-gui`; la lingvo estas elektata en la agordoj.
+- Nova versio? `polytabletop check-update` demandas al `api.github.com` (GitHub vidas vian IP-adreson), ĉu ekzistas pli nova versio. Nur laŭ via peto; nenio estas elŝutata.
 
 ```
 cargo build --release

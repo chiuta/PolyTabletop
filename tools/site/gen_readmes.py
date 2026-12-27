@@ -55,6 +55,7 @@ def build(l, tx, cats, f):
 - {tx['use_build']}
 - {tx['use_lang'].replace('{codes}', codes)}
 - {tx['use_gui']}
+- {tx['use_upd']}
 
 ```
 cargo build --release

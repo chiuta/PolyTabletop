@@ -16,7 +16,7 @@ cargo run --release -p polytabletop-gui -- --selftest # verificări fără ecran
 * alegerea cine joacă: Jucătorul 1, Jucătorul 2 sau ambii („la masă”);
 * „la masă” cu informație ascunsă (jocurile din `HOTSEAT_SAFE`): după fiecare mutare apare un ecran de predare, iar sugestia e blocată până când jucătorul la mutare preia ecranul; pentru jocurile care ar scurge informația, sugestia e dezactivată;
 * salvare și încărcare de jurnal (text); jurnalul se poate relua doar pentru jocurile deterministe, altfel e doar export text;
-* temă „Fără Frontiere” clară sau întunecată, cu fonturi încorporate (Cormorant Garamond, Lora, JetBrains Mono, DejaVu Sans pentru simboluri), fără rețea la rulare; limba se păstrează în `gui.conf`;
+* temă „Fără Frontiere” clară sau întunecată, cu fonturi încorporate (Cormorant Garamond, Lora, JetBrains Mono, DejaVu Sans pentru simboluri), fără rețea la rulare (singura excepție: butonul „Caută versiune nouă” din setări, care contactează api.github.com doar când e apăsat); limba se păstrează în `gui.conf`;
 * cărți de joc (pachet francez, italian, spaniol, tarot), zaruri și dominouri desenate vectorial (`cards.rs`, `cards_ui.rs`) pentru jocurile de cărți, zaruri și domino recunoscute; textul `render()` rămâne vizibil dedesubt, iar jocurile nerecunoscute păstrează butoanele text.
 
 ## Organizarea codului

@@ -183,3 +183,59 @@ play.ai_plays	es	Jugador {n} (ordenador) juega: {m}
 play.ai_plays	pt	Jogador {n} (computador) joga: {m}
 play.ai_plays	de	Spieler {n} (Computer) spielt: {m}
 play.ai_plays	hu	{n}. játékos (számítógép) lép: {m}
+upd.button	en	Check for a new version
+upd.button	ro	Caută versiune nouă
+upd.button	fr	Chercher une nouvelle version
+upd.button	it	Cerca una nuova versione
+upd.button	es	Buscar una versión nueva
+upd.button	pt	Procurar uma versão nova
+upd.button	de	Nach neuer Version suchen
+upd.button	hu	Új verzió keresése
+upd.notice	en	This contacts {host}, which will see your IP address. Nothing is downloaded.
+upd.notice	ro	Se contactează {host}, care îți va vedea adresa IP. Nu se descarcă nimic.
+upd.notice	fr	Ceci contacte {host}, qui verra votre adresse IP. Rien n’est téléchargé.
+upd.notice	it	Viene contattato {host}, che vedrà il tuo indirizzo IP. Non viene scaricato nulla.
+upd.notice	es	Se contacta con {host}, que verá tu dirección IP. No se descarga nada.
+upd.notice	pt	Isto contacta {host}, que verá o seu endereço IP. Nada é descarregado.
+upd.notice	de	Dabei wird {host} kontaktiert und sieht deine IP-Adresse. Es wird nichts heruntergeladen.
+upd.notice	hu	Kapcsolatba lép ezzel: {host}, amely látni fogja az IP-címedet. Semmi sem töltődik le.
+upd.checking	en	Checking…
+upd.checking	ro	Caut…
+upd.checking	fr	Vérification…
+upd.checking	it	Controllo…
+upd.checking	es	Buscando…
+upd.checking	pt	A procurar…
+upd.checking	de	Prüfe…
+upd.checking	hu	Keresés…
+upd.latest	en	You have the newest version ({v}).
+upd.latest	ro	Ai cea mai nouă versiune ({v}).
+upd.latest	fr	Vous avez la version la plus récente ({v}).
+upd.latest	it	Hai la versione più recente ({v}).
+upd.latest	es	Tienes la versión más reciente ({v}).
+upd.latest	pt	Tem a versão mais recente ({v}).
+upd.latest	de	Du hast die neueste Version ({v}).
+upd.latest	hu	A legújabb verziód van ({v}).
+upd.newer	en	Version {n} is available (you have {v}):
+upd.newer	ro	Există versiunea {n} (tu ai {v}):
+upd.newer	fr	La version {n} est disponible (vous avez la {v}) :
+upd.newer	it	È disponibile la versione {n} (tu hai la {v}):
+upd.newer	es	Hay una versión {n} (tienes la {v}):
+upd.newer	pt	Há a versão {n} (tem a {v}):
+upd.newer	de	Version {n} ist verfügbar (du hast {v}):
+upd.newer	hu	Elérhető a(z) {n} verzió (nálad: {v}):
+upd.offline	en	Could not reach {host}. Are you offline? ({e})
+upd.offline	ro	Nu am ajuns la {host}. Ești fără internet? ({e})
+upd.offline	fr	Impossible de joindre {host}. Êtes-vous hors ligne ? ({e})
+upd.offline	it	Impossibile raggiungere {host}. Sei offline? ({e})
+upd.offline	es	No se pudo acceder a {host}. ¿Estás sin conexión? ({e})
+upd.offline	pt	Não foi possível aceder a {host}. Está sem ligação? ({e})
+upd.offline	de	{host} ist nicht erreichbar. Bist du offline? ({e})
+upd.offline	hu	Nem sikerült elérni: {host}. Nincs internetkapcsolat? ({e})
+upd.failed	en	The check did not work ({e}). Releases:
+upd.failed	ro	Verificarea nu a reușit ({e}). Versiunile publicate:
+upd.failed	fr	La vérification a échoué ({e}). Versions publiées :
+upd.failed	it	Il controllo non è riuscito ({e}). Versioni pubblicate:
+upd.failed	es	La comprobación falló ({e}). Versiones publicadas:
+upd.failed	pt	A verificação falhou ({e}). Versões publicadas:
+upd.failed	de	Die Prüfung ist fehlgeschlagen ({e}). Veröffentlichte Versionen:
+upd.failed	hu	Az ellenőrzés nem sikerült ({e}). Kiadások:

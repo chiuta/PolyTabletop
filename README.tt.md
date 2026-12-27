@@ -13,6 +13,7 @@ PolyTabletop — Rust телендә язылган clean-room өстәл уен
 - Төзү: `cargo build --release`. Уеннар исемлеге: `polytabletop list`. Уйнау: `polytabletop play chess`.
 - Тел: `--lang xx` яки `POLYTABLETOP_LANG` үзгәрүчәне (кодлар: en, ro, fr, it, es, pt, de, hu, sq, hy, bg, hr, cs, el, yi, ru, mk, pl, rmy, sr, sk, tt, tr, uk, rue, eo, la); `polytabletop langs` аларны күрсәтә.
 - График интерфейс: `cargo run --release -p polytabletop-gui`; тел көйләүләрдә сайлана.
+- Яңа версия? `polytabletop check-update` `api.github.com` адресыннан (GitHub сезнең IP-адресыгызны күрә) яңарак версия бармы дип сорый. Бары тик сез сораганда; бернәрсә дә йөкләнми.
 
 ```
 cargo build --release

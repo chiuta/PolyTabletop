@@ -8,7 +8,7 @@ _polytabletop() {
         --kind) COMPREPLY=($(compgen -W "implemented traditional branded toolkit" -- "$cur")); return;;
     esac
     if [ "$COMP_CWORD" -eq 1 ]; then
-        COMPREPLY=($(compgen -W "list catalog play" -- "$cur"))
+        COMPREPLY=($(compgen -W "list catalog play check-update" -- "$cur"))
     else
         COMPREPLY=($(compgen -W "--you --seed --kind" -- "$cur"))
     fi

@@ -13,6 +13,7 @@ PolyTabletop është një koleksion lojërash tavoline clean-room, i shkruar në
 - Ndërtimi: `cargo build --release`. Lista e lojërave: `polytabletop list`. Luaj: `polytabletop play chess`.
 - Gjuha: `--lang xx` ose ndryshorja `POLYTABLETOP_LANG` (kodet: en, ro, fr, it, es, pt, de, hu, sq, hy, bg, hr, cs, el, yi, ru, mk, pl, rmy, sr, sk, tt, tr, uk, rue, eo, la); `polytabletop langs` i liston.
 - Ndërfaqja grafike: `cargo run --release -p polytabletop-gui`; gjuha zgjidhet te cilësimet.
+- Version i ri? `polytabletop check-update` pyet `api.github.com` (GitHub sheh adresën tënde IP) nëse ka version më të ri. Vetëm kur e kërkon ti; nuk shkarkohet asgjë.
 
 ```
 cargo build --release

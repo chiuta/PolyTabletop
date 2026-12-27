@@ -13,6 +13,7 @@ PolyTabletop si jekh clean-room kolekcija e stolengere khelibnasqi, ramome andi 
 - Kerdipen: `cargo build --release`. Lista e khelibnengi: `polytabletop list`. Khelipen: `polytabletop play chess`.
 - Čhib: `--lang xx` vaj e variabla `POLYTABLETOP_LANG` (kodura: en, ro, fr, it, es, pt, de, hu, sq, hy, bg, hr, cs, el, yi, ru, mk, pl, rmy, sr, sk, tt, tr, uk, rue, eo, la); `polytabletop langs` sikavel len.
 - Grafiko interfejso: `cargo run --release -p polytabletop-gui`; e čhib dikhljol ando podešavipena.
+- Nevi versia? `polytabletop check-update` phučel `api.github.com` (GitHub dikhel tiri IP adresa) te si maj nevi versia. Numa kana tu manges; khanči na deskarkol.
 
 ```
 cargo build --release

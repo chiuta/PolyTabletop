@@ -171,7 +171,9 @@ pub fn parse_link(text: &str) -> Result<Shared, BadLink> {
 
 /// Doar adrese pe care le construim noi: domeniul jocului sau `mailto:` cu caractere sigure.
 pub fn safe_url(u: &str) -> bool {
-    (u.starts_with(&format!("{BASE}/")) || u.starts_with("mailto:?"))
+    (u.starts_with(&format!("{BASE}/"))
+        || u.starts_with("mailto:?")
+        || u == polytabletop_core::update::RELEASES_PAGE)
         && u.len() <= 8000
         && u.bytes()
             .all(|b| b.is_ascii_alphanumeric() || b"-._~:/?#&=%+@".contains(&b))
@@ -362,6 +364,10 @@ mod tests {
     #[test]
     fn only_our_urls_are_opened() {
         assert!(safe_url(&game_link("chess")));
+        assert!(safe_url(polytabletop_core::update::RELEASES_PAGE));
+        assert!(!safe_url(
+            "https://github.com/chiuta/PolyTabletop/releases.evil"
+        ));
         assert!(safe_url(&mailto(
             "Șah",
             "a b\nhttps://polytabletop.chiuta.ro/play/?g=x"

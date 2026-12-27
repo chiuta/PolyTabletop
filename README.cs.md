@@ -13,6 +13,7 @@ PolyTabletop je clean-room sbírka deskových her napsaná v Rustu: 1200 her, kt
 - Sestavení: `cargo build --release`. Seznam her: `polytabletop list`. Hra: `polytabletop play chess`.
 - Jazyk: `--lang xx` nebo proměnná `POLYTABLETOP_LANG` (kódy: en, ro, fr, it, es, pt, de, hu, sq, hy, bg, hr, cs, el, yi, ru, mk, pl, rmy, sr, sk, tt, tr, uk, rue, eo, la); `polytabletop langs` je vypíše.
 - Grafické rozhraní: `cargo run --release -p polytabletop-gui`; jazyk se volí v nastavení.
+- Nová verze? `polytabletop check-update` se zeptá `api.github.com` (GitHub uvidí vaši IP adresu), zda existuje novější verze. Jen na požádání; nic se nestahuje.
 
 ```
 cargo build --release

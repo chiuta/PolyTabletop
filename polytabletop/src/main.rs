@@ -4,6 +4,7 @@
 //!   polytabletop catalog [--kind KIND]     all target games and their status
 //!   polytabletop play ID [--you one|two|both|none] [--seed N]
 //!   polytabletop langs                     available interface languages
+//!   polytabletop check-update              ask GitHub for a newer release (only when typed)
 //!   polytabletop --lang CODE <command>     interface language (en ro fr it es pt de hu)
 //!
 //! While playing: type a move; `?` lists legal moves, `hint` asks the AI for
@@ -32,8 +33,10 @@ fn usage() {
          polytabletop arena ID [--games N] [--ms A:B[:C]] [--level easy:hard] [--threads T]\n  \
          polytabletop bench | polytabletop ladder ID\n  \
          polytabletop host ID [--port P] [--seed N] [--side 1|2|random]\n  \
-         polytabletop join HOST:PORT\n{}\n",
+         polytabletop join HOST:PORT\n  \
+         polytabletop check-update              ({}: api.github.com)\n{}\n",
         tr_fmt("cli.usage_head", &[("app", polytabletop_core::APP_NAME)]),
+        tr("upd.button"),
         tr("cli.usage_tail")
     );
 }
@@ -108,10 +111,21 @@ fn main() {
         Some("import-pgn") => export::cmd_import_pgn(&args[1..]),
         Some(c @ ("arena" | "bench" | "ladder")) => arena::dispatch(c, &args[1..]),
         Some("langs") => cmd_langs(),
+        Some("check-update") => std::process::exit(cmd_check_update()),
         Some("host") => std::process::exit(polytabletop_net::net::cmd_host(&args[1..])),
         Some("join") => std::process::exit(polytabletop_net::net::cmd_join(&args[1..])),
         _ => usage(),
     }
+}
+
+/// `check-update`: says who is contacted, asks GitHub, reports. Exit code 0 when answered.
+fn cmd_check_update() -> i32 {
+    use polytabletop_core::update;
+    let (lang, current) = (i18n::lang(), env!("PT_VERSION"));
+    println!("{}", update::notice(lang));
+    let outcome = update::check(current);
+    println!("{}", update::report(&outcome, current, lang));
+    i32::from(!outcome.answered())
 }
 
 fn cmd_langs() {

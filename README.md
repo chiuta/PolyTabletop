@@ -19,6 +19,7 @@ Presentation page: <https://polytabletop.chiuta.ro>. Short install guide in your
 - Two people over the network: `polytabletop host ID [--port P] [--seed N] [--side 1|2|random]` and `polytabletop join HOST:PORT`.
 - Transcripts: `polytabletop replay FILE [--step]`, `polytabletop export FILE --format pgn|text|json` (PGN only for chess), `polytabletop import-pgn FILE [--out TRANSCRIPT]`.
 - Languages: `polytabletop langs` lists the 27 interface languages; `--lang xx` can be given anywhere on the command line.
+- New version? `polytabletop check-update` (also a command in the RPG prompt and a button in the window) asks `api.github.com`, which sees your IP address, whether a newer release exists and prints the address of the releases page. Only when you ask: the programs never check on their own, download nothing, and need the system `curl`.
 - Graphical interface: `cargo run --release -p polytabletop-gui` (`-- --selftest` runs the headless checks). RPG toolkit: `cargo run --release -p polytabletop-rpg`.
 - Installed by `install.sh`: `polytabletop`, `polytabletop-gui`, `polytabletop-rpg`, the man page and the short alias `ptt` (`ptt list` = `polytabletop list`).
 - Environment variables: `POLYTABLETOP_LANG` (language), `POLYTABLETOP_LEVEL` (easy, normal, hard or expert), `POLYTABLETOP_AI_MS` (time budget of the AI in milliseconds).

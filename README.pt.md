@@ -19,6 +19,7 @@ Página de apresentação: <https://polytabletop.chiuta.ro>. Guia rápido de ins
 - Duas pessoas em rede: `polytabletop host ID [--port P] [--seed N] [--side 1|2|random]` e `polytabletop join HOST:PORTA`.
 - Transcrições: `polytabletop replay FICHEIRO [--step]`, `polytabletop export FICHEIRO --format pgn|text|json` (PGN só para xadrez), `polytabletop import-pgn FICHEIRO [--out TRANSCRIÇÃO]`.
 - Idiomas: `polytabletop langs` lista os 8 idiomas da interface; `--lang xx` pode estar em qualquer ponto da linha de comandos.
+- Versão nova? `polytabletop check-update` (também comando na linha do RPG e botão na janela) pergunta a `api.github.com`, que vê o seu endereço IP, se existe uma versão mais recente e mostra o endereço da página das versões. Só a pedido: os programas nunca verificam sozinhos, não descarregam nada e precisam do `curl` do sistema.
 - Interface gráfica: `cargo run --release -p polytabletop-gui` (`-- --selftest` executa as verificações sem ecrã). Kit para jogos de interpretação de papéis: `cargo run --release -p polytabletop-rpg`.
 - Instalados pelo `install.sh`: `polytabletop`, `polytabletop-gui`, `polytabletop-rpg`, a página de manual e o alias curto `ptt` (`ptt list` = `polytabletop list`).
 - Variáveis de ambiente: `POLYTABLETOP_LANG` (idioma), `POLYTABLETOP_LEVEL` (easy, normal, hard ou expert), `POLYTABLETOP_AI_MS` (orçamento de tempo da IA, em milissegundos).

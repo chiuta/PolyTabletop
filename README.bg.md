@@ -13,6 +13,7 @@ PolyTabletop е clean-room колекция от настолни игри, на
 - Компилиране: `cargo build --release`. Списък на игрите: `polytabletop list`. Игра: `polytabletop play chess`.
 - Език: `--lang xx` или променливата `POLYTABLETOP_LANG` (кодове: en, ro, fr, it, es, pt, de, hu, sq, hy, bg, hr, cs, el, yi, ru, mk, pl, rmy, sr, sk, tt, tr, uk, rue, eo, la); `polytabletop langs` ги изброява.
 - Графичен интерфейс: `cargo run --release -p polytabletop-gui`; езикът се избира в настройките.
+- Нова версия? `polytabletop check-update` пита `api.github.com` (GitHub вижда вашия IP адрес) дали има по-нова версия. Само по ваше желание; нищо не се изтегля.
 
 ```
 cargo build --release

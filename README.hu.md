@@ -19,6 +19,7 @@ Bemutatóoldal: <https://polytabletop.chiuta.ro>. Rövid telepítési útmutató
 - Két ember hálózaton: `polytabletop host ID [--port P] [--seed N] [--side 1|2|random]` és `polytabletop join GÉP:PORT`.
 - Jegyzőkönyvek: `polytabletop replay FÁJL [--step]`, `polytabletop export FÁJL --format pgn|text|json` (a PGN csak sakkhoz), `polytabletop import-pgn FÁJL [--out JEGYZŐKÖNYV]`.
 - Nyelvek: a `polytabletop langs` kiírja a felület 8 nyelvét; a `--lang xx` a parancssor bármely helyén állhat.
+- Új verzió? A `polytabletop check-update` (az RPG-parancssorban parancsként, az ablakban gombként is) megkérdezi az `api.github.com` címet, amely látja az IP-címedet, hogy van-e újabb kiadás, és kiírja a kiadások oldalának címét. Csak kérésre: a programok maguktól soha nem ellenőriznek, semmit sem töltenek le, és a rendszer `curl` programja kell hozzájuk.
 - Grafikus felület: `cargo run --release -p polytabletop-gui` (a `-- --selftest` képernyő nélküli ellenőrzéseket futtat). Szerepjátékos eszköztár: `cargo run --release -p polytabletop-rpg`.
 - Az `install.sh` telepíti: `polytabletop`, `polytabletop-gui`, `polytabletop-rpg`, a kézikönyvoldalt és a rövid `ptt` aliast (`ptt list` = `polytabletop list`).
 - Környezeti változók: `POLYTABLETOP_LANG` (nyelv), `POLYTABLETOP_LEVEL` (easy, normal, hard vagy expert), `POLYTABLETOP_AI_MS` (az MI időkerete ezredmásodpercben).

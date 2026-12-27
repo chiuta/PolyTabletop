@@ -13,6 +13,7 @@ PolyTabletop je clean-room zbirka društvenih igara napisana u Rustu: 1200 igara
 - Izgradnja: `cargo build --release`. Popis igara: `polytabletop list`. Igranje: `polytabletop play chess`.
 - Jezik: `--lang xx` ili varijabla `POLYTABLETOP_LANG` (kodovi: en, ro, fr, it, es, pt, de, hu, sq, hy, bg, hr, cs, el, yi, ru, mk, pl, rmy, sr, sk, tt, tr, uk, rue, eo, la); `polytabletop langs` ih ispisuje.
 - Grafičko sučelje: `cargo run --release -p polytabletop-gui`; jezik se bira u postavkama.
+- Nova verzija? `polytabletop check-update` pita `api.github.com` (GitHub vidi vašu IP adresu) postoji li novija verzija. Samo na zahtjev; ništa se ne preuzima.
 
 ```
 cargo build --release

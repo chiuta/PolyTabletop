@@ -13,6 +13,7 @@ PolyTabletop је clean-room збирка друштвених игара нап
 - Изградња: `cargo build --release`. Списак игара: `polytabletop list`. Игра: `polytabletop play chess`.
 - Језик: `--lang xx` или променљива `POLYTABLETOP_LANG` (кодови: en, ro, fr, it, es, pt, de, hu, sq, hy, bg, hr, cs, el, yi, ru, mk, pl, rmy, sr, sk, tt, tr, uk, rue, eo, la); `polytabletop langs` их исписује.
 - Графички интерфејс: `cargo run --release -p polytabletop-gui`; језик се бира у подешавањима.
+- Нова верзија? `polytabletop check-update` пита `api.github.com` (GitHub види вашу IP адресу) да ли постоји новија верзија. Само на захтев; ништа се не преузима.
 
 ```
 cargo build --release

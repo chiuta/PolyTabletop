@@ -62,7 +62,8 @@ Comenzi:
   encounter budget P L | rate P L CR.. | build P L DIF [max=N] | foes F   echilibrare (CR)
   loot VALOARE [NUME..|N]     comoară (monede + obiecte) împărțită între personaje
   hexmap [L H] | travel X1 Y1 X2 Y2 [pace=N] | weather [anotimp] | season ANOTIMP   hartă hex + vreme
-  seed N | help | q";
+  seed N | help | q
+  check-update               caută versiune nouă (contactează api.github.com, care vede adresa IP)";
 
 impl Session {
     pub fn new(seed: u64) -> Session {

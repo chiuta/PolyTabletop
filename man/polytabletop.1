@@ -11,6 +11,8 @@ polytabletop \- table-top games (240 clean-room games) in the terminal
 .I ID
 .RB [ \-\-you " one|two|both|none]" 
 .RB [ \-\-seed " N]"
+.br
+.B polytabletop check\-update
 .SH DESCRIPTION
 PolyTabletop is a clean-room Rust implementation of table-top games. The computer plays the other seats.
 .SH COMMANDS
@@ -23,6 +25,9 @@ Print the whole target catalog with the status of each entry; \fB\-\-kind\fR fil
 .TP
 .B play ID
 Play game ID. You are Player 1 unless \fB\-\-you\fR says otherwise.
+.TP
+.B check\-update
+Ask GitHub whether a newer release exists and print the address of the releases page. This contacts api.github.com (which sees your IP address) through \fBcurl\fR, only when you type the command; nothing is downloaded or installed.
 .SH OPTIONS
 .TP
 .BI \-\-you " one|two|both|none"

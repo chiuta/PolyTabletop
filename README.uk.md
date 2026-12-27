@@ -13,6 +13,7 @@ PolyTabletop — це clean-room колекція настільних ігор,
 - Збірка: `cargo build --release`. Список ігор: `polytabletop list`. Гра: `polytabletop play chess`.
 - Мова: `--lang xx` або змінна `POLYTABLETOP_LANG` (коди: en, ro, fr, it, es, pt, de, hu, sq, hy, bg, hr, cs, el, yi, ru, mk, pl, rmy, sr, sk, tt, tr, uk, rue, eo, la); `polytabletop langs` виводить їх список.
 - Графічний інтерфейс: `cargo run --release -p polytabletop-gui`; мову обирають у налаштуваннях.
+- Нова версія? `polytabletop check-update` запитує в `api.github.com` (GitHub бачить вашу IP-адресу), чи є новіша версія. Лише на ваше прохання; нічого не завантажується.
 
 ```
 cargo build --release

@@ -19,6 +19,7 @@ Pagina de prezentare: <https://polytabletop.chiuta.ro>. Ghid scurt de instalare:
 - Doi oameni în rețea: `polytabletop host ID [--port P] [--seed N] [--side 1|2|random]` și `polytabletop join HOST:PORT`.
 - Transcrieri: `polytabletop replay FIȘIER [--step]`, `polytabletop export FIȘIER --format pgn|text|json` (PGN doar pentru șah), `polytabletop import-pgn FIȘIER [--out TRANSCRIERE]`.
 - Limbi: `polytabletop langs` listează cele 8 limbi ale interfeței; `--lang xx` poate sta oriunde în linia de comandă.
+- Versiune nouă? `polytabletop check-update` (există și ca o comandă în promptul RPG și ca buton în fereastră) întreabă `api.github.com`, care îți vede adresa IP, dacă există o versiune mai nouă și afișează adresa paginii cu versiuni. Numai la cerere: programele nu verifică niciodată singure, nu descarcă nimic și au nevoie de `curl`-ul sistemului.
 - Interfața grafică: `cargo run --release -p polytabletop-gui` (`-- --selftest` rulează verificările fără ecran). Trusa pentru jocuri de rol: `cargo run --release -p polytabletop-rpg`.
 - Instalate de `install.sh`: `polytabletop`, `polytabletop-gui`, `polytabletop-rpg`, pagina de manual și aliasul scurt `ptt` (`ptt list` = `polytabletop list`).
 - Variabile de mediu: `POLYTABLETOP_LANG` (limba), `POLYTABLETOP_LEVEL` (easy, normal, hard sau expert), `POLYTABLETOP_AI_MS` (bugetul de timp al AI-ului, în milisecunde).

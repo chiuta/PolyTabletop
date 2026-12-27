@@ -13,6 +13,7 @@
 - Μεταγλώττιση: `cargo build --release`. Λίστα παιχνιδιών: `polytabletop list`. Παιχνίδι: `polytabletop play chess`.
 - Γλώσσα: `--lang xx` ή η μεταβλητή `POLYTABLETOP_LANG` (κωδικοί: en, ro, fr, it, es, pt, de, hu, sq, hy, bg, hr, cs, el, yi, ru, mk, pl, rmy, sr, sk, tt, tr, uk, rue, eo, la); η εντολή `polytabletop langs` τους εμφανίζει.
 - Γραφική διεπαφή: `cargo run --release -p polytabletop-gui`· η γλώσσα επιλέγεται στις ρυθμίσεις.
+- Νέα έκδοση; Το `polytabletop check-update` ρωτά το `api.github.com` (το GitHub βλέπει τη διεύθυνση IP σας) αν υπάρχει νεότερη έκδοση. Μόνο όταν το ζητήσετε· δεν γίνεται καμία λήψη.
 
 ```
 cargo build --release

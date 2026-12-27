@@ -15,6 +15,7 @@ PolyTabletop איז אַ clean-room זאַמלונג פֿון טיש־שפּיל
 - בויען: `cargo build --release`. ליסטע פֿון שפּילן: `polytabletop list`. שפּילן: `polytabletop play chess`.
 - שפּראַך: `--lang xx` אָדער די וועריאַבלע `POLYTABLETOP_LANG` (קאָדן: en, ro, fr, it, es, pt, de, hu, sq, hy, bg, hr, cs, el, yi, ru, mk, pl, rmy, sr, sk, tt, tr, uk, rue, eo, la); `polytabletop langs` ווײַזט זיי.
 - גראַפֿישער אינטערפֿייס: `cargo run --release -p polytabletop-gui`; די שפּראַך װערט אויסגעקליבן אין די איינשטעלונגען.
+- נײַע ווערסיע? `polytabletop check-update` פֿרעגט `api.github.com` (GitHub זעט אײַער IP־אַדרעס) צי ס׳איז פֿאַראַן אַ נײַערע ווערסיע. נאָר ווען איר בעט; גאָרנישט ווערט נישט אַראָפּגעלאָדן.
 
 ```
 cargo build --release

@@ -13,6 +13,7 @@ PolyTabletop, Rust ile yazılmış clean-room bir masa oyunları koleksiyonudur:
 - Derleme: `cargo build --release`. Oyun listesi: `polytabletop list`. Oynama: `polytabletop play chess`.
 - Dil: `--lang xx` veya `POLYTABLETOP_LANG` değişkeni (kodlar: en, ro, fr, it, es, pt, de, hu, sq, hy, bg, hr, cs, el, yi, ru, mk, pl, rmy, sr, sk, tt, tr, uk, rue, eo, la); `polytabletop langs` bunları listeler.
 - Grafik arayüz: `cargo run --release -p polytabletop-gui`; dil ayarlardan seçilir.
+- Yeni sürüm mü? `polytabletop check-update`, daha yeni bir sürüm olup olmadığını `api.github.com` adresine sorar (GitHub IP adresinizi görür). Yalnızca siz istediğinizde; hiçbir şey indirilmez.
 
 ```
 cargo build --release

@@ -436,3 +436,136 @@ play.ai_plays	uk	Гравець {n} (комп’ютер) грає: {m}
 play.ai_plays	rue	Грач {n} (компютер) грать: {m}
 play.ai_plays	eo	Ludanto {n} (komputilo) ludas: {m}
 play.ai_plays	la	Lusor {n} (computatrum) ludit: {m}
+upd.button	sq	Kërko version të ri
+upd.button	hy	Ստուգել նոր տարբերակը
+upd.button	bg	Провери за нова версия
+upd.button	hr	Potraži novu verziju
+upd.button	cs	Zkontrolovat novou verzi
+upd.button	el	Έλεγχος για νέα έκδοση
+upd.button	yi	זוך אַ נײַע ווערסיע
+upd.button	ru	Проверить новую версию
+upd.button	mk	Провери за нова верзија
+upd.button	pl	Sprawdź nową wersję
+upd.button	rmy	Rod nevi versia
+upd.button	sr	Потражи нову верзију
+upd.button	sk	Skontrolovať novú verziu
+upd.button	tt	Яңа версияне тикшерү
+upd.button	tr	Yeni sürüm ara
+upd.button	uk	Перевірити нову версію
+upd.button	rue	Перевірити нову верзію
+upd.button	eo	Serĉi novan version
+upd.button	la	Novam versionem quaerere
+upd.notice	sq	Kontaktohet {host}, i cili do të shohë adresën tënde IP. Nuk shkarkohet asgjë.
+upd.notice	hy	Կապ կհաստատվի {host} հասցեի հետ, որը կտեսնի ձեր IP հասցեն։ Ոչինչ չի ներբեռնվում։
+upd.notice	bg	Свързва се с {host}, който ще види вашия IP адрес. Нищо не се изтегля.
+upd.notice	hr	Kontaktira se {host}, koji će vidjeti vašu IP adresu. Ništa se ne preuzima.
+upd.notice	cs	Kontaktuje se {host}, který uvidí vaši IP adresu. Nic se nestahuje.
+upd.notice	el	Γίνεται σύνδεση με το {host}, που θα δει τη διεύθυνση IP σας. Δεν γίνεται καμία λήψη.
+upd.notice	yi	מען פֿאַרבינדט זיך מיט {host}, וואָס וועט זען אײַער IP־אַדרעס. גאָרנישט ווערט נישט אַראָפּגעלאָדן.
+upd.notice	ru	Будет выполнено подключение к {host}, который увидит ваш IP-адрес. Ничего не скачивается.
+upd.notice	mk	Се поврзува со {host}, кој ќе ја види вашата IP адреса. Ништо не се презема.
+upd.notice	pl	Nastąpi połączenie z {host}, który zobaczy Twój adres IP. Nic nie jest pobierane.
+upd.notice	rmy	Kerel pe kontakto le {host}-esa, kaj dikhela tiri IP adresa. Khanči na deskarkol.
+upd.notice	sr	Повезује се са {host}, који ће видети вашу IP адресу. Ништа се не преузима.
+upd.notice	sk	Kontaktuje sa {host}, ktorý uvidí vašu IP adresu. Nič sa nesťahuje.
+upd.notice	tt	{host} белән элемтә булачак, ул сезнең IP-адресыгызны күрәчәк. Бернәрсә дә йөкләнми.
+upd.notice	tr	{host} ile bağlantı kurulur; IP adresinizi görür. Hiçbir şey indirilmez.
+upd.notice	uk	Буде з’єднання з {host}, який побачить вашу IP-адресу. Нічого не завантажується.
+upd.notice	rue	Буде споїня з {host}, котрый увидить вашу IP-адресу. Нич ся не стягує.
+upd.notice	eo	Oni kontaktos {host}, kiu vidos vian IP-adreson. Nenio estas elŝutata.
+upd.notice	la	Cum {host} coniungitur, qui inscriptionem tuam IP videbit. Nihil depromitur.
+upd.checking	sq	Po kontrollohet…
+upd.checking	hy	Ստուգվում է…
+upd.checking	bg	Проверка…
+upd.checking	hr	Provjera…
+upd.checking	cs	Kontroluje se…
+upd.checking	el	Έλεγχος…
+upd.checking	yi	מען קאָנטראָלירט…
+upd.checking	ru	Проверка…
+upd.checking	mk	Се проверува…
+upd.checking	pl	Sprawdzanie…
+upd.checking	rmy	Dikhel pe…
+upd.checking	sr	Провера…
+upd.checking	sk	Kontroluje sa…
+upd.checking	tt	Тикшерелә…
+upd.checking	tr	Denetleniyor…
+upd.checking	uk	Перевірка…
+upd.checking	rue	Перевірка…
+upd.checking	eo	Kontrolado…
+upd.checking	la	Inquiritur…
+upd.latest	sq	Ke versionin më të ri ({v}).
+upd.latest	hy	Դուք ունեք վերջին տարբերակը ({v})։
+upd.latest	bg	Имате най-новата версия ({v}).
+upd.latest	hr	Imate najnoviju verziju ({v}).
+upd.latest	cs	Máte nejnovější verzi ({v}).
+upd.latest	el	Έχετε τη νεότερη έκδοση ({v}).
+upd.latest	yi	איר האָט די נײַסטע ווערסיע ({v}).
+upd.latest	ru	У вас последняя версия ({v}).
+upd.latest	mk	Ја имате најновата верзија ({v}).
+upd.latest	pl	Masz najnowszą wersję ({v}).
+upd.latest	rmy	Si tut i maj nevi versia ({v}).
+upd.latest	sr	Имате најновију верзију ({v}).
+upd.latest	sk	Máte najnovšiu verziu ({v}).
+upd.latest	tt	Сездә иң яңа версия ({v}).
+upd.latest	tr	En yeni sürümü kullanıyorsunuz ({v}).
+upd.latest	uk	У вас найновіша версія ({v}).
+upd.latest	rue	Маєте найновшу верзію ({v}).
+upd.latest	eo	Vi havas la plej novan version ({v}).
+upd.latest	la	Versionem novissimam habes ({v}).
+upd.newer	sq	Ka dalë versioni {n} (ti ke {v}):
+upd.newer	hy	Հասանելի է {n} տարբերակը (ձերը՝ {v})՝
+upd.newer	bg	Налична е версия {n} (вие имате {v}):
+upd.newer	hr	Dostupna je verzija {n} (vi imate {v}):
+upd.newer	cs	Je k dispozici verze {n} (vy máte {v}):
+upd.newer	el	Είναι διαθέσιμη η έκδοση {n} (έχετε την {v}):
+upd.newer	yi	ס׳איז פֿאַראַן ווערסיע {n} (איר האָט {v}):
+upd.newer	ru	Доступна версия {n} (у вас {v}):
+upd.newer	mk	Достапна е верзија {n} (вие имате {v}):
+upd.newer	pl	Dostępna jest wersja {n} (masz {v}):
+upd.newer	rmy	Si versia {n} (tut si {v}):
+upd.newer	sr	Доступна је верзија {n} (ви имате {v}):
+upd.newer	sk	K dispozícii je verzia {n} (vy máte {v}):
+upd.newer	tt	{n} версиясе бар (сездә {v}):
+upd.newer	tr	{n} sürümü çıkmış (sizde {v}):
+upd.newer	uk	Доступна версія {n} (у вас {v}):
+upd.newer	rue	Є доступна верзія {n} (ви маєте {v}):
+upd.newer	eo	Disponeblas versio {n} (vi havas {v}):
+upd.newer	la	Praesto est versio {n} (tu habes {v}):
+upd.offline	sq	Nuk u arrit {host}. A je pa internet? ({e})
+upd.offline	hy	Չհաջողվեց կապվել {host} հասցեի հետ։ Գուցե ինտերնետ չկա՞։ ({e})
+upd.offline	bg	Няма връзка с {host}. Офлайн ли сте? ({e})
+upd.offline	hr	Nije moguće doći do {host}. Jeste li izvan mreže? ({e})
+upd.offline	cs	Nepodařilo se spojit s {host}. Jste offline? ({e})
+upd.offline	el	Δεν ήταν δυνατή η σύνδεση με το {host}. Είστε εκτός σύνδεσης; ({e})
+upd.offline	yi	מען קען נישט דערגרייכן {host}. זענט איר אָן אינטערנעץ? ({e})
+upd.offline	ru	Не удалось связаться с {host}. Нет подключения к интернету? ({e})
+upd.offline	mk	Не може да се пристапи до {host}. Дали сте офлајн? ({e})
+upd.offline	pl	Nie można połączyć się z {host}. Czy jesteś offline? ({e})
+upd.offline	rmy	Našti arakhas {host}. Nane tut interneto? ({e})
+upd.offline	sr	Није могуће доћи до {host}. Да ли сте ван мреже? ({e})
+upd.offline	sk	Nepodarilo sa spojiť s {host}. Ste offline? ({e})
+upd.offline	tt	{host} белән элемтәгә кереп булмады. Интернет юкмы? ({e})
+upd.offline	tr	{host} adresine ulaşılamadı. Çevrimdışı mısınız? ({e})
+upd.offline	uk	Не вдалося зв’язатися з {host}. Немає інтернету? ({e})
+upd.offline	rue	Не подарило ся споїти з {host}. Не маєте інтернет? ({e})
+upd.offline	eo	Ne eblis atingi {host}. Ĉu vi estas sen reto? ({e})
+upd.offline	la	{host} attingi non potuit. Num sine interrete es? ({e})
+upd.failed	sq	Kontrolli dështoi ({e}). Versionet e botuara:
+upd.failed	hy	Ստուգումը ձախողվեց ({e})։ Թողարկումները՝
+upd.failed	bg	Проверката не успя ({e}). Издадени версии:
+upd.failed	hr	Provjera nije uspjela ({e}). Izdane verzije:
+upd.failed	cs	Kontrola se nezdařila ({e}). Vydané verze:
+upd.failed	el	Ο έλεγχος απέτυχε ({e}). Δημοσιευμένες εκδόσεις:
+upd.failed	yi	דער קאָנטראָל איז נישט געלונגען ({e}). אַרויסגעגעבענע ווערסיעס:
+upd.failed	ru	Проверка не удалась ({e}). Выпущенные версии:
+upd.failed	mk	Проверката не успеа ({e}). Објавени верзии:
+upd.failed	pl	Sprawdzenie nie powiodło się ({e}). Wydane wersje:
+upd.failed	rmy	O dikhipe na gelo mišto ({e}). Versie:
+upd.failed	sr	Провера није успела ({e}). Објављене верзије:
+upd.failed	sk	Kontrola zlyhala ({e}). Vydané verzie:
+upd.failed	tt	Тикшерү уңышсыз булды ({e}). Чыгарылган версияләр:
+upd.failed	tr	Denetim başarısız oldu ({e}). Yayımlanan sürümler:
+upd.failed	uk	Перевірка не вдалася ({e}). Випущені версії:
+upd.failed	rue	Перевірка ся не подарила ({e}). Выданы верзії:
+upd.failed	eo	La kontrolo malsukcesis ({e}). Eldonitaj versioj:
+upd.failed	la	Inquisitio non successit ({e}). Versiones editae:

@@ -8,7 +8,7 @@ Ordinea de generare:
 3. `python3 -I tools/site/gen_games.py` — `docs/index.html` din `template.html` (+ `rank.js`, `data/rankings.json`, `data/origins.json`, `ui_i18n.py`).
 4. `python3 -I tools/site/gen_pages.py` — `docs/jocuri/<id>.html` (câte una pe joc jucabil, 240), `docs/jocuri/index.html`, `sitemap.xml`, `robots.txt`, `sw.js`, din `page_template.html`. Secțiunea media a fiecărei pagini apare doar dacă fișierele există la rulare (`gui_shot1-3.png`, `gui_clip.mp4`, `gui_poster.png`, `shot1-3.png`, `clip.mp4`, `poster.png`): regenerați după ce apar capturile. `--docs DIR` folosește alt director (teste).
 
-`python3 -I tools/site/gen_site.py` rulează gen_games, gen_pages, gen_landing, gen_extras și gen_csp (în această ordine). **Generarea este deterministă** (fără ceas, seturi sortate): două rulări consecutive dau `docs/` identic octet cu octet (`git diff --stat` gol la a doua rulare); orice dată „de calendar” vine din `site_common.py` (`LASTMOD`, `SECURITY_EXPIRES` — de reînnoit la fiecare versiune).
+`python3 -I tools/site/gen_site.py` rulează gen_games, gen_pages, gen_landing, gen_extras și gen_csp (în această ordine). **Generarea este deterministă** (fără ceas, seturi sortate): două rulări consecutive dau `docs/` identic octet cu octet (`git diff --stat` gol la a doua rulare); orice dată „de calendar” vine din `site_common.py` (`LASTMOD`, `SECURITY_EXPIRES` — de reînnoit la fiecare versiune). Butoanele de descărcare numesc `RELEASE` din același fișier, ultima versiune publicată (nu `VERSION`, care poate fi înainte): după publicarea unui release, actualizați `RELEASE` și regenerați.
 
 Structura paginilor mici (ținta: `docs/index.html` și `docs/jocuri/index.html` sub 150 KB):
 

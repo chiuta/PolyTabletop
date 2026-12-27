@@ -10,6 +10,8 @@ pub mod i18n;
 pub mod link;
 pub use i18n::APP_NAME;
 pub mod rng;
+#[cfg(not(target_arch = "wasm32"))]
+pub mod update;
 
 use rng::Rng;
 use std::fmt::Debug;

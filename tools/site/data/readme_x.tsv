@@ -417,3 +417,22 @@ la	cred_p	Auctor: Alexio (Alexandru-Ionuț Chiuță), pars seriei applicationum 
 la	ver	Versio
 la	upd	Ultima renovatio
 la	full	Documentatio plena (Anglice et Romanice): [README.md](README.md), [docs/](docs/).
+sq	use_upd	Version i ri? `polytabletop check-update` pyet `api.github.com` (GitHub sheh adresën tënde IP) nëse ka version më të ri. Vetëm kur e kërkon ti; nuk shkarkohet asgjë.
+hy	use_upd	Նոր տարբերա՞կ։ `polytabletop check-update` հրամանը հարցնում է `api.github.com` հասցեին (GitHub-ը տեսնում է ձեր IP հասցեն), թե արդյոք կա ավելի նոր թողարկում։ Միայն ձեր խնդրանքով․ ոչինչ չի ներբեռնվում։
+bg	use_upd	Нова версия? `polytabletop check-update` пита `api.github.com` (GitHub вижда вашия IP адрес) дали има по-нова версия. Само по ваше желание; нищо не се изтегля.
+hr	use_upd	Nova verzija? `polytabletop check-update` pita `api.github.com` (GitHub vidi vašu IP adresu) postoji li novija verzija. Samo na zahtjev; ništa se ne preuzima.
+cs	use_upd	Nová verze? `polytabletop check-update` se zeptá `api.github.com` (GitHub uvidí vaši IP adresu), zda existuje novější verze. Jen na požádání; nic se nestahuje.
+el	use_upd	Νέα έκδοση; Το `polytabletop check-update` ρωτά το `api.github.com` (το GitHub βλέπει τη διεύθυνση IP σας) αν υπάρχει νεότερη έκδοση. Μόνο όταν το ζητήσετε· δεν γίνεται καμία λήψη.
+yi	use_upd	נײַע ווערסיע? `polytabletop check-update` פֿרעגט `api.github.com` (GitHub זעט אײַער IP־אַדרעס) צי ס׳איז פֿאַראַן אַ נײַערע ווערסיע. נאָר ווען איר בעט; גאָרנישט ווערט נישט אַראָפּגעלאָדן.
+ru	use_upd	Новая версия? `polytabletop check-update` спрашивает у `api.github.com` (GitHub видит ваш IP-адрес), есть ли более новая версия. Только по вашему запросу; ничего не скачивается.
+mk	use_upd	Нова верзија? `polytabletop check-update` прашува на `api.github.com` (GitHub ја гледа вашата IP адреса) дали има понова верзија. Само на барање; ништо не се презема.
+pl	use_upd	Nowa wersja? `polytabletop check-update` pyta `api.github.com` (GitHub widzi Twój adres IP), czy istnieje nowsza wersja. Tylko na żądanie; nic nie jest pobierane.
+rmy	use_upd	Nevi versia? `polytabletop check-update` phučel `api.github.com` (GitHub dikhel tiri IP adresa) te si maj nevi versia. Numa kana tu manges; khanči na deskarkol.
+sr	use_upd	Нова верзија? `polytabletop check-update` пита `api.github.com` (GitHub види вашу IP адресу) да ли постоји новија верзија. Само на захтев; ништа се не преузима.
+sk	use_upd	Nová verzia? `polytabletop check-update` sa opýta `api.github.com` (GitHub uvidí vašu IP adresu), či existuje novšia verzia. Len na požiadanie; nič sa nesťahuje.
+tt	use_upd	Яңа версия? `polytabletop check-update` `api.github.com` адресыннан (GitHub сезнең IP-адресыгызны күрә) яңарак версия бармы дип сорый. Бары тик сез сораганда; бернәрсә дә йөкләнми.
+tr	use_upd	Yeni sürüm mü? `polytabletop check-update`, daha yeni bir sürüm olup olmadığını `api.github.com` adresine sorar (GitHub IP adresinizi görür). Yalnızca siz istediğinizde; hiçbir şey indirilmez.
+uk	use_upd	Нова версія? `polytabletop check-update` запитує в `api.github.com` (GitHub бачить вашу IP-адресу), чи є новіша версія. Лише на ваше прохання; нічого не завантажується.
+rue	use_upd	Нова верзія? `polytabletop check-update` звідує ся `api.github.com` (GitHub видить вашу IP-адресу), ці є новша верзія. Лем на вашу просьбу; нич ся не стягує.
+eo	use_upd	Nova versio? `polytabletop check-update` demandas al `api.github.com` (GitHub vidas vian IP-adreson), ĉu ekzistas pli nova versio. Nur laŭ via peto; nenio estas elŝutata.
+la	use_upd	Nova versio? `polytabletop check-update` ab `api.github.com` (GitHub inscriptionem tuam IP videt) quaerit num recentior versio exstet. Solum cum rogas; nihil depromitur.

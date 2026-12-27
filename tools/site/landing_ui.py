@@ -3,11 +3,10 @@ static text). One markup, two uses: `top(t, lang, base, i18n)` = hero ... downlo
 Texts: keys lp_* of ui_i18n (27 languages). Assets: land/land.css, land/stage.js, land/land.js -> docs/assets/ (copied by gen_landing.py)."""
 import html as H, json, os
 import ui_i18n
-from site_common import REPO
+from site_common import RELEASE, REPO
 esc = H.escape
 root = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
-VERSION = open(f'{root}/VERSION', encoding='utf8').read().strip()
-REL = f'{REPO}/releases/download/v{VERSION}/polytabletop-v{VERSION}-'
+REL = f'{REPO}/releases/download/v{RELEASE}/polytabletop-v{RELEASE}-'
 CATS = ['abstract', 'classic', 'family', 'strategy', 'party', 'coop', 'cards', 'rpg', 'minis', 'tcg', 'kids', 'dice']
 HUE = {'abstract': 168, 'classic': 38, 'family': 14, 'strategy': 212, 'party': 322, 'coop': 150, 'cards': 352, 'rpg': 268, 'minis': 190, 'tcg': 28, 'kids': 96, 'dice': 244}
 ICON = {
@@ -103,7 +102,7 @@ def top(t, lang, base, i18n=False):
 <div class="lp-seg" role="group" aria-label="2D / 3D"><button type="button" id="lp-2d" aria-pressed="false">2D</button><button type="button" id="lp-3d" aria-pressed="true">3D</button></div></div></div></section>
 <section class="lp lp-sec lp-rk"><div class="lp-wrap lp-rk-in"><p{a18("lp_rk_p")}>{esc(g("lp_rk_p"))}</p><a class="lp-btn lp-glass" href="{base}index.html#rankings{"" if base else ""}"{a18("lp_rk_cta")}>{esc(g("lp_rk_cta"))}</a></div></section>
 <section class="lp lp-sec" id="lp-download" aria-labelledby="lp-dl-h"><div class="lp-wrap"><h2 id="lp-dl-h"{a18("lp_dl_h")}>{esc(g("lp_dl_h"))}</h2><p class="lp-lead"{a18("lp_dl_p")}>{esc(g("lp_dl_p"))}</p>
-<div class="lp-os-grid">{oss}</div><p class="lp-all"><a href="{REPO}/releases/tag/v{VERSION}" rel="noopener"{a18("lp_dl_all")}>{esc(g("lp_dl_all"))}</a></p></div></section>'''
+<div class="lp-os-grid">{oss}</div><p class="lp-all"><a href="{REPO}/releases/tag/v{RELEASE}" rel="noopener"{a18("lp_dl_all")}>{esc(g("lp_dl_all"))}</a></p></div></section>'''
 
 
 def bottom(t, lang, base, i18n=False):

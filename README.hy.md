@@ -13,6 +13,7 @@ PolyTabletop-ը clean-room սկզբունքով ստեղծված սեղանի խ
 - Կառուցում՝ `cargo build --release`։ Խաղերի ցանկ՝ `polytabletop list`։ Խաղալ՝ `polytabletop play chess`։
 - Լեզու՝ `--lang xx` կամ `POLYTABLETOP_LANG` փոփոխականը (կոդեր՝ en, ro, fr, it, es, pt, de, hu, sq, hy, bg, hr, cs, el, yi, ru, mk, pl, rmy, sr, sk, tt, tr, uk, rue, eo, la); `polytabletop langs`-ը դրանք ցուցադրում է։
 - Գրաֆիկական միջերես՝ `cargo run --release -p polytabletop-gui`; լեզուն ընտրվում է կարգավորումներում։
+- Նոր տարբերա՞կ։ `polytabletop check-update` հրամանը հարցնում է `api.github.com` հասցեին (GitHub-ը տեսնում է ձեր IP հասցեն), թե արդյոք կա ավելի նոր թողարկում։ Միայն ձեր խնդրանքով․ ոչինչ չի ներբեռնվում։
 
 ```
 cargo build --release
