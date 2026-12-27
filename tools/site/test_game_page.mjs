@@ -17,7 +17,7 @@ const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.
 let down = false;   // test 9: the server stops answering (offline)
 const srv = http.createServer((q, r) => {
   if (down) { q.socket.destroy(); return; }
-  const p = decodeURIComponent(q.url.split('?')[0]);
+  let p = decodeURIComponent(q.url.split('?')[0]); if (p.endsWith('/')) p += 'index.html';   // like GitHub Pages (the worker must be able to precache './' and 'play/')
   let f = path.join(DOCS, p);
   if (!realPkg && p === '/play/pkg/polytabletop_web.js') f = STUB;
   if (!f.startsWith(DOCS) && f !== STUB) { r.writeHead(403); r.end(); return; }
